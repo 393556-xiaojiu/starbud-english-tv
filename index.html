@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#150F33" />
+    <meta name="description" content="星芽英语 TV —— 为电视遥控器设计的零基础英语启蒙应用：26 个字母一章、8 类 48 个动画常用单词（先中文后英文发音 + 听一听·选图片小测），再进阶到 20 节句子故事课程。" />
+    <title>星芽英语 TV · 零基础英语启蒙</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <div id="scene">
+        <div class="boot-screen">
+          <div class="boot-orb" aria-hidden="true">🌱</div>
+          <h1>星芽英语</h1>
+          <p>正在发芽，马上开始…</p>
+        </div>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="hintbar" aria-hidden="true">
+        <span><kbd>◀</kbd><kbd>▲</kbd><kbd>▼</kbd><kbd>▶</kbd> 移动</span>
+        <span><kbd>OK</kbd> 确认</span>
+        <span><kbd>返回</kbd> 后退</span>
+        <span class="hint-brand">星芽英语 · 电视版</span>
+      </div>
+    </div>
+    <audio id="player" preload="auto"></audio>
+    <noscript>请启用 JavaScript 后再打开星芽英语。</noscript>
+    <script src="app.js" defer></script>
+  </body>
+</html>

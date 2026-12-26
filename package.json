@@ -1,0 +1,17 @@
+{
+  "name": "starbud-english-tv",
+  "version": "3.1.0",
+  "description": "星芽英语 TV —— 零基础儿童电视端英语启蒙应用（原生 JS 零依赖）",
+  "main": "app.js",
+  "scripts": {
+    "build:compat": "node scripts/build-compat.mjs",
+    "serve": "python3 -m http.server 8099"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}

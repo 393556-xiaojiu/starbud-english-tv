@@ -1,0 +1,1881 @@
+/* 自动生成：由 app.src.js 经 esbuild 转译（目标 chrome66，兼容旧电视内核）。请勿直接修改本文件；改代码请编辑 app.src.js 后运行 node scripts/build-compat.mjs */
+(() => {
+  "use strict";
+  const STORAGE_KEY = "starbud-english-tv-v1";
+  const WORD_EMOJI = { cat: "🐱", dog: "🐶", sun: "☀️" };
+  const scene = document.getElementById("scene");
+  const stage = document.getElementById("stage");
+  const player = document.getElementById("player");
+  const toastEl = document.getElementById("toast");
+  const state = {
+    data: null,
+    progress: {},
+    found: { letters: {}, words: {} },
+    route: { name: "home", id: null },
+    lesson: null,
+    quiz: null,
+    lastResult: null,
+    wquiz: null,
+    lastWResult: null,
+    autoplayLetterId: null,
+    play: { mode: null, paraIndex: -1 },
+    autoplayLessonId: null
+  };
+  const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const esc = (value) => String(value != null ? value : "").replace(/[&<>"']/g, (ch) => ESC_MAP[ch]);
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  function fitStage() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.setProperty("--stage-scale", String(Math.max(0.2, scale)));
+  }
+  let toastTimer = 0;
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    toastEl == null ? void 0 : toastEl.classList.remove("show");
+  }
+  function loadStore() {
+    const empty = { progress: {}, letters: {}, words: {} };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (!parsed || typeof parsed !== "object") return empty;
+      const source = parsed.progress && typeof parsed.progress === "object" ? parsed.progress : {};
+      for (const [id, item] of Object.entries(source)) {
+        if (!item || typeof item !== "object") continue;
+        empty.progress[id] = {
+          completed: Boolean(item.completed),
+          bestStars: Number.isFinite(Number(item.bestStars)) ? Math.max(0, Number(item.bestStars)) : 0,
+          total: Number.isFinite(Number(item.total)) ? Math.max(0, Number(item.total)) : 0,
+          attempts: Number.isFinite(Number(item.attempts)) ? Math.max(0, Number(item.attempts)) : 0,
+          completedAt: typeof item.completedAt === "string" ? item.completedAt : ""
+        };
+      }
+      const found = parsed.foundations && typeof parsed.foundations === "object" ? parsed.foundations : {};
+      const rawLetters = found.letters && typeof found.letters === "object" ? found.letters : {};
+      for (const [id, item] of Object.entries(rawLetters)) {
+        if (!item || typeof item !== "object" || !item.seen) continue;
+        empty.letters[id] = { seen: true, seenAt: typeof item.seenAt === "string" ? item.seenAt : "" };
+      }
+      const rawWords = found.words && typeof found.words === "object" ? found.words : {};
+      for (const [catId, item] of Object.entries(rawWords)) {
+        if (!item || typeof item !== "object") continue;
+        const seen = Array.isArray(item.seen) ? [...new Set(item.seen.filter((v) => typeof v === "string"))] : [];
+        empty.words[catId] = {
+          seen,
+          bestStars: Number.isFinite(Number(item.bestStars)) ? Math.max(0, Number(item.bestStars)) : 0,
+          attempts: Number.isFinite(Number(item.attempts)) ? Math.max(0, Number(item.attempts)) : 0,
+          total: Number.isFinite(Number(item.total)) ? Math.max(0, Number(item.total)) : 0
+        };
+      }
+      return empty;
+    } catch {
+      return empty;
+    }
+  }
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 2,
+        progress: state.progress,
+        foundations: { letters: state.found.letters, words: state.found.words }
+      }));
+    } catch {
+    }
+  }
+  function getStats() {
+    const lessons = state.data.lessons;
+    let completed = 0;
+    let totalStars = 0;
+    for (const lesson of lessons) {
+      const item = state.progress[lesson.id];
+      if (!item) continue;
+      if (item.completed) completed += 1;
+      totalStars += Math.min(lesson.quiz.length, item.bestStars || 0);
+    }
+    return { completed, totalStars, total: lessons.length };
+  }
+  function getRecommendedLesson() {
+    const lessons = state.data.lessons;
+    const next = lessons.find((lesson) => {
+      var _a;
+      return !((_a = state.progress[lesson.id]) == null ? void 0 : _a.completed);
+    });
+    if (next) return next;
+    return [...lessons].sort((a, b) => {
+      var _a, _b;
+      const ra = (((_a = state.progress[a.id]) == null ? void 0 : _a.bestStars) || 0) / Math.max(1, a.quiz.length);
+      const rb = (((_b = state.progress[b.id]) == null ? void 0 : _b.bestStars) || 0) / Math.max(1, b.quiz.length);
+      return ra - rb;
+    })[0] || lessons[0];
+  }
+  function findLesson(id) {
+    var _a;
+    return ((_a = state.data) == null ? void 0 : _a.lessons.find((lesson) => lesson.id === id)) || null;
+  }
+  function findCat(id) {
+    var _a;
+    return ((_a = state.data) == null ? void 0 : _a.foundations.categories.find((cat) => cat.id === id)) || null;
+  }
+  function findLetter(id) {
+    var _a;
+    return ((_a = state.data) == null ? void 0 : _a.foundations.letters.find((letter) => letter.id === id)) || null;
+  }
+  function getWordRecord(catId, total = 0) {
+    const rec = state.found.words[catId];
+    return {
+      seen: Array.isArray(rec == null ? void 0 : rec.seen) ? rec.seen : [],
+      bestStars: Math.max(0, Number(rec == null ? void 0 : rec.bestStars) || 0),
+      attempts: Math.max(0, Number(rec == null ? void 0 : rec.attempts) || 0),
+      total: total || Math.max(0, Number(rec == null ? void 0 : rec.total) || 0)
+    };
+  }
+  function getFoundationStats() {
+    const f = state.data.foundations;
+    const seenLetters = f.letters.filter((letter) => {
+      var _a;
+      return (_a = state.found.letters[letter.id]) == null ? void 0 : _a.seen;
+    }).length;
+    let seenWords = 0;
+    let totalWords = 0;
+    let wordStars = 0;
+    for (const cat of f.categories) {
+      const ids = new Set(cat.words.map((word) => word.id));
+      const rec = getWordRecord(cat.id, cat.words.length);
+      seenWords += rec.seen.filter((id) => ids.has(id)).length;
+      totalWords += cat.words.length;
+      wordStars += Math.min(cat.words.length, rec.bestStars);
+    }
+    return {
+      seenLetters,
+      totalLetters: f.letters.length,
+      seenWords,
+      totalWords,
+      wordStars,
+      letterStars: seenLetters,
+      totalStars: seenLetters + wordStars + getStats().totalStars
+    };
+  }
+  function getNextStep() {
+    var _a;
+    const f = state.data.foundations;
+    const fs = getFoundationStats();
+    if (fs.seenLetters < f.letters.length) {
+      const index = f.letters.findIndex((letter2) => {
+        var _a2;
+        return !((_a2 = state.found.letters[letter2.id]) == null ? void 0 : _a2.seen);
+      });
+      const letter = f.letters[index];
+      return {
+        action: "open-letter",
+        id: letter.id,
+        emoji: "🔤",
+        kicker: `第 1 站 · 字母乐园 · ${index + 1} / 26`,
+        title: `认识字母 ${letter.upper}${letter.lower} · ${letter.word}`,
+        zh: letter.wordZh
+      };
+    }
+    for (const cat of f.categories) {
+      const rec = getWordRecord(cat.id, cat.words.length);
+      const unseen = cat.words.find((word) => !rec.seen.includes(word.id));
+      if (unseen) {
+        return {
+          action: "open-wordcat",
+          id: cat.id,
+          emoji: cat.emoji,
+          kicker: "第 2 站 · 常用单词",
+          title: `${cat.zh} ${cat.en} · ${unseen.en}`,
+          zh: unseen.zh
+        };
+      }
+    }
+    const recLesson = getRecommendedLesson();
+    const lessonIndex = state.data.lessons.findIndex((lesson) => lesson.id === recLesson.id);
+    const recDone = Boolean((_a = state.progress[recLesson.id]) == null ? void 0 : _a.completed);
+    return {
+      action: "open-lesson",
+      id: recLesson.id,
+      emoji: "📖",
+      kicker: `第 3 站 · 句子故事 · ${recDone ? "复习" : "第 " + (lessonIndex + 1) + " 课"}`,
+      title: recLesson.title,
+      zh: recLesson.titleCn
+    };
+  }
+  let audioToken = 0;
+  let activeCancel = null;
+  let sfxCtx = null;
+  function stopHard() {
+    audioToken += 1;
+    if (activeCancel) {
+      const cancel = activeCancel;
+      activeCancel = null;
+      cancel(false);
+    }
+    try {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+    } catch {
+    }
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+      }
+    }
+  }
+  function newToken() {
+    stopHard();
+    return ++audioToken;
+  }
+  function playFile(clip, token, onTime) {
+    return new Promise((resolve) => {
+      if (token !== audioToken) return resolve({ ok: false, cancelled: true });
+      if (!(clip == null ? void 0 : clip.file)) return resolve({ ok: false, cancelled: false });
+      let settled = false;
+      let raf = 0;
+      const finish = (ok) => {
+        if (settled) return;
+        settled = true;
+        cancelAnimationFrame(raf);
+        player.onended = null;
+        player.onerror = null;
+        if (activeCancel === cancel) activeCancel = null;
+        resolve({ ok, cancelled: token !== audioToken });
+      };
+      const cancel = (ok) => finish(ok);
+      activeCancel = cancel;
+      player.onended = () => finish(true);
+      player.onerror = () => finish(false);
+      try {
+        player.src = `audio/${clip.file}`;
+        player.currentTime = 0;
+        player.load();
+      } catch {
+        finish(false);
+        return;
+      }
+      const loop = () => {
+        if (settled) return;
+        if (onTime) onTime(player.currentTime);
+        raf = requestAnimationFrame(loop);
+      };
+      Promise.resolve(player.play()).then(() => {
+        raf = requestAnimationFrame(loop);
+      }).catch(() => finish(false));
+    });
+  }
+  function speakText(text, token, lang = "en-US") {
+    return new Promise((resolve) => {
+      if (token !== audioToken) return resolve({ ok: false, cancelled: true });
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        return resolve({ ok: false, cancelled: false });
+      }
+      let settled = false;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.rate = lang.startsWith("zh") ? 0.78 : 0.72;
+      utterance.pitch = 1;
+      const finish = (ok) => {
+        if (settled) return;
+        settled = true;
+        if (activeCancel === cancel) activeCancel = null;
+        resolve({ ok, cancelled: token !== audioToken });
+      };
+      const cancel = () => finish(false);
+      activeCancel = cancel;
+      utterance.onend = () => finish(true);
+      utterance.onerror = () => finish(false);
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        finish(false);
+      }
+    });
+  }
+  async function say(clip, text, onTime, token, lang = "en-US") {
+    const fileResult = await playFile(clip, token, onTime);
+    if (fileResult.ok || fileResult.cancelled || token !== audioToken) return fileResult;
+    return speakText(text, token, lang);
+  }
+  async function sayPair(zhClip, zhText, enClip, enText, token, repeatEn = false) {
+    const rZh = await say({ file: zhClip }, zhText, null, token, "zh-CN");
+    if (token !== audioToken || rZh.cancelled) return { ok: false, cancelled: true };
+    if (!rZh.ok) return rZh;
+    await wait(260);
+    if (token !== audioToken) return { ok: false, cancelled: true };
+    const rounds = repeatEn ? 2 : 1;
+    for (let i = 0; i < rounds; i += 1) {
+      if (i > 0) {
+        await wait(440);
+        if (token !== audioToken) return { ok: false, cancelled: true };
+      }
+      const rEn = await say({ file: enClip }, enText, null, token, "en-US");
+      if (token !== audioToken || rEn.cancelled) return { ok: false, cancelled: true };
+      if (!rEn.ok) return rEn;
+    }
+    return { ok: true, cancelled: false };
+  }
+  function sfx(kind) {
+    try {
+      const Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) return;
+      sfxCtx = sfxCtx || new Ctor();
+      if (sfxCtx.state === "suspended") sfxCtx.resume().catch(() => {
+      });
+      const now = sfxCtx.currentTime;
+      const notes = kind === "correct" ? [[660, 0, 0.12], [880, 0.1, 0.18]] : kind === "complete" ? [[523.25, 0, 0.14], [659.25, 0.12, 0.14], [783.99, 0.24, 0.14], [1046.5, 0.36, 0.3]] : kind === "tap" ? [[520, 0, 0.045]] : [[233.08, 0, 0.22], [185, 0.12, 0.22]];
+      const master = kind === "wrong" ? 0.07 : kind === "tap" ? 0.05 : 0.12;
+      for (const [freq, offset, duration] of notes) {
+        const osc = sfxCtx.createOscillator();
+        const gain = sfxCtx.createGain();
+        osc.type = kind === "wrong" ? "triangle" : "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(1e-4, now + offset);
+        gain.gain.exponentialRampToValueAtTime(master, now + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(1e-4, now + offset + duration);
+        osc.connect(gain).connect(sfxCtx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + duration + 0.03);
+      }
+    } catch {
+    }
+  }
+  function renderHome() {
+    var _a;
+    stopHard();
+    scene.classList.remove("hide-zh");
+    state.lesson = null;
+    state.quiz = null;
+    state.wquiz = null;
+    state.play = { mode: null, paraIndex: -1 };
+    state.route = { name: "stories", id: null };
+    const lessons = state.data.lessons;
+    const stats = getStats();
+    const rec = getRecommendedLesson();
+    const recIndex = lessons.findIndex((lesson) => lesson.id === rec.id);
+    const recDone = Boolean((_a = state.progress[rec.id]) == null ? void 0 : _a.completed);
+    let kicker;
+    if (stats.completed === 0) kicker = "从第 1 课开始";
+    else if (recDone) kicker = `复习 · 第 ${recIndex + 1} 课`;
+    else kicker = `继续学习 · 第 ${recIndex + 1} 课`;
+    const cards = lessons.map((lesson, index) => {
+      const item = state.progress[lesson.id];
+      const done = Boolean(item == null ? void 0 : item.completed);
+      const isRec = lesson.id === rec.id;
+      let status;
+      if (isRec) status = recDone ? "▶ 复习这一课" : "▶ 从这里开始";
+      else if (done) status = `✓ 已学完 · ⭐ ${Math.min(item.bestStars || 0, lesson.quiz.length)}`;
+      else status = `${lesson.paragraphs.length} 句 · ${lesson.quiz.length} 题`;
+      return `
+        <button class="lesson-card focusable tint-${index % 5} ${done ? "done" : ""} ${isRec ? "recommended" : ""}"
+          data-action="open-lesson" data-id="${esc(lesson.id)}"
+          aria-label="第 ${index + 1} 课 ${esc(lesson.title)} ${esc(lesson.titleCn)}${done ? "，已学完" : ""}">
+          ${isRec ? `<span class="card-ribbon">${recDone ? "复习" : stats.completed === 0 ? "开始" : "继续"}</span>` : ""}
+          <span class="lc-top">
+            <span class="lc-num">第 ${index + 1} 课</span>
+            <span class="lc-emoji" aria-hidden="true">${esc(lesson.emoji)}</span>
+          </span>
+          <span class="lc-title">${esc(lesson.title)}</span>
+          <span class="lc-cn">${esc(lesson.titleCn)}</span>
+          <span class="lc-status">${esc(status)}</span>
+        </button>`;
+    }).join("");
+    scene.innerHTML = `
+      <div class="screen home-screen">
+        <header class="brandbar">
+          <div class="brand-left">
+            <button class="back-btn focusable" data-action="home">← 首页</button>
+            <div class="brand">
+              <span class="brand-mark" aria-hidden="true">🌱</span>
+              <div class="brand-text"><strong>星芽英语</strong><small>STARBUD ENGLISH · TV</small></div>
+            </div>
+          </div>
+          <div class="brand-stats">
+            <span class="pill">⭐ <b>${stats.totalStars}</b> 颗星</span>
+            <span class="pill">📚 <b>${stats.completed}</b> / ${stats.total} 课</span>
+          </div>
+        </header>
+        <div class="home-layout">
+          <section class="home-left">
+            <p class="eyebrow">HELLO, LITTLE EXPLORER</p>
+            <h1 class="hero-title">听一听，选一选，<br><span>英语开口并不难。</span></h1>
+            <p class="hero-lead">20 节零基础启蒙课：看图、听音、跟读、闯关。<br>每天 5 分钟，和猫头鹰博士一起进步。</p>
+            <div class="buddy-row">
+              <div class="buddy-avatar" aria-hidden="true">🦉</div>
+              <div class="buddy-bubble">你好呀！我是猫头鹰博士。用方向键选课，按 <b>OK</b> 就开始啦！</div>
+            </div>
+            <button class="cta focusable" data-action="open-lesson" data-id="${esc(rec.id)}" data-autofocus>
+              <span class="cta-icon" aria-hidden="true">▶</span>
+              <span class="cta-text">
+                <small>${esc(kicker)}</small>
+                <strong>${esc(rec.title)} <em>${esc(rec.titleCn)}</em></strong>
+              </span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="stat-row">
+              <div class="stat"><small>已学完</small><strong>${stats.completed}<em> / ${stats.total} 课</em></strong></div>
+              <div class="stat"><small>收集星星</small><strong>⭐ ${stats.totalStars}<em> 颗</em></strong></div>
+            </div>
+            <p class="attrib">课程与配音来自开源项目 Magic English Buddy（CC BY-NC-SA 4.0，仅限非商业使用）</p>
+          </section>
+          <section class="map-panel" aria-label="课程地图">
+            <div class="map-head">
+              <div><h2>课程地图</h2><p>L1 萌芽之森 · 零基础启蒙</p></div>
+              <span class="map-count">共 ${lessons.length} 课</span>
+            </div>
+            <div class="lesson-grid">${cards}</div>
+          </section>
+        </div>
+      </div>`;
+    focusBySelector("[data-autofocus]");
+  }
+  function paragraphInner(paragraph) {
+    var _a;
+    const words = (_a = paragraph.audio) == null ? void 0 : _a.words;
+    if (Array.isArray(words) && words.length) {
+      return words.map((word, index) => `<span class="w" data-i="${index}">${esc(word.word)}</span>`).join(" ");
+    }
+    return esc(paragraph.text);
+  }
+  function renderLesson(lessonId, opts = {}) {
+    var _a;
+    stopHard();
+    scene.classList.remove("hide-zh");
+    const lesson = findLesson(lessonId);
+    if (!lesson) {
+      location.hash = "#/home";
+      return;
+    }
+    const index = state.data.lessons.findIndex((item) => item.id === lesson.id);
+    state.lesson = lesson;
+    state.quiz = null;
+    state.route = { name: "lesson", id: lesson.id };
+    state.play = { mode: null, paraIndex: -1 };
+    const paras = lesson.paragraphs;
+    const dense = paras.length > 4;
+    const layout = dense ? "cols-3 dense" : "cols-2";
+    const best = Math.min(((_a = state.progress[lesson.id]) == null ? void 0 : _a.bestStars) || 0, lesson.quiz.length);
+    const paraHtml = paras.map((paragraph, i) => `
+      <button class="para-card focusable ${paras.length <= 2 ? "tall" : ""}" data-action="play-para" data-index="${i}"
+        data-para-card="${i}" aria-label="播放第 ${i + 1} 句：${esc(paragraph.text)}">
+        <span class="para-top">
+          <span class="para-no">${pad2(i + 1)}</span>
+          <span class="para-play"><i aria-hidden="true">🔊</i> 听这句</span>
+        </span>
+        <span class="para-en" lang="en">${paragraphInner(paragraph)}</span>
+        <span class="para-zh">${esc(paragraph.translation)}</span>
+      </button>`).join("");
+    scene.innerHTML = `
+      <div class="screen lesson-screen">
+        <header class="topbar">
+          <button class="back-btn focusable" data-action="home">← 课程地图</button>
+          <div class="lesson-title">
+            <span class="chip">第 ${index + 1} 课 · 听读</span>
+            <h1>${esc(lesson.title)} <em>${esc(lesson.titleCn)}</em></h1>
+          </div>
+          <div class="top-pills">
+            <span class="pill">⭐ 最佳 ${best} / ${lesson.quiz.length}</span>
+            <span class="pill ghost">听一听 · 跟着读</span>
+          </div>
+        </header>
+        <main class="lesson-main">
+          <div class="para-grid ${layout}">${paraHtml}</div>
+        </main>
+        <footer class="lesson-actions">
+          <div class="lesson-tip">按 <b>OK</b> 听这一句，跟着读一读</div>
+          <button class="btn btn-primary focusable" data-action="play-all" data-autofocus>▶ 播放整篇</button>
+          <button class="btn btn-ghost focusable" data-action="toggle-zh">中 / EN 隐藏中文</button>
+          <button class="btn btn-accent focusable" data-action="start-quiz">开始练习 →</button>
+        </footer>
+      </div>`;
+    focusBySelector("[data-autofocus]");
+    if (opts.autoplay) {
+      playLesson(paras.map((_, i) => i), "all");
+    }
+  }
+  function syncPlayUI() {
+    const btn = scene.querySelector('[data-action="play-all"]');
+    if (!btn) return;
+    const playingAll = state.play.mode === "all";
+    btn.innerHTML = playingAll ? "⏹ 停止播放" : "▶ 播放整篇";
+    btn.classList.toggle("is-playing", playingAll);
+  }
+  function clearPlayingClasses() {
+    scene.querySelectorAll(".para-card.playing").forEach((card) => card.classList.remove("playing"));
+    scene.querySelectorAll(".w.active").forEach((word) => word.classList.remove("active"));
+  }
+  function highlightWord(paraIndex, time) {
+    var _a, _b, _c, _d, _e;
+    const card = scene.querySelector(`[data-para-card="${paraIndex}"]`);
+    if (!card) return;
+    const words = ((_d = (_c = (_b = (_a = state.lesson) == null ? void 0 : _a.paragraphs) == null ? void 0 : _b[paraIndex]) == null ? void 0 : _c.audio) == null ? void 0 : _d.words) || [];
+    let activeIndex = -1;
+    for (const word of words) {
+      if (time >= word.start && time < word.end) {
+        activeIndex = word.index;
+        break;
+      }
+    }
+    const current = card.querySelector(".w.active");
+    if (current && Number(current.dataset.i) === activeIndex) return;
+    card.querySelectorAll(".w.active").forEach((word) => word.classList.remove("active"));
+    if (activeIndex >= 0) (_e = card.querySelector(`.w[data-i="${activeIndex}"]`)) == null ? void 0 : _e.classList.add("active");
+  }
+  async function playLesson(indices, mode) {
+    var _a, _b, _c;
+    if (!indices.length) return;
+    const token = newToken();
+    state.play = { mode, paraIndex: -1 };
+    syncPlayUI();
+    let playedAny = false;
+    for (const idx of indices) {
+      if (token !== audioToken) return;
+      const paragraph = (_b = (_a = state.lesson) == null ? void 0 : _a.paragraphs) == null ? void 0 : _b[idx];
+      if (!paragraph) break;
+      state.play.paraIndex = idx;
+      scene.querySelectorAll(".para-card.playing").forEach((card) => card.classList.remove("playing"));
+      scene.querySelectorAll(".w.active").forEach((word) => word.classList.remove("active"));
+      (_c = scene.querySelector(`[data-para-card="${idx}"]`)) == null ? void 0 : _c.classList.add("playing");
+      const result = await say(paragraph.audio, paragraph.text, (time) => highlightWord(idx, time), token);
+      if (token !== audioToken) return;
+      if (!result.ok) break;
+      playedAny = true;
+      await wait(180);
+      if (token !== audioToken) return;
+    }
+    if (token !== audioToken) return;
+    clearPlayingClasses();
+    state.play = { mode: null, paraIndex: -1 };
+    syncPlayUI();
+    if (!playedAny) {
+      showToast("电视浏览器暂时无法播放声音，请检查音量或换用 Chrome / Edge 浏览器");
+      return;
+    }
+    if (mode === "all" && state.route.name === "lesson") {
+      focusBySelector('[data-action="start-quiz"]');
+    }
+  }
+  function togglePlayAll() {
+    if (state.play.mode === "all") {
+      stopHard();
+      clearPlayingClasses();
+      state.play = { mode: null, paraIndex: -1 };
+      syncPlayUI();
+      focusBySelector('[data-action="play-all"]');
+      return;
+    }
+    const indices = state.lesson.paragraphs.map((_, i) => i);
+    playLesson(indices, "all");
+  }
+  function toggleTranslation(button) {
+    const hidden = scene.classList.toggle("hide-zh");
+    button.innerHTML = hidden ? "中 / EN 显示中文" : "中 / EN 隐藏中文";
+    showToast(hidden ? "已隐藏中文，试着只听英语吧" : "已显示中文");
+  }
+  function shuffledLetters(letters, answer) {
+    const order = [...letters];
+    if (order.length < 2) return order;
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      for (let i = order.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      if (order.join("") !== answer) break;
+    }
+    return order;
+  }
+  function makeQuiz(lesson) {
+    const quiz = {
+      lessonId: lesson.id,
+      index: 0,
+      answers: [],
+      feedback: null,
+      built: [],
+      order: null
+    };
+    prepareQuestion(quiz, lesson);
+    return quiz;
+  }
+  function prepareQuestion(quiz, lesson) {
+    const question = lesson.quiz[quiz.index];
+    quiz.feedback = null;
+    quiz.built = [];
+    quiz.order = question.type === "word_builder" ? shuffledLetters(question.letters, question.answer) : null;
+  }
+  function quizFeedbackText(question, feedback) {
+    if (question.type === "image_choice") {
+      const correctOption = question.options.find((option) => option.value === question.answer);
+      const label = correctOption ? correctOption.text : question.answer;
+      return feedback.correct ? `+1 ⭐ · 正确答案：${label}` : `正确答案是「${label}」`;
+    }
+    const spelled = question.answer.toUpperCase().split("").join(" · ");
+    return feedback.correct ? `${spelled}，拼对啦！+1 ⭐` : `正确拼写是 ${spelled}`;
+  }
+  function quizScreenHtml(lesson, quiz, opts = {}) {
+    const total = lesson.quiz.length;
+    const index = quiz.index;
+    const question = lesson.quiz[index];
+    const fb = quiz.feedback;
+    const isImage = question.type === "image_choice";
+    const isLast = index === total - 1;
+    const lessonIndex = state.data.lessons.findIndex((item) => item.id === lesson.id);
+    const dots = lesson.quiz.map((_, i) => {
+      const answered = quiz.answers[i];
+      const cls = i === index ? "active" : (answered == null ? void 0 : answered.correct) ? "ok" : answered ? "bad" : "";
+      return `<span class="qp-dot ${cls}"></span>`;
+    }).join("");
+    let head = "";
+    let body = "";
+    if (isImage) {
+      head = `
+        <span class="quiz-type">👀 看图选一选</span>
+        <h1 class="quiz-q" lang="en">${esc(question.question)}</h1>
+        <p class="quiz-qzh">${esc(question.questionZh)}</p>
+        <button class="listen-btn focusable" data-action="replay-question">🔊 再听一遍</button>`;
+      body = `
+        <div class="options-grid">
+          ${question.options.map((option, i) => {
+        let cls = "";
+        let badge = "";
+        if (fb) {
+          if (option.value === question.answer) {
+            cls = "correct";
+            badge = '<span class="opt-badge ok">✓</span>';
+          } else if (option.value === fb.given) {
+            cls = "wrong";
+            badge = '<span class="opt-badge bad">✕</span>';
+          } else cls = "dim";
+        }
+        return `
+              <button class="opt-card focusable ${cls}" data-action="quiz-answer" data-value="${esc(option.value)}"
+                data-option-index="${i}" ${fb ? "disabled" : ""} aria-label="${esc(option.text)}">
+                ${badge}
+                <span class="opt-emoji" aria-hidden="true">${esc(option.image)}</span>
+                <span class="opt-text" lang="en">${esc(option.text)}</span>
+              </button>`;
+      }).join("")}
+        </div>`;
+    } else {
+      const used = new Set(quiz.built.map((item) => item.tileIndex));
+      const slots = question.answer.split("").map((_, i) => {
+        const item = quiz.built[i];
+        let cls = item ? "filled" : "";
+        if (fb) cls += fb.correct ? " ok" : " bad";
+        return `<span class="letter-slot ${cls}">${item ? esc(item.letter.toUpperCase()) : ""}</span>`;
+      }).join("");
+      head = `
+        <span class="quiz-type">🧩 拼一拼单词</span>
+        <h1 class="quiz-q">拼出单词：${esc(question.questionZh)}</h1>
+        <div class="wb-hint-row">
+          <span class="wb-emoji" aria-hidden="true">${WORD_EMOJI[question.answer] || "🔤"}</span>
+          <button class="listen-btn focusable" data-action="replay-question">🔊 听一听要拼的单词</button>
+        </div>`;
+      body = `
+        <div class="wb-area">
+          <div class="letter-slots" aria-label="已选择的字母">${slots}</div>
+          <div class="letter-tiles">
+            ${quiz.order.map((letter, ti) => `
+              <button class="tile focusable ${used.has(ti) ? "used" : ""}" data-action="tile" data-tile-index="${ti}"
+                ${used.has(ti) || fb ? "disabled" : ""} aria-label="字母 ${esc(letter.toUpperCase())}">${esc(letter.toUpperCase())}</button>`).join("")}
+          </div>
+          <div class="wb-actions">
+            <button class="btn btn-ghost focusable" data-action="delete-letter" ${quiz.built.length === 0 || fb ? "disabled" : ""}>⌫ 删除</button>
+            <button class="btn btn-ghost focusable" data-action="clear-letters" ${quiz.built.length === 0 || fb ? "disabled" : ""}>🔄 重置</button>
+            <button class="btn btn-accent focusable" data-action="submit-word" ${quiz.built.length !== question.answer.length || fb ? "disabled" : ""}>✓ 确认</button>
+          </div>
+        </div>`;
+    }
+    const footer = fb ? `
+        <div class="feedback ${fb.correct ? "ok" : "bad"}" role="status">
+          <span class="fb-icon" aria-hidden="true">${fb.correct ? "🎉" : "💪"}</span>
+          <div class="fb-text">
+            <strong>${fb.correct ? "太棒了，答对啦！" : "没关系，记住它就赚到啦！"}</strong>
+            <span>${esc(quizFeedbackText(question, fb))}</span>
+          </div>
+          <button class="btn next-btn focusable" data-action="next-question" data-autofocus>${isLast ? "看看成绩 →" : "下一题 →"}</button>
+        </div>` : `<div class="quiz-tip">${isImage ? "按方向键选一个答案，按 <b>OK</b> 确认" : "按 <b>OK</b> 选字母，选好后按「确认」"}</div>`;
+    return `
+      <div class="screen quiz-screen">
+        <header class="topbar">
+          <button class="back-btn focusable" data-action="back-to-lesson">← 回去听读</button>
+          <div class="quiz-progress">
+            <span class="chip">第 ${lessonIndex + 1} 课 · 练习</span>
+            <div class="qp-dots">${dots}</div>
+            <span class="qp-count">第 ${index + 1} / ${total} 题</span>
+          </div>
+          <div class="top-pills"><span class="pill">🌟 答对 <b>${quiz.answers.filter((a) => a.correct).length}</b> 题</span></div>
+        </header>
+        <main class="quiz-main ${isImage ? "is-image" : "is-word"}">
+          <div class="quiz-head">${head}</div>
+          ${body}
+        </main>
+        <footer class="quiz-footer">${footer}</footer>
+      </div>`;
+  }
+  function renderQuiz(opts = {}) {
+    if (!state.quiz || !state.lesson) return;
+    state.route = { name: "quiz", id: state.quiz.lessonId };
+    scene.innerHTML = quizScreenHtml(state.lesson, state.quiz, opts);
+    const question = state.lesson.quiz[state.quiz.index];
+    if (state.quiz.feedback) {
+      focusBySelector('[data-action="next-question"]');
+    } else if (question.type === "word_builder") {
+      if (opts.focusSel) focusBySelector(opts.focusSel);
+      else focusTileOrSubmit();
+    } else {
+      focusBySelector('[data-option-index="0"]');
+      if (opts.autoplay) playQuizPrompt();
+    }
+  }
+  function focusTileOrSubmit() {
+    const firstTile = scene.querySelector(".tile:not([disabled])");
+    if (firstTile) {
+      focusEl(firstTile);
+      return;
+    }
+    const submit = scene.querySelector('[data-action="submit-word"]:not([disabled])');
+    if (submit) focusEl(submit);
+    else focusBySelector('[data-action="next-question"]');
+  }
+  function playQuizPrompt() {
+    const lesson = state.lesson;
+    const quiz = state.quiz;
+    if (!lesson || !quiz) return;
+    const question = lesson.quiz[quiz.index];
+    const text = question.type === "word_builder" ? question.answer : question.question;
+    const token = newToken();
+    say(question.audio, text, null, token).then((result) => {
+      if (token === audioToken && !result.ok) {
+        showToast("电视浏览器暂时无法播放声音，请检查音量");
+      }
+    });
+  }
+  function commitAnswer(given, correct) {
+    const quiz = state.quiz;
+    if (!quiz || quiz.feedback) return;
+    quiz.feedback = { correct, given };
+    quiz.answers.push({ correct });
+    stopHard();
+    sfx(correct ? "correct" : "wrong");
+    renderQuiz();
+  }
+  function answerChoice(value) {
+    const quiz = state.quiz;
+    if (!quiz || quiz.feedback) return;
+    const question = state.lesson.quiz[quiz.index];
+    if (question.type !== "image_choice") return;
+    commitAnswer(value, value === question.answer);
+  }
+  function pickTile(tileIndex) {
+    const quiz = state.quiz;
+    if (!quiz || quiz.feedback) return;
+    const question = state.lesson.quiz[quiz.index];
+    if (question.type !== "word_builder") return;
+    if (quiz.built.some((item) => item.tileIndex === tileIndex)) return;
+    quiz.built.push({ tileIndex, letter: quiz.order[tileIndex] });
+    sfx("tap");
+    if (quiz.built.length === question.answer.length) {
+      renderQuiz({ focusSel: '[data-action="submit-word"]' });
+    } else {
+      const used = new Set(quiz.built.map((item) => item.tileIndex));
+      const nextIndex = quiz.order.findIndex((_, i) => !used.has(i));
+      renderQuiz({ focusSel: nextIndex >= 0 ? `[data-tile-index="${nextIndex}"]` : '[data-action="submit-word"]' });
+    }
+  }
+  function deleteLetter() {
+    const quiz = state.quiz;
+    if (!quiz || quiz.feedback || quiz.built.length === 0) return;
+    const removed = quiz.built.pop();
+    renderQuiz({ focusSel: `[data-tile-index="${removed.tileIndex}"]` });
+  }
+  function clearLetters() {
+    const quiz = state.quiz;
+    if (!quiz || quiz.feedback || quiz.built.length === 0) return;
+    quiz.built = [];
+    renderQuiz();
+  }
+  function submitWord() {
+    const quiz = state.quiz;
+    if (!quiz || quiz.feedback) return;
+    const question = state.lesson.quiz[quiz.index];
+    if (question.type !== "word_builder") return;
+    if (quiz.built.length !== question.answer.length) return;
+    const given = quiz.built.map((item) => item.letter).join("");
+    commitAnswer(given, given.toLowerCase() === question.answer.toLowerCase());
+  }
+  function nextQuestion() {
+    const quiz = state.quiz;
+    if (!quiz || !quiz.feedback) return;
+    const lesson = state.lesson;
+    if (quiz.index + 1 >= lesson.quiz.length) {
+      finishQuiz();
+      return;
+    }
+    quiz.index += 1;
+    prepareQuestion(quiz, lesson);
+    renderQuiz({ autoplay: true });
+  }
+  function finishQuiz() {
+    const lesson = state.lesson;
+    const quiz = state.quiz;
+    if (!lesson || !quiz) return;
+    const total = lesson.quiz.length;
+    const correct = quiz.answers.filter((answer) => answer.correct).length;
+    const prev = state.progress[lesson.id];
+    const prevBest = Math.min(total, (prev == null ? void 0 : prev.bestStars) || 0);
+    const bestStars = Math.max(prevBest, correct);
+    const isNewBest = correct > prevBest;
+    state.progress[lesson.id] = {
+      completed: true,
+      bestStars,
+      total,
+      attempts: ((prev == null ? void 0 : prev.attempts) || 0) + 1,
+      completedAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+    saveProgress();
+    state.lastResult = { lessonId: lesson.id, correct, total, stars: correct, bestStars, isNewBest };
+    sfx("complete");
+    location.hash = `#/result/${lesson.id}`;
+  }
+  function backToLesson() {
+    const quiz = state.quiz;
+    location.hash = quiz ? `#/lesson/${quiz.lessonId}` : "#/home";
+  }
+  function renderResult(lessonId) {
+    stopHard();
+    scene.classList.remove("hide-zh");
+    const lesson = findLesson(lessonId);
+    if (!lesson) {
+      location.hash = "#/home";
+      return;
+    }
+    const lessons = state.data.lessons;
+    const lessonIndex = lessons.findIndex((item) => item.id === lessonId);
+    const nextLesson = lessons[lessonIndex + 1] || null;
+    let result = state.lastResult && state.lastResult.lessonId === lessonId ? state.lastResult : null;
+    if (!result) {
+      const saved = state.progress[lessonId];
+      const stars = Math.min(lesson.quiz.length, (saved == null ? void 0 : saved.bestStars) || 0);
+      result = { lessonId, correct: stars, total: lesson.quiz.length, stars, bestStars: stars, isNewBest: false, replay: true };
+    }
+    state.lesson = lesson;
+    state.quiz = null;
+    state.route = { name: "result", id: lessonId };
+    const starsHtml = Array.from({ length: result.total }, (_, i) => `<span class="result-star ${i < result.stars ? "on" : ""}">★</span>`).join("");
+    const confettiColors = ["#FFD84D", "#FF7A6B", "#32C7A0", "#8C7BFF", "#6FD6FF", "#FF9F43"];
+    const confetti = Array.from({ length: 26 }, (_, i) => {
+      const left = (i * 37 + 13) % 100;
+      const delay = i * 17 % 20 / 10;
+      const duration = 2.4 + i * 7 % 16 / 10;
+      const color = confettiColors[i % confettiColors.length];
+      const size = 12 + i % 4 * 5;
+      return `<i style="left:${left}%;background:${color};width:${size}px;height:${size * (i % 2 ? 1 : 2)}px;animation-delay:${delay}s;animation-duration:${duration}s"></i>`;
+    }).join("");
+    const heading = result.correct === 0 ? "完成啦，再听一遍会更棒！" : "太棒了，闯关成功！";
+    scene.innerHTML = `
+      <div class="screen result-screen">
+        <div class="confetti" aria-hidden="true">${confetti}</div>
+        <div class="result-card">
+          <div class="result-mascot" aria-hidden="true">🦉</div>
+          <p class="eyebrow">LESSON COMPLETE · 第 ${lessonIndex + 1} 课</p>
+          <h1 class="result-title">${heading}</h1>
+          <p class="result-sub">${esc(lesson.title)} <em>${esc(lesson.titleCn)}</em></p>
+          <div class="result-stars" aria-label="答对 ${result.stars} 题，共 ${result.total} 题">${starsHtml}</div>
+          <p class="result-score">答对 <b>${result.correct}</b> / ${result.total} 题${result.isNewBest && result.correct > 0 ? " · 新纪录！" : ""}</p>
+          <div class="result-actions">
+            ${nextLesson ? `<button class="btn btn-primary focusable" data-action="open-lesson" data-id="${esc(nextLesson.id)}" data-autofocus>下一课：${esc(nextLesson.title)} →</button>` : `<button class="btn btn-primary focusable" data-action="home" data-autofocus>20 课全部完成，回课程地图 →</button>`}
+            <button class="btn btn-ghost focusable" data-action="retry-quiz" data-id="${esc(lesson.id)}">🔄 再练一次</button>
+            <button class="btn btn-ghost focusable" data-action="home">🏠 课程地图</button>
+          </div>
+          <p class="result-next">${nextLesson ? `下一课：第 ${lessonIndex + 2} 课 · ${esc(nextLesson.title)} ${esc(nextLesson.titleCn)}` : "L1 萌芽之森全部学完，给你一个大大的赞！"}</p>
+        </div>
+      </div>`;
+    focusBySelector("[data-autofocus]");
+  }
+  function renderLobby() {
+    stopHard();
+    scene.classList.remove("hide-zh");
+    state.lesson = null;
+    state.quiz = null;
+    state.wquiz = null;
+    state.play = { mode: null, paraIndex: -1 };
+    state.route = { name: "home", id: null };
+    const fs = getFoundationStats();
+    const st = getStats();
+    const step = getNextStep();
+    const pct = (a, b) => Math.round(a / Math.max(1, b) * 100);
+    const chapters = [
+      {
+        cls: "ch-letters",
+        action: "goto-letters",
+        emoji: "🔤",
+        anim: "float",
+        kicker: "第 1 站 · 零基础",
+        name: "字母乐园",
+        sub: "A–Z · 26 个字母",
+        desc: "听字母发音，看动画例词，一个字母一个小伙伴",
+        value: pct(fs.seenLetters, fs.totalLetters),
+        count: `已认识 ${fs.seenLetters} / ${fs.totalLetters}`,
+        foot: fs.seenLetters === fs.totalLetters ? "全部认识啦 · 去复习 →" : "去认识字母 →"
+      },
+      {
+        cls: "ch-words",
+        action: "goto-words",
+        emoji: "🧸",
+        anim: "sway",
+        kicker: "第 2 站 · 看图听音",
+        name: "常用单词",
+        sub: "8 类 · 48 个单词",
+        desc: "动物、水果、颜色、交通…大图动画 + 先中文后英文 + 听一听选图片",
+        value: pct(fs.seenWords, fs.totalWords),
+        count: `已听 ${fs.seenWords} / ${fs.totalWords}`,
+        foot: fs.wordStars > 0 ? `小测 ⭐ ${fs.wordStars} · 去听单词 →` : "去听单词 →"
+      },
+      {
+        cls: "ch-stories",
+        action: "goto-stories",
+        emoji: "📖",
+        anim: "bounce",
+        kicker: "第 3 站 · 进阶挑战",
+        name: "句子故事",
+        sub: "20 节 · L1 萌芽之森",
+        desc: "听整篇、跟读、看图选答案、拼单词，学会句子",
+        value: pct(st.completed, st.total),
+        count: `已学完 ${st.completed} / ${st.total} 课`,
+        foot: "去听故事 →"
+      }
+    ];
+    const cards = chapters.map((ch) => `
+      <button class="chapter-card focusable ${ch.cls}" data-action="${ch.action}" aria-label="${esc(ch.kicker)} ${esc(ch.name)} ${esc(ch.count)}">
+        <span class="ch-top">
+          <span class="ch-kicker">${esc(ch.kicker)}</span>
+          <span class="ch-emoji anim-${ch.anim}" aria-hidden="true">${ch.emoji}</span>
+        </span>
+        <span class="ch-name">${esc(ch.name)}</span>
+        <span class="ch-en">${esc(ch.sub)}</span>
+        <span class="ch-desc">${esc(ch.desc)}</span>
+        <span class="ch-progress">
+          <span class="ch-bar"><i style="width:${ch.value}%"></i></span>
+          <span class="ch-count">${esc(ch.count)}</span>
+        </span>
+        <span class="ch-foot">${esc(ch.foot)}</span>
+      </button>`).join("");
+    scene.innerHTML = `
+      <div class="screen lobby-screen">
+        <header class="brandbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">🌱</span>
+            <div class="brand-text"><strong>星芽英语</strong><small>STARBUD ENGLISH · TV</small></div>
+          </div>
+          <div class="brand-stats">
+            <span class="pill">⭐ <b>${fs.totalStars}</b> 颗星</span>
+            <span class="pill">🔤 <b>${fs.seenLetters}</b> / ${fs.totalLetters} 字母</span>
+            <span class="pill">🧸 <b>${fs.seenWords}</b> / ${fs.totalWords} 单词</span>
+          </div>
+        </header>
+        <div class="home-layout">
+          <section class="home-left">
+            <p class="eyebrow">HELLO, LITTLE EXPLORER</p>
+            <h1 class="hero-title">先认字母，<br><span>再学单词。</span></h1>
+            <p class="hero-lead">零基础也不怕：26 个字母配动画例词，48 个常用单词看图听音，学会后再听句子故事。每天 5 分钟，一步一步来。</p>
+            <div class="buddy-row">
+              <div class="buddy-avatar" aria-hidden="true">🦉</div>
+              <div class="buddy-bubble">你好呀！我是猫头鹰博士。按 <b>OK</b> 从字母开始，不着急，慢慢来！</div>
+            </div>
+            <button class="cta focusable" data-action="${step.action}" data-id="${esc(step.id)}" data-autofocus>
+              <span class="cta-icon" aria-hidden="true">▶</span>
+              <span class="cta-text">
+                <small>${esc(step.kicker)}</small>
+                <strong>${esc(step.title)} <em>${esc(step.zh)}</em></strong>
+              </span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="stat-row three">
+              <div class="stat"><small>认识字母</small><strong>${fs.seenLetters}<em> / ${fs.totalLetters}</em></strong></div>
+              <div class="stat"><small>听过单词</small><strong>${fs.seenWords}<em> / ${fs.totalWords}</em></strong></div>
+              <div class="stat"><small>句子故事</small><strong>${st.completed}<em> / ${st.total}</em></strong></div>
+            </div>
+            <p class="attrib">字母与单词为本项目自编；句子故事与配音来自 Magic English Buddy（CC BY-NC-SA 4.0，仅限非商业）</p>
+          </section>
+          <section class="chapter-panel" aria-label="学习路线">
+            <div class="chapter-head">
+              <div><h2>今天想学什么？</h2><p>零基础路线：字母 → 单词 → 句子，一步一步来</p></div>
+              <span class="map-count">3 个章节</span>
+            </div>
+            <div class="chapter-grid">${cards}</div>
+          </section>
+        </div>
+      </div>`;
+    focusBySelector("[data-autofocus]");
+  }
+  function renderLetters() {
+    stopHard();
+    scene.classList.remove("hide-zh");
+    state.lesson = null;
+    state.quiz = null;
+    state.wquiz = null;
+    state.route = { name: "letters", id: null };
+    const f = state.data.foundations;
+    const seenMap = state.found.letters;
+    const done = f.letters.filter((letter) => {
+      var _a;
+      return (_a = seenMap[letter.id]) == null ? void 0 : _a.seen;
+    }).length;
+    const firstUnseen = f.letters.find((letter) => {
+      var _a;
+      return !((_a = seenMap[letter.id]) == null ? void 0 : _a.seen);
+    }) || null;
+    const focusId = firstUnseen ? firstUnseen.id : f.letters[0].id;
+    const tiles = f.letters.map((letter, i) => {
+      var _a;
+      const doneOne = Boolean((_a = seenMap[letter.id]) == null ? void 0 : _a.seen);
+      return `
+        <button class="ltile focusable ${doneOne ? "done" : ""}" data-action="open-letter" data-id="${letter.id}"
+          ${letter.id === focusId ? "data-autofocus" : ""}
+          aria-label="字母 ${letter.upper} ${letter.lower}，${esc(letter.word)} ${esc(letter.wordZh)}${doneOne ? "，已认识" : ""}">
+          <span class="lt-badge">${doneOne ? "✓" : pad2(i + 1)}</span>
+          <span class="lt-pair"><b>${letter.upper}</b><i>${letter.lower}</i></span>
+          <span class="lt-word"><span aria-hidden="true">${letter.emoji}</span> ${esc(letter.word)}</span>
+        </button>`;
+    }).join("");
+    scene.innerHTML = `
+      <div class="screen letters-screen">
+        <header class="topbar">
+          <button class="back-btn focusable" data-action="home">← 首页</button>
+          <div class="lesson-title">
+            <span class="chip">第 1 站 · 字母乐园</span>
+            <h1>认识 26 个字母 <em>听一听，读一读</em></h1>
+          </div>
+          <div class="top-pills">
+            <span class="pill">已认识 <b>${done}</b> / 26</span>
+          </div>
+        </header>
+        <main class="letters-main">
+          <div class="letters-grid">${tiles}</div>
+        </main>
+        <footer class="lesson-actions">
+          <div class="lesson-tip">方向键选字母，按 <b>OK</b> 进去听：字母名 → 例词 → 中文</div>
+          <button class="btn btn-primary focusable" data-action="open-letter" data-id="${focusId}">
+            ${firstUnseen ? `▶ 从 ${firstUnseen.upper}${firstUnseen.lower} 开始` : "🔁 从 A 再复习一遍"}
+          </button>
+        </footer>
+      </div>`;
+    focusBySelector("[data-autofocus]");
+  }
+  async function playLetterAudio(letter) {
+    if (!letter) return;
+    const token = newToken();
+    const glyph = scene.querySelector(".letter-glyph");
+    glyph == null ? void 0 : glyph.classList.add("speaking");
+    const popPicture = () => {
+      const pic = scene.querySelector(".le-pic");
+      if (!pic) return;
+      pic.classList.remove("pop");
+      void pic.offsetWidth;
+      pic.classList.add("pop");
+      setTimeout(() => pic.classList.remove("pop"), 700);
+    };
+    const fail = () => {
+      glyph == null ? void 0 : glyph.classList.remove("speaking");
+      showToast("电视浏览器暂时无法播放声音，请检查音量");
+    };
+    const r1 = await say({ file: letter.letterAudio }, letter.upper, null, token, "en-US");
+    if (token !== audioToken) return;
+    if (!r1.ok) {
+      fail();
+      return;
+    }
+    await wait(220);
+    if (token !== audioToken) return;
+    const r2 = await say({ file: letter.wordAudio }, letter.word, null, token, "en-US");
+    if (token !== audioToken) return;
+    if (!r2.ok) {
+      fail();
+      return;
+    }
+    popPicture();
+    await wait(280);
+    if (token !== audioToken) return;
+    const r3 = await say({ file: letter.zhAudio }, letter.wordZh, null, token, "zh-CN");
+    if (token !== audioToken) return;
+    glyph == null ? void 0 : glyph.classList.remove("speaking");
+    if (!r3.ok) showToast("电视浏览器暂时无法播放声音，请检查音量");
+  }
+  function renderLetter(letterId) {
+    var _a;
+    const f = state.data.foundations;
+    const letter = findLetter(letterId);
+    if (!letter) {
+      location.replace("#/letters");
+      return;
+    }
+    stopHard();
+    scene.classList.remove("hide-zh");
+    state.lesson = null;
+    state.quiz = null;
+    state.wquiz = null;
+    state.route = { name: "letter", id: letterId };
+    const wasSeen = Boolean((_a = state.found.letters[letterId]) == null ? void 0 : _a.seen);
+    if (!wasSeen) {
+      state.found.letters[letterId] = { seen: true, seenAt: (/* @__PURE__ */ new Date()).toISOString() };
+      saveProgress();
+    }
+    const idx = f.letters.findIndex((item) => item.id === letterId);
+    const prev = f.letters[idx - 1] || null;
+    const next = f.letters[idx + 1] || null;
+    const seenCount = f.letters.filter((item) => {
+      var _a2;
+      return (_a2 = state.found.letters[item.id]) == null ? void 0 : _a2.seen;
+    }).length;
+    const strip = f.letters.map((item, i) => {
+      var _a2;
+      const cls = i === idx ? "current" : ((_a2 = state.found.letters[item.id]) == null ? void 0 : _a2.seen) ? "seen" : "";
+      return `<span class="ls-item ${cls}">${item.upper}</span>`;
+    }).join("");
+    const nextAction = next ? `data-action="open-letter" data-id="${next.id}"` : 'data-action="goto-words"';
+    const nextLabel = next ? `下一个字母 ${next.upper}${next.lower} →` : "学完啦 · 去学单词 →";
+    scene.innerHTML = `
+      <div class="screen letter-screen">
+        <header class="topbar">
+          <button class="back-btn focusable" data-action="letters">← 字母表</button>
+          <div class="lesson-title">
+            <span class="chip">第 1 站 · 字母乐园 · ${idx + 1} / 26</span>
+            <h1>字母 ${letter.upper}${letter.lower} <em>${esc(letter.word)} · ${esc(letter.wordZh)}</em></h1>
+          </div>
+          <div class="top-pills">
+            <span class="pill">已认识 <b>${seenCount}</b> / 26</span>
+          </div>
+        </header>
+        <main class="letter-main">
+          <div class="letter-card">
+            <div class="letter-glyph" aria-label="字母 ${letter.upper} ${letter.lower}">
+              <span class="lg-upper">${letter.upper}</span><span class="lg-lower">${letter.lower}</span>
+            </div>
+            <div class="letter-plus" aria-hidden="true">+</div>
+            <div class="letter-example">
+              <div class="le-pic"><span class="le-emoji anim-${letter.anim}" aria-hidden="true">${letter.emoji}</span></div>
+              <div class="le-word" lang="en">${esc(letter.word)}</div>
+              <div class="le-zh">${esc(letter.wordZh)}</div>
+            </div>
+          </div>
+          <div class="letter-strip" aria-hidden="true">${strip}</div>
+        </main>
+        <footer class="lesson-actions">
+          <button class="btn btn-ghost focusable" data-action="open-letter" data-id="${prev ? prev.id : ""}" ${prev ? "" : "disabled"}>← 上一个字母</button>
+          <button class="btn btn-primary focusable" data-action="play-letter" data-autofocus>🔊 听一听</button>
+          <div class="lesson-tip">${esc(letter.tip)}<br><b>听一听</b>：${letter.upper} → ${esc(letter.word)} → ${esc(letter.wordZh)}</div>
+          <button class="btn btn-accent focusable" ${nextAction}>${esc(nextLabel)}</button>
+        </footer>
+      </div>`;
+    focusBySelector("[data-autofocus]");
+    if (!wasSeen && seenCount === f.letters.length) {
+      setTimeout(() => {
+        if (state.route.name === "letter") showToast("🎉 26 个字母全部认识啦！按右方向键去“下一个字母”，或点“去学单词”");
+      }, 500);
+    }
+    playLetterAudio(letter);
+  }
+  function renderWords() {
+    stopHard();
+    scene.classList.remove("hide-zh");
+    state.lesson = null;
+    state.quiz = null;
+    state.wquiz = null;
+    state.route = { name: "words", id: null };
+    const f = state.data.foundations;
+    const fs = getFoundationStats();
+    const catSeen = (cat) => {
+      const ids = new Set(cat.words.map((word) => word.id));
+      return getWordRecord(cat.id, cat.words.length).seen.filter((id) => ids.has(id)).length;
+    };
+    const recCat = f.categories.find((cat) => catSeen(cat) < cat.words.length) || f.categories.find((cat) => getWordRecord(cat.id, cat.words.length).bestStars < cat.words.length) || f.categories[0];
+    const cards = f.categories.map((cat) => {
+      const seen = catSeen(cat);
+      const rec = getWordRecord(cat.id, cat.words.length);
+      const value = Math.round(seen / cat.words.length * 100);
+      return `
+        <button class="cat-card focusable cat-tint-${cat.tint}" data-action="open-wordcat" data-id="${cat.id}"
+          ${cat.id === recCat.id ? "data-autofocus" : ""}
+          aria-label="${esc(cat.zh)} ${esc(cat.en)}，已听 ${seen} / ${cat.words.length} 个单词">
+          <span class="cc-top">
+            <span class="cc-kicker">第 ${cat.tint + 1} 类</span>
+            <span class="cc-emoji anim-${cat.tint % 2 === 0 ? "float" : "sway"}" aria-hidden="true">${cat.emoji}</span>
+          </span>
+          <span class="cc-name">${esc(cat.zh)} <em>${esc(cat.en)}</em></span>
+          <span class="cc-desc">${cat.words.length} 个常用词 · 先中文后英文</span>
+          <span class="cc-progress">
+            <span class="ch-bar"><i style="width:${value}%"></i></span>
+            <span class="ch-count">已听 ${seen} / ${cat.words.length}</span>
+          </span>
+          <span class="cc-foot">${rec.bestStars > 0 ? `⭐ 选图片最好 ${Math.min(rec.bestStars, cat.words.length)} / ${cat.words.length}` : "去听单词 →"}</span>
+        </button>`;
+    }).join("");
+    scene.innerHTML = `
+      <div class="screen words-screen">
+        <header class="topbar">
+          <button class="back-btn focusable" data-action="home">← 首页</button>
+          <div class="lesson-title">
+            <span class="chip">第 2 站 · 常用单词</span>
+            <h1>基础常用单词 <em>先中文后英文 · 8 类 48 词</em></h1>
+          </div>
+          <div class="top-pills">
+            <span class="pill">已听 <b>${fs.seenWords}</b> / ${fs.totalWords}</span>
+          </div>
+        </header>
+        <main class="words-main">
+          <div class="cat-grid">${cards}</div>
+        </main>
+        <footer class="lesson-actions">
+          <div class="lesson-tip">方向键选一类，按 <b>OK</b> 进去听单词：先读中文，再读两遍英文</div>
+        </footer>
+      </div>`;
+    focusBySelector("[data-autofocus]");
+  }
+  function updateWordCatPill(cat) {
+    const pill = scene.querySelector("[data-wc-pill]");
+    if (!pill) return;
+    const ids = new Set(cat.words.map((word) => word.id));
+    const seen = getWordRecord(cat.id, cat.words.length).seen.filter((id) => ids.has(id)).length;
+    pill.innerHTML = `已听 <b>${seen}</b> / ${cat.words.length}`;
+  }
+  function playWord(catId, wordId, cardEl) {
+    const cat = findCat(catId);
+    const word = cat == null ? void 0 : cat.words.find((item) => item.id === wordId);
+    if (!cat || !word) return;
+    const rec = getWordRecord(catId, cat.words.length);
+    const wasNew = !rec.seen.includes(wordId);
+    if (wasNew) {
+      rec.seen = [...rec.seen, wordId];
+      state.found.words[catId] = rec;
+      saveProgress();
+    }
+    const token = newToken();
+    scene.querySelectorAll(".word-card.is-playing").forEach((el) => el.classList.remove("is-playing"));
+    const target = cardEl || scene.querySelector(`.word-card[data-id="${wordId}"]`);
+    if (target) {
+      target.classList.add("is-playing");
+      if (wasNew) target.classList.add("seen");
+      const stateEl = target.querySelector(".word-state");
+      if (stateEl) stateEl.textContent = `🔊 正在读：${word.zh} → ${word.en}`;
+    }
+    if (wasNew) updateWordCatPill(cat);
+    sayPair(word.zhAudio, word.zh, word.audio, word.en, token, true).then((result) => {
+      if (token !== audioToken || result.cancelled) return;
+      if (target == null ? void 0 : target.isConnected) {
+        target.classList.remove("is-playing");
+        const stateEl = target.querySelector(".word-state");
+        if (stateEl) stateEl.textContent = result.ok ? "✓ 听过了" : "🔊 再按一次重听";
+      }
+      if (!result.ok) {
+        showToast("电视浏览器暂时无法播放声音，请检查音量");
+        return;
+      }
+      if (wasNew && rec.seen.length === cat.words.length && state.route.name === "wordcat" && state.route.id === catId) {
+        showToast(`🎉 ${cat.zh}单词都听完啦！按右方向键去“听一听 · 选图片”练一练`);
+      }
+    });
+  }
+  function renderWordCat(catId) {
+    stopHard();
+    scene.classList.remove("hide-zh");
+    const cat = findCat(catId);
+    if (!cat) {
+      location.replace("#/words");
+      return;
+    }
+    state.lesson = null;
+    state.quiz = null;
+    state.wquiz = null;
+    state.route = { name: "wordcat", id: catId };
+    const rec = getWordRecord(cat.id, cat.words.length);
+    const seenSet = new Set(rec.seen);
+    const seenCount = cat.words.filter((word) => seenSet.has(word.id)).length;
+    const firstUnseen = cat.words.find((word) => !seenSet.has(word.id)) || cat.words[0];
+    const cards = cat.words.map((word) => {
+      const seen = seenSet.has(word.id);
+      return `
+        <button class="word-card focusable ${seen ? "seen" : ""}" data-action="play-word" data-cat="${cat.id}" data-id="${word.id}"
+          ${word.id === firstUnseen.id ? "data-autofocus" : ""}
+          aria-label="${esc(word.en)} ${esc(word.zh)}${seen ? "，已听过" : ""}，按 OK 先听中文再听英文">
+          <span class="word-pic">
+            <span class="word-shadow" aria-hidden="true"></span>
+            <span class="word-emoji anim-${word.anim}" aria-hidden="true">${word.emoji}</span>
+          </span>
+          <span class="word-en" lang="en">${esc(word.en)}</span>
+          <span class="word-zh">${esc(word.zh)}</span>
+          <span class="word-state">${seen ? "✓ 听过了" : "🔊 按 OK 听中文和英文"}</span>
+        </button>`;
+    }).join("");
+    scene.innerHTML = `
+      <div class="screen wordcat-screen">
+        <header class="topbar">
+          <button class="back-btn focusable" data-action="words">← 单词书</button>
+          <div class="lesson-title">
+            <span class="chip">第 2 站 · 常用单词 · 第 ${cat.tint + 1} 类</span>
+            <h1>${cat.emoji} ${esc(cat.zh)} <em>${esc(cat.en)}</em></h1>
+          </div>
+          <div class="top-pills">
+            <span class="pill" data-wc-pill>已听 <b>${seenCount}</b> / ${cat.words.length}</span>
+            <span class="pill ghost">⭐ 小测 ${Math.min(rec.bestStars, cat.words.length)} / ${cat.words.length}</span>
+          </div>
+        </header>
+        <main class="word-main">
+          <div class="word-grid">${cards}</div>
+        </main>
+        <footer class="lesson-actions">
+          <div class="lesson-tip">按 <b>OK</b> 先读中文意思，再读两遍英文，图片会跟着动起来；听完去练一练</div>
+          <button class="btn btn-accent focusable" data-action="start-wordquiz" data-id="${cat.id}">🧩 听一听 · 选图片 →</button>
+        </footer>
+      </div>`;
+    focusBySelector("[data-autofocus]");
+  }
+  function shuffleList(list) {
+    const arr = [...list];
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  function makeWQuiz(catId) {
+    const cat = findCat(catId);
+    if (!cat) return null;
+    const questions = cat.words.map((word) => {
+      const distractors = shuffleList(cat.words.filter((item) => item.id !== word.id)).slice(0, 2);
+      return { word, options: shuffleList([word, ...distractors]) };
+    });
+    return { catId, index: 0, questions, answers: [], feedback: null };
+  }
+  function playWQAudio() {
+    const quiz = state.wquiz;
+    if (!quiz) return;
+    const q = quiz.questions[quiz.index];
+    if (!q) return;
+    const token = newToken();
+    say({ file: q.word.audio }, q.word.en, null, token, "en-US").then((result) => {
+      if (token === audioToken && !result.ok && !result.cancelled) {
+        showToast("电视浏览器暂时无法播放声音，请检查音量");
+      }
+    });
+  }
+  function renderWordQuiz(opts = {}) {
+    const quiz = state.wquiz;
+    if (!quiz) return;
+    const cat = findCat(quiz.catId);
+    if (!cat) return;
+    state.route = { name: "wordquiz", id: quiz.catId };
+    const q = quiz.questions[quiz.index];
+    const total = quiz.questions.length;
+    const fb = quiz.feedback;
+    const isLast = quiz.index === total - 1;
+    const dots = quiz.questions.map((_, i) => {
+      const answered = quiz.answers[i];
+      const cls = i === quiz.index ? "active" : (answered == null ? void 0 : answered.correct) ? "ok" : answered ? "bad" : "";
+      return `<span class="qp-dot ${cls}"></span>`;
+    }).join("");
+    const options = q.options.map((opt, i) => {
+      let cls = "";
+      let badge = "";
+      if (fb) {
+        if (opt.id === q.word.id) {
+          cls = "correct";
+          badge = '<span class="opt-badge ok">✓</span>';
+        } else if (opt.id === fb.given) {
+          cls = "wrong";
+          badge = '<span class="opt-badge bad">✕</span>';
+        } else cls = "dim";
+      }
+      return `
+        <button class="opt-card wq-opt focusable ${cls}" data-action="wq-answer" data-id="${opt.id}" data-option-index="${i}" ${fb ? "disabled" : ""} aria-label="图 ${i + 1}">
+          ${badge}
+          <span class="wq-emoji anim-${opt.anim}" aria-hidden="true">${opt.emoji}</span>
+          <span class="wq-word" lang="en">${fb ? esc(opt.en) : ""}</span>
+        </button>`;
+    }).join("");
+    const footer = fb ? `
+        <div class="feedback ${fb.correct ? "ok" : "bad"}" role="status">
+          <span class="fb-icon" aria-hidden="true">${fb.correct ? "🎉" : "💪"}</span>
+          <div class="fb-text">
+            <strong>${fb.correct ? "太棒了，选对啦！" : "没关系，再听一次就记住啦！"}</strong>
+            <span>${fb.correct ? `+1 ⭐ · ${q.word.emoji} ${esc(q.word.en)} · ${esc(q.word.zh)}` : `正确答案是「${q.word.emoji} ${esc(q.word.en)} · ${esc(q.word.zh)}」`}</span>
+          </div>
+          <button class="btn next-btn focusable" data-action="wq-next" data-autofocus>${isLast ? "看看成绩 →" : "下一题 →"}</button>
+        </div>` : `<div class="quiz-tip">听英文，用 <b>← →</b> 选出对应的图片，按 <b>OK</b> 确认</div>`;
+    scene.innerHTML = `
+      <div class="screen quiz-screen">
+        <header class="topbar">
+          <button class="back-btn focusable" data-action="open-wordcat" data-id="${cat.id}">← 回去听单词</button>
+          <div class="quiz-progress">
+            <span class="chip">第 2 站 · ${esc(cat.zh)} · 听一听 · 选图片</span>
+            <div class="qp-dots">${dots}</div>
+            <span class="qp-count">第 ${quiz.index + 1} / ${total} 题</span>
+          </div>
+          <div class="top-pills"><span class="pill">🌟 答对 <b>${quiz.answers.filter((a) => a.correct).length}</b> 题</span></div>
+        </header>
+        <main class="quiz-main is-image">
+          <div class="quiz-head">
+            <span class="quiz-type">👂 听一听 · 选图片</span>
+            <h1 class="quiz-q" aria-label="${fb ? `答对啦，${esc(q.word.zh)} ${esc(q.word.en)}` : `听英文 ${esc(q.word.en)}，选出对应的图片`}">${fb ? `<span class="qq-zh">${esc(q.word.zh)}</span><span class="qq-sep" aria-hidden="true">·</span>` : ""}<em class="qq-en" lang="en">${esc(q.word.en)}</em></h1>
+            <p class="quiz-qzh">${fb ? `${esc(q.word.en)} 就是「${esc(q.word.zh)}」` : "听英文单词，选出对应的图片"}</p>
+            <button class="listen-btn focusable" data-action="wq-replay">🔊 再听一遍（英文）</button>
+          </div>
+          <div class="options-grid wq-options">${options}</div>
+        </main>
+        <footer class="quiz-footer">${footer}</footer>
+      </div>`;
+    if (fb) focusBySelector('[data-action="wq-next"]');
+    else {
+      focusBySelector('[data-option-index="0"]');
+      if (opts.autoplay) playWQAudio();
+    }
+  }
+  function commitWAnswer(id) {
+    const quiz = state.wquiz;
+    if (!quiz || quiz.feedback) return;
+    const q = quiz.questions[quiz.index];
+    const correct = id === q.word.id;
+    quiz.feedback = { correct, given: id };
+    quiz.answers.push({ correct });
+    stopHard();
+    sfx(correct ? "correct" : "wrong");
+    renderWordQuiz();
+  }
+  function finishWordQuiz() {
+    const quiz = state.wquiz;
+    const cat = findCat(quiz == null ? void 0 : quiz.catId);
+    if (!cat || !quiz) return;
+    const total = quiz.questions.length;
+    const correct = quiz.answers.filter((a) => a.correct).length;
+    const rec = getWordRecord(cat.id, total);
+    const prevBest = Math.min(total, rec.bestStars);
+    const bestStars = Math.max(prevBest, correct);
+    state.found.words[cat.id] = { seen: rec.seen, bestStars, attempts: rec.attempts + 1, total };
+    saveProgress();
+    state.lastWResult = { catId: cat.id, correct, total, stars: correct, bestStars, isNewBest: correct > prevBest };
+    sfx("complete");
+    location.hash = `#/wordresult/${cat.id}`;
+  }
+  function nextWQuestion() {
+    const quiz = state.wquiz;
+    if (!quiz || !quiz.feedback) return;
+    if (quiz.index + 1 >= quiz.questions.length) {
+      finishWordQuiz();
+      return;
+    }
+    quiz.index += 1;
+    quiz.feedback = null;
+    renderWordQuiz({ autoplay: true });
+  }
+  function renderWordResult(catId) {
+    stopHard();
+    scene.classList.remove("hide-zh");
+    const cat = findCat(catId);
+    if (!cat) {
+      location.replace("#/words");
+      return;
+    }
+    state.lesson = null;
+    state.quiz = null;
+    state.wquiz = null;
+    state.route = { name: "wordresult", id: catId };
+    const f = state.data.foundations;
+    const total = cat.words.length;
+    const saved = getWordRecord(catId, total);
+    const result = state.lastWResult && state.lastWResult.catId === catId ? state.lastWResult : { catId, correct: Math.min(total, saved.bestStars), total, stars: Math.min(total, saved.bestStars), bestStars: saved.bestStars, isNewBest: false };
+    const ci = f.categories.findIndex((item) => item.id === catId);
+    const nextCat = f.categories[ci + 1] || null;
+    const starsHtml = Array.from({ length: total }, (_, i) => `<span class="result-star ${i < result.stars ? "on" : ""}">★</span>`).join("");
+    const confettiColors = ["#FFD84D", "#FF7A6B", "#32C7A0", "#8C7BFF", "#6FD6FF", "#FF9F43"];
+    const confetti = Array.from({ length: 26 }, (_, i) => {
+      const left = (i * 37 + 13) % 100;
+      const delay = i * 17 % 20 / 10;
+      const duration = 2.4 + i * 7 % 16 / 10;
+      const color = confettiColors[i % confettiColors.length];
+      const size = 12 + i % 4 * 5;
+      return `<i style="left:${left}%;background:${color};width:${size}px;height:${size * (i % 2 ? 1 : 2)}px;animation-delay:${delay}s;animation-duration:${duration}s"></i>`;
+    }).join("");
+    const heading = result.correct === total ? "全对！听力小达人！" : result.correct === 0 ? "完成啦，再听一遍会更棒！" : "太棒了，闯关成功！";
+    scene.innerHTML = `
+      <div class="screen result-screen">
+        <div class="confetti" aria-hidden="true">${confetti}</div>
+        <div class="result-card">
+          <div class="result-mascot" aria-hidden="true">🦉</div>
+          <p class="eyebrow">WORD QUIZ COMPLETE · 第 ${ci + 1} 类</p>
+          <h1 class="result-title">${heading}</h1>
+          <p class="result-sub">${cat.emoji} ${esc(cat.zh)} <em>${esc(cat.en)}</em></p>
+          <div class="result-stars" aria-label="答对 ${result.stars} 题，共 ${total} 题">${starsHtml}</div>
+          <p class="result-score">答对 <b>${result.correct}</b> / ${total} 题${result.isNewBest && result.correct > 0 ? " · 新纪录！" : ""}</p>
+          <div class="result-actions">
+            ${nextCat ? `<button class="btn btn-primary focusable" data-action="open-wordcat" data-id="${nextCat.id}" data-autofocus>下一类：${nextCat.emoji} ${esc(nextCat.zh)} ${esc(nextCat.en)} →</button>` : `<button class="btn btn-primary focusable" data-action="goto-words" data-autofocus>8 类单词全练过啦，回单词书 →</button>`}
+            <button class="btn btn-ghost focusable" data-action="start-wordquiz" data-id="${cat.id}">🔄 再练一次</button>
+            <button class="btn btn-ghost focusable" data-action="open-wordcat" data-id="${cat.id}">📖 再听一遍单词</button>
+          </div>
+          <p class="result-next">${nextCat ? `下一类：${nextCat.emoji} ${esc(nextCat.zh)} ${esc(nextCat.en)} · 共 ${nextCat.words.length} 个词` : "8 类常用单词都练过啦，真了不起！"}</p>
+        </div>
+      </div>`;
+    focusBySelector("[data-autofocus]");
+  }
+  function parseRoute() {
+    const raw = location.hash.replace(/^#\/?/, "");
+    const [name = "home", id = null] = raw.split("/").filter(Boolean);
+    return { name, id };
+  }
+  const ROUTE_NAMES = ["home", "stories", "letters", "letter", "words", "wordcat", "wordquiz", "wordresult", "lesson", "quiz", "result"];
+  function handleRoute() {
+    if (!state.data) return;
+    hideToast();
+    const { name, id } = parseRoute();
+    if (!ROUTE_NAMES.includes(name)) {
+      location.replace("#/home");
+      return;
+    }
+    scene.classList.remove("hide-zh");
+    if (name === "home") {
+      renderLobby();
+      return;
+    }
+    if (name === "stories") {
+      renderHome();
+      return;
+    }
+    if (name === "letters") {
+      renderLetters();
+      return;
+    }
+    if (name === "letter") {
+      renderLetter(id);
+      return;
+    }
+    if (name === "words") {
+      renderWords();
+      return;
+    }
+    if (name === "wordcat") {
+      if (!findCat(id)) {
+        location.replace("#/words");
+        return;
+      }
+      renderWordCat(id);
+      return;
+    }
+    if (name === "wordquiz") {
+      if (!findCat(id)) {
+        location.replace("#/words");
+        return;
+      }
+      state.wquiz = makeWQuiz(id);
+      if (!state.wquiz) {
+        location.replace("#/words");
+        return;
+      }
+      renderWordQuiz({ autoplay: true });
+      return;
+    }
+    if (name === "wordresult") {
+      renderWordResult(id);
+      return;
+    }
+    const lesson = findLesson(id);
+    if (!lesson) {
+      location.replace("#/stories");
+      return;
+    }
+    if (name === "lesson") {
+      const autoplay = state.autoplayLessonId === id;
+      state.autoplayLessonId = null;
+      renderLesson(id, { autoplay });
+      return;
+    }
+    if (name === "quiz") {
+      state.lesson = lesson;
+      state.quiz = makeQuiz(lesson);
+      state.route = { name: "quiz", id };
+      renderQuiz({ autoplay: true });
+      return;
+    }
+    renderResult(id);
+  }
+  function goBack() {
+    const route = state.route;
+    switch (route.name) {
+      case "home":
+        return;
+      case "stories":
+      case "letters":
+      case "words":
+        location.hash = "#/home";
+        return;
+      case "letter":
+        location.hash = "#/letters";
+        return;
+      case "wordcat":
+        location.hash = "#/words";
+        return;
+      case "wordquiz":
+      case "wordresult":
+        location.hash = `#/wordcat/${route.id}`;
+        return;
+      case "lesson":
+      case "result":
+        location.hash = "#/stories";
+        return;
+      case "quiz":
+        if (state.quiz) backToLesson();
+        return;
+      default:
+        location.hash = "#/home";
+    }
+  }
+  function startQuiz() {
+    if (!state.lesson) return;
+    const id = state.lesson.id;
+    stopHard();
+    location.hash = `#/quiz/${id}`;
+  }
+  function getFocusables() {
+    return Array.from(scene.querySelectorAll(".focusable:not([disabled])")).filter((el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.width > 2 && rect.height > 2;
+    });
+  }
+  function focusEl(el) {
+    if (!el) return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch {
+      el.focus();
+    }
+  }
+  function focusBySelector(selector) {
+    const el = scene.querySelector(selector);
+    if (el) {
+      focusEl(el);
+      return;
+    }
+    const first = getFocusables()[0];
+    if (first) focusEl(first);
+  }
+  function focusFirst() {
+    const target = scene.querySelector("[data-autofocus]:not([disabled])") || getFocusables()[0];
+    if (target) focusEl(target);
+  }
+  function pickDirection(from, candidates, key) {
+    const a = from.getBoundingClientRect();
+    const acx = a.left + a.width / 2;
+    const acy = a.top + a.height / 2;
+    let best = null;
+    let bestScore = Infinity;
+    const horizontal = key === "ArrowLeft" || key === "ArrowRight";
+    const grid = from.closest(".letters-grid, .word-grid, .cat-grid, .wq-options");
+    const pool = grid && horizontal ? candidates.filter((el) => grid.contains(el)) : candidates;
+    if (pool.length === 0) return null;
+    for (const candidate of pool) {
+      const b = candidate.getBoundingClientRect();
+      if (b.width < 2 || b.height < 2) continue;
+      const bcx = b.left + b.width / 2;
+      const bcy = b.top + b.height / 2;
+      const dx = bcx - acx;
+      const dy = bcy - acy;
+      let score;
+      if (horizontal) {
+        const dir = key === "ArrowRight" ? 1 : -1;
+        const primary = dx * dir;
+        if (primary <= 6) continue;
+        const overlapY = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        const minH = Math.min(a.height, b.height);
+        const sameRow = overlapY > minH * 0.35;
+        score = primary + (sameRow ? Math.abs(dy) * 0.35 : Math.abs(dy) * 2.2);
+      } else {
+        const dir = key === "ArrowDown" ? 1 : -1;
+        const primary = dy * dir;
+        if (primary <= 6) continue;
+        const overlapX = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+        const minW = Math.min(a.width, b.width);
+        const aligned = overlapX > minW * 0.25;
+        score = primary + Math.abs(dx) * (aligned ? 0.3 : 1.7);
+      }
+      if (score < bestScore) {
+        bestScore = score;
+        best = candidate;
+      }
+    }
+    return best;
+  }
+  function handleKeydown(event) {
+    var _a;
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    const key = event.key;
+    if (key === "Escape" || key === "Backspace") {
+      const tag = (_a = document.activeElement) == null ? void 0 : _a.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      event.preventDefault();
+      goBack();
+      return;
+    }
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(key)) return;
+    event.preventDefault();
+    const active = document.activeElement;
+    const current = active && active.closest ? active.closest(".focusable") : null;
+    const candidates = getFocusables().filter((el) => el !== current && !el.disabled);
+    if (!current) {
+      focusFirst();
+      return;
+    }
+    const next = pickDirection(current, candidates, key);
+    if (next) focusEl(next);
+  }
+  function handleClick(event) {
+    const button = event.target.closest ? event.target.closest("[data-action]") : null;
+    if (!button || button.disabled) return;
+    const action = button.dataset.action;
+    switch (action) {
+      case "home":
+        location.hash = "#/home";
+        break;
+      case "goto-stories":
+        location.hash = "#/stories";
+        break;
+      case "goto-letters":
+      case "letters":
+        location.hash = "#/letters";
+        break;
+      case "goto-words":
+      case "words":
+        location.hash = "#/words";
+        break;
+      case "open-letter": {
+        const id = button.dataset.id;
+        if (!findLetter(id)) return;
+        state.autoplayLetterId = id;
+        location.hash = `#/letter/${id}`;
+        break;
+      }
+      case "play-letter":
+        playLetterAudio(findLetter(state.route.id));
+        break;
+      case "open-wordcat": {
+        const id = button.dataset.id;
+        if (!findCat(id)) return;
+        location.hash = `#/wordcat/${id}`;
+        break;
+      }
+      case "play-word":
+        playWord(button.dataset.cat, button.dataset.id, button.closest(".word-card"));
+        break;
+      case "start-wordquiz": {
+        const id = button.dataset.id;
+        if (!findCat(id)) return;
+        location.hash = `#/wordquiz/${id}`;
+        break;
+      }
+      case "wq-replay":
+        playWQAudio();
+        break;
+      case "wq-answer":
+        commitWAnswer(button.dataset.id);
+        break;
+      case "wq-next":
+        nextWQuestion();
+        break;
+      case "open-lesson": {
+        const id = button.dataset.id;
+        if (!findLesson(id)) return;
+        state.autoplayLessonId = id;
+        location.hash = `#/lesson/${id}`;
+        break;
+      }
+      case "play-all":
+        togglePlayAll();
+        break;
+      case "play-para": {
+        const index = Number(button.dataset.index);
+        if (state.route.name === "lesson") playLesson([index], "one");
+        break;
+      }
+      case "toggle-zh":
+        toggleTranslation(button);
+        break;
+      case "start-quiz":
+        startQuiz();
+        break;
+      case "back-to-lesson":
+        backToLesson();
+        break;
+      case "replay-question":
+        playQuizPrompt();
+        break;
+      case "quiz-answer":
+        answerChoice(button.dataset.value);
+        break;
+      case "tile":
+        pickTile(Number(button.dataset.tileIndex));
+        break;
+      case "delete-letter":
+        deleteLetter();
+        break;
+      case "clear-letters":
+        clearLetters();
+        break;
+      case "submit-word":
+        submitWord();
+        break;
+      case "next-question":
+        nextQuestion();
+        break;
+      case "retry-quiz": {
+        const id = button.dataset.id;
+        if (!findLesson(id)) return;
+        location.hash = `#/quiz/${id}`;
+        break;
+      }
+      default:
+        break;
+    }
+  }
+  async function boot() {
+    fitStage();
+    window.addEventListener("resize", fitStage);
+    document.addEventListener("keydown", handleKeydown);
+    scene.addEventListener("click", handleClick);
+    window.addEventListener("hashchange", handleRoute);
+    try {
+      const [lessonsRes, foundationsRes] = await Promise.all([
+        fetch("data/lessons.json", { cache: "no-cache" }),
+        fetch("data/foundations.json", { cache: "no-cache" })
+      ]);
+      if (!lessonsRes.ok) throw new Error(`课程数据 HTTP ${lessonsRes.status}`);
+      if (!foundationsRes.ok) throw new Error(`字母单词数据 HTTP ${foundationsRes.status}`);
+      const lessonsData = await lessonsRes.json();
+      const foundationsData = await foundationsRes.json();
+      if (!lessonsData || !Array.isArray(lessonsData.lessons) || lessonsData.lessons.length === 0) throw new Error("课程数据为空");
+      if (!foundationsData || !Array.isArray(foundationsData.letters) || !Array.isArray(foundationsData.categories)) throw new Error("字母单词数据为空");
+      state.data = { lessons: lessonsData.lessons, foundations: foundationsData };
+      const store = loadStore();
+      state.progress = store.progress;
+      state.found = { letters: store.letters, words: store.words };
+      handleRoute();
+    } catch (error) {
+      scene.innerHTML = `
+        <div class="boot-screen error">
+          <div class="boot-orb" aria-hidden="true">🌱</div>
+          <h1>课程没有加载成功</h1>
+          <p>请通过本地网页服务器打开（不要直接双击 index.html），然后刷新重试。</p>
+          <p class="boot-detail">${esc((error == null ? void 0 : error.message) || "未知错误")}</p>
+        </div>`;
+    }
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+      });
+    }
+  }
+  boot();
+})();

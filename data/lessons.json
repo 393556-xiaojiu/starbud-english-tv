@@ -1,0 +1,5084 @@
+{
+  "version": 1,
+  "locale": "zh-CN",
+  "source": {
+    "project": "xckevin/magic-english-buddy",
+    "commit": "ff265bb1aa86fc42a7189d05fa2a6f6a2ce1bf47",
+    "license": "CC BY-NC-SA 4.0（仅限非商业）"
+  },
+  "lessons": [
+    {
+      "id": "l1_001",
+      "title": "The Magic Apple",
+      "titleCn": "魔法苹果",
+      "emoji": "🍎",
+      "paragraphs": [
+        {
+          "text": "Once upon a time, there was a red apple.",
+          "translation": "从前，有一个红苹果。",
+          "audio": {
+            "file": "7fa89a99f7807067f763.mp3",
+            "duration": 3.375,
+            "words": [
+              {
+                "word": "Once",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.65
+              },
+              {
+                "word": "upon",
+                "index": 1,
+                "start": 0.65,
+                "end": 0.938
+              },
+              {
+                "word": "a",
+                "index": 2,
+                "start": 0.938,
+                "end": 1
+              },
+              {
+                "word": "time,",
+                "index": 3,
+                "start": 1,
+                "end": 1.675
+              },
+              {
+                "word": "there",
+                "index": 4,
+                "start": 1.675,
+                "end": 1.788
+              },
+              {
+                "word": "was",
+                "index": 5,
+                "start": 1.788,
+                "end": 1.925
+              },
+              {
+                "word": "a",
+                "index": 6,
+                "start": 1.925,
+                "end": 2.05
+              },
+              {
+                "word": "red",
+                "index": 7,
+                "start": 2.05,
+                "end": 2.337
+              },
+              {
+                "word": "apple.",
+                "index": 8,
+                "start": 2.337,
+                "end": 3.275
+              }
+            ]
+          }
+        },
+        {
+          "text": "The apple was very big and shiny.",
+          "translation": "这个苹果非常大，非常闪亮。",
+          "audio": {
+            "file": "27a715ca9ee1b236740c.mp3",
+            "duration": 2.825,
+            "words": [
+              {
+                "word": "The",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.475
+              },
+              {
+                "word": "apple",
+                "index": 1,
+                "start": 0.475,
+                "end": 0.85
+              },
+              {
+                "word": "was",
+                "index": 2,
+                "start": 0.85,
+                "end": 1.025
+              },
+              {
+                "word": "very",
+                "index": 3,
+                "start": 1.025,
+                "end": 1.312
+              },
+              {
+                "word": "big",
+                "index": 4,
+                "start": 1.312,
+                "end": 1.65
+              },
+              {
+                "word": "and",
+                "index": 5,
+                "start": 1.65,
+                "end": 1.788
+              },
+              {
+                "word": "shiny.",
+                "index": 6,
+                "start": 1.788,
+                "end": 2.725
+              }
+            ]
+          }
+        },
+        {
+          "text": "A little rabbit found the apple.",
+          "translation": "一只小兔子发现了这个苹果。",
+          "audio": {
+            "file": "bcbf3b082188cff83c04.mp3",
+            "duration": 2.6,
+            "words": [
+              {
+                "word": "A",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.425
+              },
+              {
+                "word": "little",
+                "index": 1,
+                "start": 0.425,
+                "end": 0.675
+              },
+              {
+                "word": "rabbit",
+                "index": 2,
+                "start": 0.675,
+                "end": 1.137
+              },
+              {
+                "word": "found",
+                "index": 3,
+                "start": 1.137,
+                "end": 1.438
+              },
+              {
+                "word": "the",
+                "index": 4,
+                "start": 1.438,
+                "end": 1.562
+              },
+              {
+                "word": "apple.",
+                "index": 5,
+                "start": 1.562,
+                "end": 2.5
+              }
+            ]
+          }
+        },
+        {
+          "text": "The rabbit was very happy!",
+          "translation": "兔子非常高兴！",
+          "audio": {
+            "file": "ca41d7c982773ae389e2.mp3",
+            "duration": 2.5,
+            "words": [
+              {
+                "word": "The",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.45
+              },
+              {
+                "word": "rabbit",
+                "index": 1,
+                "start": 0.45,
+                "end": 0.875
+              },
+              {
+                "word": "was",
+                "index": 2,
+                "start": 0.875,
+                "end": 1.075
+              },
+              {
+                "word": "very",
+                "index": 3,
+                "start": 1.075,
+                "end": 1.4
+              },
+              {
+                "word": "happy!",
+                "index": 4,
+                "start": 1.4,
+                "end": 2.4
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_001_q1",
+          "type": "image_choice",
+          "question": "What color is the apple?",
+          "questionZh": "苹果是什么颜色？",
+          "audio": {
+            "file": "836110f7331e6e3b069a.mp3",
+            "duration": 2.25
+          },
+          "options": [
+            {
+              "value": "red",
+              "text": "Red",
+              "image": "🔴",
+              "audio": null
+            },
+            {
+              "value": "blue",
+              "text": "Blue",
+              "image": "🔵",
+              "audio": null
+            },
+            {
+              "value": "green",
+              "text": "Green",
+              "image": "🟢",
+              "audio": null
+            }
+          ],
+          "answer": "red"
+        },
+        {
+          "id": "l1_001_q2",
+          "type": "image_choice",
+          "question": "Who found the apple?",
+          "questionZh": "谁发现了苹果？",
+          "audio": {
+            "file": "eace068b1741786a8a9f.mp3",
+            "duration": 2.1
+          },
+          "options": [
+            {
+              "value": "rabbit",
+              "text": "Rabbit",
+              "image": "🐰",
+              "audio": null
+            },
+            {
+              "value": "cat",
+              "text": "Cat",
+              "image": "🐱",
+              "audio": null
+            },
+            {
+              "value": "dog",
+              "text": "Dog",
+              "image": "🐶",
+              "audio": null
+            }
+          ],
+          "answer": "rabbit"
+        },
+        {
+          "id": "l1_001_q3",
+          "type": "image_choice",
+          "question": "How was the rabbit?",
+          "questionZh": "兔子心情怎么样？",
+          "audio": {
+            "file": "93ff906dda2b373fdb56.mp3",
+            "duration": 1.975
+          },
+          "options": [
+            {
+              "value": "happy",
+              "text": "Happy",
+              "image": "😊",
+              "audio": null
+            },
+            {
+              "value": "sad",
+              "text": "Sad",
+              "image": "😢",
+              "audio": null
+            },
+            {
+              "value": "angry",
+              "text": "Angry",
+              "image": "😠",
+              "audio": null
+            }
+          ],
+          "answer": "happy"
+        }
+      ]
+    },
+    {
+      "id": "l1_002",
+      "title": "A Little Cat",
+      "titleCn": "小猫咪",
+      "emoji": "🐱",
+      "paragraphs": [
+        {
+          "text": "I have a little cat.",
+          "translation": "我有一只小猫。",
+          "audio": {
+            "file": "99f234c7c1b7ea080d8a.mp3",
+            "duration": 2,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.55
+              },
+              {
+                "word": "have",
+                "index": 1,
+                "start": 0.55,
+                "end": 0.713
+              },
+              {
+                "word": "a",
+                "index": 2,
+                "start": 0.713,
+                "end": 0.762
+              },
+              {
+                "word": "little",
+                "index": 3,
+                "start": 0.762,
+                "end": 1.012
+              },
+              {
+                "word": "cat.",
+                "index": 4,
+                "start": 1.012,
+                "end": 1.9
+              }
+            ]
+          }
+        },
+        {
+          "text": "The cat is white and soft.",
+          "translation": "小猫是白色的，毛茸茸的。",
+          "audio": {
+            "file": "684eb46631a358e04181.mp3",
+            "duration": 2.45,
+            "words": [
+              {
+                "word": "The",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.425
+              },
+              {
+                "word": "cat",
+                "index": 1,
+                "start": 0.425,
+                "end": 0.7
+              },
+              {
+                "word": "is",
+                "index": 2,
+                "start": 0.7,
+                "end": 0.863
+              },
+              {
+                "word": "white",
+                "index": 3,
+                "start": 0.863,
+                "end": 1.225
+              },
+              {
+                "word": "and",
+                "index": 4,
+                "start": 1.225,
+                "end": 1.375
+              },
+              {
+                "word": "soft.",
+                "index": 5,
+                "start": 1.375,
+                "end": 2.35
+              }
+            ]
+          }
+        },
+        {
+          "text": "It likes to play with a ball.",
+          "translation": "它喜欢玩球。",
+          "audio": {
+            "file": "118048346ba6fba564b2.mp3",
+            "duration": 2.35,
+            "words": [
+              {
+                "word": "It",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.475
+              },
+              {
+                "word": "likes",
+                "index": 1,
+                "start": 0.475,
+                "end": 0.775
+              },
+              {
+                "word": "to",
+                "index": 2,
+                "start": 0.775,
+                "end": 0.9
+              },
+              {
+                "word": "play",
+                "index": 3,
+                "start": 0.9,
+                "end": 1.163
+              },
+              {
+                "word": "with",
+                "index": 4,
+                "start": 1.163,
+                "end": 1.288
+              },
+              {
+                "word": "a",
+                "index": 5,
+                "start": 1.288,
+                "end": 1.35
+              },
+              {
+                "word": "ball.",
+                "index": 6,
+                "start": 1.35,
+                "end": 2.25
+              }
+            ]
+          }
+        },
+        {
+          "text": "I love my cat!",
+          "translation": "我爱我的猫！",
+          "audio": {
+            "file": "d35ab5ad707af16eb680.mp3",
+            "duration": 2,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.4,
+                "end": 0.55
+              },
+              {
+                "word": "love",
+                "index": 1,
+                "start": 0.55,
+                "end": 0.8
+              },
+              {
+                "word": "my",
+                "index": 2,
+                "start": 0.8,
+                "end": 0.988
+              },
+              {
+                "word": "cat!",
+                "index": 3,
+                "start": 0.988,
+                "end": 1.9
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_002_q1",
+          "type": "image_choice",
+          "question": "What color is the cat?",
+          "questionZh": "小猫是什么颜色？",
+          "audio": {
+            "file": "ed5ef8fb44588c5c0275.mp3",
+            "duration": 2.175
+          },
+          "options": [
+            {
+              "value": "white",
+              "text": "White",
+              "image": "⬜",
+              "audio": null
+            },
+            {
+              "value": "black",
+              "text": "Black",
+              "image": "⬛",
+              "audio": null
+            },
+            {
+              "value": "brown",
+              "text": "Brown",
+              "image": "🟫",
+              "audio": null
+            }
+          ],
+          "answer": "white"
+        },
+        {
+          "id": "l1_002_q2",
+          "type": "image_choice",
+          "question": "What does the cat like to play with?",
+          "questionZh": "小猫喜欢玩什么？",
+          "audio": {
+            "file": "4aa0480abd04f1d212b9.mp3",
+            "duration": 2.525
+          },
+          "options": [
+            {
+              "value": "ball",
+              "text": "Ball",
+              "image": "⚽",
+              "audio": null
+            },
+            {
+              "value": "bear",
+              "text": "Bear",
+              "image": "🧸",
+              "audio": null
+            },
+            {
+              "value": "car",
+              "text": "Car",
+              "image": "🚗",
+              "audio": null
+            }
+          ],
+          "answer": "ball"
+        }
+      ]
+    },
+    {
+      "id": "l1_003",
+      "title": "Colors",
+      "titleCn": "颜色",
+      "emoji": "🌈",
+      "paragraphs": [
+        {
+          "text": "Look at the sky. It is blue.",
+          "translation": "看看天空。它是蓝色的。",
+          "audio": {
+            "file": "9b23044490a2ec35594d.mp3",
+            "duration": 2.525,
+            "words": [
+              {
+                "word": "Look",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.487
+              },
+              {
+                "word": "at",
+                "index": 1,
+                "start": 0.487,
+                "end": 0.562
+              },
+              {
+                "word": "the",
+                "index": 2,
+                "start": 0.562,
+                "end": 0.65
+              },
+              {
+                "word": "sky.",
+                "index": 3,
+                "start": 0.65,
+                "end": 1.25
+              },
+              {
+                "word": "It",
+                "index": 4,
+                "start": 1.25,
+                "end": 1.4
+              },
+              {
+                "word": "is",
+                "index": 5,
+                "start": 1.4,
+                "end": 1.55
+              },
+              {
+                "word": "blue.",
+                "index": 6,
+                "start": 1.55,
+                "end": 2.425
+              }
+            ]
+          }
+        },
+        {
+          "text": "Look at the grass. It is green.",
+          "translation": "看看草地。它是绿色的。",
+          "audio": {
+            "file": "7348a3dc28d4e8b3a493.mp3",
+            "duration": 2.7,
+            "words": [
+              {
+                "word": "Look",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.487
+              },
+              {
+                "word": "at",
+                "index": 1,
+                "start": 0.487,
+                "end": 0.562
+              },
+              {
+                "word": "the",
+                "index": 2,
+                "start": 0.562,
+                "end": 0.65
+              },
+              {
+                "word": "grass.",
+                "index": 3,
+                "start": 0.65,
+                "end": 1.3
+              },
+              {
+                "word": "It",
+                "index": 4,
+                "start": 1.3,
+                "end": 1.45
+              },
+              {
+                "word": "is",
+                "index": 5,
+                "start": 1.45,
+                "end": 1.613
+              },
+              {
+                "word": "green.",
+                "index": 6,
+                "start": 1.613,
+                "end": 2.6
+              }
+            ]
+          }
+        },
+        {
+          "text": "Look at the sun. It is yellow.",
+          "translation": "看看太阳。它是黄色的。",
+          "audio": {
+            "file": "158ce962b6cea41f6796.mp3",
+            "duration": 2.65,
+            "words": [
+              {
+                "word": "Look",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.512
+              },
+              {
+                "word": "at",
+                "index": 1,
+                "start": 0.512,
+                "end": 0.588
+              },
+              {
+                "word": "the",
+                "index": 2,
+                "start": 0.588,
+                "end": 0.713
+              },
+              {
+                "word": "sun.",
+                "index": 3,
+                "start": 0.713,
+                "end": 1.3
+              },
+              {
+                "word": "It",
+                "index": 4,
+                "start": 1.3,
+                "end": 1.45
+              },
+              {
+                "word": "is",
+                "index": 5,
+                "start": 1.45,
+                "end": 1.6
+              },
+              {
+                "word": "yellow.",
+                "index": 6,
+                "start": 1.6,
+                "end": 2.55
+              }
+            ]
+          }
+        },
+        {
+          "text": "Colors are beautiful!",
+          "translation": "颜色真美丽！",
+          "audio": {
+            "file": "961bb2ab744f26e1925e.mp3",
+            "duration": 2.1,
+            "words": [
+              {
+                "word": "Colors",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.775
+              },
+              {
+                "word": "are",
+                "index": 1,
+                "start": 0.775,
+                "end": 0.9
+              },
+              {
+                "word": "beautiful!",
+                "index": 2,
+                "start": 0.9,
+                "end": 2
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_003_q1",
+          "type": "image_choice",
+          "question": "What color is the sky?",
+          "questionZh": "天空是什么颜色？",
+          "audio": {
+            "file": "109133dbe8fe769be20f.mp3",
+            "duration": 2.175
+          },
+          "options": [
+            {
+              "value": "blue",
+              "text": "Blue",
+              "image": "🔵",
+              "audio": null
+            },
+            {
+              "value": "green",
+              "text": "Green",
+              "image": "🟢",
+              "audio": null
+            },
+            {
+              "value": "yellow",
+              "text": "Yellow",
+              "image": "🟡",
+              "audio": null
+            }
+          ],
+          "answer": "blue"
+        },
+        {
+          "id": "l1_003_q2",
+          "type": "image_choice",
+          "question": "What color is the sun?",
+          "questionZh": "太阳是什么颜色？",
+          "audio": {
+            "file": "e722beeb2a846b2b61f6.mp3",
+            "duration": 2.175
+          },
+          "options": [
+            {
+              "value": "red",
+              "text": "Red",
+              "image": "🔴",
+              "audio": null
+            },
+            {
+              "value": "yellow",
+              "text": "Yellow",
+              "image": "🟡",
+              "audio": null
+            },
+            {
+              "value": "orange",
+              "text": "Orange",
+              "image": "🟠",
+              "audio": null
+            }
+          ],
+          "answer": "yellow"
+        }
+      ]
+    },
+    {
+      "id": "l1_004",
+      "title": "My Family",
+      "titleCn": "我的家人",
+      "emoji": "👪",
+      "paragraphs": [
+        {
+          "text": "This is my family.",
+          "translation": "这是我的家人。",
+          "audio": {
+            "file": "9306711b2335e08acbf6.mp3",
+            "duration": 2.2,
+            "words": [
+              {
+                "word": "This",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.625
+              },
+              {
+                "word": "is",
+                "index": 1,
+                "start": 0.625,
+                "end": 0.775
+              },
+              {
+                "word": "my",
+                "index": 2,
+                "start": 0.775,
+                "end": 1.012
+              },
+              {
+                "word": "family.",
+                "index": 3,
+                "start": 1.012,
+                "end": 2.1
+              }
+            ]
+          }
+        },
+        {
+          "text": "This is my mom. She is kind.",
+          "translation": "这是我的妈妈。她很善良。",
+          "audio": {
+            "file": "8717b2e2e98b97241494.mp3",
+            "duration": 2.9,
+            "words": [
+              {
+                "word": "This",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.55
+              },
+              {
+                "word": "is",
+                "index": 1,
+                "start": 0.55,
+                "end": 0.7
+              },
+              {
+                "word": "my",
+                "index": 2,
+                "start": 0.7,
+                "end": 0.875
+              },
+              {
+                "word": "mom.",
+                "index": 3,
+                "start": 0.875,
+                "end": 1.512
+              },
+              {
+                "word": "She",
+                "index": 4,
+                "start": 1.512,
+                "end": 1.637
+              },
+              {
+                "word": "is",
+                "index": 5,
+                "start": 1.637,
+                "end": 1.788
+              },
+              {
+                "word": "kind.",
+                "index": 6,
+                "start": 1.788,
+                "end": 2.8
+              }
+            ]
+          }
+        },
+        {
+          "text": "This is my dad. He is strong.",
+          "translation": "这是我的爸爸。他很强壮。",
+          "audio": {
+            "file": "74f76a5dc6981e7572e5.mp3",
+            "duration": 2.75,
+            "words": [
+              {
+                "word": "This",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.5
+              },
+              {
+                "word": "is",
+                "index": 1,
+                "start": 0.5,
+                "end": 0.65
+              },
+              {
+                "word": "my",
+                "index": 2,
+                "start": 0.65,
+                "end": 0.85
+              },
+              {
+                "word": "dad.",
+                "index": 3,
+                "start": 0.85,
+                "end": 1.4
+              },
+              {
+                "word": "He",
+                "index": 4,
+                "start": 1.4,
+                "end": 1.55
+              },
+              {
+                "word": "is",
+                "index": 5,
+                "start": 1.55,
+                "end": 1.675
+              },
+              {
+                "word": "strong.",
+                "index": 6,
+                "start": 1.675,
+                "end": 2.65
+              }
+            ]
+          }
+        },
+        {
+          "text": "I love my family!",
+          "translation": "我爱我的家人！",
+          "audio": {
+            "file": "0a74086740575346808b.mp3",
+            "duration": 2.175,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.537
+              },
+              {
+                "word": "love",
+                "index": 1,
+                "start": 0.537,
+                "end": 0.8
+              },
+              {
+                "word": "my",
+                "index": 2,
+                "start": 0.8,
+                "end": 0.988
+              },
+              {
+                "word": "family!",
+                "index": 3,
+                "start": 0.988,
+                "end": 2.075
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_004_q1",
+          "type": "image_choice",
+          "question": "How is mom?",
+          "questionZh": "妈妈是什么样的？",
+          "audio": {
+            "file": "620bd52b1d60c07f310d.mp3",
+            "duration": 1.8
+          },
+          "options": [
+            {
+              "value": "kind",
+              "text": "Kind",
+              "image": "💕",
+              "audio": null
+            },
+            {
+              "value": "angry",
+              "text": "Angry",
+              "image": "😠",
+              "audio": null
+            },
+            {
+              "value": "tired",
+              "text": "Tired",
+              "image": "😴",
+              "audio": null
+            }
+          ],
+          "answer": "kind"
+        },
+        {
+          "id": "l1_004_q2",
+          "type": "image_choice",
+          "question": "How is dad?",
+          "questionZh": "爸爸是什么样的？",
+          "audio": {
+            "file": "ad3f98bff0ba9fdedb4b.mp3",
+            "duration": 1.825
+          },
+          "options": [
+            {
+              "value": "strong",
+              "text": "Strong",
+              "image": "💪",
+              "audio": null
+            },
+            {
+              "value": "sad",
+              "text": "Sad",
+              "image": "😢",
+              "audio": null
+            },
+            {
+              "value": "funny",
+              "text": "Funny",
+              "image": "😊",
+              "audio": null
+            }
+          ],
+          "answer": "strong"
+        }
+      ]
+    },
+    {
+      "id": "l1_005",
+      "title": "Good Morning",
+      "titleCn": "早上好",
+      "emoji": "☀️",
+      "paragraphs": [
+        {
+          "text": "Good morning! The sun is up.",
+          "translation": "早上好！太阳升起来了。",
+          "audio": {
+            "file": "ff3ac29a20c5c5ec2f91.mp3",
+            "duration": 2.55,
+            "words": [
+              {
+                "word": "Good",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.5
+              },
+              {
+                "word": "morning!",
+                "index": 1,
+                "start": 0.5,
+                "end": 1.125
+              },
+              {
+                "word": "The",
+                "index": 2,
+                "start": 1.125,
+                "end": 1.275
+              },
+              {
+                "word": "sun",
+                "index": 3,
+                "start": 1.275,
+                "end": 1.55
+              },
+              {
+                "word": "is",
+                "index": 4,
+                "start": 1.55,
+                "end": 1.7
+              },
+              {
+                "word": "up.",
+                "index": 5,
+                "start": 1.7,
+                "end": 2.45
+              }
+            ]
+          }
+        },
+        {
+          "text": "I wake up and brush my teeth.",
+          "translation": "我醒来刷牙。",
+          "audio": {
+            "file": "c1116f2060f493ef6846.mp3",
+            "duration": 2.525,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.475
+              },
+              {
+                "word": "wake",
+                "index": 1,
+                "start": 0.475,
+                "end": 0.738
+              },
+              {
+                "word": "up",
+                "index": 2,
+                "start": 0.738,
+                "end": 0.912
+              },
+              {
+                "word": "and",
+                "index": 3,
+                "start": 0.912,
+                "end": 1.025
+              },
+              {
+                "word": "brush",
+                "index": 4,
+                "start": 1.025,
+                "end": 1.325
+              },
+              {
+                "word": "my",
+                "index": 5,
+                "start": 1.325,
+                "end": 1.512
+              },
+              {
+                "word": "teeth.",
+                "index": 6,
+                "start": 1.512,
+                "end": 2.425
+              }
+            ]
+          }
+        },
+        {
+          "text": "I eat breakfast. Yummy!",
+          "translation": "我吃早餐。真好吃！",
+          "audio": {
+            "file": "164602a8f6714dcdb6e1.mp3",
+            "duration": 2.55,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.475
+              },
+              {
+                "word": "eat",
+                "index": 1,
+                "start": 0.475,
+                "end": 0.65
+              },
+              {
+                "word": "breakfast.",
+                "index": 2,
+                "start": 0.65,
+                "end": 1.538
+              },
+              {
+                "word": "Yummy!",
+                "index": 3,
+                "start": 1.538,
+                "end": 2.45
+              }
+            ]
+          }
+        },
+        {
+          "text": "Time to go to school!",
+          "translation": "该上学了！",
+          "audio": {
+            "file": "8ccef2e5d3a4ad1881a4.mp3",
+            "duration": 2.175,
+            "words": [
+              {
+                "word": "Time",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.675
+              },
+              {
+                "word": "to",
+                "index": 1,
+                "start": 0.675,
+                "end": 0.775
+              },
+              {
+                "word": "go",
+                "index": 2,
+                "start": 0.775,
+                "end": 0.95
+              },
+              {
+                "word": "to",
+                "index": 3,
+                "start": 0.95,
+                "end": 1.087
+              },
+              {
+                "word": "school!",
+                "index": 4,
+                "start": 1.087,
+                "end": 2.075
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_005_q1",
+          "type": "image_choice",
+          "question": "What do I do first?",
+          "questionZh": "我先做什么？",
+          "audio": {
+            "file": "56cd027effa1df32f35f.mp3",
+            "duration": 2
+          },
+          "options": [
+            {
+              "value": "brush",
+              "text": "Brush teeth",
+              "image": "🪥",
+              "audio": null
+            },
+            {
+              "value": "eat",
+              "text": "Eat",
+              "image": "🍳",
+              "audio": null
+            },
+            {
+              "value": "run",
+              "text": "Run",
+              "image": "🏃",
+              "audio": null
+            }
+          ],
+          "answer": "brush"
+        },
+        {
+          "id": "l1_005_q2",
+          "type": "image_choice",
+          "question": "Where do I go?",
+          "questionZh": "我去哪里？",
+          "audio": {
+            "file": "ad9c75623b27a59c75f7.mp3",
+            "duration": 1.725
+          },
+          "options": [
+            {
+              "value": "school",
+              "text": "School",
+              "image": "🏫",
+              "audio": null
+            },
+            {
+              "value": "home",
+              "text": "Home",
+              "image": "🏠",
+              "audio": null
+            },
+            {
+              "value": "store",
+              "text": "Store",
+              "image": "🏪",
+              "audio": null
+            }
+          ],
+          "answer": "school"
+        }
+      ]
+    },
+    {
+      "id": "l1_006",
+      "title": "Numbers",
+      "titleCn": "数字",
+      "emoji": "🔢",
+      "paragraphs": [
+        {
+          "text": "One apple. Two oranges.",
+          "translation": "一个苹果。两个橙子。",
+          "audio": {
+            "file": "4dc07fc710da5e83e5bb.mp3",
+            "duration": 2.6,
+            "words": [
+              {
+                "word": "One",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.613
+              },
+              {
+                "word": "apple.",
+                "index": 1,
+                "start": 0.613,
+                "end": 1.188
+              },
+              {
+                "word": "Two",
+                "index": 2,
+                "start": 1.188,
+                "end": 1.4
+              },
+              {
+                "word": "oranges.",
+                "index": 3,
+                "start": 1.4,
+                "end": 2.5
+              }
+            ]
+          }
+        },
+        {
+          "text": "Three bananas. Four grapes.",
+          "translation": "三个香蕉。四串葡萄。",
+          "audio": {
+            "file": "ad02a5d233b8180a6372.mp3",
+            "duration": 2.725,
+            "words": [
+              {
+                "word": "Three",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.625
+              },
+              {
+                "word": "bananas.",
+                "index": 1,
+                "start": 0.625,
+                "end": 1.413
+              },
+              {
+                "word": "Four",
+                "index": 2,
+                "start": 1.413,
+                "end": 1.675
+              },
+              {
+                "word": "grapes.",
+                "index": 3,
+                "start": 1.675,
+                "end": 2.625
+              }
+            ]
+          }
+        },
+        {
+          "text": "Five strawberries.",
+          "translation": "五个草莓。",
+          "audio": {
+            "file": "cf82e8921c9a063b5f21.mp3",
+            "duration": 2.05,
+            "words": [
+              {
+                "word": "Five",
+                "index": 0,
+                "start": 0.425,
+                "end": 0.725
+              },
+              {
+                "word": "strawberries.",
+                "index": 1,
+                "start": 0.725,
+                "end": 1.95
+              }
+            ]
+          }
+        },
+        {
+          "text": "I love fruit!",
+          "translation": "我爱水果！",
+          "audio": {
+            "file": "ca6d78d9ebb054e57075.mp3",
+            "duration": 1.9,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.4,
+                "end": 0.55
+              },
+              {
+                "word": "love",
+                "index": 1,
+                "start": 0.55,
+                "end": 0.825
+              },
+              {
+                "word": "fruit!",
+                "index": 2,
+                "start": 0.825,
+                "end": 1.8
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_006_q1",
+          "type": "image_choice",
+          "question": "How many apples?",
+          "questionZh": "有几个苹果？",
+          "audio": {
+            "file": "90acc740ea37cba4b05a.mp3",
+            "duration": 1.95
+          },
+          "options": [
+            {
+              "value": "one",
+              "text": "One",
+              "image": "1️⃣",
+              "audio": null
+            },
+            {
+              "value": "two",
+              "text": "Two",
+              "image": "2️⃣",
+              "audio": null
+            },
+            {
+              "value": "three",
+              "text": "Three",
+              "image": "3️⃣",
+              "audio": null
+            }
+          ],
+          "answer": "one"
+        },
+        {
+          "id": "l1_006_q2",
+          "type": "image_choice",
+          "question": "How many bananas?",
+          "questionZh": "有几根香蕉？",
+          "audio": {
+            "file": "dcc51ad3782cd91b89eb.mp3",
+            "duration": 2.075
+          },
+          "options": [
+            {
+              "value": "two",
+              "text": "Two",
+              "image": "2️⃣",
+              "audio": null
+            },
+            {
+              "value": "three",
+              "text": "Three",
+              "image": "3️⃣",
+              "audio": null
+            },
+            {
+              "value": "four",
+              "text": "Four",
+              "image": "4️⃣",
+              "audio": null
+            }
+          ],
+          "answer": "three"
+        }
+      ]
+    },
+    {
+      "id": "l1_007",
+      "title": "The Dog",
+      "titleCn": "小狗",
+      "emoji": "🐶",
+      "paragraphs": [
+        {
+          "text": "I see a dog.",
+          "translation": "我看见一只狗。",
+          "audio": {
+            "file": "1bf7e11c99589d4d4e6d.mp3",
+            "duration": 1.95,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.4,
+                "end": 0.562
+              },
+              {
+                "word": "see",
+                "index": 1,
+                "start": 0.562,
+                "end": 0.762
+              },
+              {
+                "word": "a",
+                "index": 2,
+                "start": 0.762,
+                "end": 0.85
+              },
+              {
+                "word": "dog.",
+                "index": 3,
+                "start": 0.85,
+                "end": 1.85
+              }
+            ]
+          }
+        },
+        {
+          "text": "The dog is brown and big.",
+          "translation": "这只狗是棕色的，很大。",
+          "audio": {
+            "file": "910e9baf3d6a22008460.mp3",
+            "duration": 2.4,
+            "words": [
+              {
+                "word": "The",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.425
+              },
+              {
+                "word": "dog",
+                "index": 1,
+                "start": 0.425,
+                "end": 0.775
+              },
+              {
+                "word": "is",
+                "index": 2,
+                "start": 0.775,
+                "end": 0.938
+              },
+              {
+                "word": "brown",
+                "index": 3,
+                "start": 0.938,
+                "end": 1.35
+              },
+              {
+                "word": "and",
+                "index": 4,
+                "start": 1.35,
+                "end": 1.475
+              },
+              {
+                "word": "big.",
+                "index": 5,
+                "start": 1.475,
+                "end": 2.3
+              }
+            ]
+          }
+        },
+        {
+          "text": "The dog can run fast.",
+          "translation": "这只狗跑得很快。",
+          "audio": {
+            "file": "cea59a62bbf5cbd9e544.mp3",
+            "duration": 2.25,
+            "words": [
+              {
+                "word": "The",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.425
+              },
+              {
+                "word": "dog",
+                "index": 1,
+                "start": 0.425,
+                "end": 0.775
+              },
+              {
+                "word": "can",
+                "index": 2,
+                "start": 0.775,
+                "end": 0.95
+              },
+              {
+                "word": "run",
+                "index": 3,
+                "start": 0.95,
+                "end": 1.188
+              },
+              {
+                "word": "fast.",
+                "index": 4,
+                "start": 1.188,
+                "end": 2.15
+              }
+            ]
+          }
+        },
+        {
+          "text": "The dog says woof woof!",
+          "translation": "狗汪汪叫！",
+          "audio": {
+            "file": "659ee39ce88ca0ad7122.mp3",
+            "duration": 2.175,
+            "words": [
+              {
+                "word": "The",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.425
+              },
+              {
+                "word": "dog",
+                "index": 1,
+                "start": 0.425,
+                "end": 0.775
+              },
+              {
+                "word": "says",
+                "index": 2,
+                "start": 0.775,
+                "end": 1.025
+              },
+              {
+                "word": "woof",
+                "index": 3,
+                "start": 1.025,
+                "end": 1.25
+              },
+              {
+                "word": "woof!",
+                "index": 4,
+                "start": 1.25,
+                "end": 2.075
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_007_q1",
+          "type": "image_choice",
+          "question": "What color is the dog?",
+          "questionZh": "小狗是什么颜色？",
+          "audio": {
+            "file": "686780e7d82a595cc91e.mp3",
+            "duration": 2.15
+          },
+          "options": [
+            {
+              "value": "brown",
+              "text": "Brown",
+              "image": "🟫",
+              "audio": null
+            },
+            {
+              "value": "black",
+              "text": "Black",
+              "image": "⬛",
+              "audio": null
+            },
+            {
+              "value": "white",
+              "text": "White",
+              "image": "⬜",
+              "audio": null
+            }
+          ],
+          "answer": "brown"
+        },
+        {
+          "id": "l1_007_q2",
+          "type": "image_choice",
+          "question": "What can the dog do?",
+          "questionZh": "小狗会做什么？",
+          "audio": {
+            "file": "313e249a4c8259f4eeed.mp3",
+            "duration": 2
+          },
+          "options": [
+            {
+              "value": "run",
+              "text": "Run",
+              "image": "🏃",
+              "audio": null
+            },
+            {
+              "value": "swim",
+              "text": "Swim",
+              "image": "🏊",
+              "audio": null
+            },
+            {
+              "value": "fly",
+              "text": "Fly",
+              "image": "✈️",
+              "audio": null
+            }
+          ],
+          "answer": "run"
+        }
+      ]
+    },
+    {
+      "id": "l1_008",
+      "title": "The Park",
+      "titleCn": "公园",
+      "emoji": "🌳",
+      "paragraphs": [
+        {
+          "text": "I go to the park.",
+          "translation": "我去公园。",
+          "audio": {
+            "file": "e3d2be78c1c6152be0e6.mp3",
+            "duration": 1.975,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.55
+              },
+              {
+                "word": "go",
+                "index": 1,
+                "start": 0.55,
+                "end": 0.75
+              },
+              {
+                "word": "to",
+                "index": 2,
+                "start": 0.75,
+                "end": 0.838
+              },
+              {
+                "word": "the",
+                "index": 3,
+                "start": 0.838,
+                "end": 0.925
+              },
+              {
+                "word": "park.",
+                "index": 4,
+                "start": 0.925,
+                "end": 1.875
+              }
+            ]
+          }
+        },
+        {
+          "text": "I see flowers. They are pretty.",
+          "translation": "我看到花。它们很漂亮。",
+          "audio": {
+            "file": "f8bec6901679f805bb6d.mp3",
+            "duration": 2.725,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.487
+              },
+              {
+                "word": "see",
+                "index": 1,
+                "start": 0.487,
+                "end": 0.713
+              },
+              {
+                "word": "flowers.",
+                "index": 2,
+                "start": 0.713,
+                "end": 1.4
+              },
+              {
+                "word": "They",
+                "index": 3,
+                "start": 1.4,
+                "end": 1.575
+              },
+              {
+                "word": "are",
+                "index": 4,
+                "start": 1.575,
+                "end": 1.725
+              },
+              {
+                "word": "pretty.",
+                "index": 5,
+                "start": 1.725,
+                "end": 2.625
+              }
+            ]
+          }
+        },
+        {
+          "text": "I see trees. They are tall.",
+          "translation": "我看到树。它们很高。",
+          "audio": {
+            "file": "688cfe7359579983c60a.mp3",
+            "duration": 2.55,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.475
+              },
+              {
+                "word": "see",
+                "index": 1,
+                "start": 0.475,
+                "end": 0.675
+              },
+              {
+                "word": "trees.",
+                "index": 2,
+                "start": 0.675,
+                "end": 1.275
+              },
+              {
+                "word": "They",
+                "index": 3,
+                "start": 1.275,
+                "end": 1.4
+              },
+              {
+                "word": "are",
+                "index": 4,
+                "start": 1.4,
+                "end": 1.538
+              },
+              {
+                "word": "tall.",
+                "index": 5,
+                "start": 1.538,
+                "end": 2.45
+              }
+            ]
+          }
+        },
+        {
+          "text": "I love the park!",
+          "translation": "我爱公园！",
+          "audio": {
+            "file": "5c080bf387a30e6ca049.mp3",
+            "duration": 1.95,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.4,
+                "end": 0.562
+              },
+              {
+                "word": "love",
+                "index": 1,
+                "start": 0.562,
+                "end": 0.812
+              },
+              {
+                "word": "the",
+                "index": 2,
+                "start": 0.812,
+                "end": 0.9
+              },
+              {
+                "word": "park!",
+                "index": 3,
+                "start": 0.9,
+                "end": 1.85
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_008_q1",
+          "type": "image_choice",
+          "question": "How are the flowers?",
+          "questionZh": "花儿是什么样的？",
+          "audio": {
+            "file": "3cf65e22e587418f588b.mp3",
+            "duration": 1.975
+          },
+          "options": [
+            {
+              "value": "pretty",
+              "text": "Pretty",
+              "image": "🌸",
+              "audio": null
+            },
+            {
+              "value": "sad",
+              "text": "Sad",
+              "image": "😢",
+              "audio": null
+            },
+            {
+              "value": "sleepy",
+              "text": "Sleepy",
+              "image": "😴",
+              "audio": null
+            }
+          ],
+          "answer": "pretty"
+        },
+        {
+          "id": "l1_008_q2",
+          "type": "image_choice",
+          "question": "How are the trees?",
+          "questionZh": "树木是什么样的？",
+          "audio": {
+            "file": "4ed71401c94b0c20dc3f.mp3",
+            "duration": 1.925
+          },
+          "options": [
+            {
+              "value": "tall",
+              "text": "Tall",
+              "image": "📏",
+              "audio": null
+            },
+            {
+              "value": "small",
+              "text": "Small",
+              "image": "👶",
+              "audio": null
+            },
+            {
+              "value": "wet",
+              "text": "Wet",
+              "image": "🌊",
+              "audio": null
+            }
+          ],
+          "answer": "tall"
+        }
+      ]
+    },
+    {
+      "id": "l1_009",
+      "title": "My Toys",
+      "titleCn": "我的玩具",
+      "emoji": "🧸",
+      "paragraphs": [
+        {
+          "text": "I have many toys.",
+          "translation": "我有很多玩具。",
+          "audio": {
+            "file": "64cbaa78c031d4bf766c.mp3",
+            "duration": 2.05,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.525
+              },
+              {
+                "word": "have",
+                "index": 1,
+                "start": 0.525,
+                "end": 0.738
+              },
+              {
+                "word": "many",
+                "index": 2,
+                "start": 0.738,
+                "end": 0.95
+              },
+              {
+                "word": "toys.",
+                "index": 3,
+                "start": 0.95,
+                "end": 1.95
+              }
+            ]
+          }
+        },
+        {
+          "text": "I have a red car.",
+          "translation": "我有一辆红色的车。",
+          "audio": {
+            "file": "61bfc164596fa027bebd.mp3",
+            "duration": 2.05,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.55
+              },
+              {
+                "word": "have",
+                "index": 1,
+                "start": 0.55,
+                "end": 0.713
+              },
+              {
+                "word": "a",
+                "index": 2,
+                "start": 0.713,
+                "end": 0.8
+              },
+              {
+                "word": "red",
+                "index": 3,
+                "start": 0.8,
+                "end": 1.062
+              },
+              {
+                "word": "car.",
+                "index": 4,
+                "start": 1.062,
+                "end": 1.95
+              }
+            ]
+          }
+        },
+        {
+          "text": "I have a teddy bear.",
+          "translation": "我有一只泰迪熊。",
+          "audio": {
+            "file": "926dfaa143f9ef3015fb.mp3",
+            "duration": 2.05,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.55
+              },
+              {
+                "word": "have",
+                "index": 1,
+                "start": 0.55,
+                "end": 0.713
+              },
+              {
+                "word": "a",
+                "index": 2,
+                "start": 0.713,
+                "end": 0.775
+              },
+              {
+                "word": "teddy",
+                "index": 3,
+                "start": 0.775,
+                "end": 1.1
+              },
+              {
+                "word": "bear.",
+                "index": 4,
+                "start": 1.1,
+                "end": 1.95
+              }
+            ]
+          }
+        },
+        {
+          "text": "I play with my toys every day.",
+          "translation": "我每天都玩玩具。",
+          "audio": {
+            "file": "ec524d2c4bc71ca466e1.mp3",
+            "duration": 2.8,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.475
+              },
+              {
+                "word": "play",
+                "index": 1,
+                "start": 0.475,
+                "end": 0.688
+              },
+              {
+                "word": "with",
+                "index": 2,
+                "start": 0.688,
+                "end": 0.838
+              },
+              {
+                "word": "my",
+                "index": 3,
+                "start": 0.838,
+                "end": 1.012
+              },
+              {
+                "word": "toys",
+                "index": 4,
+                "start": 1.012,
+                "end": 1.538
+              },
+              {
+                "word": "every",
+                "index": 5,
+                "start": 1.538,
+                "end": 1.875
+              },
+              {
+                "word": "day.",
+                "index": 6,
+                "start": 1.875,
+                "end": 2.7
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_009_q1",
+          "type": "image_choice",
+          "question": "What color is the car?",
+          "questionZh": "小汽车是什么颜色？",
+          "audio": {
+            "file": "e026745ede4c441297ce.mp3",
+            "duration": 2.1
+          },
+          "options": [
+            {
+              "value": "red",
+              "text": "Red",
+              "image": "🔴",
+              "audio": null
+            },
+            {
+              "value": "blue",
+              "text": "Blue",
+              "image": "🔵",
+              "audio": null
+            },
+            {
+              "value": "green",
+              "text": "Green",
+              "image": "🟢",
+              "audio": null
+            }
+          ],
+          "answer": "red"
+        },
+        {
+          "id": "l1_009_q2",
+          "type": "image_choice",
+          "question": "What toy do I have?",
+          "questionZh": "我有什么玩具？",
+          "audio": {
+            "file": "3d05edffc605c49f4def.mp3",
+            "duration": 1.95
+          },
+          "options": [
+            {
+              "value": "bear",
+              "text": "Teddy Bear",
+              "image": "🧸",
+              "audio": null
+            },
+            {
+              "value": "guitar",
+              "text": "Guitar",
+              "image": "🎸",
+              "audio": null
+            },
+            {
+              "value": "ball",
+              "text": "Ball",
+              "image": "⚽",
+              "audio": null
+            }
+          ],
+          "answer": "bear"
+        }
+      ]
+    },
+    {
+      "id": "l1_010",
+      "title": "Good Night",
+      "titleCn": "晚安",
+      "emoji": "🌙",
+      "paragraphs": [
+        {
+          "text": "It is night time.",
+          "translation": "现在是夜晚。",
+          "audio": {
+            "file": "9f34e6d7e516740dd90d.mp3",
+            "duration": 2.05,
+            "words": [
+              {
+                "word": "It",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.5
+              },
+              {
+                "word": "is",
+                "index": 1,
+                "start": 0.5,
+                "end": 0.65
+              },
+              {
+                "word": "night",
+                "index": 2,
+                "start": 0.65,
+                "end": 0.963
+              },
+              {
+                "word": "time.",
+                "index": 3,
+                "start": 0.963,
+                "end": 1.95
+              }
+            ]
+          }
+        },
+        {
+          "text": "I see the moon. It is bright.",
+          "translation": "我看到月亮。它很亮。",
+          "audio": {
+            "file": "fc3d3e1bdcff5bf18dec.mp3",
+            "duration": 2.625,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.487
+              },
+              {
+                "word": "see",
+                "index": 1,
+                "start": 0.487,
+                "end": 0.688
+              },
+              {
+                "word": "the",
+                "index": 2,
+                "start": 0.688,
+                "end": 0.775
+              },
+              {
+                "word": "moon.",
+                "index": 3,
+                "start": 0.775,
+                "end": 1.35
+              },
+              {
+                "word": "It",
+                "index": 4,
+                "start": 1.35,
+                "end": 1.488
+              },
+              {
+                "word": "is",
+                "index": 5,
+                "start": 1.488,
+                "end": 1.637
+              },
+              {
+                "word": "bright.",
+                "index": 6,
+                "start": 1.637,
+                "end": 2.525
+              }
+            ]
+          }
+        },
+        {
+          "text": "I see stars. They twinkle.",
+          "translation": "我看到星星。它们在闪烁。",
+          "audio": {
+            "file": "cf6ec8b2b7d625475308.mp3",
+            "duration": 2.65,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.487
+              },
+              {
+                "word": "see",
+                "index": 1,
+                "start": 0.487,
+                "end": 0.7
+              },
+              {
+                "word": "stars.",
+                "index": 2,
+                "start": 0.7,
+                "end": 1.35
+              },
+              {
+                "word": "They",
+                "index": 3,
+                "start": 1.35,
+                "end": 1.525
+              },
+              {
+                "word": "twinkle.",
+                "index": 4,
+                "start": 1.525,
+                "end": 2.55
+              }
+            ]
+          }
+        },
+        {
+          "text": "Good night! Sweet dreams!",
+          "translation": "晚安！做个好梦！",
+          "audio": {
+            "file": "acd6b18af3e059a4d251.mp3",
+            "duration": 2.375,
+            "words": [
+              {
+                "word": "Good",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.55
+              },
+              {
+                "word": "night!",
+                "index": 1,
+                "start": 0.55,
+                "end": 0.963
+              },
+              {
+                "word": "Sweet",
+                "index": 2,
+                "start": 0.963,
+                "end": 1.225
+              },
+              {
+                "word": "dreams!",
+                "index": 3,
+                "start": 1.225,
+                "end": 2.275
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_010_q1",
+          "type": "image_choice",
+          "question": "How is the moon?",
+          "questionZh": "月亮是什么样的？",
+          "audio": {
+            "file": "9048f4ce0175d5bf3948.mp3",
+            "duration": 1.9
+          },
+          "options": [
+            {
+              "value": "bright",
+              "text": "Bright",
+              "image": "✨",
+              "audio": null
+            },
+            {
+              "value": "dark",
+              "text": "Dark",
+              "image": "⬛",
+              "audio": null
+            },
+            {
+              "value": "red",
+              "text": "Red",
+              "image": "🔴",
+              "audio": null
+            }
+          ],
+          "answer": "bright"
+        },
+        {
+          "id": "l1_010_q2",
+          "type": "image_choice",
+          "question": "What do the stars do?",
+          "questionZh": "星星在做什么？",
+          "audio": {
+            "file": "1461a27d3f165361a828.mp3",
+            "duration": 1.975
+          },
+          "options": [
+            {
+              "value": "twinkle",
+              "text": "Twinkle",
+              "image": "✨",
+              "audio": null
+            },
+            {
+              "value": "sleep",
+              "text": "Sleep",
+              "image": "💤",
+              "audio": null
+            },
+            {
+              "value": "run",
+              "text": "Run",
+              "image": "🏃",
+              "audio": null
+            }
+          ],
+          "answer": "twinkle"
+        }
+      ]
+    },
+    {
+      "id": "l1_b01",
+      "title": "Color Quiz",
+      "titleCn": "颜色测验",
+      "emoji": "🎨",
+      "paragraphs": [
+        {
+          "text": "Let us play a game! What color do you see?",
+          "translation": "让我们玩个游戏！你看到什么颜色？",
+          "audio": {
+            "file": "d3156824c1964504081d.mp3",
+            "duration": 3.3,
+            "words": [
+              {
+                "word": "Let",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.487
+              },
+              {
+                "word": "us",
+                "index": 1,
+                "start": 0.487,
+                "end": 0.625
+              },
+              {
+                "word": "play",
+                "index": 2,
+                "start": 0.625,
+                "end": 0.838
+              },
+              {
+                "word": "a",
+                "index": 3,
+                "start": 0.838,
+                "end": 0.9
+              },
+              {
+                "word": "game!",
+                "index": 4,
+                "start": 0.9,
+                "end": 1.613
+              },
+              {
+                "word": "What",
+                "index": 5,
+                "start": 1.613,
+                "end": 1.825
+              },
+              {
+                "word": "color",
+                "index": 6,
+                "start": 1.825,
+                "end": 2.138
+              },
+              {
+                "word": "do",
+                "index": 7,
+                "start": 2.138,
+                "end": 2.237
+              },
+              {
+                "word": "you",
+                "index": 8,
+                "start": 2.237,
+                "end": 2.375
+              },
+              {
+                "word": "see?",
+                "index": 9,
+                "start": 2.375,
+                "end": 3.2
+              }
+            ]
+          }
+        },
+        {
+          "text": "The apple is red. The sky is blue. The grass is green.",
+          "translation": "苹果是红色的。天空是蓝色的。草是绿色的。",
+          "audio": {
+            "file": "534f531f9f717ef908d8.mp3",
+            "duration": 4.4,
+            "words": [
+              {
+                "word": "The",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.463
+              },
+              {
+                "word": "apple",
+                "index": 1,
+                "start": 0.463,
+                "end": 0.8
+              },
+              {
+                "word": "is",
+                "index": 2,
+                "start": 0.8,
+                "end": 0.963
+              },
+              {
+                "word": "red.",
+                "index": 3,
+                "start": 0.963,
+                "end": 1.5
+              },
+              {
+                "word": "The",
+                "index": 4,
+                "start": 1.5,
+                "end": 1.625
+              },
+              {
+                "word": "sky",
+                "index": 5,
+                "start": 1.625,
+                "end": 1.925
+              },
+              {
+                "word": "is",
+                "index": 6,
+                "start": 1.925,
+                "end": 2.087
+              },
+              {
+                "word": "blue.",
+                "index": 7,
+                "start": 2.087,
+                "end": 2.675
+              },
+              {
+                "word": "The",
+                "index": 8,
+                "start": 2.675,
+                "end": 2.775
+              },
+              {
+                "word": "grass",
+                "index": 9,
+                "start": 2.775,
+                "end": 3.15
+              },
+              {
+                "word": "is",
+                "index": 10,
+                "start": 3.15,
+                "end": 3.312
+              },
+              {
+                "word": "green.",
+                "index": 11,
+                "start": 3.312,
+                "end": 4.3
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_b01_q1",
+          "type": "image_choice",
+          "question": "What color is the apple?",
+          "questionZh": "苹果是什么颜色？",
+          "audio": {
+            "file": "836110f7331e6e3b069a.mp3",
+            "duration": 2.25
+          },
+          "options": [
+            {
+              "value": "red",
+              "text": "Red",
+              "image": "🔴",
+              "audio": null
+            },
+            {
+              "value": "blue",
+              "text": "Blue",
+              "image": "🔵",
+              "audio": null
+            },
+            {
+              "value": "green",
+              "text": "Green",
+              "image": "🟢",
+              "audio": null
+            }
+          ],
+          "answer": "red"
+        },
+        {
+          "id": "l1_b01_q2",
+          "type": "image_choice",
+          "question": "What color is the sky?",
+          "questionZh": "天空是什么颜色？",
+          "audio": {
+            "file": "109133dbe8fe769be20f.mp3",
+            "duration": 2.175
+          },
+          "options": [
+            {
+              "value": "red",
+              "text": "Red",
+              "image": "🔴",
+              "audio": null
+            },
+            {
+              "value": "blue",
+              "text": "Blue",
+              "image": "🔵",
+              "audio": null
+            },
+            {
+              "value": "yellow",
+              "text": "Yellow",
+              "image": "🟡",
+              "audio": null
+            }
+          ],
+          "answer": "blue"
+        },
+        {
+          "id": "l1_b01_q3",
+          "type": "image_choice",
+          "question": "What color is the grass?",
+          "questionZh": "小草是什么颜色？",
+          "audio": {
+            "file": "e1600e4e3e2e5fa9e37d.mp3",
+            "duration": 2.2
+          },
+          "options": [
+            {
+              "value": "orange",
+              "text": "Orange",
+              "image": "🟠",
+              "audio": null
+            },
+            {
+              "value": "purple",
+              "text": "Purple",
+              "image": "🟣",
+              "audio": null
+            },
+            {
+              "value": "green",
+              "text": "Green",
+              "image": "🟢",
+              "audio": null
+            }
+          ],
+          "answer": "green"
+        }
+      ]
+    },
+    {
+      "id": "l1_b02",
+      "title": "Animal Friends",
+      "titleCn": "动物朋友",
+      "emoji": "🐾",
+      "paragraphs": [
+        {
+          "text": "I have many animal friends. Do you know them?",
+          "translation": "我有很多动物朋友。你认识它们吗？",
+          "audio": {
+            "file": "fae8b2333a26b65fcd6d.mp3",
+            "duration": 3.45,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.475
+              },
+              {
+                "word": "have",
+                "index": 1,
+                "start": 0.475,
+                "end": 0.7
+              },
+              {
+                "word": "many",
+                "index": 2,
+                "start": 0.7,
+                "end": 0.988
+              },
+              {
+                "word": "animal",
+                "index": 3,
+                "start": 0.988,
+                "end": 1.425
+              },
+              {
+                "word": "friends.",
+                "index": 4,
+                "start": 1.425,
+                "end": 2.175
+              },
+              {
+                "word": "Do",
+                "index": 5,
+                "start": 2.175,
+                "end": 2.3
+              },
+              {
+                "word": "you",
+                "index": 6,
+                "start": 2.3,
+                "end": 2.4
+              },
+              {
+                "word": "know",
+                "index": 7,
+                "start": 2.4,
+                "end": 2.6
+              },
+              {
+                "word": "them?",
+                "index": 8,
+                "start": 2.6,
+                "end": 3.35
+              }
+            ]
+          }
+        },
+        {
+          "text": "The cat says meow. The dog says woof. The bird says chirp.",
+          "translation": "猫说喵。狗说汪。鸟说唧唧。",
+          "audio": {
+            "file": "afccedeaa5cec9440d83.mp3",
+            "duration": 4.425,
+            "words": [
+              {
+                "word": "The",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.4
+              },
+              {
+                "word": "cat",
+                "index": 1,
+                "start": 0.4,
+                "end": 0.7
+              },
+              {
+                "word": "says",
+                "index": 2,
+                "start": 0.7,
+                "end": 0.925
+              },
+              {
+                "word": "meow.",
+                "index": 3,
+                "start": 0.925,
+                "end": 1.575
+              },
+              {
+                "word": "The",
+                "index": 4,
+                "start": 1.575,
+                "end": 1.675
+              },
+              {
+                "word": "dog",
+                "index": 5,
+                "start": 1.675,
+                "end": 2.025
+              },
+              {
+                "word": "says",
+                "index": 6,
+                "start": 2.025,
+                "end": 2.288
+              },
+              {
+                "word": "woof.",
+                "index": 7,
+                "start": 2.288,
+                "end": 2.85
+              },
+              {
+                "word": "The",
+                "index": 8,
+                "start": 2.85,
+                "end": 2.95
+              },
+              {
+                "word": "bird",
+                "index": 9,
+                "start": 2.95,
+                "end": 3.225
+              },
+              {
+                "word": "says",
+                "index": 10,
+                "start": 3.225,
+                "end": 3.487
+              },
+              {
+                "word": "chirp.",
+                "index": 11,
+                "start": 3.487,
+                "end": 4.325
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_b02_q1",
+          "type": "image_choice",
+          "question": "Which animal says \"meow\"?",
+          "questionZh": "哪种动物“喵喵”叫？",
+          "audio": {
+            "file": "2e994cf5a0c1d3677cf9.mp3",
+            "duration": 2.425
+          },
+          "options": [
+            {
+              "value": "cat",
+              "text": "Cat",
+              "image": "🐱",
+              "audio": null
+            },
+            {
+              "value": "dog",
+              "text": "Dog",
+              "image": "🐶",
+              "audio": null
+            },
+            {
+              "value": "bird",
+              "text": "Bird",
+              "image": "🐦",
+              "audio": null
+            }
+          ],
+          "answer": "cat"
+        },
+        {
+          "id": "l1_b02_q2",
+          "type": "image_choice",
+          "question": "Which animal says \"woof\"?",
+          "questionZh": "哪种动物“汪汪”叫？",
+          "audio": {
+            "file": "488e823ff1014c4bd595.mp3",
+            "duration": 2.3
+          },
+          "options": [
+            {
+              "value": "cat",
+              "text": "Cat",
+              "image": "🐱",
+              "audio": null
+            },
+            {
+              "value": "dog",
+              "text": "Dog",
+              "image": "🐶",
+              "audio": null
+            },
+            {
+              "value": "frog",
+              "text": "Frog",
+              "image": "🐸",
+              "audio": null
+            }
+          ],
+          "answer": "dog"
+        }
+      ]
+    },
+    {
+      "id": "l1_b03",
+      "title": "Number Game",
+      "titleCn": "数字游戏",
+      "emoji": "🧮",
+      "paragraphs": [
+        {
+          "text": "Can you count with me? One, two, three!",
+          "translation": "你能和我一起数数吗？一、二、三！",
+          "audio": {
+            "file": "37f4d8155dfd0c0373fd.mp3",
+            "duration": 3.05,
+            "words": [
+              {
+                "word": "Can",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.438
+              },
+              {
+                "word": "you",
+                "index": 1,
+                "start": 0.438,
+                "end": 0.55
+              },
+              {
+                "word": "count",
+                "index": 2,
+                "start": 0.55,
+                "end": 0.812
+              },
+              {
+                "word": "with",
+                "index": 3,
+                "start": 0.812,
+                "end": 0.975
+              },
+              {
+                "word": "me?",
+                "index": 4,
+                "start": 0.975,
+                "end": 1.538
+              },
+              {
+                "word": "One,",
+                "index": 5,
+                "start": 1.538,
+                "end": 1.837
+              },
+              {
+                "word": "two,",
+                "index": 6,
+                "start": 1.837,
+                "end": 2.087
+              },
+              {
+                "word": "three!",
+                "index": 7,
+                "start": 2.087,
+                "end": 2.95
+              }
+            ]
+          }
+        },
+        {
+          "text": "I have two eyes. I have one nose. I have ten fingers.",
+          "translation": "我有两只眼睛。我有一个鼻子。我有十个手指。",
+          "audio": {
+            "file": "330e25e024af6fa4e9ad.mp3",
+            "duration": 4.325,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.475
+              },
+              {
+                "word": "have",
+                "index": 1,
+                "start": 0.475,
+                "end": 0.688
+              },
+              {
+                "word": "two",
+                "index": 2,
+                "start": 0.688,
+                "end": 0.912
+              },
+              {
+                "word": "eyes.",
+                "index": 3,
+                "start": 0.912,
+                "end": 1.6
+              },
+              {
+                "word": "I",
+                "index": 4,
+                "start": 1.6,
+                "end": 1.725
+              },
+              {
+                "word": "have",
+                "index": 5,
+                "start": 1.725,
+                "end": 1.9
+              },
+              {
+                "word": "one",
+                "index": 6,
+                "start": 1.9,
+                "end": 2.1
+              },
+              {
+                "word": "nose.",
+                "index": 7,
+                "start": 2.1,
+                "end": 2.625
+              },
+              {
+                "word": "I",
+                "index": 8,
+                "start": 2.625,
+                "end": 2.75
+              },
+              {
+                "word": "have",
+                "index": 9,
+                "start": 2.75,
+                "end": 2.962
+              },
+              {
+                "word": "ten",
+                "index": 10,
+                "start": 2.962,
+                "end": 3.225
+              },
+              {
+                "word": "fingers.",
+                "index": 11,
+                "start": 3.225,
+                "end": 4.225
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_b03_q1",
+          "type": "image_choice",
+          "question": "How many eyes do you have?",
+          "questionZh": "你有几只眼睛？",
+          "audio": {
+            "file": "609b6b94913b99c80de4.mp3",
+            "duration": 2.25
+          },
+          "options": [
+            {
+              "value": "one",
+              "text": "One",
+              "image": "1️⃣",
+              "audio": null
+            },
+            {
+              "value": "two",
+              "text": "Two",
+              "image": "2️⃣",
+              "audio": null
+            },
+            {
+              "value": "three",
+              "text": "Three",
+              "image": "3️⃣",
+              "audio": null
+            }
+          ],
+          "answer": "two"
+        },
+        {
+          "id": "l1_b03_q2",
+          "type": "image_choice",
+          "question": "How many fingers do you have?",
+          "questionZh": "你有几根手指？",
+          "audio": {
+            "file": "321b0d4a640e06d025fe.mp3",
+            "duration": 2.5
+          },
+          "options": [
+            {
+              "value": "five",
+              "text": "Five",
+              "image": "5️⃣",
+              "audio": null
+            },
+            {
+              "value": "ten",
+              "text": "Ten",
+              "image": "🔟",
+              "audio": null
+            },
+            {
+              "value": "two",
+              "text": "Two",
+              "image": "2️⃣",
+              "audio": null
+            }
+          ],
+          "answer": "ten"
+        }
+      ]
+    },
+    {
+      "id": "l1_b04",
+      "title": "Family Fun",
+      "titleCn": "家庭乐趣",
+      "emoji": "💛",
+      "paragraphs": [
+        {
+          "text": "This is my family. We love each other.",
+          "translation": "这是我的家人。我们彼此相爱。",
+          "audio": {
+            "file": "828e0ca3df31f18bf947.mp3",
+            "duration": 3.35,
+            "words": [
+              {
+                "word": "This",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.613
+              },
+              {
+                "word": "is",
+                "index": 1,
+                "start": 0.613,
+                "end": 0.775
+              },
+              {
+                "word": "my",
+                "index": 2,
+                "start": 0.775,
+                "end": 1.012
+              },
+              {
+                "word": "family.",
+                "index": 3,
+                "start": 1.012,
+                "end": 1.812
+              },
+              {
+                "word": "We",
+                "index": 4,
+                "start": 1.812,
+                "end": 2.013
+              },
+              {
+                "word": "love",
+                "index": 5,
+                "start": 2.013,
+                "end": 2.237
+              },
+              {
+                "word": "each",
+                "index": 6,
+                "start": 2.237,
+                "end": 2.438
+              },
+              {
+                "word": "other.",
+                "index": 7,
+                "start": 2.438,
+                "end": 3.25
+              }
+            ]
+          }
+        },
+        {
+          "text": "Dad is tall. Mom is kind. I am happy.",
+          "translation": "爸爸很高。妈妈很善良。我很开心。",
+          "audio": {
+            "file": "9e7e9a4a7e7bd52edeee.mp3",
+            "duration": 3.5,
+            "words": [
+              {
+                "word": "Dad",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.588
+              },
+              {
+                "word": "is",
+                "index": 1,
+                "start": 0.588,
+                "end": 0.725
+              },
+              {
+                "word": "tall.",
+                "index": 2,
+                "start": 0.725,
+                "end": 1.363
+              },
+              {
+                "word": "Mom",
+                "index": 3,
+                "start": 1.363,
+                "end": 1.613
+              },
+              {
+                "word": "is",
+                "index": 4,
+                "start": 1.613,
+                "end": 1.75
+              },
+              {
+                "word": "kind.",
+                "index": 5,
+                "start": 1.75,
+                "end": 2.225
+              },
+              {
+                "word": "I",
+                "index": 6,
+                "start": 2.225,
+                "end": 2.337
+              },
+              {
+                "word": "am",
+                "index": 7,
+                "start": 2.337,
+                "end": 2.45
+              },
+              {
+                "word": "happy.",
+                "index": 8,
+                "start": 2.45,
+                "end": 3.4
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_b04_q1",
+          "type": "image_choice",
+          "question": "How is Dad?",
+          "questionZh": "爸爸是什么样的？",
+          "audio": {
+            "file": "dc08378b781bd51df230.mp3",
+            "duration": 1.825
+          },
+          "options": [
+            {
+              "value": "tall",
+              "text": "Tall",
+              "image": "📏",
+              "audio": null
+            },
+            {
+              "value": "kind",
+              "text": "Kind",
+              "image": "😊",
+              "audio": null
+            },
+            {
+              "value": "happy",
+              "text": "Happy",
+              "image": "😃",
+              "audio": null
+            }
+          ],
+          "answer": "tall"
+        },
+        {
+          "id": "l1_b04_q2",
+          "type": "image_choice",
+          "question": "How is Mom?",
+          "questionZh": "妈妈是什么样的？",
+          "audio": {
+            "file": "9ab75f78cb4697d6d3d5.mp3",
+            "duration": 1.8
+          },
+          "options": [
+            {
+              "value": "tall",
+              "text": "Tall",
+              "image": "📏",
+              "audio": null
+            },
+            {
+              "value": "kind",
+              "text": "Kind",
+              "image": "💖",
+              "audio": null
+            },
+            {
+              "value": "sad",
+              "text": "Sad",
+              "image": "😢",
+              "audio": null
+            }
+          ],
+          "answer": "kind"
+        }
+      ]
+    },
+    {
+      "id": "l1_b05",
+      "title": "Word Match",
+      "titleCn": "单词配对",
+      "emoji": "🧩",
+      "paragraphs": [
+        {
+          "text": "Match the words! Big and small. Hot and cold.",
+          "translation": "配对单词！大和小。热和冷。",
+          "audio": {
+            "file": "83057ba441a2b89f2f4d.mp3",
+            "duration": 3.95,
+            "words": [
+              {
+                "word": "Match",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.675
+              },
+              {
+                "word": "the",
+                "index": 1,
+                "start": 0.675,
+                "end": 0.775
+              },
+              {
+                "word": "words!",
+                "index": 2,
+                "start": 0.775,
+                "end": 1.35
+              },
+              {
+                "word": "Big",
+                "index": 3,
+                "start": 1.35,
+                "end": 1.587
+              },
+              {
+                "word": "and",
+                "index": 4,
+                "start": 1.587,
+                "end": 1.712
+              },
+              {
+                "word": "small.",
+                "index": 5,
+                "start": 1.712,
+                "end": 2.362
+              },
+              {
+                "word": "Hot",
+                "index": 6,
+                "start": 2.362,
+                "end": 2.7
+              },
+              {
+                "word": "and",
+                "index": 7,
+                "start": 2.7,
+                "end": 2.837
+              },
+              {
+                "word": "cold.",
+                "index": 8,
+                "start": 2.837,
+                "end": 3.85
+              }
+            ]
+          }
+        },
+        {
+          "text": "Happy and sad. Fast and slow. Up and down.",
+          "translation": "开心和悲伤。快和慢。上和下。",
+          "audio": {
+            "file": "956ba61b921cc9973f11.mp3",
+            "duration": 3.975,
+            "words": [
+              {
+                "word": "Happy",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.675
+              },
+              {
+                "word": "and",
+                "index": 1,
+                "start": 0.675,
+                "end": 0.812
+              },
+              {
+                "word": "sad.",
+                "index": 2,
+                "start": 0.812,
+                "end": 1.438
+              },
+              {
+                "word": "Fast",
+                "index": 3,
+                "start": 1.438,
+                "end": 1.812
+              },
+              {
+                "word": "and",
+                "index": 4,
+                "start": 1.812,
+                "end": 1.938
+              },
+              {
+                "word": "slow.",
+                "index": 5,
+                "start": 1.938,
+                "end": 2.612
+              },
+              {
+                "word": "Up",
+                "index": 6,
+                "start": 2.612,
+                "end": 2.812
+              },
+              {
+                "word": "and",
+                "index": 7,
+                "start": 2.812,
+                "end": 2.925
+              },
+              {
+                "word": "down.",
+                "index": 8,
+                "start": 2.925,
+                "end": 3.875
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_b05_q1",
+          "type": "image_choice",
+          "question": "What is the opposite of \"big\"?",
+          "questionZh": "和 big（大）相反的是？",
+          "audio": {
+            "file": "bf5a74279d931b42e5e5.mp3",
+            "duration": 2.475
+          },
+          "options": [
+            {
+              "value": "big",
+              "text": "Big",
+              "image": "🐘",
+              "audio": null
+            },
+            {
+              "value": "small",
+              "text": "Small",
+              "image": "🐜",
+              "audio": null
+            },
+            {
+              "value": "fast",
+              "text": "Fast",
+              "image": "🏃",
+              "audio": null
+            }
+          ],
+          "answer": "small"
+        },
+        {
+          "id": "l1_b05_q2",
+          "type": "image_choice",
+          "question": "What is the opposite of \"happy\"?",
+          "questionZh": "和 happy（开心）相反的是？",
+          "audio": {
+            "file": "44ae2572dc2d75171b6d.mp3",
+            "duration": 2.6
+          },
+          "options": [
+            {
+              "value": "happy",
+              "text": "Happy",
+              "image": "😊",
+              "audio": null
+            },
+            {
+              "value": "sad",
+              "text": "Sad",
+              "image": "😢",
+              "audio": null
+            },
+            {
+              "value": "sleepy",
+              "text": "Sleepy",
+              "image": "😴",
+              "audio": null
+            }
+          ],
+          "answer": "sad"
+        },
+        {
+          "id": "l1_b05_q3",
+          "type": "image_choice",
+          "question": "What is the opposite of \"hot\"?",
+          "questionZh": "和 hot（热）相反的是？",
+          "audio": {
+            "file": "d641ff48bb34c34d99bf.mp3",
+            "duration": 2.45
+          },
+          "options": [
+            {
+              "value": "hot",
+              "text": "Hot",
+              "image": "🔥",
+              "audio": null
+            },
+            {
+              "value": "cold",
+              "text": "Cold",
+              "image": "❄️",
+              "audio": null
+            },
+            {
+              "value": "windy",
+              "text": "Windy",
+              "image": "💨",
+              "audio": null
+            }
+          ],
+          "answer": "cold"
+        }
+      ]
+    },
+    {
+      "id": "l1_c01",
+      "title": "Speed Reading",
+      "titleCn": "速读挑战",
+      "emoji": "⚡",
+      "paragraphs": [
+        {
+          "text": "Read fast! The cat runs. The dog jumps. The bird flies.",
+          "translation": "快速阅读！猫在跑。狗在跳。鸟在飞。",
+          "audio": {
+            "file": "25e1d80a47a5edd7e9db.mp3",
+            "duration": 4.55,
+            "words": [
+              {
+                "word": "Read",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.588
+              },
+              {
+                "word": "fast!",
+                "index": 1,
+                "start": 0.588,
+                "end": 1.175
+              },
+              {
+                "word": "The",
+                "index": 2,
+                "start": 1.175,
+                "end": 1.275
+              },
+              {
+                "word": "cat",
+                "index": 3,
+                "start": 1.275,
+                "end": 1.55
+              },
+              {
+                "word": "runs.",
+                "index": 4,
+                "start": 1.55,
+                "end": 2.15
+              },
+              {
+                "word": "The",
+                "index": 5,
+                "start": 2.15,
+                "end": 2.25
+              },
+              {
+                "word": "dog",
+                "index": 6,
+                "start": 2.25,
+                "end": 2.587
+              },
+              {
+                "word": "jumps.",
+                "index": 7,
+                "start": 2.587,
+                "end": 3.05
+              },
+              {
+                "word": "The",
+                "index": 8,
+                "start": 3.05,
+                "end": 3.15
+              },
+              {
+                "word": "bird",
+                "index": 9,
+                "start": 3.15,
+                "end": 3.438
+              },
+              {
+                "word": "flies.",
+                "index": 10,
+                "start": 3.438,
+                "end": 4.45
+              }
+            ]
+          }
+        },
+        {
+          "text": "The fish swims. The frog hops. The snake slides.",
+          "translation": "鱼在游泳。青蛙在跳。蛇在滑行。",
+          "audio": {
+            "file": "75b27265bbd387251308.mp3",
+            "duration": 4.1,
+            "words": [
+              {
+                "word": "The",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.425
+              },
+              {
+                "word": "fish",
+                "index": 1,
+                "start": 0.425,
+                "end": 0.688
+              },
+              {
+                "word": "swims.",
+                "index": 2,
+                "start": 0.688,
+                "end": 1.575
+              },
+              {
+                "word": "The",
+                "index": 3,
+                "start": 1.575,
+                "end": 1.7
+              },
+              {
+                "word": "frog",
+                "index": 4,
+                "start": 1.7,
+                "end": 2.05
+              },
+              {
+                "word": "hops.",
+                "index": 5,
+                "start": 2.05,
+                "end": 2.487
+              },
+              {
+                "word": "The",
+                "index": 6,
+                "start": 2.487,
+                "end": 2.612
+              },
+              {
+                "word": "snake",
+                "index": 7,
+                "start": 2.612,
+                "end": 2.962
+              },
+              {
+                "word": "slides.",
+                "index": 8,
+                "start": 2.962,
+                "end": 4
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_c01_q1",
+          "type": "image_choice",
+          "question": "What does the cat do?",
+          "questionZh": "小猫在做什么？",
+          "audio": {
+            "file": "d2894dc5377aab3c46ed.mp3",
+            "duration": 1.975
+          },
+          "options": [
+            {
+              "value": "runs",
+              "text": "Runs",
+              "image": "🏃",
+              "audio": null
+            },
+            {
+              "value": "jumps",
+              "text": "Jumps",
+              "image": "🦘",
+              "audio": null
+            },
+            {
+              "value": "swims",
+              "text": "Swims",
+              "image": "🏊",
+              "audio": null
+            }
+          ],
+          "answer": "runs"
+        },
+        {
+          "id": "l1_c01_q2",
+          "type": "image_choice",
+          "question": "What does the fish do?",
+          "questionZh": "小鱼在做什么？",
+          "audio": {
+            "file": "90bb43f86cd367235309.mp3",
+            "duration": 2
+          },
+          "options": [
+            {
+              "value": "runs",
+              "text": "Runs",
+              "image": "🏃",
+              "audio": null
+            },
+            {
+              "value": "swims",
+              "text": "Swims",
+              "image": "🏊",
+              "audio": null
+            },
+            {
+              "value": "flies",
+              "text": "Flies",
+              "image": "✈️",
+              "audio": null
+            }
+          ],
+          "answer": "swims"
+        },
+        {
+          "id": "l1_c01_q3",
+          "type": "image_choice",
+          "question": "What does the bird do?",
+          "questionZh": "小鸟在做什么？",
+          "audio": {
+            "file": "ef7f9fe030828f216f39.mp3",
+            "duration": 1.975
+          },
+          "options": [
+            {
+              "value": "hops",
+              "text": "Hops",
+              "image": "🦘",
+              "audio": null
+            },
+            {
+              "value": "flies",
+              "text": "Flies",
+              "image": "✈️",
+              "audio": null
+            },
+            {
+              "value": "slides",
+              "text": "Slides",
+              "image": "🐍",
+              "audio": null
+            }
+          ],
+          "answer": "flies"
+        }
+      ]
+    },
+    {
+      "id": "l1_c02",
+      "title": "Memory Master",
+      "titleCn": "记忆大师",
+      "emoji": "🧠",
+      "paragraphs": [
+        {
+          "text": "Remember this! I see a red ball, a blue car, and a green tree.",
+          "translation": "记住这些！我看到一个红球，一辆蓝车，和一棵绿树。",
+          "audio": {
+            "file": "c8b6379521d0b809e0d3.mp3",
+            "duration": 4.875,
+            "words": [
+              {
+                "word": "Remember",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.675
+              },
+              {
+                "word": "this!",
+                "index": 1,
+                "start": 0.675,
+                "end": 1.35
+              },
+              {
+                "word": "I",
+                "index": 2,
+                "start": 1.35,
+                "end": 1.512
+              },
+              {
+                "word": "see",
+                "index": 3,
+                "start": 1.512,
+                "end": 1.725
+              },
+              {
+                "word": "a",
+                "index": 4,
+                "start": 1.725,
+                "end": 1.825
+              },
+              {
+                "word": "red",
+                "index": 5,
+                "start": 1.825,
+                "end": 2.075
+              },
+              {
+                "word": "ball,",
+                "index": 6,
+                "start": 2.075,
+                "end": 2.575
+              },
+              {
+                "word": "a",
+                "index": 7,
+                "start": 2.575,
+                "end": 2.65
+              },
+              {
+                "word": "blue",
+                "index": 8,
+                "start": 2.65,
+                "end": 2.913
+              },
+              {
+                "word": "car,",
+                "index": 9,
+                "start": 2.913,
+                "end": 3.337
+              },
+              {
+                "word": "and",
+                "index": 10,
+                "start": 3.337,
+                "end": 3.438
+              },
+              {
+                "word": "a",
+                "index": 11,
+                "start": 3.438,
+                "end": 3.5
+              },
+              {
+                "word": "green",
+                "index": 12,
+                "start": 3.5,
+                "end": 3.862
+              },
+              {
+                "word": "tree.",
+                "index": 13,
+                "start": 3.862,
+                "end": 4.775
+              }
+            ]
+          }
+        },
+        {
+          "text": "I also see a yellow sun and a white cloud.",
+          "translation": "我还看到一个黄色的太阳和一朵白云。",
+          "audio": {
+            "file": "a32e1da5d02e1f3b4b93.mp3",
+            "duration": 3.45,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.425
+              },
+              {
+                "word": "also",
+                "index": 1,
+                "start": 0.425,
+                "end": 0.775
+              },
+              {
+                "word": "see",
+                "index": 2,
+                "start": 0.775,
+                "end": 0.975
+              },
+              {
+                "word": "a",
+                "index": 3,
+                "start": 0.975,
+                "end": 1.075
+              },
+              {
+                "word": "yellow",
+                "index": 4,
+                "start": 1.075,
+                "end": 1.413
+              },
+              {
+                "word": "sun",
+                "index": 5,
+                "start": 1.413,
+                "end": 1.925
+              },
+              {
+                "word": "and",
+                "index": 6,
+                "start": 1.925,
+                "end": 2.062
+              },
+              {
+                "word": "a",
+                "index": 7,
+                "start": 2.062,
+                "end": 2.125
+              },
+              {
+                "word": "white",
+                "index": 8,
+                "start": 2.125,
+                "end": 2.4
+              },
+              {
+                "word": "cloud.",
+                "index": 9,
+                "start": 2.4,
+                "end": 3.35
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_c02_q1",
+          "type": "image_choice",
+          "question": "What color is the ball?",
+          "questionZh": "球是什么颜色？",
+          "audio": {
+            "file": "a4e9d6f6f02ab151eb51.mp3",
+            "duration": 2.125
+          },
+          "options": [
+            {
+              "value": "red",
+              "text": "Red",
+              "image": "🔴",
+              "audio": null
+            },
+            {
+              "value": "blue",
+              "text": "Blue",
+              "image": "🔵",
+              "audio": null
+            },
+            {
+              "value": "green",
+              "text": "Green",
+              "image": "🟢",
+              "audio": null
+            }
+          ],
+          "answer": "red"
+        },
+        {
+          "id": "l1_c02_q2",
+          "type": "image_choice",
+          "question": "What color is the car?",
+          "questionZh": "小汽车是什么颜色？",
+          "audio": {
+            "file": "e026745ede4c441297ce.mp3",
+            "duration": 2.1
+          },
+          "options": [
+            {
+              "value": "red",
+              "text": "Red",
+              "image": "🔴",
+              "audio": null
+            },
+            {
+              "value": "blue",
+              "text": "Blue",
+              "image": "🔵",
+              "audio": null
+            },
+            {
+              "value": "yellow",
+              "text": "Yellow",
+              "image": "🟡",
+              "audio": null
+            }
+          ],
+          "answer": "blue"
+        },
+        {
+          "id": "l1_c02_q3",
+          "type": "image_choice",
+          "question": "What color is the sun?",
+          "questionZh": "太阳是什么颜色？",
+          "audio": {
+            "file": "e722beeb2a846b2b61f6.mp3",
+            "duration": 2.175
+          },
+          "options": [
+            {
+              "value": "white",
+              "text": "White",
+              "image": "⚪",
+              "audio": null
+            },
+            {
+              "value": "yellow",
+              "text": "Yellow",
+              "image": "🟡",
+              "audio": null
+            },
+            {
+              "value": "orange",
+              "text": "Orange",
+              "image": "🟠",
+              "audio": null
+            }
+          ],
+          "answer": "yellow"
+        }
+      ]
+    },
+    {
+      "id": "l1_c03",
+      "title": "Spelling Bee",
+      "titleCn": "拼写达人",
+      "emoji": "🐝",
+      "paragraphs": [
+        {
+          "text": "Can you spell these words? C-A-T spells cat. D-O-G spells dog.",
+          "translation": "你能拼写这些单词吗？C-A-T拼成cat。D-O-G拼成dog。",
+          "audio": {
+            "file": "981fbffb9ebf7aecefee.mp3",
+            "duration": 5.525,
+            "words": [
+              {
+                "word": "Can",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.438
+              },
+              {
+                "word": "you",
+                "index": 1,
+                "start": 0.438,
+                "end": 0.55
+              },
+              {
+                "word": "spell",
+                "index": 2,
+                "start": 0.55,
+                "end": 0.875
+              },
+              {
+                "word": "these",
+                "index": 3,
+                "start": 0.875,
+                "end": 1.1
+              },
+              {
+                "word": "words?",
+                "index": 4,
+                "start": 1.1,
+                "end": 1.9
+              },
+              {
+                "word": "C-A-T",
+                "index": 5,
+                "start": 1.9,
+                "end": 2.475
+              },
+              {
+                "word": "spells",
+                "index": 6,
+                "start": 2.475,
+                "end": 2.825
+              },
+              {
+                "word": "cat.",
+                "index": 7,
+                "start": 2.825,
+                "end": 3.5
+              },
+              {
+                "word": "D-O-G",
+                "index": 8,
+                "start": 3.5,
+                "end": 4.15
+              },
+              {
+                "word": "spells",
+                "index": 9,
+                "start": 4.15,
+                "end": 4.525
+              },
+              {
+                "word": "dog.",
+                "index": 10,
+                "start": 4.525,
+                "end": 5.425
+              }
+            ]
+          }
+        },
+        {
+          "text": "B-A-L-L spells ball. S-U-N spells sun.",
+          "translation": "B-A-L-L拼成ball。S-U-N拼成sun。",
+          "audio": {
+            "file": "73e0425e53569fd2b908.mp3",
+            "duration": 3.95,
+            "words": [
+              {
+                "word": "B-A-L-L",
+                "index": 0,
+                "start": 0.375,
+                "end": 1.05
+              },
+              {
+                "word": "spells",
+                "index": 1,
+                "start": 1.05,
+                "end": 1.4
+              },
+              {
+                "word": "ball.",
+                "index": 2,
+                "start": 1.4,
+                "end": 2.087
+              },
+              {
+                "word": "S-U-N",
+                "index": 3,
+                "start": 2.087,
+                "end": 2.675
+              },
+              {
+                "word": "spells",
+                "index": 4,
+                "start": 2.675,
+                "end": 3.013
+              },
+              {
+                "word": "sun.",
+                "index": 5,
+                "start": 3.013,
+                "end": 3.85
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_c03_q1",
+          "type": "word_builder",
+          "question": "拼出单词：猫",
+          "questionZh": "猫",
+          "target": "cat",
+          "letters": [
+            "c",
+            "a",
+            "t"
+          ],
+          "audio": {
+            "file": "01976d2ba06970974e33.mp3",
+            "duration": 1.4
+          },
+          "answer": "cat"
+        },
+        {
+          "id": "l1_c03_q2",
+          "type": "word_builder",
+          "question": "拼出单词：狗",
+          "questionZh": "狗",
+          "target": "dog",
+          "letters": [
+            "d",
+            "o",
+            "g"
+          ],
+          "audio": {
+            "file": "7d83c7dbabd708921408.mp3",
+            "duration": 1.5
+          },
+          "answer": "dog"
+        },
+        {
+          "id": "l1_c03_q3",
+          "type": "word_builder",
+          "question": "拼出单词：太阳",
+          "questionZh": "太阳",
+          "target": "sun",
+          "letters": [
+            "s",
+            "u",
+            "n"
+          ],
+          "audio": {
+            "file": "9b06fb0eaad64cbf5c4c.mp3",
+            "duration": 1.6
+          },
+          "answer": "sun"
+        }
+      ]
+    },
+    {
+      "id": "l1_c04",
+      "title": "Listening Pro",
+      "titleCn": "听力达人",
+      "emoji": "🎧",
+      "paragraphs": [
+        {
+          "text": "Listen carefully! I like to eat apples. I like to drink milk.",
+          "translation": "仔细听！我喜欢吃苹果。我喜欢喝牛奶。",
+          "audio": {
+            "file": "4660d9b8aca760d11c96.mp3",
+            "duration": 4.525,
+            "words": [
+              {
+                "word": "Listen",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.675
+              },
+              {
+                "word": "carefully!",
+                "index": 1,
+                "start": 0.675,
+                "end": 1.4
+              },
+              {
+                "word": "I",
+                "index": 2,
+                "start": 1.4,
+                "end": 1.525
+              },
+              {
+                "word": "like",
+                "index": 3,
+                "start": 1.525,
+                "end": 1.725
+              },
+              {
+                "word": "to",
+                "index": 4,
+                "start": 1.725,
+                "end": 1.85
+              },
+              {
+                "word": "eat",
+                "index": 5,
+                "start": 1.85,
+                "end": 2.062
+              },
+              {
+                "word": "apples.",
+                "index": 6,
+                "start": 2.062,
+                "end": 2.875
+              },
+              {
+                "word": "I",
+                "index": 7,
+                "start": 2.875,
+                "end": 3
+              },
+              {
+                "word": "like",
+                "index": 8,
+                "start": 3,
+                "end": 3.2
+              },
+              {
+                "word": "to",
+                "index": 9,
+                "start": 3.2,
+                "end": 3.3
+              },
+              {
+                "word": "drink",
+                "index": 10,
+                "start": 3.3,
+                "end": 3.575
+              },
+              {
+                "word": "milk.",
+                "index": 11,
+                "start": 3.575,
+                "end": 4.425
+              }
+            ]
+          }
+        },
+        {
+          "text": "I have a sister. Her name is Lily. She is five years old.",
+          "translation": "我有一个妹妹。她的名字叫莉莉。她五岁了。",
+          "audio": {
+            "file": "cf00231c4ec5c40245c5.mp3",
+            "duration": 4.625,
+            "words": [
+              {
+                "word": "I",
+                "index": 0,
+                "start": 0.35,
+                "end": 0.5
+              },
+              {
+                "word": "have",
+                "index": 1,
+                "start": 0.5,
+                "end": 0.662
+              },
+              {
+                "word": "a",
+                "index": 2,
+                "start": 0.662,
+                "end": 0.762
+              },
+              {
+                "word": "sister.",
+                "index": 3,
+                "start": 0.762,
+                "end": 1.35
+              },
+              {
+                "word": "Her",
+                "index": 4,
+                "start": 1.35,
+                "end": 1.5
+              },
+              {
+                "word": "name",
+                "index": 5,
+                "start": 1.5,
+                "end": 1.812
+              },
+              {
+                "word": "is",
+                "index": 6,
+                "start": 1.812,
+                "end": 1.95
+              },
+              {
+                "word": "Lily.",
+                "index": 7,
+                "start": 1.95,
+                "end": 2.725
+              },
+              {
+                "word": "She",
+                "index": 8,
+                "start": 2.725,
+                "end": 2.9
+              },
+              {
+                "word": "is",
+                "index": 9,
+                "start": 2.9,
+                "end": 3.087
+              },
+              {
+                "word": "five",
+                "index": 10,
+                "start": 3.087,
+                "end": 3.413
+              },
+              {
+                "word": "years",
+                "index": 11,
+                "start": 3.413,
+                "end": 3.65
+              },
+              {
+                "word": "old.",
+                "index": 12,
+                "start": 3.65,
+                "end": 4.525
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_c04_q1",
+          "type": "image_choice",
+          "question": "What do I like to eat?",
+          "questionZh": "我喜欢吃什么？",
+          "audio": {
+            "file": "203675f808f6e58c0cc1.mp3",
+            "duration": 1.95
+          },
+          "options": [
+            {
+              "value": "apples",
+              "text": "Apples",
+              "image": "🍎",
+              "audio": null
+            },
+            {
+              "value": "bananas",
+              "text": "Bananas",
+              "image": "🍌",
+              "audio": null
+            },
+            {
+              "value": "oranges",
+              "text": "Oranges",
+              "image": "🍊",
+              "audio": null
+            }
+          ],
+          "answer": "apples"
+        },
+        {
+          "id": "l1_c04_q2",
+          "type": "image_choice",
+          "question": "What is my sister's name?",
+          "questionZh": "我妹妹叫什么名字？",
+          "audio": {
+            "file": "c1913147276f0afcb584.mp3",
+            "duration": 2.3
+          },
+          "options": [
+            {
+              "value": "lily",
+              "text": "Lily",
+              "image": "👧",
+              "audio": null
+            },
+            {
+              "value": "lucy",
+              "text": "Lucy",
+              "image": "👧",
+              "audio": null
+            },
+            {
+              "value": "lisa",
+              "text": "Lisa",
+              "image": "👧",
+              "audio": null
+            }
+          ],
+          "answer": "lily"
+        },
+        {
+          "id": "l1_c04_q3",
+          "type": "image_choice",
+          "question": "How old is Lily?",
+          "questionZh": "Lily 几岁了？",
+          "audio": {
+            "file": "b05a179f85cdfb249e06.mp3",
+            "duration": 2.1
+          },
+          "options": [
+            {
+              "value": "four",
+              "text": "Four",
+              "image": "4️⃣",
+              "audio": null
+            },
+            {
+              "value": "five",
+              "text": "Five",
+              "image": "5️⃣",
+              "audio": null
+            },
+            {
+              "value": "six",
+              "text": "Six",
+              "image": "6️⃣",
+              "audio": null
+            }
+          ],
+          "answer": "five"
+        }
+      ]
+    },
+    {
+      "id": "l1_boss",
+      "title": "Forest Guardian",
+      "titleCn": "森林守护者",
+      "emoji": "🦉",
+      "paragraphs": [
+        {
+          "text": "Deep in the forest lives a magical owl. He is the Forest Guardian.",
+          "translation": "在森林深处住着一只神奇的猫头鹰。他是森林守护者。",
+          "audio": {
+            "file": "bee9104232d7475b0ba2.mp3",
+            "duration": 5.25,
+            "words": [
+              {
+                "word": "Deep",
+                "index": 0,
+                "start": 0.375,
+                "end": 0.613
+              },
+              {
+                "word": "in",
+                "index": 1,
+                "start": 0.613,
+                "end": 0.688
+              },
+              {
+                "word": "the",
+                "index": 2,
+                "start": 0.688,
+                "end": 0.8
+              },
+              {
+                "word": "forest",
+                "index": 3,
+                "start": 0.8,
+                "end": 1.413
+              },
+              {
+                "word": "lives",
+                "index": 4,
+                "start": 1.413,
+                "end": 1.637
+              },
+              {
+                "word": "a",
+                "index": 5,
+                "start": 1.637,
+                "end": 1.725
+              },
+              {
+                "word": "magical",
+                "index": 6,
+                "start": 1.725,
+                "end": 2.225
+              },
+              {
+                "word": "owl.",
+                "index": 7,
+                "start": 2.225,
+                "end": 2.962
+              },
+              {
+                "word": "He",
+                "index": 8,
+                "start": 2.962,
+                "end": 3.3
+              },
+              {
+                "word": "is",
+                "index": 9,
+                "start": 3.3,
+                "end": 3.475
+              },
+              {
+                "word": "the",
+                "index": 10,
+                "start": 3.475,
+                "end": 3.625
+              },
+              {
+                "word": "Forest",
+                "index": 11,
+                "start": 3.625,
+                "end": 4.075
+              },
+              {
+                "word": "Guardian.",
+                "index": 12,
+                "start": 4.075,
+                "end": 5.15
+              }
+            ]
+          }
+        },
+        {
+          "text": "The owl is big and wise. His eyes are yellow. His feathers are brown.",
+          "translation": "猫头鹰又大又聪明。他的眼睛是黄色的。他的羽毛是棕色的。",
+          "audio": {
+            "file": "da92984a7ccac2936704.mp3",
+            "duration": 5.5,
+            "words": [
+              {
+                "word": "The",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.463
+              },
+              {
+                "word": "owl",
+                "index": 1,
+                "start": 0.463,
+                "end": 0.8
+              },
+              {
+                "word": "is",
+                "index": 2,
+                "start": 0.8,
+                "end": 0.975
+              },
+              {
+                "word": "big",
+                "index": 3,
+                "start": 0.975,
+                "end": 1.3
+              },
+              {
+                "word": "and",
+                "index": 4,
+                "start": 1.3,
+                "end": 1.425
+              },
+              {
+                "word": "wise.",
+                "index": 5,
+                "start": 1.425,
+                "end": 2.325
+              },
+              {
+                "word": "His",
+                "index": 6,
+                "start": 2.325,
+                "end": 2.538
+              },
+              {
+                "word": "eyes",
+                "index": 7,
+                "start": 2.538,
+                "end": 2.9
+              },
+              {
+                "word": "are",
+                "index": 8,
+                "start": 2.9,
+                "end": 3.025
+              },
+              {
+                "word": "yellow.",
+                "index": 9,
+                "start": 3.025,
+                "end": 3.7
+              },
+              {
+                "word": "His",
+                "index": 10,
+                "start": 3.7,
+                "end": 3.925
+              },
+              {
+                "word": "feathers",
+                "index": 11,
+                "start": 3.925,
+                "end": 4.312
+              },
+              {
+                "word": "are",
+                "index": 12,
+                "start": 4.312,
+                "end": 4.4
+              },
+              {
+                "word": "brown.",
+                "index": 13,
+                "start": 4.4,
+                "end": 5.4
+              }
+            ]
+          }
+        },
+        {
+          "text": "He asks you: \"Can you tell me about the forest? What animals live here?\"",
+          "translation": "他问你：\"你能告诉我关于森林的事吗？什么动物住在这里？\"",
+          "audio": {
+            "file": "6e23788c5654c7f9312b.mp3",
+            "duration": 5.15,
+            "words": [
+              {
+                "word": "He",
+                "index": 0,
+                "start": 0.325,
+                "end": 0.487
+              },
+              {
+                "word": "asks",
+                "index": 1,
+                "start": 0.487,
+                "end": 0.9
+              },
+              {
+                "word": "you:",
+                "index": 2,
+                "start": 0.9,
+                "end": 1.45
+              },
+              {
+                "word": "\"Can",
+                "index": 3,
+                "start": 1.45,
+                "end": 1.65
+              },
+              {
+                "word": "you",
+                "index": 4,
+                "start": 1.65,
+                "end": 1.775
+              },
+              {
+                "word": "tell",
+                "index": 5,
+                "start": 1.775,
+                "end": 1.988
+              },
+              {
+                "word": "me",
+                "index": 6,
+                "start": 1.988,
+                "end": 2.087
+              },
+              {
+                "word": "about",
+                "index": 7,
+                "start": 2.087,
+                "end": 2.337
+              },
+              {
+                "word": "the",
+                "index": 8,
+                "start": 2.337,
+                "end": 2.45
+              },
+              {
+                "word": "forest?",
+                "index": 9,
+                "start": 2.45,
+                "end": 3.337
+              },
+              {
+                "word": "What",
+                "index": 10,
+                "start": 3.337,
+                "end": 3.575
+              },
+              {
+                "word": "animals",
+                "index": 11,
+                "start": 3.575,
+                "end": 4.025
+              },
+              {
+                "word": "live",
+                "index": 12,
+                "start": 4.025,
+                "end": 4.25
+              },
+              {
+                "word": "here?\"",
+                "index": 13,
+                "start": 4.25,
+                "end": 5.05
+              }
+            ]
+          }
+        },
+        {
+          "text": "\"You are very clever,\" says the owl. \"You have learned so much!\"",
+          "translation": "\"你非常聪明，\"猫头鹰说。\"你学到了很多！\"",
+          "audio": {
+            "file": "c76fc2644f64971ef88d.mp3",
+            "duration": 4.45,
+            "words": [
+              {
+                "word": "\"You",
+                "index": 0,
+                "start": 0.3,
+                "end": 0.5
+              },
+              {
+                "word": "are",
+                "index": 1,
+                "start": 0.5,
+                "end": 0.65
+              },
+              {
+                "word": "very",
+                "index": 2,
+                "start": 0.65,
+                "end": 0.925
+              },
+              {
+                "word": "clever,\"",
+                "index": 3,
+                "start": 0.925,
+                "end": 1.525
+              },
+              {
+                "word": "says",
+                "index": 4,
+                "start": 1.525,
+                "end": 1.762
+              },
+              {
+                "word": "the",
+                "index": 5,
+                "start": 1.762,
+                "end": 1.9
+              },
+              {
+                "word": "owl.",
+                "index": 6,
+                "start": 1.9,
+                "end": 2.575
+              },
+              {
+                "word": "\"You",
+                "index": 7,
+                "start": 2.575,
+                "end": 2.737
+              },
+              {
+                "word": "have",
+                "index": 8,
+                "start": 2.737,
+                "end": 2.925
+              },
+              {
+                "word": "learned",
+                "index": 9,
+                "start": 2.925,
+                "end": 3.25
+              },
+              {
+                "word": "so",
+                "index": 10,
+                "start": 3.25,
+                "end": 3.45
+              },
+              {
+                "word": "much!\"",
+                "index": 11,
+                "start": 3.45,
+                "end": 4.35
+              }
+            ]
+          }
+        },
+        {
+          "text": "\"Go to Echo Valley. New friends and adventures wait for you there!\"",
+          "translation": "\"去回声山谷吧。新的朋友和冒险在那里等着你！\"",
+          "audio": {
+            "file": "090fe7ee9aefb9335f6d.mp3",
+            "duration": 4.775,
+            "words": [
+              {
+                "word": "\"Go",
+                "index": 0,
+                "start": 0.3,
+                "end": 0.575
+              },
+              {
+                "word": "to",
+                "index": 1,
+                "start": 0.575,
+                "end": 0.738
+              },
+              {
+                "word": "Echo",
+                "index": 2,
+                "start": 0.738,
+                "end": 1.125
+              },
+              {
+                "word": "Valley.",
+                "index": 3,
+                "start": 1.125,
+                "end": 1.95
+              },
+              {
+                "word": "New",
+                "index": 4,
+                "start": 1.95,
+                "end": 2.188
+              },
+              {
+                "word": "friends",
+                "index": 5,
+                "start": 2.188,
+                "end": 2.562
+              },
+              {
+                "word": "and",
+                "index": 6,
+                "start": 2.562,
+                "end": 2.663
+              },
+              {
+                "word": "adventures",
+                "index": 7,
+                "start": 2.663,
+                "end": 3.263
+              },
+              {
+                "word": "wait",
+                "index": 8,
+                "start": 3.263,
+                "end": 3.55
+              },
+              {
+                "word": "for",
+                "index": 9,
+                "start": 3.55,
+                "end": 3.675
+              },
+              {
+                "word": "you",
+                "index": 10,
+                "start": 3.675,
+                "end": 3.825
+              },
+              {
+                "word": "there!\"",
+                "index": 11,
+                "start": 3.825,
+                "end": 4.675
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1_boss_q1",
+          "type": "image_choice",
+          "question": "Who is the Forest Guardian?",
+          "questionZh": "谁是森林守护者？",
+          "audio": {
+            "file": "88dde5c555eef98abf84.mp3",
+            "duration": 2.425
+          },
+          "options": [
+            {
+              "value": "owl",
+              "text": "Owl",
+              "image": "🦉",
+              "audio": null
+            },
+            {
+              "value": "lion",
+              "text": "Lion",
+              "image": "🦁",
+              "audio": null
+            },
+            {
+              "value": "bear",
+              "text": "Bear",
+              "image": "🐻",
+              "audio": null
+            }
+          ],
+          "answer": "owl"
+        },
+        {
+          "id": "l1_boss_q2",
+          "type": "image_choice",
+          "question": "What color are the owl's eyes?",
+          "questionZh": "猫头鹰的眼睛是什么颜色？",
+          "audio": {
+            "file": "2a864f67468b2ff7808d.mp3",
+            "duration": 2.425
+          },
+          "options": [
+            {
+              "value": "blue",
+              "text": "Blue",
+              "image": "🔵",
+              "audio": null
+            },
+            {
+              "value": "yellow",
+              "text": "Yellow",
+              "image": "🟡",
+              "audio": null
+            },
+            {
+              "value": "green",
+              "text": "Green",
+              "image": "🟢",
+              "audio": null
+            }
+          ],
+          "answer": "yellow"
+        },
+        {
+          "id": "l1_boss_q3",
+          "type": "image_choice",
+          "question": "What color are the owl's feathers?",
+          "questionZh": "猫头鹰的羽毛是什么颜色？",
+          "audio": {
+            "file": "0ba4f00b0ccd7dd983c3.mp3",
+            "duration": 2.55
+          },
+          "options": [
+            {
+              "value": "black",
+              "text": "Black",
+              "image": "⚫",
+              "audio": null
+            },
+            {
+              "value": "brown",
+              "text": "Brown",
+              "image": "🟤",
+              "audio": null
+            },
+            {
+              "value": "white",
+              "text": "White",
+              "image": "⚪",
+              "audio": null
+            }
+          ],
+          "answer": "brown"
+        },
+        {
+          "id": "l1_boss_q4",
+          "type": "image_choice",
+          "question": "Where should you go next?",
+          "questionZh": "接下来应该去哪里？",
+          "audio": {
+            "file": "896be91de3e187ce1a00.mp3",
+            "duration": 2.025
+          },
+          "options": [
+            {
+              "value": "echo_valley",
+              "text": "Echo Valley",
+              "image": "🏔️",
+              "audio": null
+            },
+            {
+              "value": "desert",
+              "text": "Desert",
+              "image": "🏜️",
+              "audio": null
+            },
+            {
+              "value": "ocean",
+              "text": "Ocean",
+              "image": "🌊",
+              "audio": null
+            }
+          ],
+          "answer": "echo_valley"
+        }
+      ]
+    }
+  ]
+}

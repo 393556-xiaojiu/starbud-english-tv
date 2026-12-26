@@ -1,0 +1,878 @@
+{
+  "version": 2,
+  "source": {
+    "note": "字母与常用单词内容为本项目自编；英文发音由神经网络语音 en-US-AvaNeural、中文释义由 zh-CN-XiaoxiaoNeural 经 edge-tts 合成（MP3，语速温和放缓），无第三方录音素材"
+  },
+  "letters": [
+    {
+      "id": "a",
+      "upper": "A",
+      "lower": "a",
+      "word": "apple",
+      "wordZh": "苹果",
+      "emoji": "🍎",
+      "anim": "sway",
+      "sound": "/æ/",
+      "tip": "A 的发音 /æ/，藏在 apple（苹果）里",
+      "letterAudio": "f_letter_a.mp3",
+      "wordAudio": "f_word_apple.mp3",
+      "zhAudio": "f_zh_apple.mp3"
+    },
+    {
+      "id": "b",
+      "upper": "B",
+      "lower": "b",
+      "word": "ball",
+      "wordZh": "球",
+      "emoji": "⚽",
+      "anim": "bounce",
+      "sound": "/b/",
+      "tip": "B 的发音 /b/，藏在 ball（球）里",
+      "letterAudio": "f_letter_b.mp3",
+      "wordAudio": "f_word_ball.mp3",
+      "zhAudio": "f_zh_ball.mp3"
+    },
+    {
+      "id": "c",
+      "upper": "C",
+      "lower": "c",
+      "word": "cat",
+      "wordZh": "猫",
+      "emoji": "🐱",
+      "anim": "wiggle",
+      "sound": "/k/",
+      "tip": "C 的发音 /k/，藏在 cat（猫）里",
+      "letterAudio": "f_letter_c.mp3",
+      "wordAudio": "f_word_cat.mp3",
+      "zhAudio": "f_zh_cat.mp3"
+    },
+    {
+      "id": "d",
+      "upper": "D",
+      "lower": "d",
+      "word": "dog",
+      "wordZh": "狗",
+      "emoji": "🐶",
+      "anim": "wiggle",
+      "sound": "/d/",
+      "tip": "D 的发音 /d/，藏在 dog（狗）里",
+      "letterAudio": "f_letter_d.mp3",
+      "wordAudio": "f_word_dog.mp3",
+      "zhAudio": "f_zh_dog.mp3"
+    },
+    {
+      "id": "e",
+      "upper": "E",
+      "lower": "e",
+      "word": "egg",
+      "wordZh": "鸡蛋",
+      "emoji": "🥚",
+      "anim": "pop",
+      "sound": "/e/",
+      "tip": "E 的发音 /e/，藏在 egg（鸡蛋）里",
+      "letterAudio": "f_letter_e.mp3",
+      "wordAudio": "f_word_egg.mp3",
+      "zhAudio": "f_zh_egg.mp3"
+    },
+    {
+      "id": "f",
+      "upper": "F",
+      "lower": "f",
+      "word": "fish",
+      "wordZh": "鱼",
+      "emoji": "🐟",
+      "anim": "wiggle",
+      "sound": "/f/",
+      "tip": "F 的发音 /f/，藏在 fish（鱼）里",
+      "letterAudio": "f_letter_f.mp3",
+      "wordAudio": "f_word_fish.mp3",
+      "zhAudio": "f_zh_fish.mp3"
+    },
+    {
+      "id": "g",
+      "upper": "G",
+      "lower": "g",
+      "word": "grapes",
+      "wordZh": "葡萄",
+      "emoji": "🍇",
+      "anim": "swing",
+      "sound": "/g/",
+      "tip": "G 的发音 /g/，藏在 grapes（葡萄）里",
+      "letterAudio": "f_letter_g.mp3",
+      "wordAudio": "f_word_grapes.mp3",
+      "zhAudio": "f_zh_grapes.mp3"
+    },
+    {
+      "id": "h",
+      "upper": "H",
+      "lower": "h",
+      "word": "hat",
+      "wordZh": "帽子",
+      "emoji": "🎩",
+      "anim": "swing",
+      "sound": "/h/",
+      "tip": "H 的发音 /h/，藏在 hat（帽子）里",
+      "letterAudio": "f_letter_h.mp3",
+      "wordAudio": "f_word_hat.mp3",
+      "zhAudio": "f_zh_hat.mp3"
+    },
+    {
+      "id": "i",
+      "upper": "I",
+      "lower": "i",
+      "word": "ice cream",
+      "wordZh": "冰淇淋",
+      "emoji": "🍦",
+      "anim": "sway",
+      "sound": "/aɪ/",
+      "tip": "I 的发音 /aɪ/，藏在 ice cream（冰淇淋）里",
+      "letterAudio": "f_letter_i.mp3",
+      "wordAudio": "f_word_ice-cream.mp3",
+      "zhAudio": "f_zh_ice-cream.mp3"
+    },
+    {
+      "id": "j",
+      "upper": "J",
+      "lower": "j",
+      "word": "juice",
+      "wordZh": "果汁",
+      "emoji": "🧃",
+      "anim": "sway",
+      "sound": "/dʒ/",
+      "tip": "J 的发音 /dʒ/，藏在 juice（果汁）里",
+      "letterAudio": "f_letter_j.mp3",
+      "wordAudio": "f_word_juice.mp3",
+      "zhAudio": "f_zh_juice.mp3"
+    },
+    {
+      "id": "k",
+      "upper": "K",
+      "lower": "k",
+      "word": "kite",
+      "wordZh": "风筝",
+      "emoji": "🪁",
+      "anim": "float",
+      "sound": "/k/",
+      "tip": "K 的发音 /k/，藏在 kite（风筝）里",
+      "letterAudio": "f_letter_k.mp3",
+      "wordAudio": "f_word_kite.mp3",
+      "zhAudio": "f_zh_kite.mp3"
+    },
+    {
+      "id": "l",
+      "upper": "L",
+      "lower": "l",
+      "word": "lion",
+      "wordZh": "狮子",
+      "emoji": "🦁",
+      "anim": "sway",
+      "sound": "/l/",
+      "tip": "L 的发音 /l/，藏在 lion（狮子）里",
+      "letterAudio": "f_letter_l.mp3",
+      "wordAudio": "f_word_lion.mp3",
+      "zhAudio": "f_zh_lion.mp3"
+    },
+    {
+      "id": "m",
+      "upper": "M",
+      "lower": "m",
+      "word": "milk",
+      "wordZh": "牛奶",
+      "emoji": "🥛",
+      "anim": "sway",
+      "sound": "/m/",
+      "tip": "M 的发音 /m/，藏在 milk（牛奶）里",
+      "letterAudio": "f_letter_m.mp3",
+      "wordAudio": "f_word_milk.mp3",
+      "zhAudio": "f_zh_milk.mp3"
+    },
+    {
+      "id": "n",
+      "upper": "N",
+      "lower": "n",
+      "word": "nose",
+      "wordZh": "鼻子",
+      "emoji": "👃",
+      "anim": "wiggle",
+      "sound": "/n/",
+      "tip": "N 的发音 /n/，藏在 nose（鼻子）里",
+      "letterAudio": "f_letter_n.mp3",
+      "wordAudio": "f_word_nose.mp3",
+      "zhAudio": "f_zh_nose.mp3"
+    },
+    {
+      "id": "o",
+      "upper": "O",
+      "lower": "o",
+      "word": "orange",
+      "wordZh": "橙子",
+      "emoji": "🍊",
+      "anim": "bounce",
+      "sound": "/ɒ/",
+      "tip": "O 的发音 /ɒ/，藏在 orange（橙子）里",
+      "letterAudio": "f_letter_o.mp3",
+      "wordAudio": "f_word_orange.mp3",
+      "zhAudio": "f_zh_orange.mp3"
+    },
+    {
+      "id": "p",
+      "upper": "P",
+      "lower": "p",
+      "word": "panda",
+      "wordZh": "熊猫",
+      "emoji": "🐼",
+      "anim": "sway",
+      "sound": "/p/",
+      "tip": "P 的发音 /p/，藏在 panda（熊猫）里",
+      "letterAudio": "f_letter_p.mp3",
+      "wordAudio": "f_word_panda.mp3",
+      "zhAudio": "f_zh_panda.mp3"
+    },
+    {
+      "id": "q",
+      "upper": "Q",
+      "lower": "q",
+      "word": "queen",
+      "wordZh": "女王",
+      "emoji": "👑",
+      "anim": "pulse",
+      "sound": "/kw/",
+      "tip": "Q 和 u 是好朋友，queen 里发 /kw/",
+      "letterAudio": "f_letter_q.mp3",
+      "wordAudio": "f_word_queen.mp3",
+      "zhAudio": "f_zh_queen.mp3"
+    },
+    {
+      "id": "r",
+      "upper": "R",
+      "lower": "r",
+      "word": "rabbit",
+      "wordZh": "兔子",
+      "emoji": "🐰",
+      "anim": "bounce",
+      "sound": "/r/",
+      "tip": "R 的发音 /r/，藏在 rabbit（兔子）里",
+      "letterAudio": "f_letter_r.mp3",
+      "wordAudio": "f_word_rabbit.mp3",
+      "zhAudio": "f_zh_rabbit.mp3"
+    },
+    {
+      "id": "s",
+      "upper": "S",
+      "lower": "s",
+      "word": "sun",
+      "wordZh": "太阳",
+      "emoji": "☀️",
+      "anim": "spin",
+      "sound": "/s/",
+      "tip": "S 的发音 /s/，藏在 sun（太阳）里",
+      "letterAudio": "f_letter_s.mp3",
+      "wordAudio": "f_word_sun.mp3",
+      "zhAudio": "f_zh_sun.mp3"
+    },
+    {
+      "id": "t",
+      "upper": "T",
+      "lower": "t",
+      "word": "tree",
+      "wordZh": "大树",
+      "emoji": "🌳",
+      "anim": "sway",
+      "sound": "/t/",
+      "tip": "T 的发音 /t/，藏在 tree（大树）里",
+      "letterAudio": "f_letter_t.mp3",
+      "wordAudio": "f_word_tree.mp3",
+      "zhAudio": "f_zh_tree.mp3"
+    },
+    {
+      "id": "u",
+      "upper": "U",
+      "lower": "u",
+      "word": "umbrella",
+      "wordZh": "雨伞",
+      "emoji": "☂️",
+      "anim": "swing",
+      "sound": "/ʌ/",
+      "tip": "U 的发音 /ʌ/，藏在 umbrella（雨伞）里",
+      "letterAudio": "f_letter_u.mp3",
+      "wordAudio": "f_word_umbrella.mp3",
+      "zhAudio": "f_zh_umbrella.mp3"
+    },
+    {
+      "id": "v",
+      "upper": "V",
+      "lower": "v",
+      "word": "van",
+      "wordZh": "小货车",
+      "emoji": "🚐",
+      "anim": "drive",
+      "sound": "/v/",
+      "tip": "V 的发音 /v/，藏在 van（小货车）里",
+      "letterAudio": "f_letter_v.mp3",
+      "wordAudio": "f_word_van.mp3",
+      "zhAudio": "f_zh_van.mp3"
+    },
+    {
+      "id": "w",
+      "upper": "W",
+      "lower": "w",
+      "word": "watermelon",
+      "wordZh": "西瓜",
+      "emoji": "🍉",
+      "anim": "sway",
+      "sound": "/w/",
+      "tip": "W 的发音 /w/，藏在 watermelon（西瓜）里",
+      "letterAudio": "f_letter_w.mp3",
+      "wordAudio": "f_word_watermelon.mp3",
+      "zhAudio": "f_zh_watermelon.mp3"
+    },
+    {
+      "id": "x",
+      "upper": "X",
+      "lower": "x",
+      "word": "fox",
+      "wordZh": "狐狸",
+      "emoji": "🦊",
+      "anim": "wiggle",
+      "sound": "/ks/",
+      "tip": "X 藏在 fox（狐狸）的尾巴上，发 /ks/",
+      "letterAudio": "f_letter_x.mp3",
+      "wordAudio": "f_word_fox.mp3",
+      "zhAudio": "f_zh_fox.mp3"
+    },
+    {
+      "id": "y",
+      "upper": "Y",
+      "lower": "y",
+      "word": "yo-yo",
+      "wordZh": "溜溜球",
+      "emoji": "🪀",
+      "anim": "bounce",
+      "sound": "/j/",
+      "tip": "Y 的发音 /j/，藏在 yo-yo（溜溜球）里",
+      "letterAudio": "f_letter_y.mp3",
+      "wordAudio": "f_word_yo-yo.mp3",
+      "zhAudio": "f_zh_yo-yo.mp3"
+    },
+    {
+      "id": "z",
+      "upper": "Z",
+      "lower": "z",
+      "word": "zebra",
+      "wordZh": "斑马",
+      "emoji": "🦓",
+      "anim": "wiggle",
+      "sound": "/z/",
+      "tip": "Z 的发音 /z/，藏在 zebra（斑马）里",
+      "letterAudio": "f_letter_z.mp3",
+      "wordAudio": "f_word_zebra.mp3",
+      "zhAudio": "f_zh_zebra.mp3"
+    }
+  ],
+  "categories": [
+    {
+      "id": "animals",
+      "zh": "动物",
+      "en": "Animals",
+      "emoji": "🐶",
+      "tint": 0,
+      "words": [
+        {
+          "id": "cat",
+          "en": "cat",
+          "zh": "猫",
+          "emoji": "🐱",
+          "anim": "wiggle",
+          "audio": "f_word_cat.mp3",
+          "zhAudio": "f_zh_cat.mp3"
+        },
+        {
+          "id": "dog",
+          "en": "dog",
+          "zh": "狗",
+          "emoji": "🐶",
+          "anim": "wiggle",
+          "audio": "f_word_dog.mp3",
+          "zhAudio": "f_zh_dog.mp3"
+        },
+        {
+          "id": "pig",
+          "en": "pig",
+          "zh": "猪",
+          "emoji": "🐷",
+          "anim": "wiggle",
+          "audio": "f_word_pig.mp3",
+          "zhAudio": "f_zh_pig.mp3"
+        },
+        {
+          "id": "duck",
+          "en": "duck",
+          "zh": "鸭子",
+          "emoji": "🦆",
+          "anim": "sway",
+          "audio": "f_word_duck.mp3",
+          "zhAudio": "f_zh_duck.mp3"
+        },
+        {
+          "id": "rabbit",
+          "en": "rabbit",
+          "zh": "兔子",
+          "emoji": "🐰",
+          "anim": "bounce",
+          "audio": "f_word_rabbit.mp3",
+          "zhAudio": "f_zh_rabbit.mp3"
+        },
+        {
+          "id": "elephant",
+          "en": "elephant",
+          "zh": "大象",
+          "emoji": "🐘",
+          "anim": "sway",
+          "audio": "f_word_elephant.mp3",
+          "zhAudio": "f_zh_elephant.mp3"
+        }
+      ]
+    },
+    {
+      "id": "fruits",
+      "zh": "水果",
+      "en": "Fruits",
+      "emoji": "🍎",
+      "tint": 1,
+      "words": [
+        {
+          "id": "apple",
+          "en": "apple",
+          "zh": "苹果",
+          "emoji": "🍎",
+          "anim": "sway",
+          "audio": "f_word_apple.mp3",
+          "zhAudio": "f_zh_apple.mp3"
+        },
+        {
+          "id": "banana",
+          "en": "banana",
+          "zh": "香蕉",
+          "emoji": "🍌",
+          "anim": "swing",
+          "audio": "f_word_banana.mp3",
+          "zhAudio": "f_zh_banana.mp3"
+        },
+        {
+          "id": "orange",
+          "en": "orange",
+          "zh": "橙子",
+          "emoji": "🍊",
+          "anim": "bounce",
+          "audio": "f_word_orange.mp3",
+          "zhAudio": "f_zh_orange.mp3"
+        },
+        {
+          "id": "grapes",
+          "en": "grapes",
+          "zh": "葡萄",
+          "emoji": "🍇",
+          "anim": "swing",
+          "audio": "f_word_grapes.mp3",
+          "zhAudio": "f_zh_grapes.mp3"
+        },
+        {
+          "id": "watermelon",
+          "en": "watermelon",
+          "zh": "西瓜",
+          "emoji": "🍉",
+          "anim": "sway",
+          "audio": "f_word_watermelon.mp3",
+          "zhAudio": "f_zh_watermelon.mp3"
+        },
+        {
+          "id": "strawberry",
+          "en": "strawberry",
+          "zh": "草莓",
+          "emoji": "🍓",
+          "anim": "pop",
+          "audio": "f_word_strawberry.mp3",
+          "zhAudio": "f_zh_strawberry.mp3"
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "zh": "颜色",
+      "en": "Colors",
+      "emoji": "🎨",
+      "tint": 2,
+      "words": [
+        {
+          "id": "red",
+          "en": "red",
+          "zh": "红色",
+          "emoji": "🔴",
+          "anim": "pulse",
+          "audio": "f_word_red.mp3",
+          "zhAudio": "f_zh_red.mp3"
+        },
+        {
+          "id": "yellow",
+          "en": "yellow",
+          "zh": "黄色",
+          "emoji": "🟡",
+          "anim": "bounce",
+          "audio": "f_word_yellow.mp3",
+          "zhAudio": "f_zh_yellow.mp3"
+        },
+        {
+          "id": "blue",
+          "en": "blue",
+          "zh": "蓝色",
+          "emoji": "🔵",
+          "anim": "float",
+          "audio": "f_word_blue.mp3",
+          "zhAudio": "f_zh_blue.mp3"
+        },
+        {
+          "id": "green",
+          "en": "green",
+          "zh": "绿色",
+          "emoji": "🟢",
+          "anim": "sway",
+          "audio": "f_word_green.mp3",
+          "zhAudio": "f_zh_green.mp3"
+        },
+        {
+          "id": "purple",
+          "en": "purple",
+          "zh": "紫色",
+          "emoji": "🟣",
+          "anim": "wiggle",
+          "audio": "f_word_purple.mp3",
+          "zhAudio": "f_zh_purple.mp3"
+        },
+        {
+          "id": "pink",
+          "en": "pink",
+          "zh": "粉色",
+          "emoji": "🌸",
+          "anim": "pop",
+          "audio": "f_word_pink.mp3",
+          "zhAudio": "f_zh_pink.mp3"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "zh": "数字",
+      "en": "Numbers",
+      "emoji": "🔢",
+      "tint": 3,
+      "words": [
+        {
+          "id": "one",
+          "en": "one",
+          "zh": "一",
+          "emoji": "1️⃣",
+          "anim": "pop",
+          "audio": "f_word_one.mp3",
+          "zhAudio": "f_zh_one.mp3"
+        },
+        {
+          "id": "two",
+          "en": "two",
+          "zh": "二",
+          "emoji": "2️⃣",
+          "anim": "pop",
+          "audio": "f_word_two.mp3",
+          "zhAudio": "f_zh_two.mp3"
+        },
+        {
+          "id": "three",
+          "en": "three",
+          "zh": "三",
+          "emoji": "3️⃣",
+          "anim": "pop",
+          "audio": "f_word_three.mp3",
+          "zhAudio": "f_zh_three.mp3"
+        },
+        {
+          "id": "four",
+          "en": "four",
+          "zh": "四",
+          "emoji": "4️⃣",
+          "anim": "pop",
+          "audio": "f_word_four.mp3",
+          "zhAudio": "f_zh_four.mp3"
+        },
+        {
+          "id": "five",
+          "en": "five",
+          "zh": "五",
+          "emoji": "5️⃣",
+          "anim": "pop",
+          "audio": "f_word_five.mp3",
+          "zhAudio": "f_zh_five.mp3"
+        },
+        {
+          "id": "six",
+          "en": "six",
+          "zh": "六",
+          "emoji": "6️⃣",
+          "anim": "pop",
+          "audio": "f_word_six.mp3",
+          "zhAudio": "f_zh_six.mp3"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "zh": "家人",
+      "en": "Family",
+      "emoji": "👨‍👩‍👧",
+      "tint": 4,
+      "words": [
+        {
+          "id": "mom",
+          "en": "mom",
+          "zh": "妈妈",
+          "emoji": "👩",
+          "anim": "pulse",
+          "audio": "f_word_mom.mp3",
+          "zhAudio": "f_zh_mom.mp3"
+        },
+        {
+          "id": "dad",
+          "en": "dad",
+          "zh": "爸爸",
+          "emoji": "👨",
+          "anim": "sway",
+          "audio": "f_word_dad.mp3",
+          "zhAudio": "f_zh_dad.mp3"
+        },
+        {
+          "id": "baby",
+          "en": "baby",
+          "zh": "宝宝",
+          "emoji": "👶",
+          "anim": "bounce",
+          "audio": "f_word_baby.mp3",
+          "zhAudio": "f_zh_baby.mp3"
+        },
+        {
+          "id": "grandpa",
+          "en": "grandpa",
+          "zh": "爷爷",
+          "emoji": "👴",
+          "anim": "sway",
+          "audio": "f_word_grandpa.mp3",
+          "zhAudio": "f_zh_grandpa.mp3"
+        },
+        {
+          "id": "grandma",
+          "en": "grandma",
+          "zh": "奶奶",
+          "emoji": "👵",
+          "anim": "pulse",
+          "audio": "f_word_grandma.mp3",
+          "zhAudio": "f_zh_grandma.mp3"
+        },
+        {
+          "id": "sister",
+          "en": "sister",
+          "zh": "姐姐",
+          "emoji": "👧",
+          "anim": "wiggle",
+          "audio": "f_word_sister.mp3",
+          "zhAudio": "f_zh_sister.mp3"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "zh": "身体",
+      "en": "Body",
+      "emoji": "✋",
+      "tint": 5,
+      "words": [
+        {
+          "id": "eye",
+          "en": "eye",
+          "zh": "眼睛",
+          "emoji": "👁️",
+          "anim": "pulse",
+          "audio": "f_word_eye.mp3",
+          "zhAudio": "f_zh_eye.mp3"
+        },
+        {
+          "id": "ear",
+          "en": "ear",
+          "zh": "耳朵",
+          "emoji": "👂",
+          "anim": "wiggle",
+          "audio": "f_word_ear.mp3",
+          "zhAudio": "f_zh_ear.mp3"
+        },
+        {
+          "id": "nose",
+          "en": "nose",
+          "zh": "鼻子",
+          "emoji": "👃",
+          "anim": "wiggle",
+          "audio": "f_word_nose.mp3",
+          "zhAudio": "f_zh_nose.mp3"
+        },
+        {
+          "id": "mouth",
+          "en": "mouth",
+          "zh": "嘴巴",
+          "emoji": "👄",
+          "anim": "pop",
+          "audio": "f_word_mouth.mp3",
+          "zhAudio": "f_zh_mouth.mp3"
+        },
+        {
+          "id": "hand",
+          "en": "hand",
+          "zh": "手",
+          "emoji": "✋",
+          "anim": "swing",
+          "audio": "f_word_hand.mp3",
+          "zhAudio": "f_zh_hand.mp3"
+        },
+        {
+          "id": "foot",
+          "en": "foot",
+          "zh": "脚",
+          "emoji": "🦶",
+          "anim": "bounce",
+          "audio": "f_word_foot.mp3",
+          "zhAudio": "f_zh_foot.mp3"
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "zh": "交通",
+      "en": "Vehicles",
+      "emoji": "🚗",
+      "tint": 6,
+      "words": [
+        {
+          "id": "car",
+          "en": "car",
+          "zh": "小汽车",
+          "emoji": "🚗",
+          "anim": "drive",
+          "audio": "f_word_car.mp3",
+          "zhAudio": "f_zh_car.mp3"
+        },
+        {
+          "id": "bus",
+          "en": "bus",
+          "zh": "公交车",
+          "emoji": "🚌",
+          "anim": "drive",
+          "audio": "f_word_bus.mp3",
+          "zhAudio": "f_zh_bus.mp3"
+        },
+        {
+          "id": "bike",
+          "en": "bike",
+          "zh": "自行车",
+          "emoji": "🚲",
+          "anim": "drive",
+          "audio": "f_word_bike.mp3",
+          "zhAudio": "f_zh_bike.mp3"
+        },
+        {
+          "id": "plane",
+          "en": "plane",
+          "zh": "飞机",
+          "emoji": "✈️",
+          "anim": "float",
+          "audio": "f_word_plane.mp3",
+          "zhAudio": "f_zh_plane.mp3"
+        },
+        {
+          "id": "train",
+          "en": "train",
+          "zh": "火车",
+          "emoji": "🚂",
+          "anim": "drive",
+          "audio": "f_word_train.mp3",
+          "zhAudio": "f_zh_train.mp3"
+        },
+        {
+          "id": "boat",
+          "en": "boat",
+          "zh": "小船",
+          "emoji": "⛵",
+          "anim": "float",
+          "audio": "f_word_boat.mp3",
+          "zhAudio": "f_zh_boat.mp3"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "zh": "食物",
+      "en": "Food",
+      "emoji": "🍞",
+      "tint": 7,
+      "words": [
+        {
+          "id": "milk",
+          "en": "milk",
+          "zh": "牛奶",
+          "emoji": "🥛",
+          "anim": "sway",
+          "audio": "f_word_milk.mp3",
+          "zhAudio": "f_zh_milk.mp3"
+        },
+        {
+          "id": "egg",
+          "en": "egg",
+          "zh": "鸡蛋",
+          "emoji": "🥚",
+          "anim": "pop",
+          "audio": "f_word_egg.mp3",
+          "zhAudio": "f_zh_egg.mp3"
+        },
+        {
+          "id": "bread",
+          "en": "bread",
+          "zh": "面包",
+          "emoji": "🍞",
+          "anim": "bounce",
+          "audio": "f_word_bread.mp3",
+          "zhAudio": "f_zh_bread.mp3"
+        },
+        {
+          "id": "cake",
+          "en": "cake",
+          "zh": "蛋糕",
+          "emoji": "🍰",
+          "anim": "pulse",
+          "audio": "f_word_cake.mp3",
+          "zhAudio": "f_zh_cake.mp3"
+        },
+        {
+          "id": "rice",
+          "en": "rice",
+          "zh": "米饭",
+          "emoji": "🍚",
+          "anim": "sway",
+          "audio": "f_word_rice.mp3",
+          "zhAudio": "f_zh_rice.mp3"
+        },
+        {
+          "id": "water",
+          "en": "water",
+          "zh": "水",
+          "emoji": "💧",
+          "anim": "float",
+          "audio": "f_word_water.mp3",
+          "zhAudio": "f_zh_water.mp3"
+        }
+      ]
+    }
+  ]
+}

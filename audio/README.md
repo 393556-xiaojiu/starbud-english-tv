@@ -1,0 +1,44 @@
+# 音频目录说明
+
+本目录共有 **262 条 MP3 音频**（108 条上游课程 MP3 + 90 条自编英文 MP3 + 64 条自编中文 MP3），分为三组，来源与许可证不同：
+
+## 1. 句子故事课程音频：108 条 `.mp3`（来自上游，仅限非商业）
+
+- 来自 [`xckevin/magic-english-buddy`](https://github.com/xckevin/magic-english-buddy)，固定提交 `ff265bb1aa86fc42a7189d05fa2a6f6a2ce1bf47`。
+- 许可：**[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)**（署名-非商业性使用-相同方式共享）。
+- 文件名多为课程 ID / 句子序号（如 `l1_001_...mp3`），由 `scripts/export-from-upstream.mjs` 原样复制，未重编码。
+
+## 2. 字母与单词英文发音：90 条 `.mp3`（本项目自编）
+
+- 26 条字母名：`f_letter_<a…z>.mp3`（朗读字母名，如 A → "ay"，W → "double you"）
+- 64 条例词 / 单词：`f_word_<单词>.mp3`（26 个字母例词 + 48 个常用单词，去重后 64 个词）
+- 语音：微软神经网络语音 **en-US-AvaNeural**（自然、亲切），语速 **-4%（字母）/ -6%（单词）**；采样 24kHz，码率 **96kbps** MP3
+- 生成工具：`edge-tts`（`python3 -m pip install --user "edge-tts>=6.1,<8"`），脚本会自动改用 96kbps 高码率输出；仅生成时需要联网；生成后应用运行完全离线。
+
+## 3. 中文释义音频：64 条 `.mp3`（本项目自编，v3 新增）
+
+- 文件：`f_zh_<单词>.mp3`（如 `f_zh_cat.mp3` 读“猫”，`f_zh_apple.mp3` 读“苹果”）
+- 语音：微软神经网络语音 **zh-CN-XiaoxiaoNeural**（普通话女声，温暖自然），语速 **-6%**，码率 **96kbps** MP3
+- 用途：**先读中文意思、再读英文**，解决零基础孩子听不懂纯英文题面的问题。
+
+> 历史：v3.0.0 及更早为 macOS `say`（Samantha / Tingting）+ AAC，机械且偏快；v3.0.1/v3.0.2 为 en-US-EmmaNeural（-12%/-18%，48kbps），因语速拖太慢发闷、像“鸭子叫”被反馈；v3.0.3 起改为 en-US-AvaNeural（-4%/-6%）+ 96kbps。旧 `.m4a` 存于 `.workbuddy/legacy-m4a-v3.0/` 备查。
+
+## 重新生成
+
+```bash
+# 首次安装生成工具（仅生成时需要联网）
+python3 -m pip install --user "edge-tts>=6.1,<8"
+
+cd apps/starbud-english-tv
+node scripts/build-foundations.mjs          # 补缺：已有音频自动跳过
+node scripts/build-foundations.mjs --force  # 全部重新合成（154 条，约 1~2 分钟）
+```
+
+- 脚本会同步更新 `data/foundations.json` 与根目录 `precache.json`；不要在 `audio/` 里保留旧版 `f_*.m4a`，否则会被一并预缓存。
+- 节点：`node --check scripts/build-foundations.mjs`。
+
+## 许可边界（重要）
+
+- 第 1 组（108 条 MP3）来自上游，仅限非商业使用，须署名并以相同方式共享；
+- 第 2、3 组（154 条）为本项目自编文本 + 通用神经语音合成，不含第三方录音素材；但与第 1 组一起分发时，整体仍须遵守 CC BY-NC-SA 4.0。
+- 回退：电视浏览器无法播放音频时，应用会自动改用浏览器自带的 `speechSynthesis` 朗读（英文 `en-US`、中文 `zh-CN`，语速已同步放慢）。
