@@ -17,10 +17,13 @@
  *   p-body-*.webp，400×400 白底，共 100 张约 1.3 MB）；移除 62 个旧自绘 x-fruit-*.svg / x-body-*.svg 与
  *   29 个不再使用的 Twemoji SVG，预缓存 1353 项（13 基础 + 2 字体 + 319 SVG + 100 照片 + 919 音频）。
  *   缓存名随版本升级，旧缓存会在新版本激活时自动清理。
+ * v3.8.0 体验升级：句子故事答对后新增慢速英文朗读（audio/qa_*.mp3，36 条答案语音）；答对时角落礼花筒
+ *   喝彩动画（icons/emoji/1f389.svg）；听读页整篇 / 单句朗读放慢到 0.8 倍（音频文件不变）。
+ *   预缓存 1390 项（13 基础 + 2 字体 + 320 SVG + 100 照片 + 955 音频）。缓存名随版本升级。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.7.0-2026-12-27';
+const SW_VERSION = 'v3.8.0-2026-12-27';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

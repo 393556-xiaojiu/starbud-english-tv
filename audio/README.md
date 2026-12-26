@@ -1,6 +1,6 @@
 # 音频目录说明
 
-本目录共有 **919 条 MP3 音频**（108 条上游课程 MP3 + 395 条自编英文 MP3 + 370 条自编中文释义 MP3 + 46 条自编中文题干 MP3），分为四组，来源与许可证不同：
+本目录共有 **955 条 MP3 音频**（108 条上游课程 MP3 + 395 条自编英文 MP3 + 370 条自编中文释义 MP3 + 46 条自编中文题干 MP3 + 36 条自编故事答案英文 MP3），分为五组，来源与许可证不同：
 
 ## 1. 句子故事课程音频：108 条 `.mp3`（来自上游，仅限非商业）
 
@@ -33,6 +33,13 @@
 
 > 历史：v3.0.0 及更早为 macOS `say`（Samantha / Tingting）+ AAC，机械且偏快；v3.0.1/v3.0.2 为 en-US-EmmaNeural（-12%/-18%，48kbps），因语速拖太慢发闷、像“鸭子叫”被反馈；v3.0.3 起改为 en-US-AvaNeural（-4%/-6%）+ 96kbps。旧 `.m4a` 存于 `.workbuddy/legacy-m4a-v3.0/` 备查。
 
+## 5. 故事答案英文语音：36 条 `.mp3`（本项目自编，v3.8.0 新增）
+
+- 文件：`qa_<answer>.mp3`（如 `qa_happy.mp3` 读 Happy、`qa_red.mp3` 读 Red、`qa_echo_valley.mp3` 读 Echo Valley），按 `data/lessons.json` 中 46 道 `image_choice` 题的 36 个不重复答案生成（1 个答案对应多题时共用一条）
+- 语音：微软神经网络语音 **en-US-AvaNeural**，语速 **-10%**（比单词音频更慢，方便零基础孩子跟读），码率 **96kbps** MP3，单条约 1.1–1.8 秒，合计约 0.5 MB
+- 用途：句子故事练习**答对后**用英文把正确答案读一遍，加深读音印象（答错不读）；拼一拼单词（cat / dog / sun）直接复用题目自带的英文单词音频，不重复合成
+- 生成工具：`node scripts/build-answer-audio.mjs`（题目变动时运行；`--force` 重做全部，需联网）
+
 ## 重新生成
 
 ```bash
@@ -44,6 +51,8 @@ node scripts/build-foundations.mjs          # 补缺：词表里新增的词才�
 node scripts/build-foundations.mjs --force  # 全部重新合成（765 条：395 英文 + 370 中文，约 4 分钟）
 node scripts/build-quiz-zh.mjs               # 看图选一选中文题干（46 条，已有自动跳过）
 node scripts/build-quiz-zh.mjs --force       # 重做全部中文题干语音
+node scripts/build-answer-audio.mjs          # 故事答案英文语音（36 条，已有自动跳过）
+node scripts/build-answer-audio.mjs --force  # 重做全部答案英文语音
 ```
 
 - 脚本会同步更新 `data/foundations.json` 与根目录 `precache.json`；不要在 `audio/` 里保留旧版 `f_*.m4a`，否则会被一并预缓存。
@@ -52,5 +61,5 @@ node scripts/build-quiz-zh.mjs --force       # 重做全部中文题干语音
 ## 许可边界（重要）
 
 - 第 1 组（108 条 MP3）来自上游，仅限非商业使用，须署名并以相同方式共享；
-- 第 2、3 组（765 条 = 395 条英文 + 370 条中文）为本项目自编文本 + 通用神经语音合成，不含第三方录音素材；但与第 1 组一起分发时，整体仍须遵守 CC BY-NC-SA 4.0。
+- 第 2、3、5 组（765 条 + 36 条答案语音）为本项目自编文本 + 通用神经语音合成，不含第三方录音素材；但与第 1 组一起分发时，整体仍须遵守 CC BY-NC-SA 4.0。
 - 回退：电视浏览器无法播放音频时，应用会自动改用浏览器自带的 `speechSynthesis` 朗读（英文 `en-US`、中文 `zh-CN`，语速已同步放慢）。

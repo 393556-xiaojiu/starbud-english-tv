@@ -35,6 +35,7 @@
   const esc = (value) => String(value != null ? value : "").replace(/[&<>"']/g, (ch) => ESC_MAP[ch]);
   const QUIZ_SIZE = 10;
   const quizTotal = (cat) => Math.min(QUIZ_SIZE, cat.words.length);
+  const STORY_RATE = 0.8;
   function bigEmoji(e) {
     const map = window.STARBUD_EMOJI || {};
     const file = map[e];
@@ -257,7 +258,7 @@
     stopHard();
     return ++audioToken;
   }
-  function playFile(clip, token, onTime) {
+  function playFile(clip, token, onTime, rate = 1) {
     return new Promise((resolve) => {
       if (token !== audioToken) return resolve({ ok: false, cancelled: true });
       if (!(clip == null ? void 0 : clip.file)) return resolve({ ok: false, cancelled: false });
@@ -280,6 +281,11 @@
         player.src = `audio/${clip.file}`;
         player.currentTime = 0;
         player.load();
+        const speed = Math.max(0.5, Math.min(2, Number(rate) || 1));
+        player.defaultPlaybackRate = speed;
+        player.playbackRate = speed;
+        if ("preservesPitch" in player) player.preservesPitch = true;
+        else if ("webkitPreservesPitch" in player) player.webkitPreservesPitch = true;
       } catch {
         finish(false);
         return;
@@ -294,7 +300,7 @@
       }).catch(() => finish(false));
     });
   }
-  function speakText(text, token, lang = "en-US") {
+  function speakText(text, token, lang = "en-US", rate = 1) {
     return new Promise((resolve) => {
       if (token !== audioToken) return resolve({ ok: false, cancelled: true });
       if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
@@ -303,7 +309,7 @@
       let settled = false;
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = lang;
-      utterance.rate = lang.startsWith("zh") ? 0.78 : 0.72;
+      utterance.rate = (lang.startsWith("zh") ? 0.78 : 0.72) * Math.max(0.6, Math.min(1, Number(rate) || 1));
       utterance.pitch = 1;
       const finish = (ok) => {
         if (settled) return;
@@ -323,10 +329,10 @@
       }
     });
   }
-  async function say(clip, text, onTime, token, lang = "en-US") {
-    const fileResult = await playFile(clip, token, onTime);
+  async function say(clip, text, onTime, token, lang = "en-US", rate = 1) {
+    const fileResult = await playFile(clip, token, onTime, rate);
     if (fileResult.ok || fileResult.cancelled || token !== audioToken) return fileResult;
-    return speakText(text, token, lang);
+    return speakText(text, token, lang, rate);
   }
   async function sayPair(zhClip, zhText, enClip, enText, token, repeatEn = false) {
     const rZh = await say({ file: zhClip }, zhText, null, token, "zh-CN");
@@ -370,6 +376,61 @@
       }
     } catch {
     }
+  }
+  const CHEER_COLORS = ["#FFD84D", "#FF7A6B", "#32C7A0", "#8C7BFF", "#6FD6FF", "#FF9F43", "#FF8FC7"];
+  let cheerTimer = 0;
+  function celebrate() {
+    if (!scene) return;
+    scene.querySelectorAll(".cheer-layer").forEach((node) => node.remove());
+    clearTimeout(cheerTimer);
+    const perSide = 16;
+    const burst = (side) => {
+      let html = "";
+      for (let i = 0; i < perSide; i += 1) {
+        const dir = side === "l" ? 1 : -1;
+        const dx = dir * (150 + i * 53 % 360);
+        const dy = -(280 + i * 71 % 300);
+        const rot = dir * (180 + i * 97 % 540);
+        const w = 12 + i % 3 * 5;
+        const h = i % 4 === 0 ? w : w * 2;
+        const color = CHEER_COLORS[i % CHEER_COLORS.length];
+        const delay = i * 3 % 7 * 0.03;
+        const dur = 1.15 + i * 5 % 5 * 0.12;
+        const mx = Math.round(dx * 0.62);
+        const my = Math.round(dy);
+        const ex = Math.round(dx);
+        const ey = Math.round(dy + 500);
+        const r1 = Math.round(rot * 0.55);
+        html += `<i class="cheer-p${i % 5 === 0 ? " round" : ""}" style="--mx:${mx}px;--my:${my}px;--ex:${ex}px;--ey:${ey}px;--r1:${r1}deg;--r2:${rot}deg;--clr:${color};--w:${w}px;--h:${h}px;--d:${delay.toFixed(2)}s;--t:${dur.toFixed(2)}s"></i>`;
+      }
+      return `<span class="cheer-side ${side}" aria-hidden="true">${html}</span>`;
+    };
+    const layer = document.createElement("div");
+    layer.className = "cheer-layer";
+    layer.setAttribute("aria-hidden", "true");
+    layer.innerHTML = `
+      <img class="cheer-popper l" src="icons/emoji/1f389.svg" alt="" draggable="false" />
+      <img class="cheer-popper r" src="icons/emoji/1f389.svg" alt="" draggable="false" />
+      ${burst("l")}${burst("r")}`;
+    scene.appendChild(layer);
+    cheerTimer = setTimeout(() => layer.remove(), 2300);
+  }
+  function playQuizAnswerAudio(question) {
+    if (!question) return;
+    let clip = null;
+    let text = "";
+    if (question.type === "image_choice") {
+      const option = imageChoiceAnswerOption(question);
+      text = option.text || question.answer;
+      clip = { file: `qa_${question.answer}.mp3` };
+    } else if (question.type === "word_builder") {
+      text = question.answer;
+      clip = question.audio || null;
+    } else {
+      return;
+    }
+    const token = newToken();
+    say(clip, text, null, token, "en-US");
   }
   function renderHome() {
     var _a;
@@ -506,14 +567,14 @@
           </div>
           <div class="top-pills">
             <span class="pill">⭐ 最佳 ${best} / ${lesson.quiz.length}</span>
-            <span class="pill ghost">听一听 · 跟着读</span>
+            <span class="pill ghost">听一听 · 慢速跟读</span>
           </div>
         </header>
         <main class="lesson-main">
           <div class="para-grid ${layout}">${paraHtml}</div>
         </main>
         <footer class="lesson-actions">
-          <div class="lesson-tip">按 <b>OK</b> 听这一句，跟着读一读</div>
+          <div class="lesson-tip">按 <b>OK</b> 听这一句（慢速），跟着读一读</div>
           <button class="btn btn-primary focusable" data-action="play-all" data-autofocus>▶ 播放整篇</button>
           <button class="btn btn-ghost focusable" data-action="toggle-zh">中 / EN 隐藏中文</button>
           <button class="btn btn-accent focusable" data-action="start-quiz">开始练习 →</button>
@@ -567,7 +628,7 @@
       scene.querySelectorAll(".para-card.playing").forEach((card) => card.classList.remove("playing"));
       scene.querySelectorAll(".w.active").forEach((word) => word.classList.remove("active"));
       (_c = scene.querySelector(`[data-para-card="${idx}"]`)) == null ? void 0 : _c.classList.add("playing");
-      const result = await say(paragraph.audio, paragraph.text, (time) => highlightWord(idx, time), token);
+      const result = await say(paragraph.audio, paragraph.text, (time) => highlightWord(idx, time), token, "en-US", STORY_RATE);
       if (token !== audioToken) return;
       if (!result.ok) break;
       playedAny = true;
@@ -790,6 +851,7 @@
     });
   }
   function commitAnswer(given, correct) {
+    var _a;
     const quiz = state.quiz;
     if (!quiz || quiz.feedback) return;
     quiz.feedback = { correct, given };
@@ -797,6 +859,10 @@
     stopHard();
     sfx(correct ? "correct" : "wrong");
     renderQuiz();
+    if (correct) {
+      celebrate();
+      playQuizAnswerAudio((_a = state.lesson) == null ? void 0 : _a.quiz[quiz.index]);
+    }
   }
   function answerChoice(value) {
     const quiz = state.quiz;
@@ -1523,6 +1589,7 @@
     stopHard();
     sfx(correct ? "correct" : "wrong");
     renderWordQuiz();
+    if (correct) celebrate();
   }
   function finishWordQuiz() {
     const quiz = state.wquiz;

@@ -548,6 +548,9 @@ for (let qi = 0; qi < plan.length; qi += 1) {
     active: document.activeElement?.dataset?.action,
     dots: Array.from(document.querySelectorAll('.qp-dot')).map(d => d.className.replace('qp-dot', '').trim() || '-'),
     emojiSrc: document.querySelector('.feedback .em-pic img.em-img')?.getAttribute('src') || '',
+    cheer: document.querySelectorAll('.cheer-layer').length,
+    cheerPieces: document.querySelectorAll('.cheer-p').length,
+    cheerPoppers: document.querySelectorAll('.cheer-popper').length,
   }));
   quizLog.push({ qi, en: word.en, zh: word.zh, correctIdx, targetIdx, ok: fb.cls.includes(' ok') || /\bok\b/.test(fb.cls) });
   check(`第 ${qi + 1} 题选完后题面显示中文「${word.zh} · ${word.en}」与释义句`, fb.zh === word.zh && fb.sub.includes(word.zh) && fb.sub.includes(word.en), JSON.stringify({ zh: fb.zh, sub: fb.sub }));
@@ -557,9 +560,12 @@ for (let qi = 0; qi < plan.length; qi += 1) {
     check(`第 ${qi + 1} 题（${word.en}）选错：标出正确项与错选项 + 显示“正确答案是”`, /\bbad\b/.test(fb.cls) && fb.correctIds[0] === word.id && fb.wrongIds.length === 1 && fb.wrongIds[0] !== word.id && fb.dim === 1 && fb.words.every(w => w !== '') && fb.text.includes('正确答案是') && fb.text.includes(word.en) && fb.text.includes(word.zh) && /^icons\/emoji\/[^/]+\.svg$/.test(fb.emojiSrc) && fb.disabled, JSON.stringify(fb));
   }
   check(`第 ${qi + 1} 题反馈后焦点自动到“下一题/看成绩”`, fb.active === 'wq-next', JSON.stringify(fb.active));
+  if (qi === 0) check('v3.8.0 单词小测答对：出现喝彩动画（1 个 .cheer-layer、2 个礼花筒、32 片彩纸）', fb.cheer === 1 && fb.cheerPoppers === 2 && fb.cheerPieces === 32, JSON.stringify({ cheer: fb.cheer, poppers: fb.cheerPoppers, pieces: fb.cheerPieces }));
+  if (qi === 1) check('v3.8.0 单词小测答错：不触发喝彩动画', fb.cheer === 0 && fb.cheerPieces === 0 && fb.cheerPoppers === 0, JSON.stringify({ cheer: fb.cheer, pieces: fb.cheerPieces }));
   if (qi === 0) {
     const fbImgOk = await page.waitForFunction(() => { const im = document.querySelector('.feedback .em-pic img.em-img'); return Boolean(im && im.complete && im.naturalWidth > 0); }, null, { timeout: 3000 }).then(() => true).catch(() => false);
     check(`反馈里的单词大图用本地 SVG 渲染（${fb.emojiSrc}）`, fbImgOk && /^icons\/emoji\/[^/]+\.svg$/.test(fb.emojiSrc), JSON.stringify({ src: fb.emojiSrc, fbImgOk }));
+    await sleep(260);
     await shot(page, '10-wordquiz-ok-1920');
   }
   if (qi === 1) await shot(page, '11-wordquiz-bad-1920');
@@ -710,6 +716,8 @@ await sleep(500);
 const lessonActive = await active(page);
 check('句子故事第 1 课听读页正常进入，默认焦点在“播放整篇”', page.url().endsWith('#/lesson/l1_001') && lessonActive.action === 'play-all' && await page.locator('.para-card').count() === 4, JSON.stringify(lessonActive));
 check('听读页自动播放整篇音频', await page.evaluate(() => { const p = document.getElementById('player'); return !p.paused || p.currentTime > 0 || document.querySelectorAll('.w.active').length > 0; }));
+const lessonRate = await page.evaluate(() => { const p = document.getElementById('player'); return { rate: p.playbackRate, def: p.defaultPlaybackRate, tip: document.querySelector('.lesson-tip')?.textContent || '', pill: document.querySelector('.top-pills .pill.ghost')?.textContent || '' }; });
+check('v3.8.0 听读页语速放慢：整篇 / 单句朗读 playbackRate=0.8（defaultPlaybackRate 同步 0.8），底栏提示“慢速”，右上角“听一听 · 慢速跟读”', lessonRate.rate === 0.8 && lessonRate.def === 0.8 && lessonRate.tip.includes('慢速') && lessonRate.pill.includes('慢速'), JSON.stringify(lessonRate));
 await shot(page, '17-lesson-1920');
 
 // 通过（3 题：对、对、错）→ 成绩页 2/3 → 下一课 l1_002
@@ -791,10 +799,36 @@ for (let qi = 0; qi < plan001.length; qi += 1) {
   for (let k = 0; k < Math.abs(targetIdx - curIdx); k += 1) await page.keyboard.press(key);
   await page.keyboard.press('Enter');
   await page.waitForSelector('.feedback', { timeout: 3000 });
-  if (qi === 0) check('看图选一选答对反馈正常（ok + 太棒了 + 正确答案：Red）', await page.evaluate(() => document.querySelector('.feedback').classList.contains('ok') && document.querySelector('.feedback').innerText.includes('太棒了') && document.querySelector('.feedback').innerText.includes('正确答案：Red')), JSON.stringify(await page.evaluate(() => document.querySelector('.feedback').innerText.replace(/\s+/g, ' ').trim())));
-  if (qi === 1) check('看图选一选第 2 题答对反馈正常（ok + 正确答案：Rabbit）', await page.evaluate(() => document.querySelector('.feedback').classList.contains('ok') && document.querySelector('.feedback').innerText.includes('正确答案：Rabbit')), JSON.stringify(await page.evaluate(() => document.querySelector('.feedback').innerText.replace(/\s+/g, ' ').trim())));
-  if (qi === 2) check('看图选一选答错反馈显示正确答案（无图标，仅英文单词 Happy）', await page.evaluate(() => document.querySelector('.feedback').classList.contains('bad') && document.querySelector('.feedback').innerText.includes('正确答案是「Happy」')), JSON.stringify(await page.evaluate(() => document.querySelector('.feedback').innerText.replace(/\s+/g, ' ').trim())));
-  if (qi === 0) await shot(page, '17c-story-quiz-zh-feedback-1920');
+  await page.waitForFunction(() => { const im = document.querySelector('.cheer-popper'); return !im || (im.complete && im.naturalWidth > 0); }, null, { timeout: 2000 }).catch(() => {});
+  const storyCheer = await page.evaluate(() => ({
+    layers: document.querySelectorAll('.cheer-layer').length,
+    poppers: document.querySelectorAll('.cheer-popper').length,
+    pieces: document.querySelectorAll('.cheer-p').length,
+    popperSrcs: Array.from(document.querySelectorAll('.cheer-popper')).map(i => i.getAttribute('src')),
+    popperOk: Array.from(document.querySelectorAll('.cheer-popper')).every(i => i.complete && i.naturalWidth > 0),
+    played: window.__played.slice(),
+    playerFile: (document.getElementById('player').src || '').split('/').pop(),
+  }));
+  if (qi === 0) {
+    check('看图选一选答对反馈正常（ok + 太棒了 + 正确答案：Red）', await page.evaluate(() => document.querySelector('.feedback').classList.contains('ok') && document.querySelector('.feedback').innerText.includes('太棒了') && document.querySelector('.feedback').innerText.includes('正确答案：Red')), JSON.stringify(await page.evaluate(() => document.querySelector('.feedback').innerText.replace(/\s+/g, ' ').trim())));
+    check('v3.8.0 故事答对后英文朗读：立即播放答案语音 qa_red.mp3（慢速英文读 Red，不播中文），且不打断答对反馈', storyCheer.played.includes('qa_red.mp3') && storyCheer.playerFile === 'qa_red.mp3', JSON.stringify({ played: storyCheer.played, playerFile: storyCheer.playerFile }));
+    check('v3.8.0 故事答对喝彩动画：出现 .cheer-layer，左右下角 2 个礼花筒（icons/emoji/1f389.svg 加载成功）+ 32 片彩纸，动画名 cheerBurst / cheerPop', storyCheer.layers === 1 && storyCheer.poppers === 2 && storyCheer.pieces === 32 && storyCheer.popperSrcs.every(s => s === 'icons/emoji/1f389.svg') && storyCheer.popperOk && await page.evaluate(() => { const p = document.querySelector('.cheer-p'); const pop = document.querySelector('.cheer-popper'); return p ? getComputedStyle(p).animationName === 'cheerBurst' && getComputedStyle(pop).animationName === 'cheerPop' : false; }), JSON.stringify(storyCheer));
+  }
+  if (qi === 1) {
+    check('看图选一选第 2 题答对反馈正常（ok + 正确答案：Rabbit）', await page.evaluate(() => document.querySelector('.feedback').classList.contains('ok') && document.querySelector('.feedback').innerText.includes('正确答案：Rabbit')), JSON.stringify(await page.evaluate(() => document.querySelector('.feedback').innerText.replace(/\s+/g, ' ').trim())));
+    check('v3.8.0 故事第 2 题答对也朗读对应答案语音 qa_rabbit.mp3 并触发喝彩动画', storyCheer.played.includes('qa_rabbit.mp3') && storyCheer.layers === 1 && storyCheer.pieces === 32, JSON.stringify({ played: storyCheer.played, layers: storyCheer.layers }));
+  }
+  if (qi === 2) {
+    check('看图选一选答错反馈显示正确答案（无图标，仅英文单词 Happy）', await page.evaluate(() => document.querySelector('.feedback').classList.contains('bad') && document.querySelector('.feedback').innerText.includes('正确答案是「Happy」')), JSON.stringify(await page.evaluate(() => document.querySelector('.feedback').innerText.replace(/\s+/g, ' ').trim())));
+    check('v3.8.0 故事答错：不朗读答案语音（未播放 qa_happy.mp3）、不触发喝彩动画', !storyCheer.played.includes('qa_happy.mp3') && storyCheer.layers === 0 && storyCheer.pieces === 0, JSON.stringify({ played: storyCheer.played, layers: storyCheer.layers }));
+  }
+  if (qi === 0) {
+    await shot(page, '17c-story-quiz-zh-feedback-1920');
+    await sleep(280);
+    await shot(page, '17d-story-cheer-mid-1920');
+    const cheerGone = await page.waitForFunction(() => document.querySelectorAll('.cheer-layer').length === 0, null, { timeout: 4000 }).then(() => true).catch(() => false);
+    check('v3.8.0 喝彩动画约 2.3 秒后自动移除（DOM 不残留，省电视内存）', cheerGone === true);
+  }
   if (qi < plan001.length - 1) await page.evaluate(() => { window.__played.length = 0; });
   await page.keyboard.press('Enter');
 }
@@ -1024,10 +1058,10 @@ const photoLoad = await page.evaluate(async (files) => {
 check('v3.7.0 水果 50 + 身体 50 词全部改为实物照片：「水果」「身体」两类 foundations.json 的 emoji 键均为 p:fruit-<slug> / p:body-<slug>（50 + 50），emoji-map.js 中一一对应 p-*.webp 文件，旧 x:fruit-* / x:body-* 键已清除', photoKeys.length === 100 && photoKeyBad.length === 0 && photoFiles.length === 100 && allOldGone && photoFiles.every(f => /^p-(fruit|body)-[a-z]+\.webp$/.test(f)), JSON.stringify({ keys: photoKeys.length, files: photoFiles.length, bad: photoKeyBad.slice(0, 5), allOldGone }));
 check('v3.7.0 实物照片资源：100 张 p-*.webp 均可访问、content-type=image/webp、RIFF/WEBP 文件头合法、每张 400×400、单张 ≥1.5 KB，全部合计 ≤ 2 MB（离线随预缓存下载）', photoLoad.count === 100 && photoLoad.bad.length === 0 && photoLoad.bytes > 500000 && photoLoad.bytes <= 2000000 && photoLoad.dimsSample['p-fruit-loquat.webp'] === '400x400' && photoLoad.dimsSample['p-body-eyebrow.webp'] === '400x400', JSON.stringify({ count: photoLoad.count, bad: photoLoad.bad.slice(0, 5), bytes: photoLoad.bytes, sample: photoLoad.dimsSample }));
 
-/* ---------- Service Worker 离线缓存（v3.7.0：1353 项 = 13 个页面/数据/清单文件 + 2 个内嵌音标字体 + 919 条音频 + 319 个表情 SVG + 100 张水果/身体实物照片 WebP） ---------- */
+/* ---------- Service Worker 离线缓存（v3.8.0：1390 项 = 13 个页面/数据/清单文件 + 2 个内嵌音标字体 + 955 条音频 + 320 个表情 SVG + 100 张水果/身体实物照片 WebP） ---------- */
 const swSource = await (await fetch(BASE + 'sw.js')).text();
 const swCode = swSource.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-check("v3.7.0 Service Worker：缓存名升级为 v3.7.0（旧缓存自动清理），并保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch 遍历全部缓存、非音频小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄）", swSource.includes("SW_VERSION = 'v3.7.0-2026-12-27'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache ='), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()') }));
+check("v3.8.0 Service Worker：缓存名升级为 v3.8.0（旧缓存自动清理），并保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch 遍历全部缓存、非音频小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄）", swSource.includes("SW_VERSION = 'v3.8.0-2026-12-27'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache ='), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()') }));
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -1052,6 +1086,10 @@ const swInfo = await page.evaluate(async (base) => {
     hasEmojiMap: urls.some(u => u.endsWith('data/emoji-map.js')),
     hasEmojiApple: urls.some(u => u.endsWith('icons/emoji/1f34e.svg')),
     qZhMp3: urls.filter(u => /\/q_zh_[^/]+\.mp3$/.test(u)).length,
+    ansMp3: urls.filter(u => /\/qa_[^/]+\.mp3$/.test(u)).length,
+    hasAnsHappy: urls.some(u => u.endsWith('/qa_happy.mp3')),
+    hasAnsEcho: urls.some(u => u.endsWith('/qa_echo_valley.mp3')),
+    hasPartyPopper: urls.some(u => u.endsWith('icons/emoji/1f389.svg')),
     hasQuizZh: urls.some(u => u.endsWith('data/quiz-zh.json')),
     hasQZhQ1: urls.some(u => u.endsWith('q_zh_l1_001_q1.mp3')),
     hasWordEleven: urls.some(u => u.endsWith('f_word_eleven.mp3')),
@@ -1082,7 +1120,27 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 1353 项（13 页面/数据 + 2 个内嵌音标字体 + 919 条音频 + 319 个表情 SVG + 100 张水果/身体实物照片 WebP，旧 x-fruit/x-body 自绘 SVG 已不在缓存），仅保留 v3.7.0 缓存', swInfo.count === 1353 && swInfo.expected === 1353 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 919 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 319 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.7.0-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, fonts: swInfo.fonts, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, photoCount: swInfo.photoCount, hasPhotoPear: swInfo.hasPhotoPear, hasPhotoHead: swInfo.hasPhotoHead, oldSvg: swInfo.hasOldFruitBodySvg, keys: swInfo.keys }));
+check('离线缓存升级为全部 1390 项（13 页面/数据 + 2 个内嵌音标字体 + 955 条音频（含 36 条答案语音 qa_*.mp3）+ 320 个表情 SVG（含礼花筒 1f389.svg）+ 100 张水果/身体实物照片 WebP，旧 x-fruit/x-body 自绘 SVG 已不在缓存），仅保留 v3.8.0 缓存', swInfo.count === 1390 && swInfo.expected === 1390 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 955 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 320 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.8.0-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, fonts: swInfo.fonts, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, photoCount: swInfo.photoCount, hasPhotoPear: swInfo.hasPhotoPear, hasPhotoHead: swInfo.hasPhotoHead, oldSvg: swInfo.hasOldFruitBodySvg, keys: swInfo.keys }));
+/* ---------- v3.8.0：故事答对英文朗读（36 条答案语音）+ 听读慢速 + 答对喝彩 ---------- */
+const ansAnswers = [...new Set(lessons.flatMap(l => l.quiz.filter(q => q.type === 'image_choice').map(q => q.answer)))];
+const ansLoad = await page.evaluate(async (list) => {
+  const bad = []; let bytes = 0;
+  await Promise.all(list.map(async (ans) => {
+    const url = 'audio/qa_' + ans + '.mp3';
+    try {
+      const res = await fetch(url); const buf = await res.arrayBuffer(); bytes += buf.byteLength;
+      const head = new Uint8Array(buf.slice(0, 3));
+      const id3 = String.fromCharCode(...head) === 'ID3';
+      const frame = head[0] === 0xFF && (head[1] & 0xE0) === 0xE0;
+      if (!res.ok || res.headers.get('content-type') !== 'audio/mpeg' || !(id3 || frame) || buf.byteLength < 4000) bad.push({ ans, status: res.status, type: res.headers.get('content-type'), bytes: buf.byteLength });
+    } catch (e) { bad.push({ ans, err: String(e) }); }
+  }));
+  return { count: list.length, bad, bytes };
+}, ansAnswers);
+check('v3.8.0 故事练习答案英文语音：36 个看图选一选答案各有 audio/qa_<answer>.mp3（含连写 echo_valley），全部可访问、content-type=audio/mpeg、MP3 帧头合法、单条 ≥ 4 KB，合计约 0.5 MB', ansAnswers.length === 36 && ansLoad.count === 36 && ansLoad.bad.length === 0 && ansLoad.bytes > 400000 && ansLoad.bytes <= 1500000, JSON.stringify({ n: ansAnswers.length, bad: ansLoad.bad.slice(0, 3), bytes: ansLoad.bytes }));
+check('v3.8.0 离线缓存含 36 条答案语音与礼花筒图标：qa_happy.mp3 / qa_echo_valley.mp3 / icons/emoji/1f389.svg', swInfo.ansMp3 === 36 && swInfo.hasAnsHappy && swInfo.hasAnsEcho && swInfo.hasPartyPopper, JSON.stringify({ ansMp3: swInfo.ansMp3, happy: swInfo.hasAnsHappy, echo: swInfo.hasAnsEcho, popper: swInfo.hasPartyPopper }));
+const v380Assets = { app: await (await fetch(BASE + 'app.js')).text(), css: await (await fetch(BASE + 'styles.css')).text() };
+check('v3.8.0 实现要点：app.js 含 STORY_RATE = 0.8 并传给整篇朗读、playQuizAnswerAudio 播放 qa_ 答案语音、celebrate 礼花动画与 2300ms 自动移除、两处答对调用 celebrate；styles.css 含 .cheer-layer / .cheer-popper / .cheer-p / @keyframes cheerPop / cheerBurst 且 prefers-reduced-motion 下隐藏', /const STORY_RATE = 0\.8;/.test(v380Assets.app) && /, STORY_RATE\)/.test(v380Assets.app) && v380Assets.app.includes('playQuizAnswerAudio') && v380Assets.app.includes('qa_${question.answer}.mp3') && v380Assets.app.includes('setTimeout(() => layer.remove(), 2300)') && (v380Assets.app.match(/celebrate\(\)/g) || []).length >= 3 && ['.cheer-layer', '.cheer-popper', '.cheer-p', '@keyframes cheerPop', '@keyframes cheerBurst', '.cheer-layer { display: none; }'].every(s => v380Assets.css.includes(s)), JSON.stringify({ hasRate: v380Assets.app.includes('const STORY_RATE = 0.8;'), hasCss: v380Assets.css.includes('@keyframes cheerBurst') }));
 check('离线缓存包含 foundations.json、395 条英文字母/单词音频、370 条中文释义音频（f_zh_*.mp3，含颜色 orange 专用的 f_zh_orange-color.mp3）、46 条故事题中文题干语音（q_zh_*.mp3）与新增词音频', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46 && swInfo.hasWordEleven && swInfo.hasZhEleven && swInfo.hasZhDurian, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3, hasWordEleven: swInfo.hasWordEleven, hasZhEleven: swInfo.hasZhEleven, hasZhDurian: swInfo.hasZhDurian }));
 check('离线缓存包含自绘 SVG 图标（数字 11–50 号牌、人物 x-people-*、白灰金三色圆点）与水果/身体实物照片（p-fruit-pear.webp、p-body-head.webp 等 100 张 WebP）', swInfo.hasCustomNum11 && swInfo.hasCustomFriend && swInfo.hasPhotoPear && swInfo.hasPhotoHead && swInfo.hasCustomColorWhite && swInfo.hasCustomColorGray && swInfo.hasCustomColorGold, JSON.stringify({ num11: swInfo.hasCustomNum11, pear: swInfo.hasPhotoPear, friend: swInfo.hasCustomFriend, head: swInfo.hasPhotoHead, white: swInfo.hasCustomColorWhite, gray: swInfo.hasCustomColorGray, gold: swInfo.hasCustomColorGold }));
 check('离线缓存包含新增 6 个颜色词的音频与图标（orange-color 中文释义与水果橙子并存；black / white / brown / gray / gold 音频；橙黑白棕 Twemoji 圆点）', swInfo.hasZhOrange && swInfo.hasZhOrangeColor && swInfo.hasZhGray && swInfo.hasWordGold && swInfo.hasZhGold && swInfo.hasColorOrange && swInfo.hasColorBlack && swInfo.hasColorBrown, JSON.stringify({ zhOrange: swInfo.hasZhOrange, zhOrangeColor: swInfo.hasZhOrangeColor, zhGray: swInfo.hasZhGray, wordGold: swInfo.hasWordGold, zhGold: swInfo.hasZhGold, cOrange: swInfo.hasColorOrange, cBlack: swInfo.hasColorBlack, cBrown: swInfo.hasColorBrown }));

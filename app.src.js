@@ -42,6 +42,8 @@
   /* 单词小测每轮题量：每类抽 10 题（不足 10 个词时全部出题） */
   const QUIZ_SIZE = 10;
   const quizTotal = cat => Math.min(QUIZ_SIZE, cat.words.length);
+  /* 句子故事听读页（整篇 / 单句）朗读速度（v3.8.0）：放慢到 0.8 倍并保持音调，零基础孩子听得清、跟得上 */
+  const STORY_RATE = 0.8;
   /* 大图表情：优先用本地图片（Twemoji SVG + 自绘 x: SVG + 水果/身体实物照片 p: WebP，绕开电视旧内核 >128px 彩色表情空白的问题），未收录时退回原生表情字符 */
   function bigEmoji(e) {
     const map = window.STARBUD_EMOJI || {};
@@ -264,7 +266,7 @@
     return ++audioToken;
   }
 
-  function playFile(clip, token, onTime) {
+  function playFile(clip, token, onTime, rate = 1) {
     return new Promise(resolve => {
       if (token !== audioToken) return resolve({ ok: false, cancelled: true });
       if (!clip?.file) return resolve({ ok: false, cancelled: false });
@@ -287,6 +289,12 @@
         player.src = `audio/${clip.file}`;
         player.currentTime = 0;
         player.load();
+        /* v3.8.0：按需放慢语速（句子故事 0.8 倍），保持原音调不发尖 */
+        const speed = Math.max(0.5, Math.min(2, Number(rate) || 1));
+        player.defaultPlaybackRate = speed;
+        player.playbackRate = speed;
+        if ('preservesPitch' in player) player.preservesPitch = true;
+        else if ('webkitPreservesPitch' in player) player.webkitPreservesPitch = true;
       } catch {
         finish(false);
         return;
@@ -302,7 +310,7 @@
     });
   }
 
-  function speakText(text, token, lang = 'en-US') {
+  function speakText(text, token, lang = 'en-US', rate = 1) {
     return new Promise(resolve => {
       if (token !== audioToken) return resolve({ ok: false, cancelled: true });
       if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
@@ -311,7 +319,7 @@
       let settled = false;
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = lang;
-      utterance.rate = lang.startsWith('zh') ? 0.78 : 0.72;
+      utterance.rate = (lang.startsWith('zh') ? 0.78 : 0.72) * Math.max(0.6, Math.min(1, Number(rate) || 1));
       utterance.pitch = 1;
       const finish = ok => {
         if (settled) return;
@@ -332,10 +340,10 @@
     });
   }
 
-  async function say(clip, text, onTime, token, lang = 'en-US') {
-    const fileResult = await playFile(clip, token, onTime);
+  async function say(clip, text, onTime, token, lang = 'en-US', rate = 1) {
+    const fileResult = await playFile(clip, token, onTime, rate);
     if (fileResult.ok || fileResult.cancelled || token !== audioToken) return fileResult;
-    return speakText(text, token, lang);
+    return speakText(text, token, lang, rate);
   }
 
   /* 先中文（懂意思），再英文（记发音）；repeatEn=true 时英文读两遍；句间留停顿，别催孩子 */
@@ -386,6 +394,66 @@
         osc.stop(now + offset + duration + 0.03);
       }
     } catch { /* 音效失败不影响学习 */ }
+  }
+
+  /* ---------------- 答对喝彩（v3.8.0） ---------------- */
+  /* 答对时从屏幕左下 / 右下两个礼花筒喷出彩纸，约 2 秒后自动移除；纯 CSS transform 动画，低开销 */
+  const CHEER_COLORS = ['#FFD84D', '#FF7A6B', '#32C7A0', '#8C7BFF', '#6FD6FF', '#FF9F43', '#FF8FC7'];
+  let cheerTimer = 0;
+  function celebrate() {
+    if (!scene) return;
+    scene.querySelectorAll('.cheer-layer').forEach(node => node.remove());
+    clearTimeout(cheerTimer);
+    const perSide = 16;
+    const burst = side => {
+      let html = '';
+      for (let i = 0; i < perSide; i += 1) {
+        const dir = side === 'l' ? 1 : -1;
+        const dx = dir * (150 + ((i * 53) % 360));
+        const dy = -(280 + ((i * 71) % 300));
+        const rot = dir * (180 + ((i * 97) % 540));
+        const w = 12 + (i % 3) * 5;
+        const h = i % 4 === 0 ? w : w * 2;
+        const color = CHEER_COLORS[i % CHEER_COLORS.length];
+        const delay = ((i * 3) % 7) * 0.03;
+        const dur = 1.15 + ((i * 5) % 5) * 0.12;
+        const mx = Math.round(dx * 0.62);
+        const my = Math.round(dy);
+        const ex = Math.round(dx);
+        const ey = Math.round(dy + 500);
+        const r1 = Math.round(rot * 0.55);
+        html += `<i class="cheer-p${i % 5 === 0 ? ' round' : ''}" style="--mx:${mx}px;--my:${my}px;--ex:${ex}px;--ey:${ey}px;--r1:${r1}deg;--r2:${rot}deg;--clr:${color};--w:${w}px;--h:${h}px;--d:${delay.toFixed(2)}s;--t:${dur.toFixed(2)}s"></i>`;
+      }
+      return `<span class="cheer-side ${side}" aria-hidden="true">${html}</span>`;
+    };
+    const layer = document.createElement('div');
+    layer.className = 'cheer-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = `
+      <img class="cheer-popper l" src="icons/emoji/1f389.svg" alt="" draggable="false" />
+      <img class="cheer-popper r" src="icons/emoji/1f389.svg" alt="" draggable="false" />
+      ${burst('l')}${burst('r')}`;
+    scene.appendChild(layer);
+    cheerTimer = setTimeout(() => layer.remove(), 2300);
+  }
+
+  /* 句子故事练习：答对后用慢速英文把正确答案读一遍（看图选一选用 qa_<answer>.mp3，拼单词用题目自带的单词音频） */
+  function playQuizAnswerAudio(question) {
+    if (!question) return;
+    let clip = null;
+    let text = '';
+    if (question.type === 'image_choice') {
+      const option = imageChoiceAnswerOption(question);
+      text = option.text || question.answer;
+      clip = { file: `qa_${question.answer}.mp3` };
+    } else if (question.type === 'word_builder') {
+      text = question.answer;
+      clip = question.audio || null;
+    } else {
+      return;
+    }
+    const token = newToken();
+    say(clip, text, null, token, 'en-US');
   }
 
   /* ---------------- 首页 ---------------- */
@@ -526,14 +594,14 @@
           </div>
           <div class="top-pills">
             <span class="pill">⭐ 最佳 ${best} / ${lesson.quiz.length}</span>
-            <span class="pill ghost">听一听 · 跟着读</span>
+            <span class="pill ghost">听一听 · 慢速跟读</span>
           </div>
         </header>
         <main class="lesson-main">
           <div class="para-grid ${layout}">${paraHtml}</div>
         </main>
         <footer class="lesson-actions">
-          <div class="lesson-tip">按 <b>OK</b> 听这一句，跟着读一读</div>
+          <div class="lesson-tip">按 <b>OK</b> 听这一句（慢速），跟着读一读</div>
           <button class="btn btn-primary focusable" data-action="play-all" data-autofocus>▶ 播放整篇</button>
           <button class="btn btn-ghost focusable" data-action="toggle-zh">中 / EN 隐藏中文</button>
           <button class="btn btn-accent focusable" data-action="start-quiz">开始练习 →</button>
@@ -588,7 +656,7 @@
       scene.querySelectorAll('.para-card.playing').forEach(card => card.classList.remove('playing'));
       scene.querySelectorAll('.w.active').forEach(word => word.classList.remove('active'));
       scene.querySelector(`[data-para-card="${idx}"]`)?.classList.add('playing');
-      const result = await say(paragraph.audio, paragraph.text, time => highlightWord(idx, time), token);
+      const result = await say(paragraph.audio, paragraph.text, time => highlightWord(idx, time), token, 'en-US', STORY_RATE);
       if (token !== audioToken) return;
       if (!result.ok) break;
       playedAny = true;
@@ -830,6 +898,10 @@
     stopHard();
     sfx(correct ? 'correct' : 'wrong');
     renderQuiz();
+    if (correct) {
+      celebrate();
+      playQuizAnswerAudio(state.lesson?.quiz[quiz.index]);
+    }
   }
 
   function answerChoice(value) {
@@ -1576,6 +1648,7 @@
     stopHard();
     sfx(correct ? 'correct' : 'wrong');
     renderWordQuiz();
+    if (correct) celebrate();
   }
 
   function finishWordQuiz() {

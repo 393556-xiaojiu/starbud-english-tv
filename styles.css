@@ -1445,6 +1445,57 @@ h1, h2, p { margin: 0; }
 .wq-word { min-height: 50px; font-size: 40px; font-weight: 900; line-height: 1.1; color: #241C4F; }
 .wq-opt.correct .wq-word { color: #127A58; }
 
+/* ---------------- 答对喝彩（v3.8.0）：角落礼花筒 + 彩纸喷发，约 2 秒后由 JS 移除 ---------------- */
+.cheer-layer {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cheer-popper {
+  position: absolute;
+  bottom: 26px;
+  width: 168px;
+  height: 168px;
+  opacity: 0;
+  transform-origin: 50% 85%;
+  animation: cheerPop 1.9s ease-out forwards;
+}
+.cheer-popper.l { left: 34px; }
+.cheer-popper.r { right: 34px; }
+.cheer-popper.r img { transform: scaleX(-1); }
+@keyframes cheerPop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-14deg); }
+  22% { opacity: 1; transform: scale(1.14) rotate(8deg); }
+  38% { transform: scale(1) rotate(0deg); }
+  78% { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.86) rotate(0deg) translateY(26px); }
+}
+.cheer-side { position: absolute; bottom: 0; width: 0; height: 0; }
+.cheer-side.l { left: 96px; }
+.cheer-side.r { right: 96px; }
+.cheer-p {
+  position: absolute;
+  bottom: 92px;
+  left: -7px;
+  width: var(--w, 14px);
+  height: var(--h, 24px);
+  border-radius: 3px;
+  background: var(--clr, #FFD84D);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: cheerBurst var(--t, 1.3s) cubic-bezier(0.16, 0.72, 0.4, 1) var(--d, 0s) forwards;
+}
+.cheer-p.round { border-radius: 50%; }
+@keyframes cheerBurst {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(0.45); }
+  10% { opacity: 1; }
+  46% { opacity: 1; transform: translate3d(var(--mx), var(--my), 0) rotate(var(--r1)) scale(1); }
+  74% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--ex), var(--ey), 0) rotate(var(--r2)) scale(0.82); }
+}
+
 /* ---------------- 减少动态效果 ---------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1453,5 +1504,6 @@ h1, h2, p { margin: 0; }
     transition-duration: 0.001s !important;
   }
   .confetti { display: none; }
+  .cheer-layer { display: none; }
   .anim-sway, .anim-bounce, .anim-swing, .anim-float, .anim-wiggle, .anim-pulse, .anim-pop, .anim-spin, .anim-drive { animation: none !important; }
 }
