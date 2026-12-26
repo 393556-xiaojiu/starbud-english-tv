@@ -1,12 +1,26 @@
 /* 小九英语（原星芽英语 TV）—— 离线 Service Worker
  * 策略：安装时预缓存 precache.json 中列出的全部本地资源（同源、相对路径），
  * 之后同源 GET 请求缓存优先、网络回退；页面导航离线时回退到 index.html。
+ * v3.5.1 性能优化（电视旧内核打开分类 / 翻页时 SVG 图标要等很久才显示）：
+ *   1) 缓存查找改为精确 URL 匹配（去掉 ignoreSearch——旧版 WebView 的 Cache Storage
+ *      在 ignoreSearch 时会逐条遍历全部 1342 项，单张图要排队等 1~3 秒）；
+ *   2) 非音频的小文件（页面 / 脚本 / 样式 / 数据 / SVG 图标，合计约 1.5 MB）
+ *      命中后常驻 Service Worker 内存，翻页、重进分类不再反复读闪存；
+ *   3) 复用同一个 cache 句柄，减少每个请求的异步 open 开销。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.5.0-2026-12-27';
+const SW_VERSION = 'v3.5.1-2026-12-27';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
+
+let cachePromise = null;
+const openCache = () => cachePromise || (cachePromise = caches.open(CACHE_NAME));
+
+// 非音频文件（HTML / JS / CSS / JSON / SVG，全部约 1.5 MB）命中后常驻内存；
+// mp3 体积大、一次只播一条，不常驻。
+const memCache = new Map();
+const isMemFile = (url) => !/\.mp3$/i.test(url);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -15,7 +29,7 @@ self.addEventListener('install', (event) => {
       if (!res.ok) throw new Error('precache.json 读取失败: ' + res.status);
       const list = await res.json();
       if (!Array.isArray(list) || list.length === 0) throw new Error('precache.json 内容为空');
-      const cache = await caches.open(CACHE_NAME);
+      const cache = await openCache();
       await cache.addAll(list.map((u) => new URL(u, self.registration.scope).href));
       await self.skipWaiting();
     })()
@@ -47,10 +61,17 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith(
       (async () => {
-        const cache = await caches.open(CACHE_NAME);
-        const cached = await cache.match(req, { ignoreSearch: true });
-        if (cached) return cached;
-        const index = await cache.match(new URL('./index.html', self.registration.scope).href);
+        const scope = self.registration.scope;
+        // 页面内跳转只用 hash（#/...），不影响请求 URL；命中 precache 的根路径或 index.html
+        const mem = memCache.get(req.url);
+        if (mem) return mem.clone();
+        const cache = await openCache();
+        const exact = await cache.match(req);
+        if (exact) {
+          memCache.set(req.url, exact.clone());
+          return exact;
+        }
+        const index = (await cache.match(new URL('./index.html', scope).href)) || (await cache.match(scope));
         if (index) return index;
         try {
           return await fetch(req);
@@ -64,12 +85,21 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(req, { ignoreSearch: true });
-      if (cached) return cached;
+      const hit = memCache.get(req.url);
+      if (hit) return hit.clone();
+
+      const cache = await openCache();
+      // 精确匹配：precache 与页面引用都是无查询串的完整 URL。
+      // 旧内核在 { ignoreSearch: true } 下会遍历全部 1342 条缓存，单张图要等 1~3 秒。
+      const cached = await cache.match(req);
+      if (cached) {
+        if (cached.ok && isMemFile(req.url)) memCache.set(req.url, cached.clone());
+        return cached;
+      }
       try {
         const fresh = await fetch(req);
         if (fresh && fresh.ok && fresh.type === 'basic') {
+          if (isMemFile(req.url)) memCache.set(req.url, fresh.clone());
           cache.put(req, fresh.clone()).catch(() => {});
         }
         return fresh;
