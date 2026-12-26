@@ -136,6 +136,7 @@ const letterA1 = await page.evaluate(() => {
     upper: document.querySelector('.lg-upper')?.textContent, lower: document.querySelector('.lg-lower')?.textContent,
     word: document.querySelector('.le-word')?.textContent, zh: document.querySelector('.le-zh')?.textContent,
     emoji: emoji?.textContent, emojiAnim: emoji ? getComputedStyle(emoji).animationName : null,
+    emojiImg: (() => { const img = emoji?.querySelector('img.em-img'); return img ? { src: img.getAttribute('src'), ok: img.complete && img.naturalWidth > 0 } : null; })(),
     speaking: document.querySelector('.letter-glyph')?.classList.contains('speaking'),
     strip: document.querySelectorAll('.ls-item').length, stripCurrent: document.querySelector('.ls-item.current')?.textContent,
     seenStrip: document.querySelectorAll('.ls-item.seen').length,
@@ -147,6 +148,7 @@ const p1 = await playerInfo(page);
 check('字母页展示 A a + apple 苹果 + 🍎 + 发音提示 + 朗读顺序提示（A → apple → 苹果）', letterA1.upper === 'A' && letterA1.lower === 'a' && letterA1.word === 'apple' && letterA1.zh === '苹果' && letterA1.emoji === '🍎' && letterA1.tip.includes('/æ/') && letterA1.tip.includes('A → apple → 苹果'), JSON.stringify(letterA1));
 check('字母 A 自动播放字母名音频（f_letter_a.mp3）且大字母进入 speaking 状态', p1.file === 'f_letter_a.mp3' && letterA1.speaking === true, JSON.stringify({ p1, speaking: letterA1.speaking }));
 check('例词表情带 CSS 动画（anim-sway）', letterA1.emojiAnim === 'animSway', letterA1.emojiAnim);
+check('例词 apple 的大图用本地 Twemoji SVG 渲染（绕开电视旧内核 >128px 彩色表情空白）', letterA1.emojiImg && letterA1.emojiImg.src === 'icons/emoji/1f34e.svg' && letterA1.emojiImg.ok === true, JSON.stringify(letterA1.emojiImg || null));
 check('字母页底部 26 格进度条，当前在 A', letterA1.strip === 26 && letterA1.stripCurrent === 'A', JSON.stringify({ strip: letterA1.strip, cur: letterA1.stripCurrent }));
 const letterActive = await active(page);
 check('字母页默认焦点在“🔊 听一听”', letterActive.action === 'play-letter' && letterActive.outline === '6px', JSON.stringify(letterActive));
@@ -582,7 +584,7 @@ for (const [hash, expect] of [['#/letter/zzz', '#/letters'], ['#/wordcat/nope', 
   check(`非法路由 ${hash} 被重定向到 ${expect}`, page.url().endsWith(expect), page.url());
 }
 
-/* ---------- Service Worker 离线缓存（273 项） ---------- */
+/* ---------- Service Worker 离线缓存（393 项：273 原有 + 119 表情 SVG + emoji-map.js） ---------- */
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -603,12 +605,15 @@ const swInfo = await page.evaluate(async (base) => {
     hasZhApple: urls.some(u => u.endsWith('f_zh_apple.mp3')),
     hasZhCat: urls.some(u => u.endsWith('f_zh_cat.mp3')),
     hasZhWatermelon: urls.some(u => u.endsWith('f_zh_watermelon.mp3')),
+    svgEmoji: urls.filter(u => u.includes('/icons/emoji/') && u.endsWith('.svg')).length,
+    hasEmojiMap: urls.some(u => u.endsWith('data/emoji-map.js')),
+    hasEmojiApple: urls.some(u => u.endsWith('icons/emoji/1f34e.svg')),
     expected: (await (await fetch(base + 'precache.json')).json()).length,
   };
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 273 项（11 页面/数据/图标/说明 + 108 上游 mp3 + 154 自编 mp3），仅保留 v3.1.1 缓存', swInfo.count === 273 && swInfo.expected === 273 && swInfo.mp3 === 262 && swInfo.m4a === 0 && swInfo.enMp3 === 90 && swInfo.zhMp3 === 64 && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.1.1-2026-12-26', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, keys: swInfo.keys }));
+check('离线缓存升级为全部 393 项（11 页面/数据/图标/说明 + 119 表情 SVG + emoji-map.js + 108 上游 mp3 + 154 自编 mp3），仅保留 v3.1.2 缓存', swInfo.count === 393 && swInfo.expected === 393 && swInfo.mp3 === 262 && swInfo.m4a === 0 && swInfo.enMp3 === 90 && swInfo.zhMp3 === 64 && swInfo.svgEmoji === 119 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.1.2-2026-12-26', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, keys: swInfo.keys }));
 check('离线缓存包含 foundations.json、英文音频与 64 条中文释义音频（f_zh_*.mp3）', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon, JSON.stringify(swInfo));
 
 await context.setOffline(true);

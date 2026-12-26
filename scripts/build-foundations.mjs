@@ -316,8 +316,9 @@ fs.writeFileSync(path.join(DATA_DIR, 'foundations.json'), JSON.stringify(foundat
 /* 重建 precache.json：基础文件 + lessons.json + foundations.json + audio 目录全部音频 */
 const BASE_FILES = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
-  './data/lessons.json', './data/foundations.json',
+  './data/lessons.json', './data/foundations.json', './data/emoji-map.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './audio/README.md',
+  ...fs.readdirSync(path.join(ROOT, 'icons', 'emoji')).filter(f => f.endsWith('.svg')).sort().map(f => `./icons/emoji/${f}`),
 ];
 const audioFiles = fs.readdirSync(AUDIO_DIR).filter(f => /\.(mp3|m4a|aac|ogg)$/i.test(f)).sort();
 const precache = [...BASE_FILES, ...audioFiles.map(f => `./audio/${f}`)];

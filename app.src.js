@@ -27,6 +27,14 @@
   /* ---------------- 基础工具 ---------------- */
   const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ESC_MAP[ch]);
+
+  /* 大图表情：优先用本地 Twemoji SVG（绕开电视旧内核 >128px 彩色表情空白的问题），未收录时退回原生表情字符 */
+  function bigEmoji(e) {
+    const map = window.STARBUD_EMOJI || {};
+    const file = map[e];
+    if (!file) return esc(e);
+    return `<span class="em-pic"><img class="em-img" src="icons/emoji/${encodeURIComponent(file)}" alt="" draggable="false" /><span class="em-sr">${esc(e)}</span></span>`;
+  }
   const pad2 = n => String(n).padStart(2, '0');
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -687,7 +695,7 @@
               <button class="opt-card focusable ${cls}" data-action="quiz-answer" data-value="${esc(option.value)}"
                 data-option-index="${i}" ${fb ? 'disabled' : ''} aria-label="${esc(option.text)}">
                 ${badge}
-                <span class="opt-emoji" aria-hidden="true">${esc(option.image)}</span>
+                <span class="opt-emoji" aria-hidden="true">${bigEmoji(option.image)}</span>
                 <span class="opt-text" lang="en">${esc(option.text)}</span>
               </button>`;
           }).join('')}
@@ -1184,7 +1192,7 @@
             </div>
             <div class="letter-plus" aria-hidden="true">+</div>
             <div class="letter-example">
-              <div class="le-pic"><span class="le-emoji anim-${letter.anim}" aria-hidden="true">${letter.emoji}</span></div>
+              <div class="le-pic"><span class="le-emoji anim-${letter.anim}" aria-hidden="true">${bigEmoji(letter.emoji)}</span></div>
               <div class="le-word" lang="en">${esc(letter.word)}</div>
               <div class="le-zh">${esc(letter.wordZh)}</div>
             </div>
@@ -1343,7 +1351,7 @@
           aria-label="${esc(word.en)} ${esc(word.zh)}${seen ? '，已听过' : ''}，按 OK 先听中文再听英文">
           <span class="word-pic">
             <span class="word-shadow" aria-hidden="true"></span>
-            <span class="word-emoji anim-${word.anim}" aria-hidden="true">${word.emoji}</span>
+            <span class="word-emoji anim-${word.anim}" aria-hidden="true">${bigEmoji(word.emoji)}</span>
           </span>
           <span class="word-en" lang="en">${esc(word.en)}</span>
           <span class="word-zh">${esc(word.zh)}</span>
@@ -1437,7 +1445,7 @@
       return `
         <button class="opt-card wq-opt focusable ${cls}" data-action="wq-answer" data-id="${opt.id}" data-option-index="${i}" ${fb ? 'disabled' : ''} aria-label="图 ${i + 1}">
           ${badge}
-          <span class="wq-emoji anim-${opt.anim}" aria-hidden="true">${opt.emoji}</span>
+          <span class="wq-emoji anim-${opt.anim}" aria-hidden="true">${bigEmoji(opt.emoji)}</span>
           <span class="wq-word" lang="en">${fb ? esc(opt.en) : ''}</span>
         </button>`;
     }).join('');
