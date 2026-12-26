@@ -1504,6 +1504,8 @@
       return `<span class="qp-dot ${cls}"></span>`;
     }).join('');
 
+    /* 题目（小测）里的选项图保持静止、不加 anim-* 动画：3 张 170px 大图同时做无限 CSS 动画很吃电视内存 / CPU；
+       首页章节图标、单词书分类图标、字母页例词、单词卡仍带动画 */
     const options = q.options.map((opt, i) => {
       let cls = '';
       let badge = '';
@@ -1515,7 +1517,7 @@
       return `
         <button class="opt-card wq-opt focusable ${cls}" data-action="wq-answer" data-id="${opt.id}" data-option-index="${i}" ${fb ? 'disabled' : ''} aria-label="图 ${i + 1}">
           ${badge}
-          <span class="wq-emoji anim-${opt.anim}" aria-hidden="true">${bigEmoji(opt.emoji)}</span>
+          <span class="wq-emoji" aria-hidden="true">${bigEmoji(opt.emoji)}</span>
           <span class="wq-word" lang="en">${fb ? esc(opt.en) : ''}</span>
         </button>`;
     }).join('');

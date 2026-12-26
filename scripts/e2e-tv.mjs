@@ -407,6 +407,7 @@ const wq0 = await page.evaluate(() => {
     dots: document.querySelectorAll('.qp-dot').length,
     count: document.querySelector('.qp-count')?.textContent,
     emojiAnim: Array.from(document.querySelectorAll('.wq-opt .wq-emoji')).map(e => getComputedStyle(e).animationName),
+    optAnimCls: document.querySelectorAll('.wq-opt .wq-emoji[class*="anim-"]').length,
     optImgs: Array.from(document.querySelectorAll('.wq-opt .wq-emoji img.em-img')).map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })),
     replay: document.querySelector('[data-action="wq-replay"]')?.innerText.trim(),
     tip: document.querySelector('.quiz-tip')?.textContent,
@@ -422,7 +423,7 @@ const wq0OptsOk = Boolean(wq0Word) && wq0.ids.length === 3 && new Set(wq0.ids).s
 check('小测改名“👂 听一听 · 选图片”：3 个图片选项、10 个进度点（每轮从 50 词随机抽 10 题）、答题前选项不显示文字', wq0.opts === 3 && wq0.dots === 10 && wq0.words.every(w => w === '') && wq0.type.includes('听一听 · 选图片') && wq0.chip.includes('听一听 · 选图片') && wq0.count.includes('第 1 / 10 题') && wq0OptsOk, JSON.stringify(wq0));
 check(`答题前题面只显示大号英文「${wq0.en}」（动物类 50 词之一、选项含正确图与 2 个同类干扰项）、不提前显示中文`, wq0.hasZh === false && Boolean(wq0Word) && wq0.en === wq0Word.en && wq0.qAria.includes(wq0.en) && !wq0.qAria.includes(wq0Word.zh) && wq0.sub.includes('听英文') && !wq0.sub.includes(wq0Word.zh) && wq0.qEnFs >= 60, JSON.stringify({ hasZh: wq0.hasZh, en: wq0.en, zh: wq0Word?.zh, qAria: wq0.qAria, sub: wq0.sub, qEnFs: wq0.qEnFs }));
 check(`第 1 题进入后只自动朗读英文 1 次（${wq0Word?.audio}，不读中文）`, Boolean(wq0Word) && wqSeq0.join(',') === wq0Word.audio && !wqSeq0.some(f => f.startsWith('f_zh_')) && (pWq.paused === false || pWq.t > 0 || pWq.dur > 0), JSON.stringify({ wqSeq0, pWq }));
-check('选项默认焦点在第 1 个、无黄色焦点框，表情带 CSS 动画且大图 SVG 加载成功', wqActive.action === 'wq-answer' && wqActive.optIdx === '0' && wqActive.outline === '6px' && wqActive.outlineColor === 'rgba(0, 0, 0, 0)' && !/255, 216, 77/.test(wqActive.shadow) && wq0.emojiAnim.every(a => a && a !== 'none') && wq0.optImgs.length === 3 && wq0.optImgs.every(x => x.ok && /^icons\/emoji\/[^/]+\.svg$/.test(x.src)), JSON.stringify({ wqActive, anims: wq0.emojiAnim, imgs: wq0.optImgs }));
+check('选项默认焦点在第 1 个、无黄色焦点框，v3.4.1 起题目里的选项大图保持静止（不加 anim-* 动画、animationName 为 none，省电视内存）且大图 SVG 加载成功', wqActive.action === 'wq-answer' && wqActive.optIdx === '0' && wqActive.outline === '6px' && wqActive.outlineColor === 'rgba(0, 0, 0, 0)' && !/255, 216, 77/.test(wqActive.shadow) && wq0.emojiAnim.length === 3 && wq0.emojiAnim.every(a => a === 'none') && wq0.optAnimCls === 0 && wq0.optImgs.length === 3 && wq0.optImgs.every(x => x.ok && /^icons\/emoji\/[^/]+\.svg$/.test(x.src)), JSON.stringify({ wqActive, anims: wq0.emojiAnim, optAnimCls: wq0.optAnimCls, imgs: wq0.optImgs }));
 check('小测无溢出，有“再听一遍（英文）”按钮且底部提示为“听英文选图片”', wq0.sceneH <= 1080 && wq0.replay.includes('再听一遍') && wq0.replay.includes('英文') && !wq0.replay.includes('中文') && wq0.tip.includes('听英文') && !wq0.tip.includes('中文'), JSON.stringify({ sceneH: wq0.sceneH, replay: wq0.replay, tip: wq0.tip }));
 await shot(page, '09-wordquiz-1920');
 
@@ -882,17 +883,19 @@ for (let qi = 0; qi < 10; qi += 1) {
     opts: document.querySelectorAll('.wq-opt').length,
     ids: Array.from(document.querySelectorAll('.wq-opt')).map(b => b.dataset.id),
     optImgs: Array.from(document.querySelectorAll('.wq-opt .wq-emoji img.em-img')).map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })),
+    animNone: Array.from(document.querySelectorAll('.wq-opt .wq-emoji')).every(e => getComputedStyle(e).animationName === 'none') && document.querySelectorAll('.wq-opt .wq-emoji[class*="anim-"]').length === 0,
   }));
   const w = colorsCat.words.find(x => x.en === st.en);
   const idsOk = Boolean(w) && st.opts === 3 && new Set(st.ids).size === 3 && st.ids.includes(w.id) && st.ids.every(id => colorsCat.words.some(x => x.id === id));
   const imgsOk = st.optImgs.length === 3 && st.optImgs.every(i => i.ok && /^icons\/emoji\/[^/]+\.svg$/.test(i.src));
-  if (!idsOk || !imgsOk || st.hasZh) cqAllOk = false;
-  cqLog.push({ en: st.en, ok: idsOk && imgsOk && !st.hasZh });
+  if (!idsOk || !imgsOk || st.hasZh || !st.animNone) cqAllOk = false;
+  cqLog.push({ en: st.en, ok: idsOk && imgsOk && !st.hasZh && st.animNone });
   await page.locator(`.wq-opt[data-id="${w.id}"]`).focus();
   await page.keyboard.press('Enter');
   await page.waitForSelector('.feedback.ok', { timeout: 3000 });
   await page.keyboard.press('Enter');
 }
+check('颜色小测 10 题每题 3 张选项图全部静止（animationName none、无 anim-* 类），同时图片均成功加载', cqAllOk && cqLog.length === 10, JSON.stringify(cqLog));
 await page.waitForSelector('.result-screen', { timeout: 5000 });
 await sleep(350);
 const cqRes = await page.evaluate(() => ({
@@ -926,7 +929,7 @@ const wordsCol = await page.evaluate(() => ({
 }));
 check('单词书颜色卡同步：“12 个常用词 · 先中文后英文”、已听 2 / 12、⭐ 小测最好 10 / 10、进度条 17%，顶部“已听 6 / 362”（动物 4 + 颜色 2）', wordsCol.colorsDesc === '12 个常用词 · 先中文后英文' && wordsCol.colors.includes('已听 2 / 12') && wordsCol.colors.includes('⭐ 小测最好 10 / 10') && wordsCol.colorsBar === 'width:17%' && /已听\s*6\s*\/\s*362/.test(wordsCol.topPill), JSON.stringify(wordsCol));
 
-/* ---------- Service Worker 离线缓存（v3.4.0：1342 项 = 13 个页面/数据/清单文件 + 919 条音频 + 410 个表情 SVG） ---------- */
+/* ---------- Service Worker 离线缓存（v3.4.1：1342 项 = 13 个页面/数据/清单文件 + 919 条音频 + 410 个表情 SVG） ---------- */
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -976,7 +979,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 1342 项（13 页面/数据 + 919 条音频 + 410 个表情 SVG，其中 119 个为自绘 x-*.svg），仅保留 v3.4.0 缓存', swInfo.count === 1342 && swInfo.expected === 1342 && swInfo.mp3 === 919 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 410 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.4.0-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
+check('离线缓存升级为全部 1342 项（13 页面/数据 + 919 条音频 + 410 个表情 SVG，其中 119 个为自绘 x-*.svg），仅保留 v3.4.1 缓存', swInfo.count === 1342 && swInfo.expected === 1342 && swInfo.mp3 === 919 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 410 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.4.1-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
 check('离线缓存包含 foundations.json、395 条英文字母/单词音频、370 条中文释义音频（f_zh_*.mp3，含颜色 orange 专用的 f_zh_orange-color.mp3）、46 条故事题中文题干语音（q_zh_*.mp3）与新增词音频', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46 && swInfo.hasWordEleven && swInfo.hasZhEleven && swInfo.hasZhDurian, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3, hasWordEleven: swInfo.hasWordEleven, hasZhEleven: swInfo.hasZhEleven, hasZhDurian: swInfo.hasZhDurian }));
 check('离线缓存包含自绘自定义图标（数字 11–50 号牌、水果 / 人物 / 身体部位 / 白灰金三色圆点 x-*.svg）', swInfo.hasCustomNum11 && swInfo.hasCustomPear && swInfo.hasCustomFriend && swInfo.hasCustomHead && swInfo.hasCustomColorWhite && swInfo.hasCustomColorGray && swInfo.hasCustomColorGold, JSON.stringify({ num11: swInfo.hasCustomNum11, pear: swInfo.hasCustomPear, friend: swInfo.hasCustomFriend, head: swInfo.hasCustomHead, white: swInfo.hasCustomColorWhite, gray: swInfo.hasCustomColorGray, gold: swInfo.hasCustomColorGold }));
 check('离线缓存包含新增 6 个颜色词的音频与图标（orange-color 中文释义与水果橙子并存；black / white / brown / gray / gold 音频；橙黑白棕 Twemoji 圆点）', swInfo.hasZhOrange && swInfo.hasZhOrangeColor && swInfo.hasZhGray && swInfo.hasWordGold && swInfo.hasZhGold && swInfo.hasColorOrange && swInfo.hasColorBlack && swInfo.hasColorBrown, JSON.stringify({ zhOrange: swInfo.hasZhOrange, zhOrangeColor: swInfo.hasZhOrangeColor, zhGray: swInfo.hasZhGray, wordGold: swInfo.hasWordGold, zhGold: swInfo.hasZhGold, cOrange: swInfo.hasColorOrange, cBlack: swInfo.hasColorBlack, cBrown: swInfo.hasColorBrown }));
