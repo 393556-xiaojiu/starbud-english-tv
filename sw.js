@@ -1,4 +1,4 @@
-/* 小九英语（原星芽英语 TV）—— 离线 Service Worker
+/* 小九英语启蒙（原星芽英语 TV）—— 离线 Service Worker
  * 策略：安装时预缓存 precache.json 中列出的全部本地资源（同源、相对路径），
  * 之后同源 GET 请求缓存优先、网络回退；页面导航离线时回退到 index.html。
  * v3.5.1 性能优化（电视旧内核打开分类 / 翻页时 SVG 图标要等很久才显示）：
@@ -12,10 +12,12 @@
  * v3.6.1 字体修复：小米电视 Android 9（WebView 66）系统字体缺少 ɪ ʌ ə ɛ ɔ ˈ ˌ 等音标字形，
  *   改为内嵌 Noto Sans 子集字体 fonts/ipa-regular.woff2 + fonts/ipa-bold.woff2（合计约 14 KB），
  *   只作用于音标元素；音频等其余资源不变，缓存名随版本升级，旧缓存会在新版本激活时自动清理。
+ * v3.6.2 更名：应用名由「小九英语」改为「小九英语启蒙」（仅 index.html / manifest / app.js 的品牌文字变化，
+ *   缓存资源清单仍为 1344 项）；缓存名随版本升级，旧缓存会在新版本激活时自动清理。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.6.1-2026-12-27';
+const SW_VERSION = 'v3.6.2-2026-12-27';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

@@ -418,7 +418,7 @@
             <button class="back-btn focusable" data-action="home">← 首页</button>
             <div class="brand">
               <span class="brand-mark" aria-hidden="true"><img src="icons/icon-192.png" alt="" draggable="false" /></span>
-              <div class="brand-text"><strong>小九英语</strong><small>XIAOJIU ENGLISH · TV</small></div>
+              <div class="brand-text"><strong>小九英语启蒙</strong><small>XIAOJIU ENGLISH · TV</small></div>
             </div>
           </div>
           <div class="brand-stats">
@@ -1004,7 +1004,7 @@
         <header class="brandbar">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true"><img src="icons/icon-192.png" alt="" draggable="false" /></span>
-            <div class="brand-text"><strong>小九英语</strong><small>XIAOJIU ENGLISH · TV</small></div>
+            <div class="brand-text"><strong>小九英语启蒙</strong><small>XIAOJIU ENGLISH · TV</small></div>
           </div>
           <div class="brand-stats">
             <span class="pill">⭐ <b>${fs.totalStars}</b> 颗星</span>
