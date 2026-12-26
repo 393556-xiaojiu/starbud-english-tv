@@ -48,6 +48,13 @@ const missing = [];
 let downloaded = 0;
 let cached = 0;
 for (const e of [...emojis].sort()) {
+  /* 自定义图标（系统表情没有对应图案的词）：由 build-custom-emoji.mjs 生成在 icons/emoji/x-*.svg */
+  if (e.startsWith('x:')) {
+    const custom = `x-${e.slice(2)}.svg`;
+    if (existsSync(path.join(OUT_DIR, custom))) { map[e] = custom; cached++; continue; }
+    missing.push(e);
+    continue;
+  }
   const candidates = [toFile(e, false), toFile(e, true)];
   let ok = false;
   for (const name of candidates) {

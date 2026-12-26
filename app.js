@@ -26,16 +26,19 @@
     lastResult: null,
     wquiz: null,
     lastWResult: null,
+    wordPage: 0,
     autoplayLetterId: null,
     play: { mode: null, paraIndex: -1 },
     autoplayLessonId: null
   };
   const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const esc = (value) => String(value != null ? value : "").replace(/[&<>"']/g, (ch) => ESC_MAP[ch]);
+  const QUIZ_SIZE = 10;
+  const quizTotal = (cat) => Math.min(QUIZ_SIZE, cat.words.length);
   function bigEmoji(e) {
     const map = window.STARBUD_EMOJI || {};
     const file = map[e];
-    if (!file) return esc(e);
+    if (!file) return String(e).startsWith("x:") ? "" : esc(e);
     return `<span class="em-pic"><img class="em-img" src="icons/emoji/${encodeURIComponent(file)}" alt="" draggable="false" /><span class="em-sr">${esc(e)}</span></span>`;
   }
   const pad2 = (n) => String(n).padStart(2, "0");
@@ -169,13 +172,14 @@
       const rec = getWordRecord(cat.id, cat.words.length);
       seenWords += rec.seen.filter((id) => ids.has(id)).length;
       totalWords += cat.words.length;
-      wordStars += Math.min(cat.words.length, rec.bestStars);
+      wordStars += Math.min(quizTotal(cat), rec.bestStars);
     }
     return {
       seenLetters,
       totalLetters: f.letters.length,
       seenWords,
       totalWords,
+      catCount: f.categories.length,
       wordStars,
       letterStars: seenLetters,
       totalStars: seenLetters + wordStars + getStats().totalStars
@@ -960,7 +964,7 @@
         anim: "sway",
         kicker: "第 2 站 · 看图听音",
         name: "常用单词",
-        sub: "8 类 · 48 个单词",
+        sub: `${fs.catCount} 类 · ${fs.totalWords} 个单词`,
         desc: "动物、水果、颜色、交通…大图动画 + 先中文后英文 + 听一听选图片",
         value: pct(fs.seenWords, fs.totalWords),
         count: `已听 ${fs.seenWords} / ${fs.totalWords}`,
@@ -1012,7 +1016,7 @@
           <section class="home-left">
             <p class="eyebrow">HELLO, LITTLE EXPLORER</p>
             <h1 class="hero-title">先认字母，<br><span>再学单词。</span></h1>
-            <p class="hero-lead">零基础也不怕：26 个字母配动画例词，48 个常用单词看图听音，学会后再听句子故事。每天 5 分钟，一步一步来。</p>
+            <p class="hero-lead">零基础也不怕：26 个字母配动画例词，${fs.totalWords} 个常用单词看图听音，学会后再听句子故事。每天 5 分钟，一步一步来。</p>
             <div class="buddy-row">
               <div class="buddy-avatar" aria-hidden="true">🦉</div>
               <div class="buddy-bubble">你好呀！我是猫头鹰博士。按 <b>OK</b> 从字母开始，不着急，慢慢来！</div>
@@ -1223,7 +1227,7 @@
       const ids = new Set(cat.words.map((word) => word.id));
       return getWordRecord(cat.id, cat.words.length).seen.filter((id) => ids.has(id)).length;
     };
-    const recCat = f.categories.find((cat) => catSeen(cat) < cat.words.length) || f.categories.find((cat) => getWordRecord(cat.id, cat.words.length).bestStars < cat.words.length) || f.categories[0];
+    const recCat = f.categories.find((cat) => catSeen(cat) < cat.words.length) || f.categories.find((cat) => getWordRecord(cat.id, cat.words.length).bestStars < quizTotal(cat)) || f.categories[0];
     const cards = f.categories.map((cat) => {
       const seen = catSeen(cat);
       const rec = getWordRecord(cat.id, cat.words.length);
@@ -1242,7 +1246,7 @@
             <span class="ch-bar"><i style="width:${value}%"></i></span>
             <span class="ch-count">已听 ${seen} / ${cat.words.length}</span>
           </span>
-          <span class="cc-foot">${rec.bestStars > 0 ? `⭐ 选图片最好 ${Math.min(rec.bestStars, cat.words.length)} / ${cat.words.length}` : "去听单词 →"}</span>
+          <span class="cc-foot">${rec.bestStars > 0 ? `⭐ 小测最好 ${Math.min(rec.bestStars, quizTotal(cat))} / ${quizTotal(cat)}` : "去听单词 →"}</span>
         </button>`;
     }).join("");
     scene.innerHTML = `
@@ -1251,7 +1255,7 @@
           <button class="back-btn focusable" data-action="home">← 首页</button>
           <div class="lesson-title">
             <span class="chip">第 2 站 · 常用单词</span>
-            <h1>基础常用单词 <em>先中文后英文 · 8 类 48 词</em></h1>
+            <h1>基础常用单词 <em>先中文后英文 · ${f.categories.length} 类 ${fs.totalWords} 词</em></h1>
           </div>
           <div class="top-pills">
             <span class="pill">已听 <b>${fs.seenWords}</b> / ${fs.totalWords}</span>
@@ -1310,6 +1314,56 @@
       }
     });
   }
+  const WORDS_PER_PAGE = 10;
+  const WORD_GRID_COLS = 5;
+  function wordCardHtml(cat, word, seen, autofocus) {
+    const len = word.en.length;
+    const enSize = len > 12 ? 25 : len > 9 ? 30 : 36;
+    return `
+      <button class="word-card focusable ${seen ? "seen" : ""}" data-action="play-word" data-cat="${cat.id}" data-id="${word.id}"
+        ${autofocus ? "data-autofocus" : ""}
+        aria-label="${esc(word.en)} ${esc(word.zh)}${seen ? "，已听过" : ""}，按 OK 先听中文再听英文">
+        <span class="word-pic">
+          <span class="word-shadow" aria-hidden="true"></span>
+          <span class="word-emoji anim-${word.anim}" aria-hidden="true">${bigEmoji(word.emoji)}</span>
+        </span>
+        <span class="word-en" lang="en" style="font-size:${enSize}px">${esc(word.en)}</span>
+        <span class="word-zh">${esc(word.zh)}</span>
+        <span class="word-state">${seen ? "✓ 听过了" : "🔊 按 OK 听中文和英文"}</span>
+      </button>`;
+  }
+  function wordPageView(cat, page) {
+    const total = cat.words.length;
+    const pageCount = Math.max(1, Math.ceil(total / WORDS_PER_PAGE));
+    const cur = Math.max(0, Math.min(pageCount - 1, page));
+    const from = cur * WORDS_PER_PAGE + 1;
+    const to = Math.min(total, (cur + 1) * WORDS_PER_PAGE);
+    return {
+      pageCount,
+      cur,
+      from,
+      to,
+      words: cat.words.slice(cur * WORDS_PER_PAGE, (cur + 1) * WORDS_PER_PAGE),
+      pager: `
+        <button class="pager-btn focusable" data-action="word-page" data-dir="-1" ${cur === 0 ? "disabled" : ""} aria-label="上一页">◀ 上一页</button>
+        <span class="pager-info">第 <b>${cur + 1}</b> / ${pageCount} 页 · 第 ${from}–${to} 个词</span>
+        <button class="pager-btn focusable" data-action="word-page" data-dir="1" ${cur === pageCount - 1 ? "disabled" : ""} aria-label="下一页">下一页 ▶</button>`
+    };
+  }
+  function showWordPage(catId, page, focusWordId) {
+    const cat = findCat(catId);
+    const grid = scene.querySelector(".word-grid");
+    const pager = scene.querySelector(".word-pager");
+    if (!cat || !grid || !pager) return;
+    const rec = getWordRecord(cat.id, cat.words.length);
+    const seenSet = new Set(rec.seen);
+    const view = wordPageView(cat, page);
+    state.wordPage = view.cur;
+    grid.innerHTML = view.words.map((word) => wordCardHtml(cat, word, seenSet.has(word.id), false)).join("");
+    pager.innerHTML = view.pager;
+    const target = focusWordId && grid.querySelector(`.word-card[data-id="${focusWordId}"]`) || view.words.map((word) => grid.querySelector(`.word-card[data-id="${word.id}"]`)).find((el) => el && !el.classList.contains("seen")) || grid.querySelector(".word-card");
+    if (target) focusEl(target);
+  }
   function renderWordCat(catId) {
     stopHard();
     scene.classList.remove("hide-zh");
@@ -1325,40 +1379,32 @@
     const rec = getWordRecord(cat.id, cat.words.length);
     const seenSet = new Set(rec.seen);
     const seenCount = cat.words.filter((word) => seenSet.has(word.id)).length;
-    const firstUnseen = cat.words.find((word) => !seenSet.has(word.id)) || cat.words[0];
-    const cards = cat.words.map((word) => {
-      const seen = seenSet.has(word.id);
-      return `
-        <button class="word-card focusable ${seen ? "seen" : ""}" data-action="play-word" data-cat="${cat.id}" data-id="${word.id}"
-          ${word.id === firstUnseen.id ? "data-autofocus" : ""}
-          aria-label="${esc(word.en)} ${esc(word.zh)}${seen ? "，已听过" : ""}，按 OK 先听中文再听英文">
-          <span class="word-pic">
-            <span class="word-shadow" aria-hidden="true"></span>
-            <span class="word-emoji anim-${word.anim}" aria-hidden="true">${bigEmoji(word.emoji)}</span>
-          </span>
-          <span class="word-en" lang="en">${esc(word.en)}</span>
-          <span class="word-zh">${esc(word.zh)}</span>
-          <span class="word-state">${seen ? "✓ 听过了" : "🔊 按 OK 听中文和英文"}</span>
-        </button>`;
-    }).join("");
+    const firstUnseenIdx = cat.words.findIndex((word) => !seenSet.has(word.id));
+    const firstUnseen = cat.words[firstUnseenIdx < 0 ? 0 : firstUnseenIdx];
+    const startPage = firstUnseenIdx < 0 ? 0 : Math.floor(firstUnseenIdx / WORDS_PER_PAGE);
+    state.wordPage = startPage;
+    const view = wordPageView(cat, startPage);
+    const cards = view.words.map((word) => wordCardHtml(cat, word, seenSet.has(word.id), word.id === firstUnseen.id)).join("");
+    const qTotal = quizTotal(cat);
     scene.innerHTML = `
       <div class="screen wordcat-screen">
         <header class="topbar">
           <button class="back-btn focusable" data-action="words">← 单词书</button>
           <div class="lesson-title">
             <span class="chip">第 2 站 · 常用单词 · 第 ${cat.tint + 1} 类</span>
-            <h1>${cat.emoji} ${esc(cat.zh)} <em>${esc(cat.en)}</em></h1>
+            <h1>${cat.emoji} ${esc(cat.zh)} <em>${esc(cat.en)} · 共 ${cat.words.length} 词</em></h1>
           </div>
           <div class="top-pills">
             <span class="pill" data-wc-pill>已听 <b>${seenCount}</b> / ${cat.words.length}</span>
-            <span class="pill ghost">⭐ 小测 ${Math.min(rec.bestStars, cat.words.length)} / ${cat.words.length}</span>
+            <span class="pill ghost">⭐ 小测 ${Math.min(rec.bestStars, qTotal)} / ${qTotal}</span>
           </div>
         </header>
+        <div class="word-pager">${view.pager}</div>
         <main class="word-main">
           <div class="word-grid">${cards}</div>
         </main>
         <footer class="lesson-actions">
-          <div class="lesson-tip">按 <b>OK</b> 先读中文意思，再读两遍英文，图片会跟着动起来；听完去练一练</div>
+          <div class="lesson-tip">每页 10 个词，<b>◀ ▶</b> 可翻页；按 <b>OK</b> 先读中文再读两遍英文，听完去练一练</div>
           <button class="btn btn-accent focusable" data-action="start-wordquiz" data-id="${cat.id}">🧩 听一听 · 选图片 →</button>
         </footer>
       </div>`;
@@ -1375,7 +1421,8 @@
   function makeWQuiz(catId) {
     const cat = findCat(catId);
     if (!cat) return null;
-    const questions = cat.words.map((word) => {
+    const pool = cat.words.length <= QUIZ_SIZE ? [...cat.words] : shuffleList(cat.words).slice(0, QUIZ_SIZE);
+    const questions = pool.map((word) => {
       const distractors = shuffleList(cat.words.filter((item) => item.id !== word.id)).slice(0, 2);
       return { word, options: shuffleList([word, ...distractors]) };
     });
@@ -1432,7 +1479,7 @@
           <span class="fb-icon" aria-hidden="true">${fb.correct ? "🎉" : "💪"}</span>
           <div class="fb-text">
             <strong>${fb.correct ? "太棒了，选对啦！" : "没关系，再听一次就记住啦！"}</strong>
-            <span>${fb.correct ? `+1 ⭐ · ${q.word.emoji} ${esc(q.word.en)} · ${esc(q.word.zh)}` : `正确答案是「${q.word.emoji} ${esc(q.word.en)} · ${esc(q.word.zh)}」`}</span>
+            <span>${fb.correct ? `+1 ⭐ · ${bigEmoji(q.word.emoji)} ${esc(q.word.en)} · ${esc(q.word.zh)}` : `正确答案是「${bigEmoji(q.word.emoji)} ${esc(q.word.en)} · ${esc(q.word.zh)}」`}</span>
           </div>
           <button class="btn next-btn focusable" data-action="wq-next" data-autofocus>${isLast ? "看看成绩 →" : "下一题 →"}</button>
         </div>` : `<div class="quiz-tip">听英文，用 <b>← →</b> 选出对应的图片，按 <b>OK</b> 确认</div>`;
@@ -1514,7 +1561,7 @@
     state.wquiz = null;
     state.route = { name: "wordresult", id: catId };
     const f = state.data.foundations;
-    const total = cat.words.length;
+    const total = quizTotal(cat);
     const saved = getWordRecord(catId, total);
     const result = state.lastWResult && state.lastWResult.catId === catId ? state.lastWResult : { catId, correct: Math.min(total, saved.bestStars), total, stars: Math.min(total, saved.bestStars), bestStars: saved.bestStars, isNewBest: false };
     const ci = f.categories.findIndex((item) => item.id === catId);
@@ -1757,7 +1804,26 @@
       return;
     }
     const next = pickDirection(current, candidates, key);
-    if (next) focusEl(next);
+    if (next) {
+      focusEl(next);
+      return;
+    }
+    if (state.route.name === "wordcat" && current.classList.contains("word-card") && (key === "ArrowLeft" || key === "ArrowRight")) {
+      const cards = Array.from(scene.querySelectorAll(".word-grid .word-card"));
+      const idx = cards.indexOf(current);
+      const cat = findCat(state.route.id);
+      if (idx < 0 || !cat) return;
+      const col = idx % WORD_GRID_COLS;
+      const row = Math.floor(idx / WORD_GRID_COLS);
+      const pageCount = Math.max(1, Math.ceil(cat.words.length / WORDS_PER_PAGE));
+      const targetPage = state.wordPage + (key === "ArrowRight" ? 1 : -1);
+      const atEdge = key === "ArrowRight" ? col === WORD_GRID_COLS - 1 : col === 0;
+      if (!atEdge || targetPage < 0 || targetPage >= pageCount) return;
+      const rawIdx = targetPage * WORDS_PER_PAGE + row * WORD_GRID_COLS + (key === "ArrowRight" ? 0 : WORD_GRID_COLS - 1);
+      const lastIdx = Math.min(cat.words.length - 1, (targetPage + 1) * WORDS_PER_PAGE - 1);
+      const targetWord = cat.words[Math.min(rawIdx, lastIdx)];
+      showWordPage(cat.id, targetPage, targetWord == null ? void 0 : targetWord.id);
+    }
   }
   function handleClick(event) {
     const button = event.target.closest ? event.target.closest("[data-action]") : null;
@@ -1797,6 +1863,11 @@
       case "play-word":
         playWord(button.dataset.cat, button.dataset.id, button.closest(".word-card"));
         break;
+      case "word-page": {
+        const dir = Number(button.dataset.dir) || 0;
+        if (state.route.name === "wordcat" && dir) showWordPage(state.route.id, state.wordPage + dir, null);
+        break;
+      }
       case "start-wordquiz": {
         const id = button.dataset.id;
         if (!findCat(id)) return;

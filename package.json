@@ -1,6 +1,6 @@
 {
   "name": "starbud-english-tv",
-  "version": "3.1.0",
+  "version": "3.3.0",
   "description": "星芽英语 TV —— 零基础儿童电视端英语启蒙应用（原生 JS 零依赖）",
   "main": "app.js",
   "scripts": {
