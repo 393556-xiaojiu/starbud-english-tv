@@ -3,6 +3,8 @@
 // 说明：英文发音由神经网络语音 en-US-AvaNeural、中文释义由 zh-CN-XiaoxiaoNeural 合成（通过 edge-tts，
 //       输出 MP3）；语速温和放缓（英文 -4%/-6%，中文 -6%），节奏主要靠句间停顿。每张单词卡按「中文 → 英语」顺序播放。
 //       首次使用前安装一次：python3 -m pip install --user "edge-tts>=6.1,<8"（仅生成时需要网络，运行离线）。
+//       美式音标（IPA）来自 scripts/ipa-map.json（由 scripts/build-ipa-map.cjs 从 CMU Pronouncing Dictionary 转换），
+//       本脚本只读取该 JSON 写入 foundations.json 的 ipa 字段，不联网、不重新生成音标。
 //       生成的 data/foundations.json、audio/f_*.mp3、precache.json 会直接写入项目。
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -12,6 +14,13 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+/* 美式音标映射表（scripts/ipa-map.json）：键为英文单词原样（如 monkey、ice cream、twenty-one），值为不带斜杠的 IPA */
+const IPA_MAP = JSON.parse(fs.readFileSync(path.join(__dirname, 'ipa-map.json'), 'utf8'));
+const ipaOf = (word) => {
+  const ipa = IPA_MAP[word];
+  if (!ipa) throw new Error(`scripts/ipa-map.json 缺少音标: ${word}`);
+  return ipa;
+};
 const AUDIO_DIR = path.join(ROOT, 'audio');
 const DATA_DIR = path.join(ROOT, 'data');
 const FORCE = process.argv.includes('--force');
@@ -557,6 +566,7 @@ const letters = LETTER_WORDS.map(([id, word, wordZh, emoji, anim, sound]) => {
     lower: id,
     word,
     wordZh,
+    ipa: ipaOf(word),
     emoji,
     anim,
     sound,
@@ -577,6 +587,7 @@ const categories = CATEGORIES.map(cat => ({
     id,
     en: id,
     zh,
+    ipa: ipaOf(id),
     emoji,
     anim,
     audio: wordAudioFile(id),
@@ -585,9 +596,10 @@ const categories = CATEGORIES.map(cat => ({
 }));
 
 const foundations = {
-  version: 2,
+  version: 3,
   source: {
-    note: '字母与常用单词内容为本项目自编；英文发音由神经网络语音 en-US-AvaNeural、中文释义由 zh-CN-XiaoxiaoNeural 经 edge-tts 合成（MP3，语速温和放缓），无第三方录音素材',
+    note: '字母与常用单词内容为本项目自编；英文发音由神经网络语音 en-US-AvaNeural、中文释义由 zh-CN-XiaoxiaoNeural 经 edge-tts 合成（MP3，语速温和放缓），无第三方录音素材；美式音标（IPA）由 CMU Pronouncing Dictionary（cmu-pronouncing-dictionary，BSD 风格许可）在本地转换并人工校对后写入 scripts/ipa-map.json，运行时离线使用、不再联网',
+    ipa: 'CMU Pronouncing Dictionary (cmu-pronouncing-dictionary) → scripts/build-ipa-map.cjs → scripts/ipa-map.json（美式 IPA，每词一个主重音）',
   },
   letters,
   categories,
@@ -608,4 +620,5 @@ fs.writeFileSync(path.join(ROOT, 'precache.json'), JSON.stringify(precache, null
 
 const wordCount = categories.reduce((sum, c) => sum + c.words.length, 0);
 const audioBytes = audioFiles.reduce((sum, f) => sum + fs.statSync(path.join(AUDIO_DIR, f)).size, 0);
-console.log(JSON.stringify({ letters: letters.length, categories: categories.length, words: wordCount, audioFiles: audioFiles.length, audioMB: +(audioBytes / 1048576).toFixed(2), precacheEntries: precache.length }));
+const ipaCount = letters.filter(l => l.ipa).length + categories.reduce((sum, c) => sum + c.words.filter(w => w.ipa).length, 0);
+console.log(JSON.stringify({ letters: letters.length, categories: categories.length, words: wordCount, ipa: ipaCount, audioFiles: audioFiles.length, audioMB: +(audioBytes / 1048576).toFixed(2), precacheEntries: precache.length }));

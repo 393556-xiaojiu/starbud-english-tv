@@ -2,7 +2,7 @@
 
 > 原名「星芽英语 TV」，v3.5.0 起更名为「小九英语」，程序图标 / 头像换成小九的照片（`icons/icon.svg`、`icons/icon-192.png`、`icons/icon-512.png`；应用内左上角品牌标志与启动屏同步换成头像）。仓库地址、存档键 `starbud-english-tv-v1`、离线缓存前缀 `starbud-en-tv-`、全局变量 `STARBUD_EMOJI` 等技术标识保持不变，老用户的学习进度与离线缓存可直接沿用。
 
-为**电视大屏 + 遥控器**设计的零基础英语启蒙应用（v3.5.1 三站式，**中文在前、英文在后**）。纯静态网页，零第三方运行时依赖，
+为**电视大屏 + 遥控器**设计的零基础英语启蒙应用（v3.6.0 三站式，**中文在前、英文在后**）。纯静态网页，零第三方运行时依赖，
 可直接在电视浏览器里打开，也可作为 Android TV / Tizen / webOS 网页应用的测试版本。
 
 - **在线版（GitHub Pages）**：<https://393556-xiaojiu.github.io/starbud-english-tv/>
@@ -17,11 +17,12 @@
   v3.4.1 省内存小优化（用户反馈“主页图标可以动，题目里面的就不要动了，耗内存吧”）：大厅三张章节卡的图标、单词书 8 类分类图标、字母页例词、单词卡大图都**继续带动画**；小测「听一听 · 选图片」题目里的 3 张选项大图（`.wq-emoji`，170px）**不再加 `anim-*` 动画类**，改为完全静止，省掉旧电视 WebView 上 3 层大图同时无限动画的合成 / 重绘开销；第 3 站「看图选一选」的题干圆图原本就静止，未改动。只改了 `app.src.js` 一行模板（`class="wq-emoji anim-${opt.anim}"` → `class="wq-emoji"`）并重建 `app.js`，缓存名 `v3.4.1-2026-12-27`（预缓存仍 1342 项，资源零增删、无新增请求）
   v3.5.0 改名 + 换头像（用户要求“程序图标头像换成这个，名字改成小九英语”）：应用名从「星芽英语 TV」改为 **「小九英语」**（页面标题、品牌栏「小九英语 / XIAOJIU ENGLISH · TV」、启动屏、底部提示栏「小九英语 · 电视版」、`noscript`、`manifest.webmanifest` 的 `name` / `short_name`、`index.html` 的 `meta description` 同步）；程序图标换成小九戴头盔的照片——`icons/icon-192.png`（192×192）、`icons/icon-512.png`（512×512）由原图方形裁切（头盔 + 脸居中）缩放生成，`icons/icon.svg` 为 512 画布圆角（rx=112）内嵌 JPEG 头像 + 暖黄描边（favicon）；应用内左上角品牌标志与启动屏圆球由 🌱 换成同一头像（`<img src="icons/icon-192.png">`，CSS `object-fit: cover` 圆角 / 圆形裁剪，启动屏文案改「正在准备，马上开始…」）；缓存名 `v3.5.0-2026-12-27`（预缓存仍 1342 项，图标沿用原文件名、数量零增删）
   v3.5.1 电视图标显示慢的修复（用户反馈“很多图片都没显示出来”）：定位到 Service Worker 每次查缓存都带 `{ ignoreSearch: true }`，旧版 WebView 的 Cache Storage 在这种查法下会逐条遍历全部 1342 项才开始比对，一台小米电视上打开动物分类 15 秒只显示 4 / 10 张图、要 30 秒才全部出现。改 `sw.js` 三处：① 缓存查找改为**精确 URL 匹配**（去掉 `ignoreSearch`；页面内跳转只用 hash 不影响请求 URL，导航仍精确命中根路径 / `index.html` 并保留回退）；② 非音频的小文件（页面 / 脚本 / 样式 / 数据 / SVG 图标，合计约 1.5 MB）命中后**常驻 Service Worker 内存**（`memCache` + `Response.clone()`），翻页、重进分类、重复打开不再反复读闪存（mp3 不常驻）；③ 复用同一个 cache 句柄（`openCache()`）。`precache.json` 仍 1342 项、资源零增删，缓存名 `v3.5.1-2026-12-27`（`package.json` 3.5.1）。电视实测：点进动物分类 3 秒 10 张图全部显示，翻到动物第 2 页 3 秒全出，颜色第 1 页 10 张与翻页后 gray / gold 2 秒全出（此前 15 秒 4 张 / 30 秒 10 张）
+  v3.6.0 加美式音标（用户原话“底下这个monkey改成音标吧，我可以纠正下下发音，因为我对发音也不是很专业”，并选择「英文下方加音标（推荐）」「美式音标（推荐）」）：字母页例词（`.le-word` 与 `.le-zh` 之间，半透明药丸、40px）与单词卡（`.word-en` 与 `.word-zh` 之间，淡紫小药丸、21px）都在英文下方、中文上方显示 `/…/` 美式音标（如 monkey `/ˈmʌŋki/`、apple `/ˈæpəl/`、thirteen `/ˌθɝˈtin/`、high-speed train `/ˈhaɪ ˈspid ˈtreɪn/`）；数据写入 `data/foundations.json`（version 3，26 个字母例词 + 362 个单词共 388 条全部带 `ipa` 字段），映射表 `scripts/ipa-map.json`（369 个不重复词）由 `scripts/build-ipa-map.cjs` 从 **CMU Pronouncing Dictionary**（`cmu-pronouncing-dictionary`，BSD 风格许可）的 ARPA 音素本地转成美式 IPA 并人工校对 15 个特殊词（orange / moped / yo-yo / UFO / chestnut / croissant 等），重音按“每个单词只保留一个主重音 ˈ，主重音前的次重音 ˌ 保留（ˌθɝˈtin、ˌkæŋɡəˈru）、主重音后的次重音省略（ˈθɝdi、ˈstrɔbɛri），多词短语每个词各自保留 ˈ”整理；原有拼写、发音、动画、小测、进度全部不变，题目选项不加音标；**不新增任何资源文件**（缓存仍 1342 项，音标随 `foundations.json` / `app.js` / `styles.css` 一起预缓存，断网也显示），缓存名 `v3.6.0-2026-12-27`（`package.json` 3.6.0）
 
 - 适用对象：英语零基础的孩子（界面与提示语按 6 岁左右儿童设计，家长可陪同）
 - 学习路线（首页大厅三张章节卡，由易到难）：
-  1. **第 1 站 · 字母乐园**：26 个字母单独一章，A–Z 逐个大字卡，按「字母名 → 例词 → 中文意思」（如 A → apple → 苹果）朗读，例词配大图动画（弹跳 / 摇摆 / 旋转等），26 格进度条；
-  2. **第 2 站 · 常用单词**：8 类共 **362 个常用词**——动物、水果、数字、人物、身体、交通、食物各 50 个，颜色 12 个常用色（红 / 黄 / 蓝 / 绿 / 紫 / 粉 / 橙 / 黑 / 白 / 棕 / 灰 / 金）；大图表情动画 + 先读中文意思、再读两遍英文，每页 10 张卡（5×2）+ 翻页；「听一听 · 选图片」每轮随机抽 10 题三选一小测（题面大字中英对照，孩子只需听中文、看图片，不靠认字也不靠听懂英文）；
+  1. **第 1 站 · 字母乐园**：26 个字母单独一章，A–Z 逐个大字卡，按「字母名 → 例词 → 中文意思」（如 A → apple → 苹果）朗读，例词配大图动画（弹跳 / 摇摆 / 旋转等）与**美式音标**（v3.6.0，例词下方小药丸如 `/ˈæpəl/`），26 格进度条；
+  2. **第 2 站 · 常用单词**：8 类共 **362 个常用词**——动物、水果、数字、人物、身体、交通、食物各 50 个，颜色 12 个常用色（红 / 黄 / 蓝 / 绿 / 紫 / 粉 / 橙 / 黑 / 白 / 棕 / 灰 / 金）；大图表情动画 + 英文下方美式音标小药丸（v3.6.0，如 monkey `/ˈmʌŋki/`）+ 中文释义 + 先读中文意思、再读两遍英文，每页 10 张卡（5×2）+ 翻页；「听一听 · 选图片」每轮随机抽 10 题三选一小测（题面大字中英对照，孩子只需听中文、看图片，不靠认字也不靠听懂英文）；
   3. **第 3 站 · 句子故事（进阶）**：20 节 L1 课程（听整篇 / 单句点读 / 隐藏中文 / 看图选一选 / 拼单词），复用自开源项目 Magic English Buddy（仅限非商业，见文末许可）。「看图选一选」按零基础重新设计：题干是**中文小问题**（颜色 / 人物 / 心情…），题目上方圆底里放着对应图片，下面只留英文单词文字选项、不带图标，孩子看图听中文就能选。
 - 运行要求：任何支持 ES2020 与 HTML5 Audio 的浏览器；推荐 1920×1080 或 1280×720 横屏电视
 - 离线能力：首次加载后由 Service Worker 缓存全部 **1342 项**资源（13 个页面 / 数据 / 图标 / 说明文件 + 919 条 MP3：108 条上游故事音频 + 26 条自编字母名 + 369 条自编单词 / 例词英文 + 370 条自编中文释义 + 46 条故事题中文题干 + 410 个本地表情 SVG：291 个 Twemoji + 119 个自绘 `x-*.svg`），断网可继续学习
@@ -57,7 +58,7 @@ npx --yes serve -l 8099 .
 2. 电视浏览器对 MP3 与 `speechSynthesis` 的支持各不相同。自编字母 / 单词 / 中文释义音频与上游课程音频统一为 MP3 格式，
    浏览器不能解码时会自动回退到系统朗读（英文用 `en-US`，中文用 `zh-CN`）；仍失败才提示「电视浏览器暂时无法播放声音，请检查音量或换用 Chrome / Edge 浏览器」，不影响做题与进度保存（需要会用 Chrome / Edge 以外的浏览器时，建议先实测声音）。
 
-> 如果之前打开过旧版本（含 v3.5.0 及更早），浏览器会自动更新到 v3.5.1（Service Worker 缓存名升级为 `v3.5.1-2026-12-27` 并清理旧缓存）；升级后第一次打开需要重新预缓存 1342 项资源（约 17 MB 音频 + 图标，Wi-Fi 下几秒钟），请稍等片刻再开始玩；
+> 如果之前打开过旧版本（含 v3.6.0 及更早），浏览器会自动更新到 v3.6.0（Service Worker 缓存名升级为 `v3.6.0-2026-12-27` 并清理旧缓存）；升级后第一次打开需要重新预缓存 1342 项资源（约 17 MB 音频 + 图标，Wi-Fi 下几秒钟），请稍等片刻再开始玩；
 > 若仍看到旧界面或听到旧声音，请强制刷新一次（`Ctrl/Cmd + Shift + R`），让新的 Service Worker 接管并预缓存全部自然语音。
 >
 > **电视自带浏览器太旧时**：实测小米电视（MiTV-ANSP0，Android 9）自带 Chrome 只有 50 版（2016 年），不支持本应用的现代 CSS / JS，
@@ -96,11 +97,11 @@ starbud-english-tv/
 ├── app.src.js              全部交互逻辑源码（原生 JS，无依赖；改代码改这里）
 ├── app.js                  由 app.src.js 经 esbuild 转译（目标 chrome66）生成，请勿手改
 ├── manifest.webmanifest    PWA 清单
-├── sw.js                   离线 Service Worker（预缓存 + 同源缓存优先 + 非音频小文件内存缓存，版本 v3.5.1-2026-12-27）
+├── sw.js                   离线 Service Worker（预缓存 + 同源缓存优先 + 非音频小文件内存缓存，版本 v3.6.0-2026-12-27）
 ├── package.json            devDependencies：esbuild（仅重新生成 app.js 时需要）
 ├── precache.json           预缓存清单（1342 项：13 个基础文件 / 数据 / 图标 / 说明文件 + 919 条 mp3［108 条上游 + 26 条 f_letter + 369 条 f_word + 370 条 f_zh + 46 条 q_zh］+ 410 个表情 SVG［291 个 Twemoji + 119 个自绘 x-*.svg］）
 ├── data/lessons.json       20 节故事课程数据（由上游导出，含英文、译文、题目、音频索引）
-├── data/foundations.json   26 个字母 + 8 类 362 个单词（动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物各 50 词 + 颜色 12 词；自编，version 2：含中文、emoji、动画名、英文音频与中文释义音频文件名、提示语）
+├── data/foundations.json   26 个字母 + 8 类 362 个单词（动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物各 50 词 + 颜色 12 词；自编，version 3：含中文、美式音标 ipa（v3.6.0）、emoji、动画名、英文音频与中文释义音频文件名、提示语）
 ├── data/emoji-map.js       表情字符 → icons/emoji/<码点|x-名称>.svg 映射（自动生成，410 键，其中 119 个 x:* 指向自绘图标）
 ├── data/quiz-zh.json       句子故事看图选一选的中文题干文本与语音文件（q_zh_<题目id>.mp3，自动生成）
 ├── audio/
@@ -114,7 +115,9 @@ starbud-english-tv/
 └── scripts/
     ├── export-from-upstream.mjs   从审计后的上游副本导出课程数据与 108 条 MP3
     ├── build-custom-emoji.mjs     自绘 119 个 x-*.svg 到 icons/emoji/（系统无对应表情的新数字 / 水果 / 人物 / 身体部位 / 白灰金三色圆点，改动词表里的 x:* 图标时运行；无需联网）
-    ├── build-foundations.mjs      生成字母 / 单词数据、765 条自编音频（395 英文 + 370 中文）与 precache.json（已有且大小正常的音频自动跳过）
+    ├── build-foundations.mjs      生成字母 / 单词数据（含从 ipa-map.json 写入 ipa 音标字段）、765 条自编音频（395 英文 + 370 中文）与 precache.json（已有且大小正常的音频自动跳过）
+    ├── build-ipa-map.cjs         由 CMU Pronouncing Dictionary 生成 scripts/ipa-map.json（美式 IPA，369 个不重复词；仅在改动词表时需运行，需临时安装 cmu-pronouncing-dictionary，见下）
+    ├── ipa-map.json              英文单词原样 → 美式音标（不含斜杠）映射表，369 条（v3.6.0，已提交，运行时离线使用）
     ├── build-compat.mjs           把 app.src.js 转译为 Chrome 66 兼容的 app.js（npm run build:compat）
     ├── build-emoji-assets.mjs     下载 Twemoji SVG 大图表情（x:* 直接映射到本地自绘文件）、生成 emoji-map.js 并更新 precache.json（仅素材变更时需要，需联网）
     ├── build-quiz-zh.mjs          生成看图选一选中文题干 data/quiz-zh.json 与 46 条 q_zh_*.mp3、更新 precache.json（题目变动或 --force 时运行，需联网）
@@ -136,15 +139,17 @@ npm run build:compat   # 由 app.src.js 生成 app.js，并改 sw.js 的 SW_VERS
 # 需要 Node 18+；重建自编音频还需 python3 -m pip install --user "edge-tts>=6.1,<8" 与联网（仅生成时需要）
 node scripts/export-from-upstream.mjs ../magic-english-buddy-tv   # 故事数据 + 108 条 mp3（仅当上游副本有改动）
 node scripts/build-custom-emoji.mjs           # 重绘 119 个自绘图标 x-*.svg（改了 x:* 图标时；纯本地生成）
-node scripts/build-foundations.mjs            # 字母单词数据 + 765 条自编 mp3（已有音频会跳过；v3.4.0 颜色扩充时新建 11 条 + 复用 754 条）
+node scripts/build-foundations.mjs            # 字母单词数据（含 ipa 音标）+ 765 条自编 mp3（已有音频会跳过；v3.4.0 颜色扩充时新建 11 条 + 复用 754 条）
 node scripts/build-foundations.mjs --force    # 强制重新合成全部 765 条自编发音（约 4 分钟）
+# 仅当改了字母例词 / 单词表需要重算音标时（本地一次性，需联网装 npm 包；平时不用跑，ipa-map.json 已提交）：
+npm i --no-save cmu-pronouncing-dictionary && node scripts/build-ipa-map.cjs --print
 node scripts/build-emoji-assets.mjs           # 下载新增的 Twemoji SVG、重写 emoji-map.js 与 precache.json（需联网）
 node scripts/build-quiz-zh.mjs                # 看图选一选中文题干（46 条，已有自动跳过；仅题目变动时）
 ```
 
 > 注意：脚本顺序建议 `build-custom-emoji.mjs` → `build-foundations.mjs` → `build-emoji-assets.mjs`（若改了课程题目再跑 `build-quiz-zh.mjs` 放最后）。`export-from-upstream.mjs` 生成的 118 项 `precache.json` 会被 `build-foundations.mjs` 重写为「基础文件 + 全部 `audio/*.mp3` + `icons/emoji/*.svg`」的完整清单（v3.4.0 为 1342 项，`precache.json` 由 `build-emoji-assets.mjs` 最后定稿），几个脚本都跑时请以最后运行的脚本输出为准；若改了词表里的表情或 `x:*` 自绘图标，按上面顺序重跑后，再 `npm run build:compat` 并同步把 `sw.js` 的 `SW_VERSION` 改新（缓存名随之更新，旧缓存在激活时清理）。
 
-## 四、已做的验证（v3 / v3.1.0 – v3.1.2 / v3.2.0 / v3.2.1 / v3.3.0 / v3.3.1 / v3.4.0 / v3.4.1 / v3.5.0 / v3.5.1）
+## 四、已做的验证（v3 / v3.1.0 – v3.1.2 / v3.2.0 / v3.2.1 / v3.3.0 / v3.3.1 / v3.4.0 / v3.4.1 / v3.5.0 / v3.5.1 / v3.6.0）
 
 - **v3.1.0 – v3.1.2 电视旧内核兼容**（小米电视 Android 9 · 系统 WebView 66 · TVBro 3.2.0，1920×1080 实测截图见 `.workbuddy/tv-debug/`）：
   - `app.js` 中 `?.` / `??` 已全部降级（esbuild target `chrome66`），`node --check` 通过；`styles.css` 中 flex `gap` 36 处改为 `> * + *` 外边距（列方向 `margin-top`、行方向 `margin-left`，`.pill > b` 与 `.para-play > i`、`.result-actions > *` 单独处理）、`inset: 0` 3 处改为四方向；
@@ -163,8 +168,9 @@ node scripts/build-quiz-zh.mjs                # 看图选一选中文题干（46
   - **v3.5.0 更名「小九英语」+ 新头像**（用户要求“程序图标头像换成这个，名字改成小九英语”，附小九戴头盔照片）：① 应用名 `星芽英语 TV` → **小九英语**（`index.html` 标题「小九英语 · 零基础英语启蒙」/ `meta description` / 启动屏 `h1` 与「正在准备，马上开始…」/ 底部提示栏「小九英语 · 电视版」/ `noscript`，`manifest.webmanifest` `name` / `short_name` = 小九英语，`app.src.js` 两处品牌栏「小九英语 / XIAOJIU ENGLISH · TV」，`sw.js` / `styles.css` / `package.json` 描述）；仓库名、`STORAGE_KEY = starbud-english-tv-v1`、缓存前缀、`STARBUD_EMOJI` 等技术标识未动，老进度不受影响；② 头像：由 1969×1600 原图方形裁切（x 460–1880、y 10–1430，头盔 + 脸居中）缩放生成 `icons/icon-512.png`（512×512、约 353 KB）与 `icons/icon-192.png`（192×192、约 60 KB），`icons/icon.svg` 重建为 512 画布圆角（rx=112）内嵌 JPEG（86% 质量）+ 14px 暖黄描边 `#FFD84D`，`aria-label="小九英语"`，无外链；③ 应用内 `.brand-mark`（首页大厅 + 故事页顶栏 68px 圆角 22px）与 `.boot-orb`（启动屏 144px 圆形 + 5px 暖黄边）由 🌱 改成 `<img src="icons/icon-192.png">`，`object-fit: cover`；④ `precache.json` 仍 1342 项（图标沿用原 3 个文件名），`SW_VERSION = v3.5.0-2026-12-27`；⑤ 端到端 **220 项全部通过**（`audit/starbud-e2e-v3.13.log`，`EXIT=0`），新增 3 项：更名断言（标题 / 品牌栏 / manifest / index 文案全部更新且页面、样式（去注释）、脚本均无「星芽」残留）、头像断言（`.brand-mark` 首子元素为 `<img src="icons/icon-192.png">` 且加载成功 192px、无 🌱 残留、圆角 22px + overflow hidden + object-fit cover、favicon / apple-touch-icon / manifest 三枚图标正确）、图标文件断言（icon-192 实测 192×192、icon-512 实测 512×512、icon.svg 为含 `data:image/jpeg;base64` 的圆角 SVG 且无外链）。截图 `01-lobby-1920.png` 等已随测试更新。
 
   - **v3.5.1 Service Worker 性能修复（电视图标显示慢）**：`sw.js` 去掉 `ignoreSearch` 改精确 `cache.match(req)`、加 `memCache`（非音频小文件命中后常驻内存，`.mp3` 除外）、`openCache()` 复用 cache 句柄；`package.json` 3.5.1；`precache.json` 1342 项未变；`sw.js` `SW_VERSION = 'v3.5.1-2026-12-27'`。端到端 **221 项全部通过**（`audit/starbud-e2e-v3.14.log`，`EXIT=0`）：新增 1 项断言核对 `sw.js` 源码（版本号 v3.5.1、去注释后不含 `ignoreSearch`、含 `const memCache = new Map()` / `memCache.set(req.url` / `cached.clone()` / `const openCache =`），SW 缓存仅保留 `starbud-en-tv-v3.5.1-2026-12-27` 且 1342 项计数、全部离线/回归断言不变。电视实测（小米电视 Android 9 / TVBro 3.2.0）：动物分类点进 3 秒 10 张图全出（改前 15 秒 4 张、30 秒 10 张），动物第 2 页翻页 3 秒 10 张全出，颜色第 1 页 10 张正常、翻到第 2 页 2 秒 gray / gold 两张自绘圆点全出（「已听 2 / 12」）。截图 `.workbuddy/tv-debug/v351-*.png`。
+  - **v3.6.0 美式音标（IPA）**（用户要求“底下这个monkey改成音标吧，我可以纠正下下发音，因为我对发音也不是很专业”；确认「英文下方加音标」「美式音标」）：`scripts/build-ipa-map.cjs` 把 CMU Pronouncing Dictionary 的 ARPA 音素转成美式 IPA（`scripts/ipa-map.json`，369 词，15 个人工覆盖词），`build-foundations.mjs` 写入 `data/foundations.json`（version 3，388 条 ipa）；`app.src.js` 的 `renderLetter()` 在 `.le-word` 与 `.le-zh` 之间加 `.le-ipa`、`wordCardHtml()` 在 `.word-en` 与 `.word-zh` 之间加 `.word-ipa`（无 ipa 时不输出空标签）；`styles.css` 加 `.le-ipa > span`（40px 半透明药丸）与 `.word-ipa`（21px 淡紫药丸，播放中反色高亮）；`sw.js` `SW_VERSION = 'v3.6.0-2026-12-27'`、`package.json` 3.6.0；资源零新增（precache 仍 1342 项）。端到端 **225 项全部通过**（`audit/starbud-e2e-v3.15.log`，`EXIT=0`）：新增 5 项断言（字母页 apple 音标 `/ˈæpəl/` 位置/字号/卡片内；动物第 1 页 10 张卡音标 `/ˈkæt/…/ˈmʌŋki/` 位于英文与中文之间且不溢出；388 条音标与 ipa-map.json 逐条一致、字符集合法、重音规则抽查 thirteen `/ˌθɝˈtin/`、kangaroo `/ˌkæŋɡəˈru/`、twenty-one `/ˈtwɛnti ˈwʌn/`、twenty-six `/ˈtwɛnti ˈsɪks/`、high-speed train `/ˈhaɪ ˈspid ˈtreɪn/`、UFO `/ˌju ɛf ˈoʊ/`；app.js / styles.css 渲染规则；断网字母页音标仍显示）并扩展 1280×720 车辆类 5 页 50 词逐卡核对音标单行不溢出、不压英文/中文（含最长的 high-speed train `/ˈhaɪ ˈspid ˈtreɪn/` 与 UFO）
 - 语法：`node --check app.js`、`node --check sw.js`、`node --check scripts/build-foundations.mjs`、`node --check scripts/build-custom-emoji.mjs`、`node --check scripts/build-emoji-assets.mjs`、`node --check scripts/e2e-tv.mjs`
-- 端到端（Playwright + 系统 Chrome 无头，模拟电视遥控器按键，`--disable-audio-output` 使媒体时钟正常推进，1920×1080 与 1280×720 两档视口，**221 项断言全部通过**，最新日志 `audit/starbud-e2e-v3.14.log`，`EXIT=0`）：
+- 端到端（Playwright + 系统 Chrome 无头，模拟电视遥控器按键，`--disable-audio-output` 使媒体时钟正常推进，1920×1080 与 1280×720 两档视口，**225 项断言全部通过**，最新日志 `audit/starbud-e2e-v3.15.log`，`EXIT=0`）：
   - **朗读顺序（v3 核心）**：拦截 `HTMLMediaElement.prototype.play` 记录每次播放文件名并断言顺序 —— 字母页 `f_letter_a.mp3 → f_word_apple.mp3 → f_zh_apple.mp3`（A → apple → 苹果，重播同序、例词弹跳、`speaking` 正确退出）、单词卡 `f_zh_cat.mp3 → f_word_cat.mp3 → f_word_cat.mp3`（中文 → 英文 → 英文，状态「正在读：猫 → cat」→「✓ 听过了」）、小测进入与「再听一遍」均只读英文 `f_word_<词>.mp3`（不断言到任何 `f_zh_` 播放）；
   - **小测「听一听 · 选图片」（v3.3.0：每轮随机抽 10 题）**：进入小测后题号点 10 个、进度「第 1 / 10 题」；抽到的 10 个词互不重复且均属本类 50 词，每题 3 个选项为本类有效单词并含正确项；答题前题面只显示英文大字、无中文节点、只播 1 遍英文 `f_word_<词>.mp3`（不播任何 `f_zh_`）；**选完后**题面才出现中文「猫 · cat」与释义“cat 就是「猫」”、反馈行内图标为本地 SVG；选项答题前为空字符串（不再显示 `?`）、答题后显示英文名；答对 / 答错分支（答错标出正确项、反馈文字含「正确答案是『…』」）、反馈后焦点到下一题；本轮答对 9 / 10 → 成绩页「答对 9 / 10」、9 颗亮星共 10 颗，存档 `animals = { bestStars: 9, attempts: 1, total: 10, seen: 4 个 }`，「下一类」按钮含「共 50 个词」；
   - **分类页 5×2 翻页与焦点（v3.3.0 核心）**：动物类第 1 页 10 张卡 `cat,dog,pig,duck,rabbit,elephant,lion,tiger,panda,monkey`（5 列 × 2 行，图标均为本地 SVG 且加载成功、字号 ≥36px），翻页条「第 1 / 5 页 · 第 1–10 个词」首末页按钮 `disabled`，提示条含「每页 10 个词 / 可翻页」；听 cat → → dog 听 → → pig（不听）→ → duck → → rabbit 听 → 行尾再 `→` **自动翻到第 2 页**焦点落 `bear`（11–20 词、10 张新图加载成功），听 bear 后本页已听 1、顶栏「已听 4 / 50」；第 2 页行首 `←` 翻回第 1 页行尾 `rabbit`；点「下一页 ▶」到第 2 页并聚焦首个未听 `fox`，点「◀ 上一页」回第 1 页并聚焦首个未听 `pig`；`↓` 到同列 `tiger`，再 `↓` 到底栏「🧩 听一听 · 选图片」；返回单词书：动物卡「已听 4 / 50」「⭐ 小测最好 9 / 10」进度条 8%，顶部「已听 4 / 362」，首页统计 11 颗星 / 2 / 26 字母 / 4 / 362 词，刷新保持；
@@ -172,10 +178,10 @@ node scripts/build-quiz-zh.mjs                # 看图选一选中文题干（46
   - **存档与老数据兼容（v3.3.0）**：v1 旧存档读取后统计 `0 / 26`、`0 / 362`；全部学完存档：字母 26/26、单词 362/362、总星 153 = 26 字母 + 80 单词星（7 类 × 10 + 颜色 10）+ 47 课程星，单词书各卡「⭐ 小测最好 80」；已听 49 个（仅差 `hedgehog`）进入动物类自动定位第 5 页 `eagle…hedgehog`，听后本页 10 张 ✓、「已听 50 / 50」、弹出「动物单词都听完啦」；半损坏存档清洗后 `1 / 26`、`1 / 362`；
   - 三站首页与文案（首页初始 `0 / 362`、章节卡「8 类 · 362 个单词」、导语「362 个常用单词」）、字母 A/B/Z 页、字母表 26 格与进度条、单词书 8 类（7 类各 50 词、颜色 12 词、标题「8 类 362 词」）、分类全部听完提示与「下一类」、首页统计与存档持久化、刷新保持；
   - 第 3 站句子故事 20 课回归（听读 / 看图选一选 / 成绩页 / 下一课）；**v3.2.0 看图选一选**：第 1 题题干为中文“红色是哪个？”且不再出现英文原题、题干图 `icons/emoji/1f534.svg` 加载成功（≥100px）、3 张选项卡无任何 `img` / `.opt-emoji` 只含 `Red,Blue,Green`、进入自动播 `q_zh_l1_001_q1.mp3`（不播英文原题）、按「再听一遍」重播第 2 次、第 2 题（“谁发现了苹果？”🐰 / `1f430.svg`，Rabbit,Cat,Dog）与第 3 题（“兔子心情怎么样？”😊 / `1f60a.svg`，Happy,Sad,Angry）各自自动播 `q_zh_l1_001_q2/q3.mp3`、答对反馈“正确答案：Red / Rabbit”、答错反馈“正确答案是「Happy」”；层级返回与 5 条非法路由重定向；
-  - **Service Worker 1342 项缓存（v3.4.0 – v3.5.1）**：13 个页面 / 数据 / 图标 / 说明文件 + 919 条 MP3（108 条上游 + 26 条 `f_letter` + 369 条 `f_word` + 370 条 `f_zh` + 46 条 `q_zh`，无 `.m4a`）+ 410 个表情 SVG（291 个 Twemoji + 119 个自绘 `x-*.svg`），预缓存清单无重复项，仅保留 `starbud-en-tv-v3.4.0-2026-12-27` 一个缓存；清单含 v3.3.0 新增的 `f_word_eleven.mp3` / `f_zh_eleven.mp3` / `f_zh_durian.mp3` 与 `x-num-11.svg` / `x-fruit-pear.svg` / `x-people-friend.svg` / `x-body-head.svg`，以及 v3.4.0 新增的 `f_zh_orange-color.mp3` / `f_zh_orange.mp3`（两者并存）/ `f_zh_gray.mp3` / `f_word_gold.mp3` / `f_zh_gold.mp3` / `1f7e0.svg` / `26ab.svg` / `1f7e4.svg` 与 `x-color-white.svg` / `x-color-gray.svg` / `x-color-gold.svg`；
+  - **Service Worker 1342 项缓存（v3.4.0 – v3.6.0）**：13 个页面 / 数据 / 图标 / 说明文件 + 919 条 MP3（108 条上游 + 26 条 `f_letter` + 369 条 `f_word` + 370 条 `f_zh` + 46 条 `q_zh`，无 `.m4a`）+ 410 个表情 SVG（291 个 Twemoji + 119 个自绘 `x-*.svg`），预缓存清单无重复项，仅保留 `starbud-en-tv-v3.6.0-2026-12-27` 一个缓存（v3.6.0 音标写在 foundations.json，不新增文件）；清单含 v3.3.0 新增的 `f_word_eleven.mp3` / `f_zh_eleven.mp3` / `f_zh_durian.mp3` 与 `x-num-11.svg` / `x-fruit-pear.svg` / `x-people-friend.svg` / `x-body-head.svg`，以及 v3.4.0 新增的 `f_zh_orange-color.mp3` / `f_zh_orange.mp3`（两者并存）/ `f_zh_gray.mp3` / `f_word_gold.mp3` / `f_zh_gold.mp3` / `1f7e0.svg` / `26ab.svg` / `1f7e4.svg` 与 `x-color-white.svg` / `x-color-gray.svg` / `x-color-gold.svg`；
   - **断网离线（v3.3.0）**：断网刷新后大厅可用（3 张章节卡）；字母页离线播 `f_letter_a → f_word_apple → f_zh_apple`；动物类离线第 1 页 10 张卡、已听 3 个、翻页条正确，自动聚焦首个未听 `pig` 并播 `f_zh_pig → f_word_pig × 2`；数字类离线第 1 页 `one…ten` 键帽（`31-20e3.svg` 等本地 SVG）、按钮翻到第 2 页 `eleven…twenty` 全部为 `x-num-11…20.svg`，`eleven` 播 `f_zh_eleven → f_word_eleven × 2`；故事看图选一选离线仍显示“红色是哪个？”+ 红圆图 + 纯文字选项并播 `q_zh_l1_001_q1.mp3`；  - 全程无外部请求 / 无 console error / 无本地资源加载失败；1280×720 下大厅、字母表、字母详情、单词书、动物单词（含翻页条几何：按钮高 ≥28px、信息字号 ≥15px、不压网格与底栏）、听一听选图片、**故事看图选一选**无溢出；车辆类 50 词 5 页逐页翻完（50 个不同词、首末页按钮禁用、无溢出、10 张图全部加载成功；长词缩字号 `high-speed train` / `mountain train` / `roller skates` 25px、`motorcycle` / `steam train` 30px、`ambulance` / `cable car` 36px）；
   - v1 旧存档兼容、26 字母全学完提示与「学完啦 · 去学单词」、全部学完后推荐复习最弱一课、损坏与半损坏存档容错。
-- 测试报告与完整日志：`audit/starbud-e2e-report-v3.md`、`audit/starbud-e2e-v3.14.log`（v3.5.1，221 项全过；v3.5.0 见 `audit/starbud-e2e-v3.13.log`，220 项；v3.4.1 见 `audit/starbud-e2e-v3.12.log`，217 项；v3.4.0 见 `audit/starbud-e2e-v3.11.log`，216 项；v3.3.1 见 `audit/starbud-e2e-v3.10.log`；v3.3.0 见 `audit/starbud-e2e-v3.9.log`）；
+- 测试报告与完整日志：`audit/starbud-e2e-report-v3.md`、`audit/starbud-e2e-v3.15.log`（v3.6.0，225 项全过；v3.5.1 见 `audit/starbud-e2e-v3.14.log`，221 项；v3.5.0 见 `audit/starbud-e2e-v3.13.log`，220 项；v3.4.1 见 `audit/starbud-e2e-v3.12.log`，217 项；v3.4.0 见 `audit/starbud-e2e-v3.11.log`，216 项；v3.3.1 见 `audit/starbud-e2e-v3.10.log`；v3.3.0 见 `audit/starbud-e2e-v3.9.log`）；
   截图 37 张：`audit/starbud-shots-v3/`（大厅、字母 A/B、字母表、单词书、动物分类 v3.3.0 的 5×2 翻页、播放中、听完、听一听 · 选图片、答对 / 答错、成绩页、水果分类、进度更新、故事地图、听读页、故事成绩页、1280 各页含车辆类长词、v1 旧存档、字母 Z 全学完、全部学完、动物第 5 页、身体第 2 页自绘图、v3.4.0 颜色第 1 页 / 颜色第 2 页（灰 / 金 2 卡）/ 颜色小测 / 颜色成绩页 10 星等）。
 - 重新运行测试（在 `apps/magic-english-buddy-tv` 目录，依赖已装在该目录 `node_modules`）：
   ```bash
@@ -201,7 +207,7 @@ node scripts/build-quiz-zh.mjs                # 看图选一选中文题干（46
   其中发音由 edge-tts（微软神经语音 en-US-AvaNeural / zh-CN-XiaoxiaoNeural）合成，仅用于教学发音示范。第 1、2 站界面代码、数据与自编内容可自由用于商业或非商业用途；
   但其与第 3 站内容打包分发时，整体仍须遵守 CC BY-NC-SA 的非商业与署名要求（或把第 3 站内容拆分替换）。
 - **仅限非商业使用**：不得将本应用（含上游课程内容与 108 条 MP3 音频）用于商业目的。若需商用，必须替换第 3 站课程与音频为自有 / 已授权内容，或联系原作者取得授权。
-- **署名**：分发时请保留首页页脚署名、`data/lessons.json` 中的 `source` 字段、`audio/README.md`、`icons/emoji/README.md` 与本说明。大图表情素材来自开源 [Twemoji](https://github.com/jdecked/twemoji)（图形 CC-BY 4.0），已转为本地 SVG 随应用离线分发。
+- **署名**：分发时请保留首页页脚署名、`data/lessons.json` 中的 `source` 字段、`audio/README.md`、`icons/emoji/README.md` 与本说明。大图表情素材来自开源 [Twemoji](https://github.com/jdecked/twemoji)（图形 CC-BY 4.0），已转为本地 SVG 随应用离线分发；美式音标（IPA）由 **CMU Pronouncing Dictionary**（`cmu-pronouncing-dictionary`，Carnegie Mellon University，BSD 风格许可，可自由使用与再分发）在本地转换并人工校对后写入 `scripts/ipa-map.json`，随应用离线分发，仅在构建时使用、应用运行时不联网。
 - **相同方式共享**：基于上游内容的改编作品需以相同许可证发布。
 - 应用代码（`app.js`、`styles.css`、`index.html`、`sw.js`、导出 / 生成 / 测试脚本）为独立编写，不含上游代码；上游副本 `apps/magic-english-buddy-tv/` 仅作审计与导出数据之用。
 

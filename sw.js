@@ -7,10 +7,13 @@
  *   2) 非音频的小文件（页面 / 脚本 / 样式 / 数据 / SVG 图标，合计约 1.5 MB）
  *      命中后常驻 Service Worker 内存，翻页、重进分类不再反复读闪存；
  *   3) 复用同一个 cache 句柄，减少每个请求的异步 open 开销。
+ * v3.6.0 内容更新：字母例词与单词卡增加美式音标（IPA，写入 data/foundations.json 的 ipa 字段，
+ *   随 app.js / styles.css / foundations.json 一起预缓存），不新增任何资源文件；缓存名随版本升级，
+ *   旧缓存会在新版本激活时自动清理。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.5.1-2026-12-27';
+const SW_VERSION = 'v3.6.0-2026-12-27';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

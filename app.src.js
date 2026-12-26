@@ -1216,6 +1216,7 @@
             <div class="letter-example">
               <div class="le-pic"><span class="le-emoji anim-${letter.anim}" aria-hidden="true">${bigEmoji(letter.emoji)}</span></div>
               <div class="le-word" lang="en">${esc(letter.word)}</div>
+              ${letter.ipa ? `<div class="le-ipa" lang="en"><span>/${esc(letter.ipa)}/</span></div>` : ''}
               <div class="le-zh">${esc(letter.wordZh)}</div>
             </div>
           </div>
@@ -1366,6 +1367,7 @@
           <span class="word-emoji anim-${word.anim}" aria-hidden="true">${bigEmoji(word.emoji)}</span>
         </span>
         <span class="word-en" lang="en" style="font-size:${enSize}px">${esc(word.en)}</span>
+        ${word.ipa ? `<span class="word-ipa" lang="en">/${esc(word.ipa)}/</span>` : ''}
         <span class="word-zh">${esc(word.zh)}</span>
         <span class="word-state">${seen ? '✓ 听过了' : '🔊 按 OK 听中文和英文'}</span>
       </button>`;

@@ -1301,6 +1301,9 @@ h1, h2, p { margin: 0; }
   100% { transform: scale(1); }
 }
 .le-word { font-size: 80px; font-weight: 900; line-height: 1.08; color: #fff; text-align: center; overflow-wrap: anywhere; }
+/* 字母例词的美式音标：例词下方、中文上方的半透明小药丸 */
+.le-ipa { display: inline-flex; }
+.le-ipa > span { display: inline-block; padding: 3px 24px 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); color: #D9E4FF; font-family: "Helvetica Neue", Arial, "Noto Sans", Roboto, "PingFang SC", sans-serif; font-size: 40px; font-weight: 800; line-height: 1.15; letter-spacing: 0.8px; white-space: nowrap; }
 .le-zh { font-size: 36px; font-weight: 800; color: #FFE391; }
 
 .letter-strip {flex: none; height: 52px; display: flex; align-items: center; justify-content: center;}
@@ -1404,12 +1407,15 @@ h1, h2, p { margin: 0; }
 .word-shadow { position: absolute; left: 50%; bottom: 2px; width: 108px; height: 14px; margin-left: -54px; border-radius: 50%; background: rgba(36, 28, 79, 0.16); filter: blur(2px); }
 .word-emoji { position: relative; z-index: 1; font-size: 126px; line-height: 1; filter: drop-shadow(0 8px 10px rgba(36, 28, 79, 0.18)); }
 .word-en { margin-top: 2px; max-width: 100%; font-size: 36px; font-weight: 900; line-height: 1.05; color: #231A50; white-space: nowrap; text-align: center; }
+/* 美式音标：英文下方、中文上方的小药丸，方便家长对照纠正发音 */
+.word-ipa { flex: none; display: inline-block; margin-top: 3px; max-width: 100%; padding: 1px 11px 2px; border-radius: 999px; background: #EFEBFF; color: #5B4BD6; font-family: "Helvetica Neue", Arial, "Noto Sans", Roboto, "PingFang SC", sans-serif; font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: 0.3px; white-space: nowrap; text-align: center; }
 .word-zh { margin-top: 2px; font-size: 22px; font-weight: 800; line-height: 1.15; color: #6D678A; }
 .word-state { margin-top: 5px; max-width: 100%; font-size: 16px; font-weight: 700; color: #9A94B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .word-card.seen { background: #F4FFF9; }
 .word-card.seen .word-state { color: #17866C; }
 .word-card.is-playing { border-color: #8C7BFF; box-shadow: 0 0 0 8px rgba(140, 123, 255, 0.3), 0 22px 48px rgba(5, 2, 30, 0.34); }
 .word-card.is-playing .word-state { color: #5B4BD6; }
+.word-card.is-playing .word-ipa { background: #5B4BD6; color: #fff; }
 .word-card.is-playing .word-emoji { animation-duration: 0.55s; }
 
 /* ---------- 听音找图（单词小测） ---------- */
