@@ -637,7 +637,7 @@ const fruitsActive = await active(page);
 check('成绩页按 OK 进入下一类“水果 Fruits”（共 50 词，第 1 页 10 张卡：apple…mango，焦点在 apple）', page.url().endsWith('#/wordcat/fruits') && fruits.title.includes('水果') && fruits.title.includes('共 50 词') && fruits.cards === 10 && fruits.first === 'apple' && fruits.en.join(',') === 'apple,banana,orange,grapes,watermelon,strawberry,lemon,peach,pineapple,mango' && fruits.pager === '第 1 / 5 页 · 第 1–10 个词' && fruitsActive.id === 'apple', JSON.stringify({ fruits, fruitsActive }));
 await shot(page, '13-wordcat-fruits-1920');
 
-// 水果翻到第 3 页：pear / plum / dragon fruit 等自定义图标（x-fruit-*.svg）在应用内正常显示
+// 水果翻到第 3 页：pear / plum / durian 等实物照片（p-fruit-*.webp）在应用内正常显示
 await page.locator('.word-pager [data-action="word-page"][data-dir="1"]').focus();
 await page.keyboard.press('Enter');
 await sleep(160);
@@ -651,7 +651,7 @@ const fruitP3 = await page.evaluate(() => ({
   imgs: Array.from(document.querySelectorAll('.word-card')).map(c => { const im = c.querySelector('.word-emoji img.em-img'); return { id: c.dataset.id, src: im?.getAttribute('src') || '', hasImg: Boolean(im), ok: Boolean(im && im.complete && im.naturalWidth > 0) }; }),
   focus: document.activeElement?.dataset?.id,
 }));
-check('水果第 3 页 10 张卡：自定义图标（x-fruit-pear / x-fruit-plum / x-fruit-durian 等）全部正常显示', fruitP3.pager === '第 3 / 5 页 · 第 21–30 个词' && fruitP3.en.join(',') === 'green apple,pear,plum,pomegranate,persimmon,fig,papaya,dragon fruit,lychee,durian' && fruitP3.focus === 'green apple' && fruitP3.imgs.length === 10 && fruitP3.imgs.every(x => x.hasImg && x.ok) && fruitP3.imgs.find(x => x.id === 'pear').src === 'icons/emoji/x-fruit-pear.svg' && fruitP3.imgs.find(x => x.id === 'plum').src === 'icons/emoji/x-fruit-plum.svg' && fruitP3.imgs.find(x => x.id === 'durian').src === 'icons/emoji/x-fruit-durian.svg', JSON.stringify(fruitP3));
+check('水果第 3 页 10 张卡：全部使用实物照片 WebP（p-fruit-pear / p-fruit-plum / p-fruit-durian 等）且加载成功', fruitP3.pager === '第 3 / 5 页 · 第 21–30 个词' && fruitP3.en.join(',') === 'green apple,pear,plum,pomegranate,persimmon,fig,papaya,dragon fruit,lychee,durian' && fruitP3.focus === 'green apple' && fruitP3.imgs.length === 10 && fruitP3.imgs.every(x => x.hasImg && x.ok && /^icons\/emoji\/p-fruit-[a-z]+\.webp$/.test(x.src)) && fruitP3.imgs.find(x => x.id === 'pear').src === 'icons/emoji/p-fruit-pear.webp' && fruitP3.imgs.find(x => x.id === 'plum').src === 'icons/emoji/p-fruit-plum.webp' && fruitP3.imgs.find(x => x.id === 'durian').src === 'icons/emoji/p-fruit-durian.webp', JSON.stringify(fruitP3));
 await shot(page, '13b-wordcat-fruits-page3-1920');
 
 // Escape → 单词书：动物卡显示已听 4 / 50 与小测 9 / 10，仍是推荐分类（还有 46 个词没听）
@@ -996,10 +996,38 @@ const wordsCol = await page.evaluate(() => ({
 }));
 check('单词书颜色卡同步：“12 个常用词 · 先中文后英文”、已听 2 / 12、⭐ 小测最好 10 / 10、进度条 17%，顶部“已听 6 / 362”（动物 4 + 颜色 2）', wordsCol.colorsDesc === '12 个常用词 · 先中文后英文' && wordsCol.colors.includes('已听 2 / 12') && wordsCol.colors.includes('⭐ 小测最好 10 / 10') && wordsCol.colorsBar === 'width:17%' && /已听\s*6\s*\/\s*362/.test(wordsCol.topPill), JSON.stringify(wordsCol));
 
-/* ---------- Service Worker 离线缓存（v3.6.2：1344 项 = 13 个页面/数据/清单文件 + 2 个内嵌音标字体 + 919 条音频 + 410 个表情 SVG） ---------- */
+/* ---------- v3.7.0：水果 50 + 身体 50 改用实物照片（icons/emoji/p-*.webp，400×400） ---------- */
+const fnd = await (await fetch(BASE + 'data/foundations.json')).json();
+const photoMapSrc = await (await fetch(BASE + 'data/emoji-map.js')).text();
+const photoMap = JSON.parse(photoMapSrc.match(/window\.STARBUD_EMOJI = (\{[\s\S]*\});/)[1]);
+const fruitWords = fnd.categories.find(c => c.id === 'fruits').words;
+const bodyWords = fnd.categories.find(c => c.id === 'body').words;
+const photoKeys = [...fruitWords.map(w => ({ w: w.id, key: w.emoji, want: 'p:fruit-' + w.id.replace(/ /g, '') })), ...bodyWords.map(w => ({ w: w.id, key: w.emoji, want: 'p:body-' + w.id.replace(/ /g, '') }))];
+const photoKeyBad = photoKeys.filter(x => x.key !== x.want || !/^p-(fruit|body)-[a-z]+\.webp$/.test(photoMap[x.key] || ''));
+const photoFiles = [...new Set(photoKeys.map(x => photoMap[x.want]))];
+const allOldGone = [...fruitWords, ...bodyWords].every(w => !/^x:/.test(w.emoji)) && !Object.keys(photoMap).some(k => /^x:(fruit|body)-/.test(k));
+const photoLoad = await page.evaluate(async (files) => {
+  const bad = []; const dims = {}; let bytes = 0;
+  await Promise.all(files.map(async (f) => {
+    const url = 'icons/emoji/' + f;
+    try {
+      const res = await fetch(url); const buf = await res.arrayBuffer(); bytes += buf.byteLength;
+      const head = new Uint8Array(buf.slice(0, 12));
+      const riff = String.fromCharCode(...head.slice(0, 4)) === 'RIFF' && String.fromCharCode(...head.slice(8, 12)) === 'WEBP';
+      const ok = await new Promise((resolve) => { const i = new Image(); i.onload = () => resolve({ w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => resolve({ w: 0, h: 0 }); i.src = url; });
+      dims[f] = ok.w + 'x' + ok.h;
+      if (!res.ok || res.headers.get('content-type') !== 'image/webp' || !riff || buf.byteLength < 1500 || ok.w !== 400 || ok.h !== 400) bad.push({ f, status: res.status, type: res.headers.get('content-type'), riff, bytes: buf.byteLength, dims: dims[f] });
+    } catch (e) { bad.push({ f, err: String(e) }); }
+  }));
+  return { count: files.length, bad, bytes, dimsSample: { 'p-fruit-loquat.webp': dims['p-fruit-loquat.webp'], 'p-body-eyebrow.webp': dims['p-body-eyebrow.webp'], 'p-fruit-watermelon.webp': dims['p-fruit-watermelon.webp'] } };
+}, photoFiles);
+check('v3.7.0 水果 50 + 身体 50 词全部改为实物照片：「水果」「身体」两类 foundations.json 的 emoji 键均为 p:fruit-<slug> / p:body-<slug>（50 + 50），emoji-map.js 中一一对应 p-*.webp 文件，旧 x:fruit-* / x:body-* 键已清除', photoKeys.length === 100 && photoKeyBad.length === 0 && photoFiles.length === 100 && allOldGone && photoFiles.every(f => /^p-(fruit|body)-[a-z]+\.webp$/.test(f)), JSON.stringify({ keys: photoKeys.length, files: photoFiles.length, bad: photoKeyBad.slice(0, 5), allOldGone }));
+check('v3.7.0 实物照片资源：100 张 p-*.webp 均可访问、content-type=image/webp、RIFF/WEBP 文件头合法、每张 400×400、单张 ≥1.5 KB，全部合计 ≤ 2 MB（离线随预缓存下载）', photoLoad.count === 100 && photoLoad.bad.length === 0 && photoLoad.bytes > 500000 && photoLoad.bytes <= 2000000 && photoLoad.dimsSample['p-fruit-loquat.webp'] === '400x400' && photoLoad.dimsSample['p-body-eyebrow.webp'] === '400x400', JSON.stringify({ count: photoLoad.count, bad: photoLoad.bad.slice(0, 5), bytes: photoLoad.bytes, sample: photoLoad.dimsSample }));
+
+/* ---------- Service Worker 离线缓存（v3.7.0：1353 项 = 13 个页面/数据/清单文件 + 2 个内嵌音标字体 + 919 条音频 + 319 个表情 SVG + 100 张水果/身体实物照片 WebP） ---------- */
 const swSource = await (await fetch(BASE + 'sw.js')).text();
 const swCode = swSource.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-check("v3.6.2 Service Worker：缓存名升级为 v3.6.2（旧缓存自动清理），并保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch 遍历全部缓存、非音频小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄）", swSource.includes("SW_VERSION = 'v3.6.2-2026-12-27'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache ='), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()') }));
+check("v3.7.0 Service Worker：缓存名升级为 v3.7.0（旧缓存自动清理），并保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch 遍历全部缓存、非音频小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄）", swSource.includes("SW_VERSION = 'v3.7.0-2026-12-27'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache ='), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()') }));
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -1030,9 +1058,11 @@ const swInfo = await page.evaluate(async (base) => {
     hasZhEleven: urls.some(u => u.endsWith('f_zh_eleven.mp3')),
     hasZhDurian: urls.some(u => u.endsWith('f_zh_durian.mp3')),
     hasCustomNum11: urls.some(u => u.endsWith('icons/emoji/x-num-11.svg')),
-    hasCustomPear: urls.some(u => u.endsWith('icons/emoji/x-fruit-pear.svg')),
+    hasPhotoPear: urls.some(u => u.endsWith('icons/emoji/p-fruit-pear.webp')),
+    hasPhotoHead: urls.some(u => u.endsWith('icons/emoji/p-body-head.webp')),
     hasCustomFriend: urls.some(u => u.endsWith('icons/emoji/x-people-friend.svg')),
-    hasCustomHead: urls.some(u => u.endsWith('icons/emoji/x-body-head.svg')),
+    photoCount: urls.filter(u => u.includes('/icons/emoji/p-') && u.endsWith('.webp')).length,
+    hasOldFruitBodySvg: urls.some(u => /\/icons\/emoji\/x-(fruit|body)-/.test(u)),
     hasZhOrange: urls.some(u => u.endsWith('/f_zh_orange.mp3')),
     hasZhOrangeColor: urls.some(u => u.endsWith('/f_zh_orange-color.mp3')),
     hasZhGray: urls.some(u => u.endsWith('/f_zh_gray.mp3')),
@@ -1052,13 +1082,12 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 1344 项（13 页面/数据 + 2 个内嵌音标字体 + 919 条音频 + 410 个表情 SVG，其中 119 个为自绘 x-*.svg），仅保留 v3.6.2 缓存', swInfo.count === 1344 && swInfo.expected === 1344 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 919 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 410 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.6.2-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, fonts: swInfo.fonts, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
+check('离线缓存升级为全部 1353 项（13 页面/数据 + 2 个内嵌音标字体 + 919 条音频 + 319 个表情 SVG + 100 张水果/身体实物照片 WebP，旧 x-fruit/x-body 自绘 SVG 已不在缓存），仅保留 v3.7.0 缓存', swInfo.count === 1353 && swInfo.expected === 1353 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 919 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 319 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.7.0-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, fonts: swInfo.fonts, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, photoCount: swInfo.photoCount, hasPhotoPear: swInfo.hasPhotoPear, hasPhotoHead: swInfo.hasPhotoHead, oldSvg: swInfo.hasOldFruitBodySvg, keys: swInfo.keys }));
 check('离线缓存包含 foundations.json、395 条英文字母/单词音频、370 条中文释义音频（f_zh_*.mp3，含颜色 orange 专用的 f_zh_orange-color.mp3）、46 条故事题中文题干语音（q_zh_*.mp3）与新增词音频', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46 && swInfo.hasWordEleven && swInfo.hasZhEleven && swInfo.hasZhDurian, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3, hasWordEleven: swInfo.hasWordEleven, hasZhEleven: swInfo.hasZhEleven, hasZhDurian: swInfo.hasZhDurian }));
-check('离线缓存包含自绘自定义图标（数字 11–50 号牌、水果 / 人物 / 身体部位 / 白灰金三色圆点 x-*.svg）', swInfo.hasCustomNum11 && swInfo.hasCustomPear && swInfo.hasCustomFriend && swInfo.hasCustomHead && swInfo.hasCustomColorWhite && swInfo.hasCustomColorGray && swInfo.hasCustomColorGold, JSON.stringify({ num11: swInfo.hasCustomNum11, pear: swInfo.hasCustomPear, friend: swInfo.hasCustomFriend, head: swInfo.hasCustomHead, white: swInfo.hasCustomColorWhite, gray: swInfo.hasCustomColorGray, gold: swInfo.hasCustomColorGold }));
+check('离线缓存包含自绘 SVG 图标（数字 11–50 号牌、人物 x-people-*、白灰金三色圆点）与水果/身体实物照片（p-fruit-pear.webp、p-body-head.webp 等 100 张 WebP）', swInfo.hasCustomNum11 && swInfo.hasCustomFriend && swInfo.hasPhotoPear && swInfo.hasPhotoHead && swInfo.hasCustomColorWhite && swInfo.hasCustomColorGray && swInfo.hasCustomColorGold, JSON.stringify({ num11: swInfo.hasCustomNum11, pear: swInfo.hasPhotoPear, friend: swInfo.hasCustomFriend, head: swInfo.hasPhotoHead, white: swInfo.hasCustomColorWhite, gray: swInfo.hasCustomColorGray, gold: swInfo.hasCustomColorGold }));
 check('离线缓存包含新增 6 个颜色词的音频与图标（orange-color 中文释义与水果橙子并存；black / white / brown / gray / gold 音频；橙黑白棕 Twemoji 圆点）', swInfo.hasZhOrange && swInfo.hasZhOrangeColor && swInfo.hasZhGray && swInfo.hasWordGold && swInfo.hasZhGold && swInfo.hasColorOrange && swInfo.hasColorBlack && swInfo.hasColorBrown, JSON.stringify({ zhOrange: swInfo.hasZhOrange, zhOrangeColor: swInfo.hasZhOrangeColor, zhGray: swInfo.hasZhGray, wordGold: swInfo.hasWordGold, zhGold: swInfo.hasZhGold, cOrange: swInfo.hasColorOrange, cBlack: swInfo.hasColorBlack, cBrown: swInfo.hasColorBrown }));
 
 /* ---------- v3.6.0：美式音标（IPA）数据与渲染 ---------- */
-const fnd = await (await fetch(BASE + 'data/foundations.json')).json();
 const ipaMapJson = await (await fetch(BASE + 'scripts/ipa-map.json')).json();
 const ipaAll = [...fnd.letters.map(l => ({ w: l.word, ipa: l.ipa })), ...fnd.categories.flatMap(c => c.words.map(w => ({ w: w.en, ipa: w.ipa })))];
 const ipaRe = /^[a-zæɑɔəɚɝɛɪʊʌʃʒθðŋɡˈˌ ]+$/;
@@ -1395,7 +1424,7 @@ const bodyP2 = await p3.evaluate(() => ({
   en: Array.from(document.querySelectorAll('.word-card .word-en')).map(e => e.textContent),
   imgs: Array.from(document.querySelectorAll('.word-card')).map(c => { const im = c.querySelector('.word-emoji img.em-img'); return { id: c.dataset.id, src: im?.getAttribute('src') || '', ok: Boolean(im && im.complete && im.naturalWidth > 0) }; }),
 }));
-check('身体类第 2 页：新增系统表情（心脏 🫀、肺 🫁、头发 💇、指甲 💅、血液 🩸）与自绘部位图（head / face / forehead 的 x-body-*.svg）全部正常显示', bodyP2.pager === '第 2 / 5 页 · 第 11–20 个词' && bodyP2.en.join(',') === 'bone,heart,lung,muscle,nail,hair,blood,head,face,forehead' && bodyP2.imgs.length === 10 && bodyP2.imgs.every(x => x.ok) && bodyP2.imgs.find(x => x.id === 'heart').src === 'icons/emoji/1fac0.svg' && bodyP2.imgs.find(x => x.id === 'hair').src === 'icons/emoji/1f487.svg' && bodyP2.imgs.find(x => x.id === 'head').src === 'icons/emoji/x-body-head.svg' && bodyP2.imgs.find(x => x.id === 'face').src === 'icons/emoji/x-body-face.svg', JSON.stringify(bodyP2.imgs));
+check('身体类第 2 页：10 张卡全部使用实物照片 WebP（骨头 / 心脏 / 肺 / 肌肉 / 指甲 / 头发 / 血液 / 头 / 脸 / 额头），加载成功且无旧 x-body-*.svg 残留', bodyP2.pager === '第 2 / 5 页 · 第 11–20 个词' && bodyP2.en.join(',') === 'bone,heart,lung,muscle,nail,hair,blood,head,face,forehead' && bodyP2.imgs.length === 10 && bodyP2.imgs.every(x => x.ok && /^icons\/emoji\/p-body-[a-z]+\.webp$/.test(x.src)) && bodyP2.imgs.find(x => x.id === 'heart').src === 'icons/emoji/p-body-heart.webp' && bodyP2.imgs.find(x => x.id === 'hair').src === 'icons/emoji/p-body-hair.webp' && bodyP2.imgs.find(x => x.id === 'head').src === 'icons/emoji/p-body-head.webp' && bodyP2.imgs.find(x => x.id === 'face').src === 'icons/emoji/p-body-face.webp', JSON.stringify(bodyP2.imgs));
 await shot(p3, '24c-wordcat-body-page2-1920');
 
 // 4) 损坏存档 / 半损坏 v2 存档容错

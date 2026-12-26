@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /* 生成“系统表情里没有对应图案”的自定义本地 SVG 图标（与 Twemoji 同尺寸 512 画布、扁平可爱风）
- * 产物：icons/emoji/x-<name>.svg（x-num-11…50、x-fruit-*、x-people-*、x-body-*、x-color-*）
+ * 产物：icons/emoji/x-<name>.svg（x-num-11…50、x-people-*、x-color-*）
  * 应用在 data/foundations.json 里用 "x:<name>" 作为 emoji 键，build-emoji-assets.mjs 会把它登记进 emoji-map.js。
+ * v3.7.0 起水果（x-fruit-*）与身体（x-body-*）改用实物照片 icons/emoji/p-*.webp（emoji 键 "p:..."），
+ *   下面 fruits / body 的旧自绘代码仅留作历史参考，不再写入文件；脚本会把残留的 x-fruit-*.svg / x-body-*.svg 清掉。
  * 用法：node scripts/build-custom-emoji.mjs
  */
 import fs from 'node:fs';
@@ -567,9 +569,8 @@ const colors = {
 /* ---------------- 组装写入 ---------------- */
 const files = {};
 for (let n = 11; n <= 50; n += 1) files[`num-${n}`] = numIcon(n);
-for (const [name, draw] of Object.entries(fruits)) files[`fruit-${name}`] = wrap(draw());
+/* v3.7.0：x-fruit-* / x-body-* 已由实物照片 p-*.webp 取代，不再生成（fruits / body 对象留作历史参考） */
 for (const [name, draw] of Object.entries(people)) files[`people-${name}`] = draw();
-for (const [name, draw] of Object.entries(body)) files[`body-${name}`] = draw();
 for (const [name, draw] of Object.entries(colors)) files[`color-${name}`] = wrap(draw());
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -579,4 +580,4 @@ for (const f of fs.readdirSync(OUT_DIR)) {
 for (const [name, svg] of Object.entries(files)) {
   fs.writeFileSync(path.join(OUT_DIR, `x-${name}.svg`), svg);
 }
-console.log(JSON.stringify({ generated: Object.keys(files).length, numbers: 40, fruits: Object.keys(fruits).length, people: Object.keys(people).length, body: Object.keys(body).length, colors: Object.keys(colors).length, svgDir: path.relative(ROOT, OUT_DIR) }));
+console.log(JSON.stringify({ generated: Object.keys(files).length, numbers: 40, people: Object.keys(people).length, colors: Object.keys(colors).length, legacyNotWritten: { fruits: Object.keys(fruits).length, body: Object.keys(body).length, note: 'v3.7.0 起改用 p-*.webp 实物照片' }, svgDir: path.relative(ROOT, OUT_DIR) }));

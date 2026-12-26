@@ -42,11 +42,11 @@
   /* 单词小测每轮题量：每类抽 10 题（不足 10 个词时全部出题） */
   const QUIZ_SIZE = 10;
   const quizTotal = cat => Math.min(QUIZ_SIZE, cat.words.length);
-  /* 大图表情：优先用本地 SVG（Twemoji + 自定义 x: 图标，绕开电视旧内核 >128px 彩色表情空白的问题），未收录时退回原生表情字符 */
+  /* 大图表情：优先用本地图片（Twemoji SVG + 自绘 x: SVG + 水果/身体实物照片 p: WebP，绕开电视旧内核 >128px 彩色表情空白的问题），未收录时退回原生表情字符 */
   function bigEmoji(e) {
     const map = window.STARBUD_EMOJI || {};
     const file = map[e];
-    if (!file) return String(e).startsWith('x:') ? '' : esc(e);
+    if (!file) return /^(x|p):/.test(String(e)) ? '' : esc(e);
     return `<span class="em-pic"><img class="em-img" src="icons/emoji/${encodeURIComponent(file)}" alt="" draggable="false" /><span class="em-sr">${esc(e)}</span></span>`;
   }
   const pad2 = n => String(n).padStart(2, '0');

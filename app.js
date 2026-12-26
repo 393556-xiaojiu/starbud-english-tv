@@ -38,7 +38,7 @@
   function bigEmoji(e) {
     const map = window.STARBUD_EMOJI || {};
     const file = map[e];
-    if (!file) return String(e).startsWith("x:") ? "" : esc(e);
+    if (!file) return /^(x|p):/.test(String(e)) ? "" : esc(e);
     return `<span class="em-pic"><img class="em-img" src="icons/emoji/${encodeURIComponent(file)}" alt="" draggable="false" /><span class="em-sr">${esc(e)}</span></span>`;
   }
   const pad2 = (n) => String(n).padStart(2, "0");

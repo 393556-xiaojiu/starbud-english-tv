@@ -918,7 +918,7 @@
           "en": "apple",
           "zh": "苹果",
           "ipa": "ˈæpəl",
-          "emoji": "🍎",
+          "emoji": "p:fruit-apple",
           "anim": "sway",
           "audio": "f_word_apple.mp3",
           "zhAudio": "f_zh_apple.mp3"
@@ -928,7 +928,7 @@
           "en": "banana",
           "zh": "香蕉",
           "ipa": "bəˈnænə",
-          "emoji": "🍌",
+          "emoji": "p:fruit-banana",
           "anim": "swing",
           "audio": "f_word_banana.mp3",
           "zhAudio": "f_zh_banana.mp3"
@@ -938,7 +938,7 @@
           "en": "orange",
           "zh": "橙子",
           "ipa": "ˈɔrɪndʒ",
-          "emoji": "🍊",
+          "emoji": "p:fruit-orange",
           "anim": "bounce",
           "audio": "f_word_orange.mp3",
           "zhAudio": "f_zh_orange.mp3"
@@ -948,7 +948,7 @@
           "en": "grapes",
           "zh": "葡萄",
           "ipa": "ˈɡreɪps",
-          "emoji": "🍇",
+          "emoji": "p:fruit-grapes",
           "anim": "swing",
           "audio": "f_word_grapes.mp3",
           "zhAudio": "f_zh_grapes.mp3"
@@ -958,7 +958,7 @@
           "en": "watermelon",
           "zh": "西瓜",
           "ipa": "ˈwɔtɚmɛlən",
-          "emoji": "🍉",
+          "emoji": "p:fruit-watermelon",
           "anim": "sway",
           "audio": "f_word_watermelon.mp3",
           "zhAudio": "f_zh_watermelon.mp3"
@@ -968,7 +968,7 @@
           "en": "strawberry",
           "zh": "草莓",
           "ipa": "ˈstrɔbɛri",
-          "emoji": "🍓",
+          "emoji": "p:fruit-strawberry",
           "anim": "pop",
           "audio": "f_word_strawberry.mp3",
           "zhAudio": "f_zh_strawberry.mp3"
@@ -978,7 +978,7 @@
           "en": "lemon",
           "zh": "柠檬",
           "ipa": "ˈlɛmən",
-          "emoji": "🍋",
+          "emoji": "p:fruit-lemon",
           "anim": "pulse",
           "audio": "f_word_lemon.mp3",
           "zhAudio": "f_zh_lemon.mp3"
@@ -988,7 +988,7 @@
           "en": "peach",
           "zh": "桃子",
           "ipa": "ˈpitʃ",
-          "emoji": "🍑",
+          "emoji": "p:fruit-peach",
           "anim": "bounce",
           "audio": "f_word_peach.mp3",
           "zhAudio": "f_zh_peach.mp3"
@@ -998,7 +998,7 @@
           "en": "pineapple",
           "zh": "菠萝",
           "ipa": "ˈpaɪnæpəl",
-          "emoji": "🍍",
+          "emoji": "p:fruit-pineapple",
           "anim": "sway",
           "audio": "f_word_pineapple.mp3",
           "zhAudio": "f_zh_pineapple.mp3"
@@ -1008,7 +1008,7 @@
           "en": "mango",
           "zh": "芒果",
           "ipa": "ˈmæŋɡoʊ",
-          "emoji": "🥭",
+          "emoji": "p:fruit-mango",
           "anim": "swing",
           "audio": "f_word_mango.mp3",
           "zhAudio": "f_zh_mango.mp3"
@@ -1018,7 +1018,7 @@
           "en": "cherry",
           "zh": "樱桃",
           "ipa": "ˈtʃɛri",
-          "emoji": "🍒",
+          "emoji": "p:fruit-cherry",
           "anim": "bounce",
           "audio": "f_word_cherry.mp3",
           "zhAudio": "f_zh_cherry.mp3"
@@ -1028,7 +1028,7 @@
           "en": "kiwi",
           "zh": "猕猴桃",
           "ipa": "ˈkiwi",
-          "emoji": "🥝",
+          "emoji": "p:fruit-kiwi",
           "anim": "pop",
           "audio": "f_word_kiwi.mp3",
           "zhAudio": "f_zh_kiwi.mp3"
@@ -1038,7 +1038,7 @@
           "en": "coconut",
           "zh": "椰子",
           "ipa": "ˈkoʊkənʌt",
-          "emoji": "🥥",
+          "emoji": "p:fruit-coconut",
           "anim": "sway",
           "audio": "f_word_coconut.mp3",
           "zhAudio": "f_zh_coconut.mp3"
@@ -1048,7 +1048,7 @@
           "en": "avocado",
           "zh": "牛油果",
           "ipa": "ˌævəˈkɑdoʊ",
-          "emoji": "🥑",
+          "emoji": "p:fruit-avocado",
           "anim": "pulse",
           "audio": "f_word_avocado.mp3",
           "zhAudio": "f_zh_avocado.mp3"
@@ -1058,7 +1058,7 @@
           "en": "tomato",
           "zh": "西红柿",
           "ipa": "təˈmeɪtoʊ",
-          "emoji": "🍅",
+          "emoji": "p:fruit-tomato",
           "anim": "bounce",
           "audio": "f_word_tomato.mp3",
           "zhAudio": "f_zh_tomato.mp3"
@@ -1068,7 +1068,7 @@
           "en": "blueberry",
           "zh": "蓝莓",
           "ipa": "ˈblubɛri",
-          "emoji": "🫐",
+          "emoji": "p:fruit-blueberry",
           "anim": "pulse",
           "audio": "f_word_blueberry.mp3",
           "zhAudio": "f_zh_blueberry.mp3"
@@ -1078,7 +1078,7 @@
           "en": "melon",
           "zh": "甜瓜",
           "ipa": "ˈmɛlən",
-          "emoji": "🍈",
+          "emoji": "p:fruit-melon",
           "anim": "sway",
           "audio": "f_word_melon.mp3",
           "zhAudio": "f_zh_melon.mp3"
@@ -1088,7 +1088,7 @@
           "en": "olive",
           "zh": "橄榄",
           "ipa": "ˈɑləv",
-          "emoji": "🫒",
+          "emoji": "p:fruit-olive",
           "anim": "pop",
           "audio": "f_word_olive.mp3",
           "zhAudio": "f_zh_olive.mp3"
@@ -1098,7 +1098,7 @@
           "en": "chestnut",
           "zh": "栗子",
           "ipa": "ˈtʃɛsnʌt",
-          "emoji": "🌰",
+          "emoji": "p:fruit-chestnut",
           "anim": "bounce",
           "audio": "f_word_chestnut.mp3",
           "zhAudio": "f_zh_chestnut.mp3"
@@ -1108,7 +1108,7 @@
           "en": "peanut",
           "zh": "花生",
           "ipa": "ˈpinət",
-          "emoji": "🥜",
+          "emoji": "p:fruit-peanut",
           "anim": "wiggle",
           "audio": "f_word_peanut.mp3",
           "zhAudio": "f_zh_peanut.mp3"
@@ -1118,7 +1118,7 @@
           "en": "green apple",
           "zh": "青苹果",
           "ipa": "ˈɡrin ˈæpəl",
-          "emoji": "🍏",
+          "emoji": "p:fruit-greenapple",
           "anim": "sway",
           "audio": "f_word_green-apple.mp3",
           "zhAudio": "f_zh_green-apple.mp3"
@@ -1128,7 +1128,7 @@
           "en": "pear",
           "zh": "梨",
           "ipa": "ˈpɛr",
-          "emoji": "x:fruit-pear",
+          "emoji": "p:fruit-pear",
           "anim": "sway",
           "audio": "f_word_pear.mp3",
           "zhAudio": "f_zh_pear.mp3"
@@ -1138,7 +1138,7 @@
           "en": "plum",
           "zh": "李子",
           "ipa": "ˈplʌm",
-          "emoji": "x:fruit-plum",
+          "emoji": "p:fruit-plum",
           "anim": "bounce",
           "audio": "f_word_plum.mp3",
           "zhAudio": "f_zh_plum.mp3"
@@ -1148,7 +1148,7 @@
           "en": "pomegranate",
           "zh": "石榴",
           "ipa": "ˌpɑməˈɡrænət",
-          "emoji": "x:fruit-pomegranate",
+          "emoji": "p:fruit-pomegranate",
           "anim": "pulse",
           "audio": "f_word_pomegranate.mp3",
           "zhAudio": "f_zh_pomegranate.mp3"
@@ -1158,7 +1158,7 @@
           "en": "persimmon",
           "zh": "柿子",
           "ipa": "pɚˈsɪmən",
-          "emoji": "x:fruit-persimmon",
+          "emoji": "p:fruit-persimmon",
           "anim": "bounce",
           "audio": "f_word_persimmon.mp3",
           "zhAudio": "f_zh_persimmon.mp3"
@@ -1168,7 +1168,7 @@
           "en": "fig",
           "zh": "无花果",
           "ipa": "ˈfɪɡ",
-          "emoji": "x:fruit-fig",
+          "emoji": "p:fruit-fig",
           "anim": "pulse",
           "audio": "f_word_fig.mp3",
           "zhAudio": "f_zh_fig.mp3"
@@ -1178,7 +1178,7 @@
           "en": "papaya",
           "zh": "木瓜",
           "ipa": "pəˈpaɪə",
-          "emoji": "x:fruit-papaya",
+          "emoji": "p:fruit-papaya",
           "anim": "sway",
           "audio": "f_word_papaya.mp3",
           "zhAudio": "f_zh_papaya.mp3"
@@ -1188,7 +1188,7 @@
           "en": "dragon fruit",
           "zh": "火龙果",
           "ipa": "ˈdræɡən ˈfrut",
-          "emoji": "x:fruit-dragonfruit",
+          "emoji": "p:fruit-dragonfruit",
           "anim": "sway",
           "audio": "f_word_dragon-fruit.mp3",
           "zhAudio": "f_zh_dragon-fruit.mp3"
@@ -1198,7 +1198,7 @@
           "en": "lychee",
           "zh": "荔枝",
           "ipa": "ˈlitʃi",
-          "emoji": "x:fruit-lychee",
+          "emoji": "p:fruit-lychee",
           "anim": "bounce",
           "audio": "f_word_lychee.mp3",
           "zhAudio": "f_zh_lychee.mp3"
@@ -1208,7 +1208,7 @@
           "en": "durian",
           "zh": "榴莲",
           "ipa": "ˈdʊriən",
-          "emoji": "x:fruit-durian",
+          "emoji": "p:fruit-durian",
           "anim": "sway",
           "audio": "f_word_durian.mp3",
           "zhAudio": "f_zh_durian.mp3"
@@ -1218,7 +1218,7 @@
           "en": "starfruit",
           "zh": "杨桃",
           "ipa": "ˈstɑrfrut",
-          "emoji": "x:fruit-starfruit",
+          "emoji": "p:fruit-starfruit",
           "anim": "swing",
           "audio": "f_word_starfruit.mp3",
           "zhAudio": "f_zh_starfruit.mp3"
@@ -1228,7 +1228,7 @@
           "en": "raspberry",
           "zh": "树莓",
           "ipa": "ˈræzbɛri",
-          "emoji": "x:fruit-raspberry",
+          "emoji": "p:fruit-raspberry",
           "anim": "bounce",
           "audio": "f_word_raspberry.mp3",
           "zhAudio": "f_zh_raspberry.mp3"
@@ -1238,7 +1238,7 @@
           "en": "blackberry",
           "zh": "黑莓",
           "ipa": "ˈblækbɛri",
-          "emoji": "x:fruit-blackberry",
+          "emoji": "p:fruit-blackberry",
           "anim": "bounce",
           "audio": "f_word_blackberry.mp3",
           "zhAudio": "f_zh_blackberry.mp3"
@@ -1248,7 +1248,7 @@
           "en": "grapefruit",
           "zh": "西柚",
           "ipa": "ˈɡreɪpfrut",
-          "emoji": "x:fruit-grapefruit",
+          "emoji": "p:fruit-grapefruit",
           "anim": "pulse",
           "audio": "f_word_grapefruit.mp3",
           "zhAudio": "f_zh_grapefruit.mp3"
@@ -1258,7 +1258,7 @@
           "en": "cantaloupe",
           "zh": "哈密瓜",
           "ipa": "ˈkæntəloʊp",
-          "emoji": "x:fruit-cantaloupe",
+          "emoji": "p:fruit-cantaloupe",
           "anim": "sway",
           "audio": "f_word_cantaloupe.mp3",
           "zhAudio": "f_zh_cantaloupe.mp3"
@@ -1268,7 +1268,7 @@
           "en": "pomelo",
           "zh": "柚子",
           "ipa": "ˈpɑməloʊ",
-          "emoji": "x:fruit-pomelo",
+          "emoji": "p:fruit-pomelo",
           "anim": "bounce",
           "audio": "f_word_pomelo.mp3",
           "zhAudio": "f_zh_pomelo.mp3"
@@ -1278,7 +1278,7 @@
           "en": "guava",
           "zh": "番石榴",
           "ipa": "ˈɡwɑvə",
-          "emoji": "x:fruit-guava",
+          "emoji": "p:fruit-guava",
           "anim": "swing",
           "audio": "f_word_guava.mp3",
           "zhAudio": "f_zh_guava.mp3"
@@ -1288,7 +1288,7 @@
           "en": "passion fruit",
           "zh": "百香果",
           "ipa": "ˈpæʃən ˈfrut",
-          "emoji": "x:fruit-passionfruit",
+          "emoji": "p:fruit-passionfruit",
           "anim": "bounce",
           "audio": "f_word_passion-fruit.mp3",
           "zhAudio": "f_zh_passion-fruit.mp3"
@@ -1298,7 +1298,7 @@
           "en": "mangosteen",
           "zh": "山竹",
           "ipa": "ˈmæŋɡoʊstin",
-          "emoji": "x:fruit-mangosteen",
+          "emoji": "p:fruit-mangosteen",
           "anim": "pulse",
           "audio": "f_word_mangosteen.mp3",
           "zhAudio": "f_zh_mangosteen.mp3"
@@ -1308,7 +1308,7 @@
           "en": "jackfruit",
           "zh": "菠萝蜜",
           "ipa": "ˈdʒækfrut",
-          "emoji": "x:fruit-jackfruit",
+          "emoji": "p:fruit-jackfruit",
           "anim": "sway",
           "audio": "f_word_jackfruit.mp3",
           "zhAudio": "f_zh_jackfruit.mp3"
@@ -1318,7 +1318,7 @@
           "en": "longan",
           "zh": "龙眼",
           "ipa": "ˈlɑŋɡən",
-          "emoji": "x:fruit-longan",
+          "emoji": "p:fruit-longan",
           "anim": "bounce",
           "audio": "f_word_longan.mp3",
           "zhAudio": "f_zh_longan.mp3"
@@ -1328,7 +1328,7 @@
           "en": "jujube",
           "zh": "枣",
           "ipa": "ˈdʒudʒub",
-          "emoji": "x:fruit-jujube",
+          "emoji": "p:fruit-jujube",
           "anim": "pulse",
           "audio": "f_word_jujube.mp3",
           "zhAudio": "f_zh_jujube.mp3"
@@ -1338,7 +1338,7 @@
           "en": "loquat",
           "zh": "枇杷",
           "ipa": "ˈloʊkwɑt",
-          "emoji": "x:fruit-loquat",
+          "emoji": "p:fruit-loquat",
           "anim": "bounce",
           "audio": "f_word_loquat.mp3",
           "zhAudio": "f_zh_loquat.mp3"
@@ -1348,7 +1348,7 @@
           "en": "wax apple",
           "zh": "莲雾",
           "ipa": "ˈwæks ˈæpəl",
-          "emoji": "x:fruit-waxapple",
+          "emoji": "p:fruit-waxapple",
           "anim": "sway",
           "audio": "f_word_wax-apple.mp3",
           "zhAudio": "f_zh_wax-apple.mp3"
@@ -1358,7 +1358,7 @@
           "en": "nectarine",
           "zh": "油桃",
           "ipa": "ˌnɛktəˈrin",
-          "emoji": "x:fruit-nectarine",
+          "emoji": "p:fruit-nectarine",
           "anim": "bounce",
           "audio": "f_word_nectarine.mp3",
           "zhAudio": "f_zh_nectarine.mp3"
@@ -1368,7 +1368,7 @@
           "en": "kumquat",
           "zh": "金桔",
           "ipa": "ˈkʌmkwɑt",
-          "emoji": "x:fruit-kumquat",
+          "emoji": "p:fruit-kumquat",
           "anim": "pulse",
           "audio": "f_word_kumquat.mp3",
           "zhAudio": "f_zh_kumquat.mp3"
@@ -1378,7 +1378,7 @@
           "en": "mulberry",
           "zh": "桑葚",
           "ipa": "ˈmʌlbɛri",
-          "emoji": "x:fruit-mulberry",
+          "emoji": "p:fruit-mulberry",
           "anim": "bounce",
           "audio": "f_word_mulberry.mp3",
           "zhAudio": "f_zh_mulberry.mp3"
@@ -1388,7 +1388,7 @@
           "en": "apricot",
           "zh": "杏子",
           "ipa": "ˈeɪprəkɑt",
-          "emoji": "x:fruit-apricot",
+          "emoji": "p:fruit-apricot",
           "anim": "pulse",
           "audio": "f_word_apricot.mp3",
           "zhAudio": "f_zh_apricot.mp3"
@@ -1398,7 +1398,7 @@
           "en": "tangerine",
           "zh": "橘子",
           "ipa": "ˌtændʒəˈrin",
-          "emoji": "x:fruit-tangerine",
+          "emoji": "p:fruit-tangerine",
           "anim": "bounce",
           "audio": "f_word_tangerine.mp3",
           "zhAudio": "f_zh_tangerine.mp3"
@@ -1408,7 +1408,7 @@
           "en": "date",
           "zh": "椰枣",
           "ipa": "ˈdeɪt",
-          "emoji": "x:fruit-date",
+          "emoji": "p:fruit-date",
           "anim": "pulse",
           "audio": "f_word_date.mp3",
           "zhAudio": "f_zh_date.mp3"
@@ -2574,7 +2574,7 @@
           "en": "eye",
           "zh": "眼睛",
           "ipa": "ˈaɪ",
-          "emoji": "👁️",
+          "emoji": "p:body-eye",
           "anim": "pulse",
           "audio": "f_word_eye.mp3",
           "zhAudio": "f_zh_eye.mp3"
@@ -2584,7 +2584,7 @@
           "en": "ear",
           "zh": "耳朵",
           "ipa": "ˈir",
-          "emoji": "👂",
+          "emoji": "p:body-ear",
           "anim": "wiggle",
           "audio": "f_word_ear.mp3",
           "zhAudio": "f_zh_ear.mp3"
@@ -2594,7 +2594,7 @@
           "en": "nose",
           "zh": "鼻子",
           "ipa": "ˈnoʊz",
-          "emoji": "👃",
+          "emoji": "p:body-nose",
           "anim": "wiggle",
           "audio": "f_word_nose.mp3",
           "zhAudio": "f_zh_nose.mp3"
@@ -2604,7 +2604,7 @@
           "en": "mouth",
           "zh": "嘴巴",
           "ipa": "ˈmaʊθ",
-          "emoji": "👄",
+          "emoji": "p:body-mouth",
           "anim": "pop",
           "audio": "f_word_mouth.mp3",
           "zhAudio": "f_zh_mouth.mp3"
@@ -2614,7 +2614,7 @@
           "en": "hand",
           "zh": "手",
           "ipa": "ˈhænd",
-          "emoji": "✋",
+          "emoji": "p:body-hand",
           "anim": "swing",
           "audio": "f_word_hand.mp3",
           "zhAudio": "f_zh_hand.mp3"
@@ -2624,7 +2624,7 @@
           "en": "foot",
           "zh": "脚",
           "ipa": "ˈfʊt",
-          "emoji": "🦶",
+          "emoji": "p:body-foot",
           "anim": "bounce",
           "audio": "f_word_foot.mp3",
           "zhAudio": "f_zh_foot.mp3"
@@ -2634,7 +2634,7 @@
           "en": "leg",
           "zh": "腿",
           "ipa": "ˈlɛɡ",
-          "emoji": "🦵",
+          "emoji": "p:body-leg",
           "anim": "sway",
           "audio": "f_word_leg.mp3",
           "zhAudio": "f_zh_leg.mp3"
@@ -2644,7 +2644,7 @@
           "en": "brain",
           "zh": "大脑",
           "ipa": "ˈbreɪn",
-          "emoji": "🧠",
+          "emoji": "p:body-brain",
           "anim": "pulse",
           "audio": "f_word_brain.mp3",
           "zhAudio": "f_zh_brain.mp3"
@@ -2654,7 +2654,7 @@
           "en": "tooth",
           "zh": "牙齿",
           "ipa": "ˈtuθ",
-          "emoji": "🦷",
+          "emoji": "p:body-tooth",
           "anim": "pop",
           "audio": "f_word_tooth.mp3",
           "zhAudio": "f_zh_tooth.mp3"
@@ -2664,7 +2664,7 @@
           "en": "tongue",
           "zh": "舌头",
           "ipa": "ˈtʌŋ",
-          "emoji": "👅",
+          "emoji": "p:body-tongue",
           "anim": "wiggle",
           "audio": "f_word_tongue.mp3",
           "zhAudio": "f_zh_tongue.mp3"
@@ -2674,7 +2674,7 @@
           "en": "bone",
           "zh": "骨头",
           "ipa": "ˈboʊn",
-          "emoji": "🦴",
+          "emoji": "p:body-bone",
           "anim": "sway",
           "audio": "f_word_bone.mp3",
           "zhAudio": "f_zh_bone.mp3"
@@ -2684,7 +2684,7 @@
           "en": "heart",
           "zh": "心脏",
           "ipa": "ˈhɑrt",
-          "emoji": "🫀",
+          "emoji": "p:body-heart",
           "anim": "pulse",
           "audio": "f_word_heart.mp3",
           "zhAudio": "f_zh_heart.mp3"
@@ -2694,7 +2694,7 @@
           "en": "lung",
           "zh": "肺",
           "ipa": "ˈlʌŋ",
-          "emoji": "🫁",
+          "emoji": "p:body-lung",
           "anim": "sway",
           "audio": "f_word_lung.mp3",
           "zhAudio": "f_zh_lung.mp3"
@@ -2704,7 +2704,7 @@
           "en": "muscle",
           "zh": "肌肉",
           "ipa": "ˈmʌsəl",
-          "emoji": "💪",
+          "emoji": "p:body-muscle",
           "anim": "pulse",
           "audio": "f_word_muscle.mp3",
           "zhAudio": "f_zh_muscle.mp3"
@@ -2714,7 +2714,7 @@
           "en": "nail",
           "zh": "指甲",
           "ipa": "ˈneɪl",
-          "emoji": "💅",
+          "emoji": "p:body-nail",
           "anim": "wiggle",
           "audio": "f_word_nail.mp3",
           "zhAudio": "f_zh_nail.mp3"
@@ -2724,7 +2724,7 @@
           "en": "hair",
           "zh": "头发",
           "ipa": "ˈhɛr",
-          "emoji": "💇",
+          "emoji": "p:body-hair",
           "anim": "sway",
           "audio": "f_word_hair.mp3",
           "zhAudio": "f_zh_hair.mp3"
@@ -2734,7 +2734,7 @@
           "en": "blood",
           "zh": "血液",
           "ipa": "ˈblʌd",
-          "emoji": "🩸",
+          "emoji": "p:body-blood",
           "anim": "float",
           "audio": "f_word_blood.mp3",
           "zhAudio": "f_zh_blood.mp3"
@@ -2744,7 +2744,7 @@
           "en": "head",
           "zh": "头",
           "ipa": "ˈhɛd",
-          "emoji": "x:body-head",
+          "emoji": "p:body-head",
           "anim": "bounce",
           "audio": "f_word_head.mp3",
           "zhAudio": "f_zh_head.mp3"
@@ -2754,7 +2754,7 @@
           "en": "face",
           "zh": "脸",
           "ipa": "ˈfeɪs",
-          "emoji": "x:body-face",
+          "emoji": "p:body-face",
           "anim": "pulse",
           "audio": "f_word_face.mp3",
           "zhAudio": "f_zh_face.mp3"
@@ -2764,7 +2764,7 @@
           "en": "forehead",
           "zh": "额头",
           "ipa": "ˈfɔrhɛd",
-          "emoji": "x:body-forehead",
+          "emoji": "p:body-forehead",
           "anim": "sway",
           "audio": "f_word_forehead.mp3",
           "zhAudio": "f_zh_forehead.mp3"
@@ -2774,7 +2774,7 @@
           "en": "eyebrow",
           "zh": "眉毛",
           "ipa": "ˈaɪbraʊ",
-          "emoji": "x:body-eyebrow",
+          "emoji": "p:body-eyebrow",
           "anim": "wiggle",
           "audio": "f_word_eyebrow.mp3",
           "zhAudio": "f_zh_eyebrow.mp3"
@@ -2784,7 +2784,7 @@
           "en": "eyelash",
           "zh": "睫毛",
           "ipa": "ˈaɪlæʃ",
-          "emoji": "x:body-eyelash",
+          "emoji": "p:body-eyelash",
           "anim": "wiggle",
           "audio": "f_word_eyelash.mp3",
           "zhAudio": "f_zh_eyelash.mp3"
@@ -2794,7 +2794,7 @@
           "en": "eyelid",
           "zh": "眼皮",
           "ipa": "ˈaɪlɪd",
-          "emoji": "x:body-eyelid",
+          "emoji": "p:body-eyelid",
           "anim": "bounce",
           "audio": "f_word_eyelid.mp3",
           "zhAudio": "f_zh_eyelid.mp3"
@@ -2804,7 +2804,7 @@
           "en": "cheek",
           "zh": "脸颊",
           "ipa": "ˈtʃik",
-          "emoji": "x:body-cheek",
+          "emoji": "p:body-cheek",
           "anim": "pulse",
           "audio": "f_word_cheek.mp3",
           "zhAudio": "f_zh_cheek.mp3"
@@ -2814,7 +2814,7 @@
           "en": "chin",
           "zh": "下巴",
           "ipa": "ˈtʃɪn",
-          "emoji": "x:body-chin",
+          "emoji": "p:body-chin",
           "anim": "bounce",
           "audio": "f_word_chin.mp3",
           "zhAudio": "f_zh_chin.mp3"
@@ -2824,7 +2824,7 @@
           "en": "lip",
           "zh": "嘴唇",
           "ipa": "ˈlɪp",
-          "emoji": "x:body-lip",
+          "emoji": "p:body-lip",
           "anim": "pop",
           "audio": "f_word_lip.mp3",
           "zhAudio": "f_zh_lip.mp3"
@@ -2834,7 +2834,7 @@
           "en": "beard",
           "zh": "胡子",
           "ipa": "ˈbɪrd",
-          "emoji": "x:body-beard",
+          "emoji": "p:body-beard",
           "anim": "wiggle",
           "audio": "f_word_beard.mp3",
           "zhAudio": "f_zh_beard.mp3"
@@ -2844,7 +2844,7 @@
           "en": "neck",
           "zh": "脖子",
           "ipa": "ˈnɛk",
-          "emoji": "x:body-neck",
+          "emoji": "p:body-neck",
           "anim": "sway",
           "audio": "f_word_neck.mp3",
           "zhAudio": "f_zh_neck.mp3"
@@ -2854,7 +2854,7 @@
           "en": "throat",
           "zh": "喉咙",
           "ipa": "ˈθroʊt",
-          "emoji": "x:body-throat",
+          "emoji": "p:body-throat",
           "anim": "wiggle",
           "audio": "f_word_throat.mp3",
           "zhAudio": "f_zh_throat.mp3"
@@ -2864,7 +2864,7 @@
           "en": "shoulder",
           "zh": "肩膀",
           "ipa": "ˈʃoʊldɚ",
-          "emoji": "x:body-shoulder",
+          "emoji": "p:body-shoulder",
           "anim": "bounce",
           "audio": "f_word_shoulder.mp3",
           "zhAudio": "f_zh_shoulder.mp3"
@@ -2874,7 +2874,7 @@
           "en": "arm",
           "zh": "手臂",
           "ipa": "ˈɑrm",
-          "emoji": "x:body-arm",
+          "emoji": "p:body-arm",
           "anim": "swing",
           "audio": "f_word_arm.mp3",
           "zhAudio": "f_zh_arm.mp3"
@@ -2884,7 +2884,7 @@
           "en": "elbow",
           "zh": "手肘",
           "ipa": "ˈɛlboʊ",
-          "emoji": "x:body-elbow",
+          "emoji": "p:body-elbow",
           "anim": "bounce",
           "audio": "f_word_elbow.mp3",
           "zhAudio": "f_zh_elbow.mp3"
@@ -2894,7 +2894,7 @@
           "en": "wrist",
           "zh": "手腕",
           "ipa": "ˈrɪst",
-          "emoji": "x:body-wrist",
+          "emoji": "p:body-wrist",
           "anim": "wiggle",
           "audio": "f_word_wrist.mp3",
           "zhAudio": "f_zh_wrist.mp3"
@@ -2904,7 +2904,7 @@
           "en": "palm",
           "zh": "手掌",
           "ipa": "ˈpɑm",
-          "emoji": "x:body-palm",
+          "emoji": "p:body-palm",
           "anim": "swing",
           "audio": "f_word_palm.mp3",
           "zhAudio": "f_zh_palm.mp3"
@@ -2914,7 +2914,7 @@
           "en": "finger",
           "zh": "手指",
           "ipa": "ˈfɪŋɡɚ",
-          "emoji": "x:body-finger",
+          "emoji": "p:body-finger",
           "anim": "wiggle",
           "audio": "f_word_finger.mp3",
           "zhAudio": "f_zh_finger.mp3"
@@ -2924,7 +2924,7 @@
           "en": "thumb",
           "zh": "拇指",
           "ipa": "ˈθʌm",
-          "emoji": "x:body-thumb",
+          "emoji": "p:body-thumb",
           "anim": "bounce",
           "audio": "f_word_thumb.mp3",
           "zhAudio": "f_zh_thumb.mp3"
@@ -2934,7 +2934,7 @@
           "en": "fist",
           "zh": "拳头",
           "ipa": "ˈfɪst",
-          "emoji": "x:body-fist",
+          "emoji": "p:body-fist",
           "anim": "pulse",
           "audio": "f_word_fist.mp3",
           "zhAudio": "f_zh_fist.mp3"
@@ -2944,7 +2944,7 @@
           "en": "chest",
           "zh": "胸",
           "ipa": "ˈtʃɛst",
-          "emoji": "x:body-chest",
+          "emoji": "p:body-chest",
           "anim": "sway",
           "audio": "f_word_chest.mp3",
           "zhAudio": "f_zh_chest.mp3"
@@ -2954,7 +2954,7 @@
           "en": "belly",
           "zh": "肚子",
           "ipa": "ˈbɛli",
-          "emoji": "x:body-belly",
+          "emoji": "p:body-belly",
           "anim": "bounce",
           "audio": "f_word_belly.mp3",
           "zhAudio": "f_zh_belly.mp3"
@@ -2964,7 +2964,7 @@
           "en": "waist",
           "zh": "腰",
           "ipa": "ˈweɪst",
-          "emoji": "x:body-waist",
+          "emoji": "p:body-waist",
           "anim": "wiggle",
           "audio": "f_word_waist.mp3",
           "zhAudio": "f_zh_waist.mp3"
@@ -2974,7 +2974,7 @@
           "en": "hip",
           "zh": "胯",
           "ipa": "ˈhɪp",
-          "emoji": "x:body-hip",
+          "emoji": "p:body-hip",
           "anim": "sway",
           "audio": "f_word_hip.mp3",
           "zhAudio": "f_zh_hip.mp3"
@@ -2984,7 +2984,7 @@
           "en": "back",
           "zh": "背",
           "ipa": "ˈbæk",
-          "emoji": "x:body-back",
+          "emoji": "p:body-back",
           "anim": "pulse",
           "audio": "f_word_back.mp3",
           "zhAudio": "f_zh_back.mp3"
@@ -2994,7 +2994,7 @@
           "en": "spine",
           "zh": "脊柱",
           "ipa": "ˈspaɪn",
-          "emoji": "x:body-spine",
+          "emoji": "p:body-spine",
           "anim": "wiggle",
           "audio": "f_word_spine.mp3",
           "zhAudio": "f_zh_spine.mp3"
@@ -3004,7 +3004,7 @@
           "en": "rib",
           "zh": "肋骨",
           "ipa": "ˈrɪb",
-          "emoji": "x:body-rib",
+          "emoji": "p:body-rib",
           "anim": "sway",
           "audio": "f_word_rib.mp3",
           "zhAudio": "f_zh_rib.mp3"
@@ -3014,7 +3014,7 @@
           "en": "knee",
           "zh": "膝盖",
           "ipa": "ˈni",
-          "emoji": "x:body-knee",
+          "emoji": "p:body-knee",
           "anim": "bounce",
           "audio": "f_word_knee.mp3",
           "zhAudio": "f_zh_knee.mp3"
@@ -3024,7 +3024,7 @@
           "en": "ankle",
           "zh": "脚踝",
           "ipa": "ˈæŋkəl",
-          "emoji": "x:body-ankle",
+          "emoji": "p:body-ankle",
           "anim": "wiggle",
           "audio": "f_word_ankle.mp3",
           "zhAudio": "f_zh_ankle.mp3"
@@ -3034,7 +3034,7 @@
           "en": "heel",
           "zh": "脚后跟",
           "ipa": "ˈhil",
-          "emoji": "x:body-heel",
+          "emoji": "p:body-heel",
           "anim": "bounce",
           "audio": "f_word_heel.mp3",
           "zhAudio": "f_zh_heel.mp3"
@@ -3044,7 +3044,7 @@
           "en": "toe",
           "zh": "脚趾",
           "ipa": "ˈtoʊ",
-          "emoji": "x:body-toe",
+          "emoji": "p:body-toe",
           "anim": "wiggle",
           "audio": "f_word_toe.mp3",
           "zhAudio": "f_zh_toe.mp3"
@@ -3054,7 +3054,7 @@
           "en": "skin",
           "zh": "皮肤",
           "ipa": "ˈskɪn",
-          "emoji": "x:body-skin",
+          "emoji": "p:body-skin",
           "anim": "pulse",
           "audio": "f_word_skin.mp3",
           "zhAudio": "f_zh_skin.mp3"
@@ -3064,7 +3064,7 @@
           "en": "joint",
           "zh": "关节",
           "ipa": "ˈdʒɔɪnt",
-          "emoji": "x:body-joint",
+          "emoji": "p:body-joint",
           "anim": "swing",
           "audio": "f_word_joint.mp3",
           "zhAudio": "f_zh_joint.mp3"
