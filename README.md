@@ -1,7 +1,12 @@
 # 星芽英语 TV（Starbud English TV）
 
-为**电视大屏 + 遥控器**设计的零基础英语启蒙应用（v3 三站式，**中文在前、英文在后**）。纯静态网页，零第三方运行时依赖、零构建步骤，
+为**电视大屏 + 遥控器**设计的零基础英语启蒙应用（v3.1.0 三站式，**中文在前、英文在后**）。纯静态网页，零第三方运行时依赖，
 可直接在电视浏览器里打开，也可作为 Android TV / Tizen / webOS 网页应用的测试版本。
+
+- **在线版（GitHub Pages）**：<https://393556-xiaojiu.github.io/starbud-english-tv/>
+  （仓库 <https://github.com/393556-xiaojiu/starbud-english-tv>；HTTPS 下 Service Worker 生效，首次打开后可离线使用）
+- **v3.1.0 电视兼容**：`app.js` 由 `app.src.js` 经 esbuild 降级到 Chrome / WebView 66 语法（去掉 `?.` / `??`），
+  CSS 去掉了旧内核不支持的 flex `gap` 与 `inset`（改为相邻外边距与四方向定位），可在电视自带旧内核（如小米电视 Android 9 的系统 WebView 66）运行
 
 - 适用对象：英语零基础的孩子（界面与提示语按 6 岁左右儿童设计，家长可陪同）
 - 学习路线（首页大厅三张章节卡，由易到难）：
@@ -42,8 +47,12 @@ npx --yes serve -l 8099 .
 2. 电视浏览器对 MP3 与 `speechSynthesis` 的支持各不相同。自编字母 / 单词 / 中文释义音频与上游课程音频统一为 MP3 格式，
    浏览器不能解码时会自动回退到系统朗读（英文用 `en-US`，中文用 `zh-CN`）；仍失败才提示「电视浏览器暂时无法播放声音，请检查音量或换用 Chrome / Edge 浏览器」，不影响做题与进度保存（需要会用 Chrome / Edge 以外的浏览器时，建议先实测声音）。
 
-> 如果之前打开过 v1 / v2 / v3.0.0 版本，浏览器会自动更新到 v3.0.1（Service Worker 缓存名升级为 `v3.0.3-2026-12-26` 并清理旧缓存）；
+> 如果之前打开过 v1 / v2 / v3.0.x 版本，浏览器会自动更新到 v3.1.0（Service Worker 缓存名升级为 `v3.1.0-2026-12-26` 并清理旧缓存）；
 > 若仍看到旧界面或听到旧声音，请强制刷新一次（`Ctrl/Cmd + Shift + R`），让新的 Service Worker 接管并预缓存全部自然语音。
+>
+> **电视自带浏览器太旧时**：实测小米电视（MiTV-ANSP0，Android 9）自带 Chrome 只有 50 版（2016 年），不支持本应用的现代 CSS / JS，
+> 页面会白屏。两种办法：① 在电视上装一个使用系统 WebView 的电视浏览器（实测开源 **TVBro 3.2.0** 可用，见第六节）；
+> ② 直接用电视打开上面的 GitHub Pages 在线版（电脑无需开机）。
 
 ## 二、功能与遥控器交互
 
@@ -74,9 +83,11 @@ npx --yes serve -l 8099 .
 starbud-english-tv/
 ├── index.html              入口页（1920×1080 舞台）
 ├── styles.css              10-foot TV 视觉样式（含 v3 大厅 / 字母 / 单词 / 小测样式与动画 keyframes）
-├── app.js                  全部交互逻辑（原生 JS，无依赖）
+├── app.src.js              全部交互逻辑源码（原生 JS，无依赖；改代码改这里）
+├── app.js                  由 app.src.js 经 esbuild 转译（目标 chrome66）生成，请勿手改
 ├── manifest.webmanifest    PWA 清单
-├── sw.js                   离线 Service Worker（预缓存 + 同源缓存优先，版本 v3.0.3-2026-12-26）
+├── sw.js                   离线 Service Worker（预缓存 + 同源缓存优先，版本 v3.1.0-2026-12-26）
+├── package.json            devDependencies：esbuild（仅重新生成 app.js 时需要）
 ├── precache.json           预缓存清单（273 项：11 个文件 + 108 条上游 mp3 + 90 条自编英文 mp3 + 64 条自编中文 mp3）
 ├── data/lessons.json       20 节故事课程数据（由上游导出，含英文、译文、题目、音频索引）
 ├── data/foundations.json   26 个字母 + 8 类 48 个单词（自编，version 2：含中文、emoji、动画名、英文音频与中文释义音频文件名、提示语）
@@ -89,8 +100,17 @@ starbud-english-tv/
 └── scripts/
     ├── export-from-upstream.mjs   从审计后的上游副本导出课程数据与 108 条 MP3
     ├── build-foundations.mjs      生成字母 / 单词数据、154 条自编音频（90 英文 + 64 中文）与 precache.json
+    ├── build-compat.mjs           把 app.src.js 转译为 Chrome 66 兼容的 app.js（npm run build:compat）
     ├── e2e-tv.mjs                 v3 端到端测试脚本
     └── e2e-tv-v1.mjs              初版（仅句子故事）端到端脚本，留档
+```
+
+修改交互逻辑后重新生成 `app.js`（已装 `node_modules` 时无需联网）：
+
+```bash
+cd apps/starbud-english-tv
+npm install            # 首次：安装 esbuild（仅构建用，运行时不需要）
+npm run build:compat   # 由 app.src.js 生成 app.js，并改 sw.js 的 SW_VERSION 让线上缓存刷新
 ```
 
 重新导出 / 生成数据（仅当上游副本或字母单词表有改动时需要）：
@@ -104,15 +124,19 @@ node scripts/build-foundations.mjs --force    # 强制重新合成发音
 
 > 注意：`export-from-upstream.mjs` 生成的 118 项 `precache.json` 会被 `build-foundations.mjs` 扩展为 273 项，两个脚本都跑时请把 `build-foundations.mjs` 放在最后。
 
-## 四、已做的验证（v3）
+## 四、已做的验证（v3 / v3.1.0）
 
+- **v3.1.0 电视旧内核兼容**（小米电视 Android 9 · 系统 WebView 66 · TVBro 3.2.0，1920×1080 实测截图见 `.workbuddy/tv-debug/`）：
+  - `app.js` 中 `?.` / `??` 已全部降级（esbuild target `chrome66`），`node --check` 通过；`styles.css` 中 flex `gap` 36 处改为 `> * + *` 外边距（列方向 `margin-top`、行方向 `margin-left`，`.pill > b` 与 `.para-play > i`、`.result-actions > *` 单独处理）、`inset: 0` 3 处改为四方向；
+  - 降级后现代 Chrome 截图与降级前逐页比对一致（大厅 / 字母表 / 字母详情 / 单词书 / 动物分类 / 听一听 · 选图片 / 答题后），146 项端到端断言全部通过（`audit/starbud-e2e-v3.4.log`）；
+  - 电视实测：TVBro（WebView 66）打开 `http://192.168.101.45:8099/` 与 GitHub Pages 地址，首页三张章节卡、字母 A/B 页 1920×1080 正常渲染；鼠标点击 / 触摸点击按钮可进入页面并写入进度（已认识 3 / 26、已听 1 / 48）；方向键可移动应用内焦点框。
 - 语法：`node --check app.js`、`node --check sw.js`、`node --check scripts/build-foundations.mjs`、`node --check scripts/e2e-tv.mjs`
 - 端到端（Playwright + 系统 Chrome 无头，模拟电视遥控器按键，`--disable-audio-output` 使媒体时钟正常推进，1920×1080 与 1280×720 两档视口，**140 项断言全部通过**）：
   - **朗读顺序（v3 核心）**：拦截 `HTMLMediaElement.prototype.play` 记录每次播放文件名并断言顺序 —— 字母页 `f_letter_a.mp3 → f_word_apple.mp3 → f_zh_apple.mp3`（A → apple → 苹果，重播同序、例词弹跳、`speaking` 正确退出）、单词卡 `f_zh_cat.mp3 → f_word_cat.mp3 → f_word_cat.mp3`（中文 → 英文 → 英文，状态「正在读：猫 → cat」→「✓ 听过了」）、小测进入与「再听一遍」均只读英文 `f_word_<词>.mp3`（不断言到任何 `f_zh_` 播放）；
   - **小测改名「听一听 · 选图片」**：答题前题面只有 78px 英文大字「cat」、无中文节点、无中文语音（6 题逐题断言只播 `f_word_<词>.mp3` 一次）；**选完后**题面出现中文「猫 · cat」与释义“cat 就是「猫」”；选项答题前为空字符串（不再显示 `?`）、答题后显示英文名；答对 / 答错分支、反馈后焦点到下一题；
   - 三站首页与文案、字母 A/B/Z 页、字母表 26 格与进度条、单词书 8 类 48 词、动物 / 水果分类、全部听完提示、成绩页 5/6 星与「下一类」、首页统计与存档持久化、刷新保持；
   - 第 3 站句子故事 20 课回归（听读 / 看图选一选 / 成绩页 / 下一课）；层级返回与 5 条非法路由重定向；
-  - **Service Worker 273 项缓存**（11 页面 / 数据 / 图标 / 说明 + 108 条上游 MP3 + 90 条自编英文 MP3 + 64 条中文释义 MP3），仅保留 `starbud-en-tv-v3.0.3-2026-12-26` 一个缓存；断网刷新后大厅可用、字母页离线播放 `f_letter_a → f_word_apple → f_zh_apple`、单词分类离线播放 `f_zh_cat → f_word_cat × 2`；
+  - **Service Worker 273 项缓存**（11 页面 / 数据 / 图标 / 说明 + 108 条上游 MP3 + 90 条自编英文 MP3 + 64 条中文释义 MP3），仅保留 `starbud-en-tv-v3.1.0-2026-12-26` 一个缓存；断网刷新后大厅可用、字母页离线播放 `f_letter_a → f_word_apple → f_zh_apple`、单词分类离线播放 `f_zh_cat → f_word_cat × 2`；
   - 全程无外部请求 / 无 console error / 无本地资源加载失败；1280×720 下大厅、字母表、字母详情、单词书、动物单词、听一听选图片六页无溢出、不压底栏；
   - v1 旧存档兼容、26 字母全学完提示与「学完啦 · 去学单词」、全部学完后推荐复习最弱一课、损坏与半损坏存档容错。
 - 测试报告与完整日志：`audit/starbud-e2e-report-v3.md`、`audit/starbud-e2e-v3.log`；
@@ -137,15 +161,33 @@ node scripts/build-foundations.mjs --force    # 强制重新合成发音
   [`xckevin/magic-english-buddy`](https://github.com/xckevin/magic-english-buddy)，
   固定提交 `ff265bb1aa86fc42a7189d05fa2a6f6a2ce1bf47`，采用
   **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)**（署名-非商业性使用-相同方式共享 4.0）。
-- **第 1 站 26 个字母与第 2 站 48 个常用单词**（文字、中文、emoji、动画与 90 条自编发音）为本项目自编，不来自上游；
-  其中发音由 macOS `say` 合成，仅用于教学发音示范。第 1、2 站界面代码、数据与自编内容可自由用于商业或非商业用途；
+- **第 1 站 26 个字母与第 2 站 48 个常用单词**（文字、中文、emoji、动画与 90 条自编英文 + 64 条中文释义发音）为本项目自编，不来自上游；
+  其中发音由 edge-tts（微软神经语音 en-US-AvaNeural / zh-CN-XiaoxiaoNeural）合成，仅用于教学发音示范。第 1、2 站界面代码、数据与自编内容可自由用于商业或非商业用途；
   但其与第 3 站内容打包分发时，整体仍须遵守 CC BY-NC-SA 的非商业与署名要求（或把第 3 站内容拆分替换）。
 - **仅限非商业使用**：不得将本应用（含上游课程内容与 108 条 MP3 音频）用于商业目的。若需商用，必须替换第 3 站课程与音频为自有 / 已授权内容，或联系原作者取得授权。
 - **署名**：分发时请保留首页页脚署名、`data/lessons.json` 中的 `source` 字段、`audio/README.md` 与本说明。
 - **相同方式共享**：基于上游内容的改编作品需以相同许可证发布。
 - 应用代码（`app.js`、`styles.css`、`index.html`、`sw.js`、导出 / 生成 / 测试脚本）为独立编写，不含上游代码；上游副本 `apps/magic-english-buddy-tv/` 仅作审计与导出数据之用。
 
-## 六、从测试版走向正式发版（建议路径）
+## 六、电视端实测：小米电视 Android 9 + TVBro 3.2.0
+
+实测电视：小米电视（`MiTV-ANSP0`，Android 9 / SDK 28，1920×1080，density 320，CPU `armeabi-v7a`）。
+
+1. **自带 Chrome 50 太旧**：`com.android.chrome` 版本 50.0.2661.89（2016 年），不支持本应用的 `?.` / `??` / `async` 与 CSS Grid / flex gap，页面只剩紫色背景 → 改用在系统 WebView（66.0.3359.158）上运行的电视浏览器。
+2. **安装 TVBro（开源，Apache-2.0，GitHub truefedex/tv-bro）**：轻量版 `tvbro-3.2.0-generic-geckoExcluded.apk`（约 4 MB，minSdk 24），通过 ADB 安装：
+   ```bash
+   adb connect <电视IP>:5555
+   adb install -r tvbro-3.2.0-generic-geckoExcluded.apk
+   ```
+   APK 清单权限：INTERNET / ACCESS_NETWORK_STATE / READ & WRITE_EXTERNAL_STORAGE / CAMERA / RECORD_AUDIO / ACCESS_COARSE_LOCATION / POST_NOTIFICATIONS / WAKE_LOCK / QUERY_ALL_PACKAGES / REQUEST_INSTALL_PACKAGES（浏览器常见权限，摄像头麦克风定位供网页音视频与语音输入用）。卸载：`adb uninstall com.phlox.tvwebbrowser`。
+3. **使用方式**：
+   - 鼠标：接上罗技 USB 接收器后，Chrome 50 与 TVBro 里都能看到箭头光标移动；应用内所有卡片 / 按钮都是原生 `<button>`，**鼠标左键直接点击即可**（Wi-Fi 下用 `adb shell input tap x y` 模拟点击，已验证可进入字母页并保存进度）。
+   - 遥控器：方向键可移动应用内金色焦点框；但 **TVBro 默认「虚拟光标」模式下，确定 / OK 键被它用来点击灰色圆点所在位置，不会按下当前焦点按钮**。
+     解决：在 TVBro 页面里**长按遥控器 OK** 调出光标菜单 → 选带方向键图标的「直接导航 / Direct navigation」按钮（首次会弹出说明，确认即可）→ 方向键与 OK 都会直接发给网页，应用内焦点移动 + OK 确认全部生效；若遥控器没有长按 OK，可在 TVBro 设置 → 按键里给「Toggle direct navigation」绑定一个键。
+   - 返回：TVBro 里短按「返回」键是打开 / 收起它自己的工具栏（不是应用内后退）；应用内各页左上角都有「← 字母表 / ← 单词书 / ← 首页」按钮可点，长按返回键才会网页后退。
+4. **电脑开机才可访问**：局域网地址 `http://<电脑IP>:8099/` 需要电脑开着并运行 `启动本地服务.command`；长期使用请用 GitHub Pages 在线版 <https://393556-xiaojiu.github.io/starbud-english-tv/>（HTTPS，可离线缓存，电脑无需开机）。
+
+## 七、从测试版走向正式发版（建议路径）
 
 1. **先在电视浏览器验证**：用 `python3 -m http.server` 起本地服务，在目标电视上跑通三站：字母 / 单词 / 中文语音（MP3 是否可播、新神经语音语速是否合适）、单词动画流畅度、听一听选图片与故事音频。
 2. **正式交付浏览器版**：把本目录（静态文件）部署到 HTTPS 静态托管，生成固定链接或二维码，电视浏览器打开即用，同时获得离线 PWA 能力。
