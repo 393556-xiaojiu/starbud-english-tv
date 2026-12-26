@@ -103,6 +103,42 @@ check('首页统计初始为 0 / 26 字母、0 / 362 单词，章节卡与导语
 check('首页无横向/纵向溢出', lobby0.sceneH <= 1080 && lobby0.docW <= 1920, `sceneH=${lobby0.sceneH} docW=${lobby0.docW}`);
 const lobbyActive = await active(page);
 check('首页默认焦点在主按钮且不再有黄色焦点框（描边透明、无金色光晕）', lobbyActive.action === 'open-letter' && lobbyActive.id === 'a' && lobbyActive.outline === '6px' && lobbyActive.outlineColor === 'rgba(0, 0, 0, 0)' && !/255, 216, 77/.test(lobbyActive.shadow), JSON.stringify(lobbyActive));
+/* ---------- v3.5.0：更名「小九英语」+ 程序图标 / 头像换成孩子照片（icons/icon-192.png / icon-512.png / icon.svg） ---------- */
+const rebrand = await page.evaluate(async () => {
+  const man = await (await fetch('manifest.webmanifest')).json();
+  const idx = await (await fetch('index.html')).text();
+  const css = await (await fetch('styles.css')).text();
+  const app = await (await fetch('app.js')).text();
+  const svg = await (await fetch('icons/icon.svg')).text();
+  const load = src => new Promise(res => { const i = new Image(); i.onload = () => res({ src, w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => res({ src, w: 0, h: 0 }); i.src = src; });
+  const i192 = await load('icons/icon-192.png');
+  const i512 = await load('icons/icon-512.png');
+  const bm = document.querySelector('.brand-mark');
+  const bmi = bm ? bm.querySelector('img') : null;
+  return {
+    title: document.title,
+    desc: document.querySelector('meta[name="description"]')?.content || '',
+    brandName: document.querySelector('.brand-text strong')?.textContent,
+    brandSub: document.querySelector('.brand-text small')?.textContent,
+    markTag: bm && bm.firstElementChild ? bm.firstElementChild.tagName : '',
+    markEmoji: bm ? bm.textContent.trim() : '',
+    markImg: bmi ? { src: bmi.getAttribute('src'), ok: bmi.complete && bmi.naturalWidth > 0, w: bmi.naturalWidth, round: getComputedStyle(bm).borderRadius, ov: getComputedStyle(bm).overflow, fit: getComputedStyle(bmi).objectFit } : null,
+    manName: man.name, manShort: man.short_name, manIcons: (man.icons || []).map(x => x.src + '|' + x.sizes + '|' + x.type),
+    i192, i512,
+    favicon: document.querySelector('link[rel="icon"]')?.getAttribute('href'),
+    apple: document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'),
+    idxName: idx.includes('<title>小九英语 · 零基础英语启蒙</title>') && idx.includes('<h1>小九英语</h1>') && idx.includes('小九英语 · 电视版') && idx.includes('小九英语 · 电视版') && idx.includes('正在准备，马上开始…'),
+    idxBootImg: idx.includes('class="boot-orb" aria-hidden="true"><img src="icons/icon-192.png"'),
+    idxOld: idx.includes('星芽'), appOld: app.includes('星芽'), cssOld: css.replace(/\/\*[\s\S]*?\*\//g, '').includes('星芽'),
+    appEmojiMark: app.includes('brand-mark\" aria-hidden=\"true\">🌱'),
+    cssAvatar: /\.brand-mark img \{[^}]*object-fit:\s*cover/.test(css) && /\.boot-orb img \{[^}]*object-fit:\s*cover/.test(css) && /\.brand-mark \{[^}]*overflow:\s*hidden/.test(css) && /\.boot-orb \{[^}]*overflow:\s*hidden/.test(css),
+    svgOk: svg.startsWith('<svg') && svg.includes('viewBox="0 0 512 512"') && svg.includes('aria-label="小九英语"') && svg.includes('data:image/jpeg;base64,') && svg.includes('rx="112"') && !/https?:\/\//.test(svg.replace(/xmlns="[^"]+"/g, '')),
+  };
+});
+check('更名为「小九英语」：页面标题、品牌栏（小九英语 / XIAOJIU ENGLISH · TV）、index.html（标题、启动屏 h1、提示栏「小九英语 · 电视版」、启动文案）与 manifest（name / short_name）全部更新，页面 / 样式 / 脚本不再残留“星芽”', rebrand.title === '小九英语 · 零基础英语启蒙' && rebrand.desc.startsWith('小九英语') && rebrand.brandName === '小九英语' && rebrand.brandSub === 'XIAOJIU ENGLISH · TV' && rebrand.manName === '小九英语' && rebrand.manShort === '小九英语' && rebrand.idxName === true && rebrand.idxOld === false && rebrand.appOld === false && rebrand.cssOld === false, JSON.stringify({ title: rebrand.title, brandName: rebrand.brandName, brandSub: rebrand.brandSub, manName: rebrand.manName, manShort: rebrand.manShort, idxName: rebrand.idxName, idxOld: rebrand.idxOld, appOld: rebrand.appOld, cssOld: rebrand.cssOld }));
+check('程序图标 / 头像换成小九照片：品牌标志与启动屏由 🌱 换成 icons/icon-192.png 圆角裁剪头像（overflow hidden + object-fit cover、无 🌱 残留），favicon=icons/icon.svg、apple-touch-icon=icons/icon-192.png，manifest 三枚图标（192 / 512 / svg）', rebrand.markTag === 'IMG' && rebrand.markEmoji === '' && rebrand.markImg && rebrand.markImg.src === 'icons/icon-192.png' && rebrand.markImg.ok && rebrand.markImg.w === 192 && rebrand.markImg.round === '22px' && rebrand.markImg.ov === 'hidden' && rebrand.markImg.fit === 'cover' && rebrand.idxBootImg === true && rebrand.appEmojiMark === false && rebrand.cssAvatar === true && rebrand.favicon === 'icons/icon.svg' && rebrand.apple === 'icons/icon-192.png' && rebrand.manIcons.join(',') === 'icons/icon-192.png|192x192|image/png,icons/icon-512.png|512x512|image/png,icons/icon.svg|any|image/svg+xml', JSON.stringify({ mark: rebrand.markImg, favicon: rebrand.favicon, apple: rebrand.apple, manIcons: rebrand.manIcons, cssAvatar: rebrand.cssAvatar, idxBootImg: rebrand.idxBootImg }));
+check('图标文件可加载且为新头像：icon-192.png 实测 192×192、icon-512.png 实测 512×512，icon.svg 为 512 画布圆角（rx=112）内嵌 JPEG 头像（data:image/jpeg;base64，aria-label=小九英语，无外链）', rebrand.i192.w === 192 && rebrand.i192.h === 192 && rebrand.i512.w === 512 && rebrand.i512.h === 512 && rebrand.svgOk === true, JSON.stringify({ i192: rebrand.i192, i512: rebrand.i512, svgOk: rebrand.svgOk }));
+
 {
   const cssNow = await (await fetch(BASE + 'styles.css')).text();
   const focusYellow = (cssNow.match(/:focus[^{}]*\{[^{}]*(#FFD84D|255,\s*216,\s*77)/g) || []);
@@ -929,7 +965,7 @@ const wordsCol = await page.evaluate(() => ({
 }));
 check('单词书颜色卡同步：“12 个常用词 · 先中文后英文”、已听 2 / 12、⭐ 小测最好 10 / 10、进度条 17%，顶部“已听 6 / 362”（动物 4 + 颜色 2）', wordsCol.colorsDesc === '12 个常用词 · 先中文后英文' && wordsCol.colors.includes('已听 2 / 12') && wordsCol.colors.includes('⭐ 小测最好 10 / 10') && wordsCol.colorsBar === 'width:17%' && /已听\s*6\s*\/\s*362/.test(wordsCol.topPill), JSON.stringify(wordsCol));
 
-/* ---------- Service Worker 离线缓存（v3.4.1：1342 项 = 13 个页面/数据/清单文件 + 919 条音频 + 410 个表情 SVG） ---------- */
+/* ---------- Service Worker 离线缓存（v3.5.0：1342 项 = 13 个页面/数据/清单文件 + 919 条音频 + 410 个表情 SVG） ---------- */
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -979,7 +1015,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 1342 项（13 页面/数据 + 919 条音频 + 410 个表情 SVG，其中 119 个为自绘 x-*.svg），仅保留 v3.4.1 缓存', swInfo.count === 1342 && swInfo.expected === 1342 && swInfo.mp3 === 919 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 410 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.4.1-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
+check('离线缓存升级为全部 1342 项（13 页面/数据 + 919 条音频 + 410 个表情 SVG，其中 119 个为自绘 x-*.svg），仅保留 v3.5.0 缓存', swInfo.count === 1342 && swInfo.expected === 1342 && swInfo.mp3 === 919 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 410 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.5.0-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
 check('离线缓存包含 foundations.json、395 条英文字母/单词音频、370 条中文释义音频（f_zh_*.mp3，含颜色 orange 专用的 f_zh_orange-color.mp3）、46 条故事题中文题干语音（q_zh_*.mp3）与新增词音频', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46 && swInfo.hasWordEleven && swInfo.hasZhEleven && swInfo.hasZhDurian, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3, hasWordEleven: swInfo.hasWordEleven, hasZhEleven: swInfo.hasZhEleven, hasZhDurian: swInfo.hasZhDurian }));
 check('离线缓存包含自绘自定义图标（数字 11–50 号牌、水果 / 人物 / 身体部位 / 白灰金三色圆点 x-*.svg）', swInfo.hasCustomNum11 && swInfo.hasCustomPear && swInfo.hasCustomFriend && swInfo.hasCustomHead && swInfo.hasCustomColorWhite && swInfo.hasCustomColorGray && swInfo.hasCustomColorGold, JSON.stringify({ num11: swInfo.hasCustomNum11, pear: swInfo.hasCustomPear, friend: swInfo.hasCustomFriend, head: swInfo.hasCustomHead, white: swInfo.hasCustomColorWhite, gray: swInfo.hasCustomColorGray, gold: swInfo.hasCustomColorGold }));
 check('离线缓存包含新增 6 个颜色词的音频与图标（orange-color 中文释义与水果橙子并存；black / white / brown / gray / gold 音频；橙黑白棕 Twemoji 圆点）', swInfo.hasZhOrange && swInfo.hasZhOrangeColor && swInfo.hasZhGray && swInfo.hasWordGold && swInfo.hasZhGold && swInfo.hasColorOrange && swInfo.hasColorBlack && swInfo.hasColorBrown, JSON.stringify({ zhOrange: swInfo.hasZhOrange, zhOrangeColor: swInfo.hasZhOrangeColor, zhGray: swInfo.hasZhGray, wordGold: swInfo.hasWordGold, zhGold: swInfo.hasZhGold, cOrange: swInfo.hasColorOrange, cBlack: swInfo.hasColorBlack, cBrown: swInfo.hasColorBrown }));

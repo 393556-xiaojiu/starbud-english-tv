@@ -417,8 +417,8 @@
           <div class="brand-left">
             <button class="back-btn focusable" data-action="home">← 首页</button>
             <div class="brand">
-              <span class="brand-mark" aria-hidden="true">🌱</span>
-              <div class="brand-text"><strong>星芽英语</strong><small>STARBUD ENGLISH · TV</small></div>
+              <span class="brand-mark" aria-hidden="true"><img src="icons/icon-192.png" alt="" draggable="false" /></span>
+              <div class="brand-text"><strong>小九英语</strong><small>XIAOJIU ENGLISH · TV</small></div>
             </div>
           </div>
           <div class="brand-stats">
@@ -1003,8 +1003,8 @@
       <div class="screen lobby-screen">
         <header class="brandbar">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">🌱</span>
-            <div class="brand-text"><strong>星芽英语</strong><small>STARBUD ENGLISH · TV</small></div>
+            <span class="brand-mark" aria-hidden="true"><img src="icons/icon-192.png" alt="" draggable="false" /></span>
+            <div class="brand-text"><strong>小九英语</strong><small>XIAOJIU ENGLISH · TV</small></div>
           </div>
           <div class="brand-stats">
             <span class="pill">⭐ <b>${fs.totalStars}</b> 颗星</span>
@@ -1976,7 +1976,7 @@
     } catch (error) {
       scene.innerHTML = `
         <div class="boot-screen error">
-          <div class="boot-orb" aria-hidden="true">🌱</div>
+          <div class="boot-orb" aria-hidden="true"><img src="icons/icon-192.png" alt="" draggable="false" /></div>
           <h1>课程没有加载成功</h1>
           <p>请通过本地网页服务器打开（不要直接双击 index.html），然后刷新重试。</p>
           <p class="boot-detail">${esc((error == null ? void 0 : error.message) || "未知错误")}</p>

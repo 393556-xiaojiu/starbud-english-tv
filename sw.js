@@ -1,10 +1,10 @@
-/* 星芽英语 TV —— 离线 Service Worker
+/* 小九英语（原星芽英语 TV）—— 离线 Service Worker
  * 策略：安装时预缓存 precache.json 中列出的全部本地资源（同源、相对路径），
  * 之后同源 GET 请求缓存优先、网络回退；页面导航离线时回退到 index.html。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.4.1-2026-12-27';
+const SW_VERSION = 'v3.5.0-2026-12-27';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 
