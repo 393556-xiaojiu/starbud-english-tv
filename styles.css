@@ -1036,6 +1036,12 @@ h1, h2, p { margin: 0; }
 
 .result-actions .btn { height: 82px; padding: 0 30px; font-size: 28px; }
 .result-actions .btn-primary { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* v3.3.1 单词成绩页：主按钮独占第一行，第二行放“再练一次 / 再听一遍单词 / 返回主页” */
+.result-actions-wq { flex-direction: column; margin: -4px 0; }
+.result-actions-wq > .result-actions-row { margin: 4px 0; }
+.result-actions-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+.result-actions-row > * { margin: 6px 8px; }
+.result-actions-row .btn { height: 78px; font-size: 27px; }
 
 .result-next { margin-top: 18px; font-size: 23px; font-weight: 600; color: rgba(255, 255, 255, 0.55); }
 

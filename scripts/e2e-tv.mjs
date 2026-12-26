@@ -519,7 +519,40 @@ check('完成 10 题后跳到单词成绩页 #/wordresult/animals', wres.url ===
 check('单词成绩页：答对 9 / 10、点亮 9 颗星（共 10 颗）、新纪录、彩带', wres.score.includes('答对 9 / 10') && wres.score.includes('新纪录') && wres.starsOn === 9 && wres.starsAll === 10 && wres.title.includes('闯关成功') && wres.confetti > 0 && !wres.missing, JSON.stringify(wres));
 check('成绩页默认焦点在“下一类：🍎 水果 Fruits →”', wres.active === 'open-wordcat' && wres.activeId === 'fruits' && wres.activeText.includes('下一类') && wres.activeText.includes('水果') && wres.next.includes('水果') && wres.next.includes('共 50 个词'), JSON.stringify({ active: wres.active, id: wres.activeId, t: wres.activeText, next: wres.next }));
 check('成绩写入存档（animals: bestStars=9 / attempts=1 / seen=4 / total=10）', await page.evaluate(k => { const a = JSON.parse(localStorage.getItem(k) || '{}')?.foundations?.words?.animals; return a?.bestStars === 9 && a?.attempts === 1 && a?.seen?.length === 4 && a?.total === 10 && ['cat', 'dog', 'rabbit', 'bear'].every(id => a?.seen?.includes(id)); }, KEY));
+const wres2 = await page.evaluate(() => {
+  const home = document.querySelector('.result-actions [data-action="home"]');
+  const nextBtn = document.querySelector('.result-actions [data-action="open-wordcat"][data-autofocus]');
+  const card = document.querySelector('.result-card').getBoundingClientRect();
+  const a = nextBtn.getBoundingClientRect(); const b = home ? home.getBoundingClientRect() : null;
+  return {
+    text: home ? home.innerText.replace(/\s+/g, ' ').trim() : '',
+    rows: document.querySelectorAll('.result-actions-wq .result-actions-row').length,
+    separateRow: Boolean(b && b.top >= a.bottom - 2),
+    inView: card.top >= 0 && card.bottom <= innerHeight,
+    homeRect: b ? { w: Math.round(b.width), h: Math.round(b.height), top: Math.round(b.top), bottom: Math.round(b.bottom) } : null,
+    row2: Array.from(document.querySelectorAll('.result-actions-row')).map(r => Array.from(r.querySelectorAll('button')).map(x => x.innerText.replace(/\s+/g, ' ').trim())),
+    card: { top: Math.round(card.top), bottom: Math.round(card.bottom), h: Math.round(card.height) },
+  };
+});
+check('单词成绩页新增「🏠 返回主页」按钮，与“再练一次 / 再听一遍单词”同在第二行，卡片完整在屏内', wres2.text === '🏠 返回主页' && wres2.rows === 2 && wres2.separateRow && wres2.inView && wres2.homeRect.w > 160 && wres2.homeRect.h >= 70 && wres2.row2.length === 2 && wres2.row2[1].length === 3 && wres2.row2[1][0].includes('再练一次') && wres2.row2[1][1].includes('再听一遍单词') && wres2.row2[1][2] === '🏠 返回主页', JSON.stringify(wres2));
 await shot(page, '12-wordresult-1920');
+// 方向键 ↓：从第一行“下一类”移到第二行按钮
+await page.keyboard.press('ArrowDown');
+const downWRes = await active(page);
+check('成绩页按 ↓ 从“下一类”移到第二行按钮（再练一次 / 再听一遍单词 / 返回主页之一）', ['start-wordquiz', 'open-wordcat', 'home'].includes(downWRes.action) && downWRes.id !== 'fruits', JSON.stringify(downWRes));
+// 聚焦“🏠 返回主页”并按 OK → 回到首页大厅，进度保留
+await page.locator('.result-actions [data-action="home"]').focus();
+await page.keyboard.press('Enter');
+await page.waitForSelector('.lobby-screen', { timeout: 4000 });
+await sleep(300);
+const afterHome = await page.evaluate(() => ({ url: location.hash, pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()), cards: document.querySelectorAll('.chapter-card').length }));
+check('成绩页按「🏠 返回主页」回到首页大厅 #/home，进度保留（11 颗星、2 / 26 字母、4 / 356 单词）', afterHome.url === '#/home' && afterHome.cards === 3 && afterHome.pills.some(p => /\b11\b/.test(p)) && afterHome.pills.some(p => /2\s*\/\s*26/.test(p)) && afterHome.pills.some(p => /4\s*\/\s*356/.test(p)), JSON.stringify(afterHome));
+// 回到成绩页（按存档成绩渲染）再按 OK 进入下一类“水果”
+await page.evaluate(() => { location.hash = '#/wordresult/animals'; });
+await page.waitForSelector('.result-screen', { timeout: 4000 });
+await sleep(350);
+const wresBack = await page.evaluate(() => ({ active: document.activeElement?.dataset?.action, activeId: document.activeElement?.dataset?.id, score: document.querySelector('.result-score')?.innerText.replace(/\s+/g, ' ').trim(), starsOn: document.querySelectorAll('.result-star.on').length, homeBtn: Boolean(document.querySelector('.result-actions [data-action="home"]')) }));
+check('重新打开成绩页 #/wordresult/animals：按存档显示答对 9 / 10、9 颗亮星，默认焦点仍是“下一类：🍎 水果 Fruits →”，返回主页按钮仍在', wresBack.active === 'open-wordcat' && wresBack.activeId === 'fruits' && wresBack.score.includes('答对 9 / 10') && wresBack.starsOn === 9 && wresBack.homeBtn, JSON.stringify(wresBack));
 
 // 下一类 → 水果分类（50 词，5 页）
 await page.keyboard.press('Enter');
@@ -775,7 +808,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 1328 项（13 页面/数据 + 908 条音频 + 407 个表情 SVG，其中 116 个为自绘 x-*.svg），仅保留 v3.3.0 缓存', swInfo.count === 1328 && swInfo.expected === 1328 && swInfo.mp3 === 908 && swInfo.m4a === 0 && swInfo.enMp3 === 390 && swInfo.zhMp3 === 364 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 407 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.3.0-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
+check('离线缓存升级为全部 1328 项（13 页面/数据 + 908 条音频 + 407 个表情 SVG，其中 116 个为自绘 x-*.svg），仅保留 v3.3.1 缓存', swInfo.count === 1328 && swInfo.expected === 1328 && swInfo.mp3 === 908 && swInfo.m4a === 0 && swInfo.enMp3 === 390 && swInfo.zhMp3 === 364 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 407 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.3.1-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
 check('离线缓存包含 foundations.json、390 条英文字母/单词音频、364 条中文释义音频（f_zh_*.mp3）、46 条故事题中文题干语音（q_zh_*.mp3）与新增词音频', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46 && swInfo.hasWordEleven && swInfo.hasZhEleven && swInfo.hasZhDurian, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3, hasWordEleven: swInfo.hasWordEleven, hasZhEleven: swInfo.hasZhEleven, hasZhDurian: swInfo.hasZhDurian }));
 check('离线缓存包含自绘自定义图标（数字 11–50 号牌、水果 / 人物 / 身体部位 x-*.svg）', swInfo.hasCustomNum11 && swInfo.hasCustomPear && swInfo.hasCustomFriend && swInfo.hasCustomHead, JSON.stringify({ num11: swInfo.hasCustomNum11, pear: swInfo.hasCustomPear, friend: swInfo.hasCustomFriend, head: swInfo.hasCustomHead }));
 

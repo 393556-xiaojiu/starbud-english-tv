@@ -1646,12 +1646,17 @@
           <p class="result-sub">${cat.emoji} ${esc(cat.zh)} <em>${esc(cat.en)}</em></p>
           <div class="result-stars" aria-label="答对 ${result.stars} 题，共 ${total} 题">${starsHtml}</div>
           <p class="result-score">答对 <b>${result.correct}</b> / ${total} 题${result.isNewBest && result.correct > 0 ? ' · 新纪录！' : ''}</p>
-          <div class="result-actions">
-            ${nextCat
-              ? `<button class="btn btn-primary focusable" data-action="open-wordcat" data-id="${nextCat.id}" data-autofocus>下一类：${nextCat.emoji} ${esc(nextCat.zh)} ${esc(nextCat.en)} →</button>`
-              : `<button class="btn btn-primary focusable" data-action="goto-words" data-autofocus>8 类单词全练过啦，回单词书 →</button>`}
-            <button class="btn btn-ghost focusable" data-action="start-wordquiz" data-id="${cat.id}">🔄 再练一次</button>
-            <button class="btn btn-ghost focusable" data-action="open-wordcat" data-id="${cat.id}">📖 再听一遍单词</button>
+          <div class="result-actions result-actions-wq">
+            <div class="result-actions-row">
+              ${nextCat
+                ? `<button class="btn btn-primary focusable" data-action="open-wordcat" data-id="${nextCat.id}" data-autofocus>下一类：${nextCat.emoji} ${esc(nextCat.zh)} ${esc(nextCat.en)} →</button>`
+                : `<button class="btn btn-primary focusable" data-action="goto-words" data-autofocus>8 类单词全练过啦，回单词书 →</button>`}
+            </div>
+            <div class="result-actions-row">
+              <button class="btn btn-ghost focusable" data-action="start-wordquiz" data-id="${cat.id}">🔄 再练一次</button>
+              <button class="btn btn-ghost focusable" data-action="open-wordcat" data-id="${cat.id}">📖 再听一遍单词</button>
+              <button class="btn btn-ghost focusable" data-action="home">🏠 返回主页</button>
+            </div>
           </div>
           <p class="result-next">${nextCat
             ? `下一类：${nextCat.emoji} ${esc(nextCat.zh)} ${esc(nextCat.en)} · 共 ${nextCat.words.length} 个词`
