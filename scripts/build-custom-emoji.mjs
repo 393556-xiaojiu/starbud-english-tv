@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* 生成“系统表情里没有对应图案”的自定义本地 SVG 图标（与 Twemoji 同尺寸 512 画布、扁平可爱风）
- * 产物：icons/emoji/x-<name>.svg（x-num-11…50、x-fruit-*、x-people-*、x-body-*）
+ * 产物：icons/emoji/x-<name>.svg（x-num-11…50、x-fruit-*、x-people-*、x-body-*、x-color-*）
  * 应用在 data/foundations.json 里用 "x:<name>" 作为 emoji 键，build-emoji-assets.mjs 会把它登记进 emoji-map.js。
  * 用法：node scripts/build-custom-emoji.mjs
  */
@@ -546,12 +546,31 @@ const body = {
   joint: () => bodyFront(['joint']),
 };
 
+/* ---------------- 颜色（3 个自绘：白 / 灰 / 金；红黄蓝绿紫用 Twemoji 圆点、粉用樱花、橙黑白棕用 Twemoji 圆点） ---------------- */
+/* 与 Twemoji 圆点同风格：满幅扁圆 + 细描边 + 左上柔光；白色与金色在系统表情里没有对应圆点，白色另加淡描边保证在浅色卡片上也看得清 */
+const colorCircle = (fill, shade, extra = '') =>
+  `<circle cx="256" cy="256" r="244" fill="${fill}"/>` +
+  `<circle cx="256" cy="256" r="244" fill="none" stroke="${shade}" stroke-width="16"/>` + extra;
+const colors = {
+  white: () => colorCircle('#F7FAFC', '#A9B6C2',
+    `<circle cx="256" cy="256" r="212" fill="none" stroke="#DDE6ED" stroke-width="12"/>` +
+    hi(196, 176, 78, 46, -32, 0.95)),
+  gray: () => colorCircle('#8E9AA6', '#6F7C88',
+    hi(196, 176, 84, 50, -32, 0.26)),
+  gold: () => colorCircle('#E9A91B', '#C2840A',
+    `<circle cx="256" cy="256" r="204" fill="none" stroke="#FFD766" stroke-width="10" opacity="0.55"/>` +
+    hi(190, 168, 86, 50, -32, 0.42) +
+    `<path d="M356 92 L 374 132 L 414 150 L 374 168 L 356 208 L 338 168 L 298 150 L 338 132 Z" fill="#FFF4C2"/>` +
+    `<path d="M412 228 L 422 250 L 444 260 L 422 270 L 412 292 L 402 270 L 380 260 L 402 250 Z" fill="#FFF4C2" opacity="0.9"/>`),
+};
+
 /* ---------------- 组装写入 ---------------- */
 const files = {};
 for (let n = 11; n <= 50; n += 1) files[`num-${n}`] = numIcon(n);
 for (const [name, draw] of Object.entries(fruits)) files[`fruit-${name}`] = wrap(draw());
 for (const [name, draw] of Object.entries(people)) files[`people-${name}`] = draw();
 for (const [name, draw] of Object.entries(body)) files[`body-${name}`] = draw();
+for (const [name, draw] of Object.entries(colors)) files[`color-${name}`] = wrap(draw());
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 for (const f of fs.readdirSync(OUT_DIR)) {
@@ -560,4 +579,4 @@ for (const f of fs.readdirSync(OUT_DIR)) {
 for (const [name, svg] of Object.entries(files)) {
   fs.writeFileSync(path.join(OUT_DIR, `x-${name}.svg`), svg);
 }
-console.log(JSON.stringify({ generated: Object.keys(files).length, numbers: 40, fruits: Object.keys(fruits).length, people: Object.keys(people).length, body: Object.keys(body).length, svgDir: path.relative(ROOT, OUT_DIR) }));
+console.log(JSON.stringify({ generated: Object.keys(files).length, numbers: 40, fruits: Object.keys(fruits).length, people: Object.keys(people).length, body: Object.keys(body).length, colors: Object.keys(colors).length, svgDir: path.relative(ROOT, OUT_DIR) }));

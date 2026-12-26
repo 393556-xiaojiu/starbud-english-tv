@@ -1,4 +1,4 @@
-// 生成零基础启蒙数据：26 个字母 + 8 类常用单词（颜色 6 词，其余 7 类各 50 词，共 356 词）的课程数据与离线发音
+// 生成零基础启蒙数据：26 个字母 + 8 类常用单词（颜色 12 词，其余 7 类各 50 词，共 362 词）的课程数据与离线发音
 // 用法：node scripts/build-foundations.mjs [--force]
 // 说明：英文发音由神经网络语音 en-US-AvaNeural、中文释义由 zh-CN-XiaoxiaoNeural 合成（通过 edge-tts，
 //       输出 MP3）；语速温和放缓（英文 -4%/-6%，中文 -6%），节奏主要靠句间停顿。每张单词卡按「中文 → 英语」顺序播放。
@@ -216,6 +216,12 @@ const CATEGORIES = [
       ['green', '绿色', '🟢', 'sway'],
       ['purple', '紫色', '🟣', 'wiggle'],
       ['pink', '粉色', '🌸', 'pop'],
+      ['orange', '橙色', '🟠', 'float'],
+      ['black', '黑色', '⚫', 'sway'],
+      ['white', '白色', 'x:color-white', 'pulse'],
+      ['brown', '棕色', '🟤', 'bounce'],
+      ['gray', '灰色', 'x:color-gray', 'wiggle'],
+      ['gold', '金色', 'x:color-gold', 'pop'],
     ],
   },
   {
@@ -449,6 +455,13 @@ const wordAudioFile = word => `f_word_${slug(word)}.mp3`;
 const zhAudioFile = word => `f_zh_${slug(word)}.mp3`;
 const letterAudioFile = id => `f_letter_${id}.mp3`;
 
+/* 同形异义词的中文释义单独命名：颜色 orange（橙色）与水果 orange（橙子）、字母 O 的例词 orange（橙子）共用 f_word_orange.mp3，
+ * 但中文释义不同，颜色类用 f_zh_orange-color.mp3 单独合成，避免覆盖/串音。键为 "<分类id>:<单词id>"。 */
+const ZH_AUDIO_OVERRIDES = {
+  'colors:orange': `f_zh_${slug('orange')}-color.mp3`,
+};
+const zhAudioOf = (catId, id) => ZH_AUDIO_OVERRIDES[`${catId}:${id}`] || zhAudioFile(id);
+
 /* 去重收集要合成的音频：key（文件名）→ { text, rate, voice } */
 const jobs = new Map();
 for (const [id] of LETTER_WORDS) {
@@ -458,8 +471,7 @@ const addWordJob = (word) => {
   const file = wordAudioFile(word);
   if (!jobs.has(file)) jobs.set(file, { text: word, rate: RATE_WORD, voice: VOICE });
 };
-const addZhJob = (word, zh) => {
-  const file = zhAudioFile(word);
+const addZhJob = (word, zh, file = zhAudioFile(word)) => {
   if (jobs.has(file)) {
     const prev = jobs.get(file).text;
     if (prev !== zh) throw new Error(`中文释义不一致: ${word} -> ${prev} / ${zh}`);
@@ -468,7 +480,7 @@ const addZhJob = (word, zh) => {
   jobs.set(file, { text: zh, rate: RATE_ZH, voice: VOICE_ZH });
 };
 for (const [, word, zh] of LETTER_WORDS) { addWordJob(word); addZhJob(word, zh); }
-for (const cat of CATEGORIES) for (const [word, zh] of cat.words) { addWordJob(word); addZhJob(word, zh); }
+for (const cat of CATEGORIES) for (const [word, zh] of cat.words) { addWordJob(word); addZhJob(word, zh, zhAudioOf(cat.id, word)); }
 
 fs.mkdirSync(AUDIO_DIR, { recursive: true });
 fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -568,7 +580,7 @@ const categories = CATEGORIES.map(cat => ({
     emoji,
     anim,
     audio: wordAudioFile(id),
-    zhAudio: zhAudioFile(id),
+    zhAudio: zhAudioOf(cat.id, id),
   })),
 }));
 

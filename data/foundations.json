@@ -1348,6 +1348,60 @@
           "anim": "pop",
           "audio": "f_word_pink.mp3",
           "zhAudio": "f_zh_pink.mp3"
+        },
+        {
+          "id": "orange",
+          "en": "orange",
+          "zh": "橙色",
+          "emoji": "🟠",
+          "anim": "float",
+          "audio": "f_word_orange.mp3",
+          "zhAudio": "f_zh_orange-color.mp3"
+        },
+        {
+          "id": "black",
+          "en": "black",
+          "zh": "黑色",
+          "emoji": "⚫",
+          "anim": "sway",
+          "audio": "f_word_black.mp3",
+          "zhAudio": "f_zh_black.mp3"
+        },
+        {
+          "id": "white",
+          "en": "white",
+          "zh": "白色",
+          "emoji": "x:color-white",
+          "anim": "pulse",
+          "audio": "f_word_white.mp3",
+          "zhAudio": "f_zh_white.mp3"
+        },
+        {
+          "id": "brown",
+          "en": "brown",
+          "zh": "棕色",
+          "emoji": "🟤",
+          "anim": "bounce",
+          "audio": "f_word_brown.mp3",
+          "zhAudio": "f_zh_brown.mp3"
+        },
+        {
+          "id": "gray",
+          "en": "gray",
+          "zh": "灰色",
+          "emoji": "x:color-gray",
+          "anim": "wiggle",
+          "audio": "f_word_gray.mp3",
+          "zhAudio": "f_zh_gray.mp3"
+        },
+        {
+          "id": "gold",
+          "en": "gold",
+          "zh": "金色",
+          "emoji": "x:color-gold",
+          "anim": "pop",
+          "audio": "f_word_gold.mp3",
+          "zhAudio": "f_zh_gold.mp3"
         }
       ]
     },

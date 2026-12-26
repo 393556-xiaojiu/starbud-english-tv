@@ -1,8 +1,8 @@
 // 星芽英语 TV v3.3 端到端验证脚本（Playwright + 系统 Chrome，模拟电视遥控器按键）
-// v3.3 重点：词库扩容 —— 8 类共 356 词（颜色 6 个常用色，动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物各 50 词）；
-//         分类页 5 列 × 2 行每页 10 卡 + 翻页（按钮与行尾/行首方向键自动翻页）；小测每轮随机抽 10 题（色彩类 6 题）；
+// v3.3 重点：词库扩容 —— 8 类共 362 词（颜色 12 个常用色，动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物各 50 词）；
+//         分类页 5 列 × 2 行每页 10 卡 + 翻页（按钮与行尾/行首方向键自动翻页）；小测每轮随机抽 10 题（颜色 12 词也抽 10 题）；
 //         系统表情没有的词（数字 11–50、部分水果 / 人物 / 身体部位）改用自绘本地 SVG（x:xxx → icons/emoji/x-*.svg）。
-// 覆盖：三站首页、26 字母章节、356 词 + 动画 + 翻页 + 10 题小测 + 自定义图标、旧版句子故事回归、存档兼容/容错、SW 离线、1280×720。
+// 覆盖：三站首页、26 字母章节、362 词 + 动画 + 翻页 + 10 题小测 + 自定义图标、旧版句子故事回归、存档兼容/容错、SW 离线、1280×720。
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -99,7 +99,7 @@ check('首页主标题为“先认字母，再学单词。”', lobby0.hero.incl
 check('首页三张章节卡：字母乐园 → 常用单词 → 句子故事', lobby0.cards.map(c => c.action).join(',') === 'goto-letters,goto-words,goto-stories' && lobby0.cards[0].text.includes('字母乐园') && lobby0.cards[1].text.includes('常用单词') && lobby0.cards[2].text.includes('句子故事'), JSON.stringify(lobby0.cards.map(c => c.action)));
 check('首页“常用单词”章节卡说明已更新为“先中文后英文 + 听一听选图片”', lobby0.cards[1].desc.includes('先中文后英文') && lobby0.cards[1].desc.includes('听一听选图片'), lobby0.cards[1].desc);
 check('章节卡表情带 CSS 动画（animationName != none）', lobby0.cards.every(c => c.emojiAnim && c.emojiAnim !== 'none'), JSON.stringify(lobby0.cards.map(c => c.emojiAnim)));
-check('首页统计初始为 0 / 26 字母、0 / 356 单词，章节卡与导语同步为“8 类 · 356 个单词”', lobby0.pills.some(p => p.includes('0') && p.includes('/ 26')) && lobby0.pills.some(p => p.includes('0') && p.includes('/ 356')) && lobby0.wordsSub === '8 类 · 356 个单词' && lobby0.lead.includes('356 个常用单词'), JSON.stringify({ pills: lobby0.pills, sub: lobby0.wordsSub, lead: lobby0.lead }));
+check('首页统计初始为 0 / 26 字母、0 / 362 单词，章节卡与导语同步为“8 类 · 362 个单词”', lobby0.pills.some(p => p.includes('0') && p.includes('/ 26')) && lobby0.pills.some(p => p.includes('0') && p.includes('/ 362')) && lobby0.wordsSub === '8 类 · 362 个单词' && lobby0.lead.includes('362 个常用单词'), JSON.stringify({ pills: lobby0.pills, sub: lobby0.wordsSub, lead: lobby0.lead }));
 check('首页无横向/纵向溢出', lobby0.sceneH <= 1080 && lobby0.docW <= 1920, `sceneH=${lobby0.sceneH} docW=${lobby0.docW}`);
 const lobbyActive = await active(page);
 check('首页默认焦点在主按钮且不再有黄色焦点框（描边透明、无金色光晕）', lobbyActive.action === 'open-letter' && lobbyActive.id === 'a' && lobbyActive.outline === '6px' && lobbyActive.outlineColor === 'rgba(0, 0, 0, 0)' && !/255, 216, 77/.test(lobbyActive.shadow), JSON.stringify(lobbyActive));
@@ -254,8 +254,8 @@ const wordsPage = await page.evaluate(() => ({
 }));
 const wordsActive = await active(page);
 check('单词书渲染 8 类（4 列 × 2 行）', wordsPage.cards === 8 && wordsPage.cols === 4 && wordsPage.names.length === 8 && wordsPage.names[0].includes('动物') && wordsPage.names[7].includes('食物'), JSON.stringify({ cards: wordsPage.cards, cols: wordsPage.cols, names: wordsPage.names }));
-check('单词书标题更新为“先中文后英文 · 8 类 356 词”', wordsPage.title.includes('先中文后英文') && wordsPage.title.includes('8 类 356 词'), wordsPage.title);
-check('单词书 7 类各 50 个常用词、颜色类 6 个常用色（不再等量 6 词）', wordsPage.descs.filter(d => d.includes('50 个常用词 · 先中文后英文')).length === 7 && wordsPage.descs.filter(d => d.includes('6 个常用词 · 先中文后英文')).length === 1 && wordsPage.counts.join(',') === '已听 0 / 50,已听 0 / 50,已听 0 / 6,已听 0 / 50,已听 0 / 50,已听 0 / 50,已听 0 / 50,已听 0 / 50' && wordsPage.pill.replace(/\s+/g, ' ').trim() === '已听 0 / 356', JSON.stringify({ descs: wordsPage.descs, counts: wordsPage.counts, pill: wordsPage.pill }));
+check('单词书标题更新为“先中文后英文 · 8 类 362 词”', wordsPage.title.includes('先中文后英文') && wordsPage.title.includes('8 类 362 词'), wordsPage.title);
+check('单词书 7 类各 50 个常用词、颜色类 12 个常用色（v3.4.0 颜色扩到 12）', wordsPage.descs.filter(d => d.includes('50 个常用词 · 先中文后英文')).length === 7 && wordsPage.descs.filter(d => d.includes('12 个常用词 · 先中文后英文')).length === 1 && wordsPage.counts.join(',') === '已听 0 / 50,已听 0 / 50,已听 0 / 12,已听 0 / 50,已听 0 / 50,已听 0 / 50,已听 0 / 50,已听 0 / 50' && wordsPage.pill.replace(/\s+/g, ' ').trim() === '已听 0 / 362', JSON.stringify({ descs: wordsPage.descs, counts: wordsPage.counts, pill: wordsPage.pill }));
 check('8 类卡片各有独立配色（cat-tint-0…7）', wordsPage.tints.join(',') === '0,1,2,3,4,5,6,7', wordsPage.tints.join(','));
 check('8 类表情全部带 CSS 动画', wordsPage.anims.every(a => a && a !== 'none'), JSON.stringify(wordsPage.anims));
 check('单词书默认焦点在第一类“动物”（尚有未听单词）', wordsActive.action === 'open-wordcat' && wordsActive.id === 'animals' && wordsActive.outline === '6px', JSON.stringify(wordsActive));
@@ -546,7 +546,7 @@ await page.keyboard.press('Enter');
 await page.waitForSelector('.lobby-screen', { timeout: 4000 });
 await sleep(300);
 const afterHome = await page.evaluate(() => ({ url: location.hash, pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()), cards: document.querySelectorAll('.chapter-card').length }));
-check('成绩页按「🏠 返回主页」回到首页大厅 #/home，进度保留（11 颗星、2 / 26 字母、4 / 356 单词）', afterHome.url === '#/home' && afterHome.cards === 3 && afterHome.pills.some(p => /\b11\b/.test(p)) && afterHome.pills.some(p => /2\s*\/\s*26/.test(p)) && afterHome.pills.some(p => /4\s*\/\s*356/.test(p)), JSON.stringify(afterHome));
+check('成绩页按「🏠 返回主页」回到首页大厅 #/home，进度保留（11 颗星、2 / 26 字母、4 / 362 单词）', afterHome.url === '#/home' && afterHome.cards === 3 && afterHome.pills.some(p => /\b11\b/.test(p)) && afterHome.pills.some(p => /2\s*\/\s*26/.test(p)) && afterHome.pills.some(p => /4\s*\/\s*362/.test(p)), JSON.stringify(afterHome));
 // 回到成绩页（按存档成绩渲染）再按 OK 进入下一类“水果”
 await page.evaluate(() => { location.hash = '#/wordresult/animals'; });
 await page.waitForSelector('.result-screen', { timeout: 4000 });
@@ -597,11 +597,11 @@ const words2 = await page.evaluate(() => ({
   topPill: document.querySelector('.top-pills .pill')?.textContent,
 }));
 const words2Active = await active(page);
-check('返回单词书：动物卡显示“已听 4 / 50”与“⭐ 小测最好 9 / 10”，进度条 8%，顶部“已听 4 / 356”', words2.animals.includes('已听 4 / 50') && words2.animals.includes('⭐ 小测最好 9 / 10') && words2.animalsBar === 'width:8%' && /已听\s*4\s*\/\s*356/.test(words2.topPill), JSON.stringify({ t: words2.animals, bar: words2.animalsBar, pill: words2.topPill }));
+check('返回单词书：动物卡显示“已听 4 / 50”与“⭐ 小测最好 9 / 10”，进度条 8%，顶部“已听 4 / 362”', words2.animals.includes('已听 4 / 50') && words2.animals.includes('⭐ 小测最好 9 / 10') && words2.animalsBar === 'width:8%' && /已听\s*4\s*\/\s*362/.test(words2.topPill), JSON.stringify({ t: words2.animals, bar: words2.animalsBar, pill: words2.topPill }));
 check('单词书推荐焦点仍停在“动物”（该分类还有 46 个词没听）', words2Active.action === 'open-wordcat' && words2Active.id === 'animals', JSON.stringify(words2Active));
 await shot(page, '14-words-after-quiz-1920');
 
-// Escape → 首页：统计 2 字母 + 9 单词小测 = 11 颗星；字母 2 / 26、单词 4 / 356
+// Escape → 首页：统计 2 字母 + 9 单词小测 = 11 颗星；字母 2 / 26、单词 4 / 362
 await page.keyboard.press('Escape');
 await page.waitForSelector('.lobby-screen', { timeout: 4000 });
 await sleep(350);
@@ -613,8 +613,8 @@ const lobby2 = await page.evaluate(() => ({
   chLetters: document.querySelector('.ch-letters')?.innerText.replace(/\s+/g, ' ').trim(),
   sceneH: document.getElementById('scene').scrollHeight,
 }));
-check('首页统计更新：⭐ 11 颗星（2 字母 + 9 单词小测）、2 / 26 字母、4 / 356 单词', lobby2.pills.some(p => /\b11\b/.test(p) && p.includes('颗星')) && lobby2.pills.some(p => /2\s*\/\s*26/.test(p)) && lobby2.pills.some(p => /4\s*\/\s*356/.test(p)), JSON.stringify(lobby2.pills));
-check('首页单词章节卡显示“已听 4 / 356”与小测 ⭐ 9', lobby2.chWords.includes('已听 4 / 356') && lobby2.chWords.includes('小测 ⭐ 9'), lobby2.chWords);
+check('首页统计更新：⭐ 11 颗星（2 字母 + 9 单词小测）、2 / 26 字母、4 / 362 单词', lobby2.pills.some(p => /\b11\b/.test(p) && p.includes('颗星')) && lobby2.pills.some(p => /2\s*\/\s*26/.test(p)) && lobby2.pills.some(p => /4\s*\/\s*362/.test(p)), JSON.stringify(lobby2.pills));
+check('首页单词章节卡显示“已听 4 / 362”与小测 ⭐ 9', lobby2.chWords.includes('已听 4 / 362') && lobby2.chWords.includes('小测 ⭐ 9'), lobby2.chWords);
 check('首页仍优先推荐未学完的字母 C（先字母，后单词）', lobby2.ctaAction === 'open-letter' && lobby2.ctaId === 'c', JSON.stringify({ a: lobby2.ctaAction, id: lobby2.ctaId }));
 await shot(page, '15-lobby-progress-1920');
 
@@ -623,7 +623,7 @@ await page.reload({ waitUntil: 'load' });
 await page.waitForSelector('.lobby-screen');
 await sleep(400);
 const lobbyReload = await page.evaluate(() => ({ pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()), ctaId: document.querySelector('.cta')?.dataset.id }));
-check('刷新页面后字母 / 单词 / 星星进度全部保持', lobbyReload.ctaId === 'c' && lobbyReload.pills.some(p => /2\s*\/\s*26/.test(p)) && lobbyReload.pills.some(p => /4\s*\/\s*356/.test(p)) && lobbyReload.pills.some(p => /\b11\b/.test(p)), JSON.stringify(lobbyReload.pills));
+check('刷新页面后字母 / 单词 / 星星进度全部保持', lobbyReload.ctaId === 'c' && lobbyReload.pills.some(p => /2\s*\/\s*26/.test(p)) && lobbyReload.pills.some(p => /4\s*\/\s*362/.test(p)) && lobbyReload.pills.some(p => /\b11\b/.test(p)), JSON.stringify(lobbyReload.pills));
 
 /* ---------- 第 3 站：句子故事（v1 流程回归） ---------- */
 await page.locator('.chapter-card[data-action="goto-stories"]').focus();
@@ -769,7 +769,164 @@ for (const [hash, expect] of [['#/letter/zzz', '#/letters'], ['#/wordcat/nope', 
   check(`非法路由 ${hash} 被重定向到 ${expect}`, page.url().endsWith(expect), page.url());
 }
 
-/* ---------- Service Worker 离线缓存（v3.3.0：1328 项 = 13 个页面/数据/清单文件 + 908 条音频 + 407 个表情 SVG） ---------- */
+/* ---------- v3.4.0：颜色扩到 12 个常用色（红黄蓝绿紫粉 + 橙黑白棕灰金；2 页 + 10 题小测） ---------- */
+const colorsCat = found.categories.find(c => c.id === 'colors');
+const fruitsCat = found.categories.find(c => c.id === 'fruits');
+const colorEn = colorsCat.words.map(w => w.en).join(',');
+const colorZh = colorsCat.words.map(w => w.zh).join(',');
+check('词库颜色类扩到 12 个常用色（红黄蓝绿紫粉 + 橙黑白棕灰金），8 类总词数 362', found.categories.length === 8 && colorsCat.words.length === 12 && colorEn === 'red,yellow,blue,green,purple,pink,orange,black,white,brown,gray,gold' && colorZh === '红色,黄色,蓝色,绿色,紫色,粉色,橙色,黑色,白色,棕色,灰色,金色' && found.categories.reduce((sum, c) => sum + c.words.length, 0) === 362, JSON.stringify({ n: colorsCat.words.length, colorEn, colorZh }));
+check('颜色 orange（橙色）中文音频单独命名 f_zh_orange-color.mp3，英文 f_word_orange.mp3 与水果 orange（橙子）共用不串音', colorsCat.words.find(w => w.id === 'orange').zhAudio === 'f_zh_orange-color.mp3' && colorsCat.words.find(w => w.id === 'orange').audio === 'f_word_orange.mp3' && colorsCat.words.find(w => w.id === 'orange').zh === '橙色' && fruitsCat.words.find(w => w.id === 'orange').zhAudio === 'f_zh_orange.mp3' && fruitsCat.words.find(w => w.id === 'orange').zh === '橙子', JSON.stringify({ colorOrange: colorsCat.words.find(w => w.id === 'orange'), fruitOrange: fruitsCat.words.find(w => w.id === 'orange') }));
+
+await page.evaluate(() => { location.hash = '#/wordcat/colors'; });
+await page.waitForSelector('.wordcat-screen', { timeout: 4000 });
+await page.waitForFunction(() => document.querySelectorAll('.word-card').length === 10 && [...document.querySelectorAll('.word-card .word-emoji img.em-img')].every(i => i.complete), null, { timeout: 6000 }).catch(() => {});
+await sleep(350);
+const colP1 = await page.evaluate(() => ({
+  title: document.querySelector('.lesson-title h1')?.innerText.replace(/\s+/g, ' ').trim(),
+  cards: document.querySelectorAll('.word-card').length,
+  cols: getComputedStyle(document.querySelector('.word-grid')).gridTemplateColumns.split(' ').length,
+  rows: getComputedStyle(document.querySelector('.word-grid')).gridTemplateRows.split(' ').length,
+  en: Array.from(document.querySelectorAll('.word-card .word-en')).map(e => e.textContent),
+  zh: Array.from(document.querySelectorAll('.word-card .word-zh')).map(e => e.textContent),
+  pager: document.querySelector('.pager-info')?.textContent.replace(/\s+/g, ' ').trim(),
+  prevDisabled: document.querySelector('[data-action="word-page"][data-dir="-1"]')?.disabled,
+  nextDisabled: document.querySelector('[data-action="word-page"][data-dir="1"]')?.disabled,
+  pill: document.querySelector('[data-wc-pill]')?.textContent,
+  quizPill: document.querySelector('.top-pills .pill.ghost')?.textContent,
+  imgs: Array.from(document.querySelectorAll('.word-card')).map(c => { const im = c.querySelector('.word-emoji img.em-img'); return { id: c.dataset.id, src: im?.getAttribute('src') || '', ok: Boolean(im && im.complete && im.naturalWidth > 0) }; }),
+  anims: Array.from(document.querySelectorAll('.word-card .word-emoji')).map(e => getComputedStyle(e).animationName),
+  sceneH: document.getElementById('scene').scrollHeight,
+}));
+const colP1Active = await active(page);
+check('颜色分类 12 词分 2 页：第 1 页 10 张卡（5 列 × 2 行：red…brown），标题“共 12 词”、顶栏“已听 0 / 12”“⭐ 小测 0 / 10”、翻页条“第 1 / 2 页 · 第 1–10 个词”（上一页禁用、下一页可用）', colP1.title.includes('颜色') && colP1.title.includes('Colors') && colP1.title.includes('共 12 词') && colP1.cards === 10 && colP1.cols === 5 && colP1.rows === 2 && colP1.en.join(',') === 'red,yellow,blue,green,purple,pink,orange,black,white,brown' && colP1.zh.join(',') === '红色,黄色,蓝色,绿色,紫色,粉色,橙色,黑色,白色,棕色' && colP1.pager === '第 1 / 2 页 · 第 1–10 个词' && colP1.prevDisabled === true && colP1.nextDisabled === false && /已听\s*0\s*\/\s*12/.test(colP1.pill) && /小测\s*0\s*\/\s*10/.test(colP1.quizPill) && colP1.sceneH <= 1080, JSON.stringify({ title: colP1.title, cards: colP1.cards, en: colP1.en, pager: colP1.pager, prev: colP1.prevDisabled, next: colP1.nextDisabled, pill: colP1.pill, quizPill: colP1.quizPill }));
+const cImg = id => colP1.imgs.find(x => x.id === id)?.src;
+check('颜色第 1 页 10 张卡图标全部加载成功：红黄蓝绿紫粉沿用 Twemoji（1f534/1f7e1/1f535/1f7e2/1f7e3/1f338），新增橙 1f7e0、黑 26ab、白自绘 x-color-white、棕 1f7e4', colP1.imgs.length === 10 && colP1.imgs.every(x => x.ok) && cImg('red') === 'icons/emoji/1f534.svg' && cImg('yellow') === 'icons/emoji/1f7e1.svg' && cImg('blue') === 'icons/emoji/1f535.svg' && cImg('green') === 'icons/emoji/1f7e2.svg' && cImg('purple') === 'icons/emoji/1f7e3.svg' && cImg('pink') === 'icons/emoji/1f338.svg' && cImg('orange') === 'icons/emoji/1f7e0.svg' && cImg('black') === 'icons/emoji/26ab.svg' && cImg('white') === 'icons/emoji/x-color-white.svg' && cImg('brown') === 'icons/emoji/1f7e4.svg' && colP1.anims.every(a => a && a !== 'none'), JSON.stringify(colP1.imgs));
+check('颜色第 1 页默认焦点在第一个未听色 red', colP1Active.action === 'play-word' && colP1Active.cat === 'colors' && colP1Active.id === 'red', JSON.stringify(colP1Active));
+await shot(page, '25-colors-page1-1920');
+
+// 翻到第 2 页：仅 gray / gold 两张卡（自绘圆点）
+await page.locator('.word-pager [data-action="word-page"][data-dir="1"]').focus();
+await page.keyboard.press('Enter');
+await page.waitForFunction(() => document.querySelectorAll('.word-card').length === 2 && [...document.querySelectorAll('.word-card .word-emoji img.em-img')].every(i => i.complete), null, { timeout: 6000 }).catch(() => {});
+await sleep(300);
+const colP2 = await page.evaluate(() => ({
+  cards: document.querySelectorAll('.word-card').length,
+  en: Array.from(document.querySelectorAll('.word-card .word-en')).map(e => e.textContent),
+  zh: Array.from(document.querySelectorAll('.word-card .word-zh')).map(e => e.textContent),
+  pager: document.querySelector('.pager-info')?.textContent.replace(/\s+/g, ' ').trim(),
+  prevDisabled: document.querySelector('[data-action="word-page"][data-dir="-1"]')?.disabled,
+  nextDisabled: document.querySelector('[data-action="word-page"][data-dir="1"]')?.disabled,
+  imgs: Array.from(document.querySelectorAll('.word-card')).map(c => { const im = c.querySelector('.word-emoji img.em-img'); return { id: c.dataset.id, src: im?.getAttribute('src') || '', ok: Boolean(im && im.complete && im.naturalWidth > 0) }; }),
+  enFs: Array.from(document.querySelectorAll('.word-card .word-en')).map(e => parseFloat(getComputedStyle(e).fontSize)),
+  cardH: Math.round(document.querySelector('.word-card').getBoundingClientRect().height),
+  sceneH: document.getElementById('scene').scrollHeight,
+}));
+const colP2Active = await active(page);
+check('翻到颜色第 2 页：仅 2 张卡（gray 灰色 / gold 金色，自绘 x-color-gray.svg、x-color-gold.svg），翻页条“第 2 / 2 页 · 第 11–12 个词”，上一页可用、下一页禁用，焦点在 gray，卡片无溢出', colP2.cards === 2 && colP2.en.join(',') === 'gray,gold' && colP2.zh.join(',') === '灰色,金色' && colP2.pager === '第 2 / 2 页 · 第 11–12 个词' && colP2.prevDisabled === false && colP2.nextDisabled === true && colP2.imgs.length === 2 && colP2.imgs.every(x => x.ok) && colP2.imgs.find(x => x.id === 'gray').src === 'icons/emoji/x-color-gray.svg' && colP2.imgs.find(x => x.id === 'gold').src === 'icons/emoji/x-color-gold.svg' && colP2Active.action === 'play-word' && colP2Active.id === 'gray' && colP2.sceneH <= 1080 && colP2.cardH > 300, JSON.stringify({ colP2, colP2Active }));
+await shot(page, '25b-colors-page2-1920');
+
+// 听 gray：f_zh_gray → f_word_gray × 2
+await page.evaluate(() => { window.__played.length = 0; });
+await page.keyboard.press('Enter');
+const grayDone = await page.waitForFunction(() => { const c = document.querySelector('.word-card[data-id="gray"]'); return c && c.classList.contains('seen') && !c.classList.contains('is-playing'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
+await sleep(120);
+const graySeq = await page.evaluate(() => window.__played.slice());
+check('第 2 页灰色 gray 按 OK 按「中文 → 英文 → 英文」朗读：f_zh_gray → f_word_gray × 2', grayDone && graySeq.join(',') === 'f_zh_gray.mp3,f_word_gray.mp3,f_word_gray.mp3', JSON.stringify({ grayDone, graySeq }));
+
+// 点「◀ 上一页」回第 1 页，听 orange：中文用专属 f_zh_orange-color.mp3（不串水果的“橙子”）
+await page.locator('.word-pager [data-action="word-page"][data-dir="-1"]').focus();
+await page.keyboard.press('Enter');
+await page.waitForFunction(() => document.querySelectorAll('.word-card').length === 10, null, { timeout: 4000 }).catch(() => {});
+await sleep(250);
+const colBack = await page.evaluate(() => ({ pager: document.querySelector('.pager-info')?.textContent.replace(/\s+/g, ' ').trim(), focus: document.activeElement?.dataset?.id, focusAction: document.activeElement?.dataset?.action, pill: document.querySelector('[data-wc-pill]')?.textContent }));
+check('从颜色第 2 页点「◀ 上一页」回到第 1 页：翻页条“第 1 / 2 页 · 第 1–10 个词”，焦点自动落在第一个未听色 red，顶部“已听 1 / 12”', colBack.pager === '第 1 / 2 页 · 第 1–10 个词' && colBack.focus === 'red' && colBack.focusAction === 'play-word' && /已听\s*1\s*\/\s*12/.test(colBack.pill), JSON.stringify(colBack));
+await page.locator('.word-card[data-id="orange"]').focus();
+await page.evaluate(() => { window.__played.length = 0; });
+await page.keyboard.press('Enter');
+await sleep(170);
+const orangePlay = await page.evaluate(() => { const c = document.querySelector('.word-card[data-id="orange"]'); return { playing: c?.classList.contains('is-playing'), state: c?.querySelector('.word-state')?.textContent, zh: c?.querySelector('.word-zh')?.textContent, pill: document.querySelector('[data-wc-pill]')?.textContent }; });
+const pOrange = await playerInfo(page);
+check('橙色 orange 卡片中文为“橙色”，按 OK 先播专属中文释义 f_zh_orange-color.mp3（不是水果的 f_zh_orange.mp3），卡片显示“正在读：橙色 → orange”，顶部“已听 2 / 12”', orangePlay.zh === '橙色' && pOrange.file === 'f_zh_orange-color.mp3' && orangePlay.playing === true && orangePlay.state.includes('正在读：橙色 → orange') && /已听\s*2\s*\/\s*12/.test(orangePlay.pill), JSON.stringify({ orangePlay, pOrange }));
+const orangeDone = await page.waitForFunction(() => { const c = document.querySelector('.word-card[data-id="orange"]'); return c && c.classList.contains('seen') && !c.classList.contains('is-playing'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
+await sleep(120);
+const orangeSeq = await page.evaluate(() => window.__played.slice());
+check('橙色 orange 完整朗读顺序为 f_zh_orange-color → f_word_orange × 2', orangeDone && orangeSeq.join(',') === 'f_zh_orange-color.mp3,f_word_orange.mp3,f_word_orange.mp3', JSON.stringify({ orangeDone, orangeSeq }));
+
+// 颜色小测：12 词随机抽 10 题，全对 → 10 / 10、10 颗星
+await page.locator('[data-action="start-wordquiz"]').focus();
+await page.keyboard.press('Enter');
+await page.waitForSelector('.quiz-screen', { timeout: 4000 });
+await page.waitForSelector('.wq-opt', { timeout: 4000 });
+await sleep(300);
+const cq0 = await page.evaluate(() => ({
+  url: location.hash,
+  dots: document.querySelectorAll('.qp-dot').length,
+  count: document.querySelector('.qp-count')?.textContent,
+  chip: document.querySelector('.quiz-progress .chip')?.textContent,
+  opts: document.querySelectorAll('.wq-opt').length,
+  en: document.querySelector('.quiz-q .qq-en')?.textContent,
+  hasZh: Boolean(document.querySelector('.quiz-q .qq-zh')),
+  sceneH: document.getElementById('scene').scrollHeight,
+}));
+check('颜色小测每轮 10 题（从 12 色随机抽 10 题不重复）：10 个进度点、“第 1 / 10 题”、三选一，答题前只显示英文不露中文', cq0.url === '#/wordquiz/colors' && cq0.dots === 10 && cq0.count.includes('第 1 / 10 题') && cq0.opts === 3 && cq0.hasZh === false && Boolean(colorsCat.words.find(w => w.en === cq0.en)) && cq0.sceneH <= 1080, JSON.stringify(cq0));
+await shot(page, '25c-colors-quiz-1920');
+let cqLog = [];
+let cqAllOk = true;
+for (let qi = 0; qi < 10; qi += 1) {
+  await page.waitForFunction(i => document.querySelector('.qp-count')?.textContent.includes(`第 ${i + 1} / 10 题`), qi, { timeout: 5000 });
+  await page.waitForSelector('.wq-opt', { timeout: 3000 });
+  await sleep(130);
+  const st = await page.evaluate(() => ({
+    en: document.querySelector('.quiz-q .qq-en')?.textContent,
+    hasZh: Boolean(document.querySelector('.quiz-q .qq-zh')),
+    opts: document.querySelectorAll('.wq-opt').length,
+    ids: Array.from(document.querySelectorAll('.wq-opt')).map(b => b.dataset.id),
+    optImgs: Array.from(document.querySelectorAll('.wq-opt .wq-emoji img.em-img')).map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })),
+  }));
+  const w = colorsCat.words.find(x => x.en === st.en);
+  const idsOk = Boolean(w) && st.opts === 3 && new Set(st.ids).size === 3 && st.ids.includes(w.id) && st.ids.every(id => colorsCat.words.some(x => x.id === id));
+  const imgsOk = st.optImgs.length === 3 && st.optImgs.every(i => i.ok && /^icons\/emoji\/[^/]+\.svg$/.test(i.src));
+  if (!idsOk || !imgsOk || st.hasZh) cqAllOk = false;
+  cqLog.push({ en: st.en, ok: idsOk && imgsOk && !st.hasZh });
+  await page.locator(`.wq-opt[data-id="${w.id}"]`).focus();
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.feedback.ok', { timeout: 3000 });
+  await page.keyboard.press('Enter');
+}
+await page.waitForSelector('.result-screen', { timeout: 5000 });
+await sleep(350);
+const cqRes = await page.evaluate(() => ({
+  url: location.hash,
+  title: document.querySelector('.result-title')?.textContent,
+  sub: document.querySelector('.result-sub')?.innerText.replace(/\s+/g, ' ').trim(),
+  score: document.querySelector('.result-score')?.innerText.replace(/\s+/g, ' ').trim(),
+  starsOn: document.querySelectorAll('.result-star.on').length,
+  starsAll: document.querySelectorAll('.result-star').length,
+  active: document.activeElement?.dataset?.action,
+  activeId: document.activeElement?.dataset?.id,
+  activeText: document.activeElement?.innerText.replace(/\s+/g, ' ').trim(),
+  next: document.querySelector('.result-next')?.textContent,
+  homeBtn: Boolean(document.querySelector('.result-actions [data-action="home"]')),
+  rows: document.querySelectorAll('.result-actions-wq .result-actions-row').length,
+  missing: /undefined|NaN/.test(document.querySelector('.result-card')?.innerText || ''),
+}));
+check('颜色小测 10 道题为 12 色中随机抽出的 10 个不同单词，每题 3 个选项均为同类颜色且大图加载成功、答题前不露中文', cqLog.length === 10 && new Set(cqLog.map(x => x.en)).size === 10 && cqLog.every(x => x.ok) && cqLog.every(x => colorsCat.words.some(w => w.en === x.en)), JSON.stringify({ distinct: new Set(cqLog.map(x => x.en)).size, words: cqLog.map(x => x.en), allOk: cqAllOk }));
+check('颜色小测 10 题全对：成绩页「全对！听力小达人！」答对 10 / 10、点亮 10 颗星（共 10 颗）、新纪录', cqRes.url === '#/wordresult/colors' && cqRes.title === '全对！听力小达人！' && cqRes.sub.includes('颜色') && cqRes.score.includes('答对 10 / 10') && cqRes.score.includes('新纪录') && cqRes.starsOn === 10 && cqRes.starsAll === 10 && !cqRes.missing, JSON.stringify(cqRes));
+check('颜色成绩页默认焦点在「下一类：🔢 数字 Numbers →」，第二行两行按钮结构保留「🏠 返回主页」', cqRes.active === 'open-wordcat' && cqRes.activeId === 'numbers' && cqRes.activeText.includes('下一类') && cqRes.activeText.includes('数字') && cqRes.next.includes('共 50 个词') && cqRes.homeBtn && cqRes.rows === 2, JSON.stringify({ active: cqRes.active, id: cqRes.activeId, t: cqRes.activeText, next: cqRes.next, rows: cqRes.rows }));
+await shot(page, '25d-colors-result-1920');
+check('颜色小测成绩写入存档（colors: bestStars=10 / attempts=1 / total=10 / seen=[gray, orange]）', await page.evaluate(k => { const c = JSON.parse(localStorage.getItem(k) || '{}')?.foundations?.words?.colors; return c?.bestStars === 10 && c?.attempts === 1 && c?.total === 10 && c?.seen?.length === 2 && c.seen.includes('gray') && c.seen.includes('orange'); }, KEY));
+await page.evaluate(() => { location.hash = '#/words'; });
+await page.waitForSelector('.words-screen', { timeout: 4000 });
+await sleep(350);
+const wordsCol = await page.evaluate(() => ({
+  colors: document.querySelector('.cat-card[data-id="colors"]')?.innerText.replace(/\s+/g, ' ').trim(),
+  colorsBar: document.querySelector('.cat-card[data-id="colors"] .ch-bar i')?.getAttribute('style'),
+  colorsDesc: document.querySelector('.cat-card[data-id="colors"] .cc-desc')?.textContent.trim(),
+  topPill: document.querySelector('.top-pills .pill')?.textContent,
+}));
+check('单词书颜色卡同步：“12 个常用词 · 先中文后英文”、已听 2 / 12、⭐ 小测最好 10 / 10、进度条 17%，顶部“已听 6 / 362”（动物 4 + 颜色 2）', wordsCol.colorsDesc === '12 个常用词 · 先中文后英文' && wordsCol.colors.includes('已听 2 / 12') && wordsCol.colors.includes('⭐ 小测最好 10 / 10') && wordsCol.colorsBar === 'width:17%' && /已听\s*6\s*\/\s*362/.test(wordsCol.topPill), JSON.stringify(wordsCol));
+
+/* ---------- Service Worker 离线缓存（v3.4.0：1342 项 = 13 个页面/数据/清单文件 + 919 条音频 + 410 个表情 SVG） ---------- */
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -803,14 +960,26 @@ const swInfo = await page.evaluate(async (base) => {
     hasCustomPear: urls.some(u => u.endsWith('icons/emoji/x-fruit-pear.svg')),
     hasCustomFriend: urls.some(u => u.endsWith('icons/emoji/x-people-friend.svg')),
     hasCustomHead: urls.some(u => u.endsWith('icons/emoji/x-body-head.svg')),
+    hasZhOrange: urls.some(u => u.endsWith('/f_zh_orange.mp3')),
+    hasZhOrangeColor: urls.some(u => u.endsWith('/f_zh_orange-color.mp3')),
+    hasZhGray: urls.some(u => u.endsWith('/f_zh_gray.mp3')),
+    hasWordGold: urls.some(u => u.endsWith('/f_word_gold.mp3')),
+    hasZhGold: urls.some(u => u.endsWith('/f_zh_gold.mp3')),
+    hasColorOrange: urls.some(u => u.endsWith('icons/emoji/1f7e0.svg')),
+    hasColorBlack: urls.some(u => u.endsWith('icons/emoji/26ab.svg')),
+    hasColorBrown: urls.some(u => u.endsWith('icons/emoji/1f7e4.svg')),
+    hasCustomColorWhite: urls.some(u => u.endsWith('icons/emoji/x-color-white.svg')),
+    hasCustomColorGray: urls.some(u => u.endsWith('icons/emoji/x-color-gray.svg')),
+    hasCustomColorGold: urls.some(u => u.endsWith('icons/emoji/x-color-gold.svg')),
     expected: (await (await fetch(base + 'precache.json')).json()).length,
   };
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 1328 项（13 页面/数据 + 908 条音频 + 407 个表情 SVG，其中 116 个为自绘 x-*.svg），仅保留 v3.3.1 缓存', swInfo.count === 1328 && swInfo.expected === 1328 && swInfo.mp3 === 908 && swInfo.m4a === 0 && swInfo.enMp3 === 390 && swInfo.zhMp3 === 364 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 407 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.3.1-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
-check('离线缓存包含 foundations.json、390 条英文字母/单词音频、364 条中文释义音频（f_zh_*.mp3）、46 条故事题中文题干语音（q_zh_*.mp3）与新增词音频', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46 && swInfo.hasWordEleven && swInfo.hasZhEleven && swInfo.hasZhDurian, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3, hasWordEleven: swInfo.hasWordEleven, hasZhEleven: swInfo.hasZhEleven, hasZhDurian: swInfo.hasZhDurian }));
-check('离线缓存包含自绘自定义图标（数字 11–50 号牌、水果 / 人物 / 身体部位 x-*.svg）', swInfo.hasCustomNum11 && swInfo.hasCustomPear && swInfo.hasCustomFriend && swInfo.hasCustomHead, JSON.stringify({ num11: swInfo.hasCustomNum11, pear: swInfo.hasCustomPear, friend: swInfo.hasCustomFriend, head: swInfo.hasCustomHead }));
+check('离线缓存升级为全部 1342 项（13 页面/数据 + 919 条音频 + 410 个表情 SVG，其中 119 个为自绘 x-*.svg），仅保留 v3.4.0 缓存', swInfo.count === 1342 && swInfo.expected === 1342 && swInfo.mp3 === 919 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 410 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.4.0-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
+check('离线缓存包含 foundations.json、395 条英文字母/单词音频、370 条中文释义音频（f_zh_*.mp3，含颜色 orange 专用的 f_zh_orange-color.mp3）、46 条故事题中文题干语音（q_zh_*.mp3）与新增词音频', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46 && swInfo.hasWordEleven && swInfo.hasZhEleven && swInfo.hasZhDurian, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3, hasWordEleven: swInfo.hasWordEleven, hasZhEleven: swInfo.hasZhEleven, hasZhDurian: swInfo.hasZhDurian }));
+check('离线缓存包含自绘自定义图标（数字 11–50 号牌、水果 / 人物 / 身体部位 / 白灰金三色圆点 x-*.svg）', swInfo.hasCustomNum11 && swInfo.hasCustomPear && swInfo.hasCustomFriend && swInfo.hasCustomHead && swInfo.hasCustomColorWhite && swInfo.hasCustomColorGray && swInfo.hasCustomColorGold, JSON.stringify({ num11: swInfo.hasCustomNum11, pear: swInfo.hasCustomPear, friend: swInfo.hasCustomFriend, head: swInfo.hasCustomHead, white: swInfo.hasCustomColorWhite, gray: swInfo.hasCustomColorGray, gold: swInfo.hasCustomColorGold }));
+check('离线缓存包含新增 6 个颜色词的音频与图标（orange-color 中文释义与水果橙子并存；black / white / brown / gray / gold 音频；橙黑白棕 Twemoji 圆点）', swInfo.hasZhOrange && swInfo.hasZhOrangeColor && swInfo.hasZhGray && swInfo.hasWordGold && swInfo.hasZhGold && swInfo.hasColorOrange && swInfo.hasColorBlack && swInfo.hasColorBrown, JSON.stringify({ zhOrange: swInfo.hasZhOrange, zhOrangeColor: swInfo.hasZhOrangeColor, zhGray: swInfo.hasZhGray, wordGold: swInfo.hasWordGold, zhGold: swInfo.hasZhGold, cOrange: swInfo.hasColorOrange, cBlack: swInfo.hasColorBlack, cBrown: swInfo.hasColorBrown }));
 
 await context.setOffline(true);
 await page.goto(BASE + '#/home', { waitUntil: 'load' });
@@ -997,7 +1166,7 @@ const legacy = await p3.evaluate(() => ({
   pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()),
   statStories: Array.from(document.querySelectorAll('.stat-row .stat')).map(s => s.innerText.replace(/\s+/g, ' ').trim()),
 }));
-check('旧版 v1 存档（仅 progress）被 v2 正确读取：故事 1 / 20、2 颗星，字母单词从零开始（0 / 26、0 / 356）', legacy.ctaId === 'a' && legacy.chStories.includes('已学完 1 / 20') && legacy.statStories.some(s => s.includes('1 / 20')) && legacy.pills.some(p => /\b2\b/.test(p)) && legacy.pills.some(p => /0\s*\/\s*26/.test(p)) && legacy.pills.some(p => /0\s*\/\s*356/.test(p)), JSON.stringify(legacy));
+check('旧版 v1 存档（仅 progress）被 v2 正确读取：故事 1 / 20、2 颗星，字母单词从零开始（0 / 26、0 / 362）', legacy.ctaId === 'a' && legacy.chStories.includes('已学完 1 / 20') && legacy.statStories.some(s => s.includes('1 / 20')) && legacy.pills.some(p => /\b2\b/.test(p)) && legacy.pills.some(p => /0\s*\/\s*26/.test(p)) && legacy.pills.some(p => /0\s*\/\s*362/.test(p)), JSON.stringify(legacy));
 await shot(p3, '22-lobby-legacy-1920');
 
 // 2) 已认识 a–y，进入 z → 26 字母全部认识提示 + 下一站按钮变“学完啦 · 去学单词”
@@ -1028,7 +1197,7 @@ await p3.keyboard.press('Enter');
 await p3.waitForSelector('.words-screen', { timeout: 4000 });
 check('按“学完啦 · 去学单词”进入单词书', p3.url().endsWith('#/words'), p3.url());
 
-// 3) 26 字母 + 356 单词 + 20 课全部完成 → 首页主 CTA 落到句子故事复习
+// 3) 26 字母 + 362 单词 + 20 课全部完成 → 首页主 CTA 落到句子故事复习
 await p3.evaluate((arg) => {
   const letters = {};
   arg.f.letters.forEach(l => { letters[l.id] = { seen: true, seenAt: '2026-12-25T00:00:00.000Z' }; });
@@ -1050,8 +1219,8 @@ const allDone = await p3.evaluate(() => ({
   chStories: document.querySelector('.ch-stories')?.innerText.replace(/\s+/g, ' ').trim(),
   statStories: Array.from(document.querySelectorAll('.stat-row .stat')).map(s => s.innerText.replace(/\s+/g, ' ').trim()),
 }));
-check('全部学完：字母 26/26、单词 356/356、故事 20/20 且首页推荐落到句子故事最弱一课 l1_005（复习）', allDone.ctaAction === 'open-lesson' && allDone.ctaId === 'l1_005' && allDone.ctaText.includes('第 3 站') && allDone.ctaText.includes('句子故事') && allDone.ctaText.includes('复习') && allDone.ctaText.includes('Good Morning') && allDone.chLetters.includes('已认识 26 / 26') && allDone.chWords.includes('已听 356 / 356') && allDone.statStories.some(s => s.includes('20 / 20')), JSON.stringify(allDone));
-check('全部学完时顶部统计：字母 26/26、单词 356/356、总星数 = 26 字母 + 76 单词星（7 类 × 10 + 颜色 6）+ 47 课程星 = 149', allDone.pills.some(p => /26\s*\/\s*26/.test(p)) && allDone.pills.some(p => /356\s*\/\s*356/.test(p)) && allDone.pills.some(p => /\b149\b/.test(p)) && allDone.chWords.includes('小测 ⭐ 76'), JSON.stringify({ pills: allDone.pills, chWords: allDone.chWords }));
+check('全部学完：字母 26/26、单词 362/362、故事 20/20 且首页推荐落到句子故事最弱一课 l1_005（复习）', allDone.ctaAction === 'open-lesson' && allDone.ctaId === 'l1_005' && allDone.ctaText.includes('第 3 站') && allDone.ctaText.includes('句子故事') && allDone.ctaText.includes('复习') && allDone.ctaText.includes('Good Morning') && allDone.chLetters.includes('已认识 26 / 26') && allDone.chWords.includes('已听 362 / 362') && allDone.statStories.some(s => s.includes('20 / 20')), JSON.stringify(allDone));
+check('全部学完时顶部统计：字母 26/26、单词 362/362、总星数 = 26 字母 + 80 单词星（7 类 × 10 + 颜色 10）+ 47 课程星 = 153', allDone.pills.some(p => /26\s*\/\s*26/.test(p)) && allDone.pills.some(p => /362\s*\/\s*362/.test(p)) && allDone.pills.some(p => /\b153\b/.test(p)) && allDone.chWords.includes('小测 ⭐ 80'), JSON.stringify({ pills: allDone.pills, chWords: allDone.chWords }));
 await shot(p3, '24-lobby-all-done-1920');
 
 // 3b) 动物类已听 49 个（只差最后一个 hedgehog）：进入分类自动定位到第 5 页，听完最后一个触发“单词都听完啦”
@@ -1132,7 +1301,7 @@ await p3.reload({ waitUntil: 'load' });
 await p3.waitForSelector('.lobby-screen');
 await sleep(300);
 const partial = await p3.evaluate(() => ({ pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()), ctaId: document.querySelector('.cta')?.dataset.id }));
-check('半损坏的 v2 存档被逐项清洗：仅保留有效 a + 单词 cat（非法项/负数/字符串忽略）', partial.pills.some(p => /1\s*\/\s*26/.test(p)) && partial.pills.some(p => /1\s*\/\s*356/.test(p)) && partial.ctaId === 'b' && v3.logs.errors.length === 0, JSON.stringify({ partial, err: v3.logs.errors }));
+check('半损坏的 v2 存档被逐项清洗：仅保留有效 a + 单词 cat（非法项/负数/字符串忽略）', partial.pills.some(p => /1\s*\/\s*26/.test(p)) && partial.pills.some(p => /1\s*\/\s*362/.test(p)) && partial.ctaId === 'b' && v3.logs.errors.length === 0, JSON.stringify({ partial, err: v3.logs.errors }));
 check('兼容性测试全程无外部请求 / 无失败资源', v3.logs.external.length === 0 && v3.logs.failed.filter(u => !u.includes('ERR_ABORTED')).length === 0, JSON.stringify({ ext: v3.logs.external.slice(0, 3), failed: v3.logs.failed.slice(0, 3) }));
 await v3.context.close();
 

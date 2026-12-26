@@ -39,7 +39,7 @@
   const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ESC_MAP[ch]);
 
-  /* 单词小测每轮题量：每类抽 10 题（不足 10 个词时全部出题，如颜色 6 词） */
+  /* 单词小测每轮题量：每类抽 10 题（不足 10 个词时全部出题） */
   const QUIZ_SIZE = 10;
   const quizTotal = cat => Math.min(QUIZ_SIZE, cat.words.length);
   /* 大图表情：优先用本地 SVG（Twemoji + 自定义 x: 图标，绕开电视旧内核 >128px 彩色表情空白的问题），未收录时退回原生表情字符 */
