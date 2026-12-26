@@ -4,6 +4,16 @@
 
   const STORAGE_KEY = 'starbud-english-tv-v1';
   const WORD_EMOJI = { cat: '🐱', dog: '🐶', sun: '☀️' };
+  /* 句子故事「看图选一选」：零基础先看中文提问 + 题面大图，选项只留英文单词 */
+  const QUIZ_COLOR_ZH = { red: '红色', blue: '蓝色', green: '绿色', yellow: '黄色', white: '白色', black: '黑色', brown: '棕色', orange: '橙色', purple: '紫色' };
+  function quizPromptZh(question) {
+    const zh = QUIZ_COLOR_ZH[question.answer];
+    if (zh) return `${zh}是哪个？`;
+    return question.questionZh || question.question || '';
+  }
+  function imageChoiceAnswerOption(question) {
+    return question.options.find(option => option.value === question.answer) || question.options[0];
+  }
   const scene = document.getElementById('scene');
   const stage = document.getElementById('stage');
   const player = document.getElementById('player');
@@ -676,26 +686,28 @@
     let head = '';
     let body = '';
     if (isImage) {
+      const answerOption = imageChoiceAnswerOption(question);
       head = `
         <span class="quiz-type">👀 看图选一选</span>
-        <h1 class="quiz-q" lang="en">${esc(question.question)}</h1>
-        <p class="quiz-qzh">${esc(question.questionZh)}</p>
+        <div class="quiz-prompt">
+          <span class="quiz-pic" aria-hidden="true">${bigEmoji(answerOption.image)}</span>
+          <h1 class="quiz-q">${esc(quizPromptZh(question))}</h1>
+        </div>
         <button class="listen-btn focusable" data-action="replay-question">🔊 再听一遍</button>`;
       body = `
-        <div class="options-grid">
+        <div class="options-grid text-only">
           ${question.options.map((option, i) => {
             let cls = '';
             let badge = '';
             if (fb) {
               if (option.value === question.answer) { cls = 'correct'; badge = '<span class="opt-badge ok">✓</span>'; }
-              else if (option.value === fb.given) { cls = 'wrong'; badge = '<span class="opt-badge bad">✕</span>'; }
+              else if (option.value === fb.given) { cls = 'wrong'; badge = '<span class="opt-badge bad">×</span>'; }
               else cls = 'dim';
             }
             return `
               <button class="opt-card focusable ${cls}" data-action="quiz-answer" data-value="${esc(option.value)}"
                 data-option-index="${i}" ${fb ? 'disabled' : ''} aria-label="${esc(option.text)}">
                 ${badge}
-                <span class="opt-emoji" aria-hidden="true">${bigEmoji(option.image)}</span>
                 <span class="opt-text" lang="en">${esc(option.text)}</span>
               </button>`;
           }).join('')}
@@ -791,9 +803,14 @@
     const quiz = state.quiz;
     if (!lesson || !quiz) return;
     const question = lesson.quiz[quiz.index];
-    const text = question.type === 'word_builder' ? question.answer : question.question;
+    const isImage = question.type === 'image_choice';
+    const zhMap = state.data?.quizZh || {};
+    const zhEntry = isImage ? zhMap[question.id] : null;
+    const zhText = isImage ? (zhEntry?.text || quizPromptZh(question)) : '';
+    const clip = isImage ? (zhEntry?.file ? { file: zhEntry.file } : null) : question.audio;
+    const text = isImage ? zhText : (question.type === 'word_builder' ? question.answer : question.question);
     const token = newToken();
-    say(question.audio, text, null, token).then(result => {
+    say(clip, text, null, token, isImage ? 'zh-CN' : 'en-US').then(result => {
       if (token === audioToken && !result.ok) {
         showToast('电视浏览器暂时无法播放声音，请检查音量');
       }
@@ -1439,7 +1456,7 @@
       let badge = '';
       if (fb) {
         if (opt.id === q.word.id) { cls = 'correct'; badge = '<span class="opt-badge ok">✓</span>'; }
-        else if (opt.id === fb.given) { cls = 'wrong'; badge = '<span class="opt-badge bad">✕</span>'; }
+        else if (opt.id === fb.given) { cls = 'wrong'; badge = '<span class="opt-badge bad">×</span>'; }
         else cls = 'dim';
       }
       return `
@@ -1899,9 +1916,11 @@
     window.addEventListener('hashchange', handleRoute);
 
     try {
-      const [lessonsRes, foundationsRes] = await Promise.all([
+      const quizZhPromise = fetch('data/quiz-zh.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+      const [lessonsRes, foundationsRes, quizZhData] = await Promise.all([
         fetch('data/lessons.json', { cache: 'no-cache' }),
         fetch('data/foundations.json', { cache: 'no-cache' }),
+        quizZhPromise,
       ]);
       if (!lessonsRes.ok) throw new Error(`课程数据 HTTP ${lessonsRes.status}`);
       if (!foundationsRes.ok) throw new Error(`字母单词数据 HTTP ${foundationsRes.status}`);
@@ -1909,7 +1928,7 @@
       const foundationsData = await foundationsRes.json();
       if (!lessonsData || !Array.isArray(lessonsData.lessons) || lessonsData.lessons.length === 0) throw new Error('课程数据为空');
       if (!foundationsData || !Array.isArray(foundationsData.letters) || !Array.isArray(foundationsData.categories)) throw new Error('字母单词数据为空');
-      state.data = { lessons: lessonsData.lessons, foundations: foundationsData };
+      state.data = { lessons: lessonsData.lessons, foundations: foundationsData, quizZh: quizZhData || {} };
       const store = loadStore();
       state.progress = store.progress;
       state.found = { letters: store.letters, words: store.words };

@@ -531,10 +531,71 @@ await page.locator('[data-action="start-quiz"]').focus();
 await page.keyboard.press('Enter');
 await page.waitForSelector('.quiz-screen', { timeout: 4000 });
 check('句子故事练习页正常进入 #/quiz/l1_001', page.url().endsWith('#/quiz/l1_001'), page.url());
+
+/* ---------- v3.2.0：看图选一选改成“中文提问 + 题干大图 + 纯文字选项” ---------- */
+await page.waitForFunction(() => document.querySelector('.qp-count')?.textContent.includes('第 1 / 3 题'), null, { timeout: 4000 });
+const zq1Auto = await page.waitForFunction(() => window.__played.includes('q_zh_l1_001_q1.mp3'), null, { timeout: 6000 }).then(() => true).catch(() => false);
+await sleep(300);
+const storyQ1 = await page.evaluate(() => {
+  const pic = document.querySelector('.quiz-prompt .quiz-pic img.em-img');
+  const opts = Array.from(document.querySelectorAll('.options-grid.text-only .opt-card'));
+  const qt = document.querySelector('.quiz-q');
+  const scr = document.querySelector('.quiz-screen');
+  return {
+    prompt: qt?.textContent.trim().replace(/\s+/g, ' ') || '',
+    qCount: document.querySelectorAll('.quiz-q').length,
+    hasEnSpan: Boolean(qt?.querySelector('.qq-en')),
+    type: document.querySelector('.quiz-type')?.textContent.trim() || '',
+    picSrc: pic?.getAttribute('src') || '',
+    picOk: Boolean(pic && pic.complete && pic.naturalWidth > 0),
+    picBox: pic ? Math.round(pic.getBoundingClientRect().width) : 0,
+    optCount: opts.length,
+    optImgs: document.querySelectorAll('.options-grid.text-only .opt-card img, .options-grid.text-only .opt-card .opt-emoji, .options-grid.text-only .opt-card .em-pic').length,
+    optTexts: opts.map(b => b.querySelector('.opt-text')?.textContent.trim()).join(','),
+    optTextFs: opts[0] ? Math.round(parseFloat(getComputedStyle(opts[0].querySelector('.opt-text')).fontSize)) : 0,
+    replay: document.querySelector('.listen-btn[data-action="replay-question"]')?.innerText.trim() || '',
+    focused: document.activeElement?.dataset?.optionIndex || '',
+    played: window.__played.slice(),
+    overflow: scr ? scr.scrollHeight > 1080 || scr.scrollWidth > 1920 : true,
+  };
+});
+check('看图选一选题干中文化：只问“红色是哪个？”，不再出现英文原题（What color is the apple?）', storyQ1.prompt === '红色是哪个？' && storyQ1.qCount === 1 && !storyQ1.hasEnSpan && !/what color/i.test(storyQ1.prompt) && storyQ1.type.includes('看图选一选'), JSON.stringify({ prompt: storyQ1.prompt, qCount: storyQ1.qCount, type: storyQ1.type }));
+check('看图选一选：答对图标（红圆 🔴）移到题干圆底，用本地 Twemoji SVG 渲染', /^icons\/emoji\/1f534\.svg$/.test(storyQ1.picSrc) && storyQ1.picOk && storyQ1.picBox >= 100, JSON.stringify({ picSrc: storyQ1.picSrc, picOk: storyQ1.picOk, picBox: storyQ1.picBox }));
+check('看图选一选底部选项卡只留纯文字 Red / Blue / Green，卡片内不含任何图标', storyQ1.optCount === 3 && storyQ1.optImgs === 0 && storyQ1.optTexts === 'Red,Blue,Green' && storyQ1.optTextFs >= 60, JSON.stringify({ optCount: storyQ1.optCount, optImgs: storyQ1.optImgs, optTexts: storyQ1.optTexts, optTextFs: storyQ1.optTextFs }));
+check('看图选一选进入即自动播放中文题干语音 q_zh_l1_001_q1.mp3（不播 3 条英文原题音频）', zq1Auto === true && storyQ1.played.includes('q_zh_l1_001_q1.mp3') && !storyQ1.played.some(f => ['836110f7331e6e3b069a.mp3', 'eace068b1741786a8a9f.mp3', '93ff906dda2b373fdb56.mp3'].includes(f)), JSON.stringify({ zq1Auto, played: storyQ1.played }));
+check('看图选一选默认焦点在第 1 个文字选项，有“🔊 再听一遍”，1920 版式不溢出', storyQ1.focused === '0' && storyQ1.replay.includes('再听一遍') && !storyQ1.overflow, JSON.stringify({ focused: storyQ1.focused, replay: storyQ1.replay, overflow: storyQ1.overflow }));
+await shot(page, '17b-story-quiz-zh-1920');
+
+// “🔊 再听一遍”重播中文题干
+await page.evaluate(() => document.querySelector('.listen-btn[data-action="replay-question"]').focus());
+await page.keyboard.press('Enter');
+const zq1Replay = await page.waitForFunction(() => window.__played.filter(f => f === 'q_zh_l1_001_q1.mp3').length >= 2, null, { timeout: 6000 }).then(() => true).catch(() => false);
+check('看图选一选按“🔊 再听一遍”可重播中文题干语音（q_zh_l1_001_q1.mp3 第 2 次）', zq1Replay === true, JSON.stringify(await page.evaluate(() => window.__played.slice())));
+await page.locator('[data-option-index="0"]').focus();
+
 const plan001 = [true, true, false];
+const seenQZ = [];
 for (let qi = 0; qi < plan001.length; qi += 1) {
   const q = lessonById.get('l1_001').quiz[qi];
   await page.waitForFunction(i => document.querySelector('.qp-count')?.textContent.includes(`第 ${i + 1} / 3 题`), qi, { timeout: 4000 });
+  if (qi > 0) {
+    const n = qi + 1;
+    const auto = await page.waitForFunction(i => window.__played.includes(`q_zh_l1_001_q${i}.mp3`), n, { timeout: 6000 }).then(() => true).catch(() => false);
+    await page.waitForFunction(() => { const im = document.querySelector('.quiz-prompt .quiz-pic img.em-img'); return Boolean(im && im.complete && im.naturalWidth > 0); }, null, { timeout: 3000 }).catch(() => {});
+    const info = await page.evaluate(() => {
+      const pic = document.querySelector('.quiz-prompt .quiz-pic img.em-img');
+      return {
+        prompt: document.querySelector('.quiz-q')?.textContent.trim().replace(/\s+/g, ' ') || '',
+        picSrc: pic?.getAttribute('src') || '',
+        picOk: Boolean(pic && pic.complete && pic.naturalWidth > 0),
+        optImgs: document.querySelectorAll('.options-grid.text-only .opt-card img, .options-grid.text-only .opt-card .opt-emoji').length,
+        optTexts: Array.from(document.querySelectorAll('.options-grid.text-only .opt-card .opt-text')).map(e => e.textContent.trim()).join(','),
+        focused: document.activeElement?.dataset?.optionIndex || '',
+      };
+    });
+    info.auto = auto;
+    seenQZ.push(info);
+  }
   const cur = await active(page);
   const curIdx = q.options.findIndex(o => o.value === cur.val);
   const answerIdx = q.options.findIndex(o => o.value === q.answer);
@@ -544,9 +605,15 @@ for (let qi = 0; qi < plan001.length; qi += 1) {
   for (let k = 0; k < Math.abs(targetIdx - curIdx); k += 1) await page.keyboard.press(key);
   await page.keyboard.press('Enter');
   await page.waitForSelector('.feedback', { timeout: 3000 });
-  if (qi === 0) check('句子故事看图选一选：答对反馈正常（ok + 太棒了）', await page.evaluate(() => document.querySelector('.feedback').classList.contains('ok') && document.querySelector('.feedback').innerText.includes('太棒了')));
+  if (qi === 0) check('看图选一选答对反馈正常（ok + 太棒了 + 正确答案：Red）', await page.evaluate(() => document.querySelector('.feedback').classList.contains('ok') && document.querySelector('.feedback').innerText.includes('太棒了') && document.querySelector('.feedback').innerText.includes('正确答案：Red')), JSON.stringify(await page.evaluate(() => document.querySelector('.feedback').innerText.replace(/\s+/g, ' ').trim())));
+  if (qi === 1) check('看图选一选第 2 题答对反馈正常（ok + 正确答案：Rabbit）', await page.evaluate(() => document.querySelector('.feedback').classList.contains('ok') && document.querySelector('.feedback').innerText.includes('正确答案：Rabbit')), JSON.stringify(await page.evaluate(() => document.querySelector('.feedback').innerText.replace(/\s+/g, ' ').trim())));
+  if (qi === 2) check('看图选一选答错反馈显示正确答案（无图标，仅英文单词 Happy）', await page.evaluate(() => document.querySelector('.feedback').classList.contains('bad') && document.querySelector('.feedback').innerText.includes('正确答案是「Happy」')), JSON.stringify(await page.evaluate(() => document.querySelector('.feedback').innerText.replace(/\s+/g, ' ').trim())));
+  if (qi === 0) await shot(page, '17c-story-quiz-zh-feedback-1920');
+  if (qi < plan001.length - 1) await page.evaluate(() => { window.__played.length = 0; });
   await page.keyboard.press('Enter');
 }
+check('看图选一选第 2 题：“谁发现了苹果？”题干图为 🐰、选项 Rabbit / Cat / Dog 纯文字、自动播 q_zh_l1_001_q2.mp3', Boolean(seenQZ[0]) && seenQZ[0].prompt === '谁发现了苹果？' && seenQZ[0].picSrc === 'icons/emoji/1f430.svg' && seenQZ[0].picOk && seenQZ[0].optImgs === 0 && seenQZ[0].optTexts === 'Rabbit,Cat,Dog' && seenQZ[0].focused === '0' && seenQZ[0].auto === true, JSON.stringify(seenQZ[0]));
+check('看图选一选第 3 题：“兔子心情怎么样？”题干图为 😊、选项 Happy / Sad / Angry 纯文字、自动播 q_zh_l1_001_q3.mp3', Boolean(seenQZ[1]) && seenQZ[1].prompt === '兔子心情怎么样？' && seenQZ[1].picSrc === 'icons/emoji/1f60a.svg' && seenQZ[1].picOk && seenQZ[1].optImgs === 0 && seenQZ[1].optTexts === 'Happy,Sad,Angry' && seenQZ[1].focused === '0' && seenQZ[1].auto === true, JSON.stringify(seenQZ[1]));
 await page.waitForSelector('.result-screen', { timeout: 5000 });
 await sleep(250);
 const res1 = await page.evaluate(() => ({ score: document.querySelector('.result-score')?.innerText.replace(/\s+/g, ' ').trim(), starsOn: document.querySelectorAll('.result-star.on').length, active: document.activeElement?.dataset?.action, activeId: document.activeElement?.dataset?.id }));
@@ -584,7 +651,7 @@ for (const [hash, expect] of [['#/letter/zzz', '#/letters'], ['#/wordcat/nope', 
   check(`非法路由 ${hash} 被重定向到 ${expect}`, page.url().endsWith(expect), page.url());
 }
 
-/* ---------- Service Worker 离线缓存（393 项：273 原有 + 119 表情 SVG + emoji-map.js） ---------- */
+/* ---------- Service Worker 离线缓存（440 项：273 原有 + 119 表情 SVG + emoji-map.js + 46 条中文题干语音 + quiz-zh.json） ---------- */
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -608,13 +675,16 @@ const swInfo = await page.evaluate(async (base) => {
     svgEmoji: urls.filter(u => u.includes('/icons/emoji/') && u.endsWith('.svg')).length,
     hasEmojiMap: urls.some(u => u.endsWith('data/emoji-map.js')),
     hasEmojiApple: urls.some(u => u.endsWith('icons/emoji/1f34e.svg')),
+    qZhMp3: urls.filter(u => /\/q_zh_[^/]+\.mp3$/.test(u)).length,
+    hasQuizZh: urls.some(u => u.endsWith('data/quiz-zh.json')),
+    hasQZhQ1: urls.some(u => u.endsWith('q_zh_l1_001_q1.mp3')),
     expected: (await (await fetch(base + 'precache.json')).json()).length,
   };
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 393 项（11 页面/数据/图标/说明 + 119 表情 SVG + emoji-map.js + 108 上游 mp3 + 154 自编 mp3），仅保留 v3.1.2 缓存', swInfo.count === 393 && swInfo.expected === 393 && swInfo.mp3 === 262 && swInfo.m4a === 0 && swInfo.enMp3 === 90 && swInfo.zhMp3 === 64 && swInfo.svgEmoji === 119 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.1.2-2026-12-26', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, keys: swInfo.keys }));
-check('离线缓存包含 foundations.json、英文音频与 64 条中文释义音频（f_zh_*.mp3）', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon, JSON.stringify(swInfo));
+check('离线缓存升级为全部 440 项（原 393 项 + 46 条中文题干语音 + quiz-zh.json），仅保留 v3.2.0 缓存', swInfo.count === 440 && swInfo.expected === 440 && swInfo.mp3 === 308 && swInfo.m4a === 0 && swInfo.enMp3 === 90 && swInfo.zhMp3 === 64 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 119 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.2.0-2026-12-26b', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
+check('离线缓存包含 foundations.json、英文音频、64 条中文释义音频（f_zh_*.mp3）与 46 条故事题中文题干语音（q_zh_*.mp3）', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3 }));
 
 await context.setOffline(true);
 await page.goto(BASE + '#/home', { waitUntil: 'load' });
@@ -639,6 +709,19 @@ const offlineWordSeq = await page.waitForFunction(() => window.__played.length >
   .then(() => page.evaluate(() => window.__played.slice(0, 3))).catch(() => []);
 check('断网状态下单词分类页仍可打开（6 个词、已听标记保留）', offlineCat.cards === 6 && offlineCat.seen === 6, JSON.stringify(offlineCat));
 check('断网状态下单词卡仍按「中文 → 英文 → 英文」朗读（cat：f_zh_cat → f_word_cat × 2）', offlineCat.focus === 'cat' && offlineWordSeq.join(',') === 'f_zh_cat.mp3,f_word_cat.mp3,f_word_cat.mp3', JSON.stringify({ focus: offlineCat.focus, offlineWordSeq }));
+await page.evaluate(() => { window.__played.length = 0; location.hash = '#/quiz/l1_001'; });
+await page.waitForSelector('.quiz-screen', { timeout: 5000 }).catch(() => {});
+const offlineQZh = await page.waitForFunction(() => window.__played.includes('q_zh_l1_001_q1.mp3') && document.querySelector('.quiz-prompt .quiz-pic img.em-img')?.complete, null, { timeout: 8000 }).then(() => true).catch(() => false);
+const offlinePrompt = await page.evaluate(() => {
+  const pic = document.querySelector('.quiz-prompt .quiz-pic img.em-img');
+  return {
+    prompt: document.querySelector('.quiz-prompt .quiz-q')?.textContent.trim() || '',
+    pic: pic?.getAttribute('src') || '', picW: pic?.naturalWidth || 0,
+    opts: Array.from(document.querySelectorAll('.options-grid.text-only .opt-card .opt-text')).map(e => e.textContent.trim()).join(','),
+    toast: document.getElementById('toast')?.classList.contains('show'),
+  };
+});
+check('断网状态下句子故事看图选一选仍可用（中文题干“红色是哪个？”+ 红圆图 + 纯文字选项 + 中文题干语音 q_zh_l1_001_q1.mp3）', offlineQZh && offlinePrompt.prompt === '红色是哪个？' && offlinePrompt.pic === 'icons/emoji/1f534.svg' && offlinePrompt.picW > 0 && offlinePrompt.opts === 'Red,Blue,Green' && !offlinePrompt.toast, JSON.stringify({ offlineQZh, offlinePrompt }));
 await context.setOffline(false);
 
 check('全程无外部网络请求（仅访问本地 127.0.0.1）', logs.external.length === 0, JSON.stringify(logs.external.slice(0, 5)));
@@ -674,7 +757,7 @@ const layouts = [
   ['#/letter/a', '.letter-screen', '字母详情', () => { const c = document.querySelector('.letter-card').getBoundingClientRect(); const f = document.querySelector('.lesson-actions').getBoundingClientRect(); const glyph = document.querySelector('.lg-upper').getBoundingClientRect(); return { cardBottom: Math.round(c.bottom), footTop: Math.round(f.top), footBottom: Math.round(f.bottom), glyphH: Math.round(glyph.height), glyphFs: getComputedStyle(document.querySelector('.lg-upper')).fontSize, emojiFs: getComputedStyle(document.querySelector('.le-emoji')).fontSize }; }],
   ['#/words', '.words-screen', '单词书', () => { const g = document.querySelector('.cat-grid').getBoundingClientRect(); const f = document.querySelector('.lesson-actions').getBoundingClientRect(); return { gridBottom: Math.round(g.bottom), footTop: Math.round(f.top), cardH: Math.round(document.querySelector('.cat-card').getBoundingClientRect().height), nameFs: getComputedStyle(document.querySelector('.cc-name')).fontSize }; }],
   ['#/wordcat/animals', '.wordcat-screen', '动物单词', () => { const g = document.querySelector('.word-grid').getBoundingClientRect(); const f = document.querySelector('.lesson-actions').getBoundingClientRect(); return { gridBottom: Math.round(g.bottom), footTop: Math.round(f.top), footBottom: Math.round(f.bottom), cardH: Math.round(document.querySelector('.word-card').getBoundingClientRect().height), emojiFs: getComputedStyle(document.querySelector('.word-emoji')).fontSize }; }],
-  ['#/wordquiz/animals', '.quiz-screen', '听一听选图片', () => { const o = document.querySelector('.wq-opt').getBoundingClientRect(); const f = document.querySelector('.quiz-footer').getBoundingClientRect(); return { optH: Math.round(o.height), optW: Math.round(o.width), emojiFs: getComputedStyle(document.querySelector('.wq-emoji')).fontSize, footBottom: Math.round(f.bottom) }; }],
+  ['#/wordquiz/animals', '.quiz-screen', '听一听选图片', () => { const o = document.querySelector('.wq-opt').getBoundingClientRect(); const f = document.querySelector('.quiz-footer').getBoundingClientRect(); return { optH: Math.round(o.height), optW: Math.round(o.width), emojiFs: getComputedStyle(document.querySelector('.wq-emoji')).fontSize, footBottom: Math.round(f.bottom) }; }],  ['#/quiz/l1_001', '.quiz-screen', '故事看图选一选', () => { const o = document.querySelector('.opt-card').getBoundingClientRect(); const f = document.querySelector('.quiz-footer').getBoundingClientRect(); const p = document.querySelector('.quiz-pic').getBoundingClientRect(); return { optH: Math.round(o.height), optW: Math.round(o.width), picW: Math.round(p.width), optTextFs: getComputedStyle(document.querySelector('.opt-text')).fontSize, qFs: getComputedStyle(document.querySelector('.quiz-q')).fontSize, footBottom: Math.round(f.bottom) }; }],
 ];
 for (const [hash, sel, label, fn] of layouts) {
   await p720.evaluate(h => { location.hash = h; }, hash);

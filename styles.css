@@ -751,6 +751,26 @@ h1, h2, p { margin: 0; }
 .quiz-q .qq-en { font-style: normal; color: #8FE3FF; overflow-wrap: anywhere; }
 .quiz-qzh { margin-top: 6px; font-size: 30px; font-weight: 700; color: #FFE391; }
 
+/* 看图选一选（v3.2）：中文提问 + 题面大图（答对的图放到题目上），选项只留英文单词、不放图标 */
+.quiz-prompt { display: flex; align-items: center; justify-content: center; margin-top: 2px; max-width: 100%; }
+.quiz-prompt > * + * { margin-left: 26px; }
+.quiz-pic {
+  flex: none;
+  width: 164px;
+  height: 164px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 104px;
+  line-height: 1;
+  background: radial-gradient(circle at 35% 30%, #FFFDF6, #FFE9B8);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34), inset 0 -8px 0 rgba(209, 160, 60, 0.12);
+  overflow: hidden;
+}
+.quiz-prompt .quiz-q { margin-top: 0; display: block; font-size: 72px; text-align: left; }
+.options-grid.text-only .opt-card { padding: 24px 20px; }
+.options-grid.text-only .opt-text { font-size: 84px; line-height: 1.08; overflow-wrap: anywhere; }
+
 .listen-btn {
   flex: none;
   display: inline-flex;

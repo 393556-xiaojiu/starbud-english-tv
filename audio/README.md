@@ -1,6 +1,6 @@
 # 音频目录说明
 
-本目录共有 **262 条 MP3 音频**（108 条上游课程 MP3 + 90 条自编英文 MP3 + 64 条自编中文 MP3），分为三组，来源与许可证不同：
+本目录共有 **308 条 MP3 音频**（108 条上游课程 MP3 + 90 条自编英文 MP3 + 64 条自编中文释义 MP3 + 46 条自编中文题干 MP3），分为四组，来源与许可证不同：
 
 ## 1. 句子故事课程音频：108 条 `.mp3`（来自上游，仅限非商业）
 
@@ -21,6 +21,13 @@
 - 语音：微软神经网络语音 **zh-CN-XiaoxiaoNeural**（普通话女声，温暖自然），语速 **-6%**，码率 **96kbps** MP3
 - 用途：**先读中文意思、再读英文**，解决零基础孩子听不懂纯英文题面的问题。
 
+## 4. 看图选一选中文题干语音：46 条 `.mp3`（本项目自编，v3.2.0 新增）
+
+- 文件：`q_zh_<题目id>.mp3`（如 `q_zh_l1_001_q1.mp3` 读“红色是哪个？”，`q_zh_l1_001_q2.mp3` 读“谁发现了苹果？”）
+- 语音：微软神经网络语音 **zh-CN-XiaoxiaoNeural**，语速 **-6%**，码率 **96kbps** MP3
+- 用途：句子故事「看图选一选」的中文提问（题干文字同步存于 `data/quiz-zh.json`），解决零基础孩子看不懂 / 听不懂英文原题（What color is the apple?）的问题；题目仍是上游原题，只把**提问方式**改为中文，属于本项目自编语音。
+- 生成工具：`node scripts/build-quiz-zh.mjs`（题目变动时运行；`--force` 重做全部，需联网）
+
 > 历史：v3.0.0 及更早为 macOS `say`（Samantha / Tingting）+ AAC，机械且偏快；v3.0.1/v3.0.2 为 en-US-EmmaNeural（-12%/-18%，48kbps），因语速拖太慢发闷、像“鸭子叫”被反馈；v3.0.3 起改为 en-US-AvaNeural（-4%/-6%）+ 96kbps。旧 `.m4a` 存于 `.workbuddy/legacy-m4a-v3.0/` 备查。
 
 ## 重新生成
@@ -32,6 +39,8 @@ python3 -m pip install --user "edge-tts>=6.1,<8"
 cd apps/starbud-english-tv
 node scripts/build-foundations.mjs          # 补缺：已有音频自动跳过
 node scripts/build-foundations.mjs --force  # 全部重新合成（154 条，约 1~2 分钟）
+node scripts/build-quiz-zh.mjs               # 看图选一选中文题干（46 条，已有自动跳过）
+node scripts/build-quiz-zh.mjs --force       # 重做全部中文题干语音
 ```
 
 - 脚本会同步更新 `data/foundations.json` 与根目录 `precache.json`；不要在 `audio/` 里保留旧版 `f_*.m4a`，否则会被一并预缓存。
