@@ -608,7 +608,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 273 项（11 页面/数据/图标/说明 + 108 上游 mp3 + 154 自编 mp3），仅保留 v3.1.0 缓存', swInfo.count === 273 && swInfo.expected === 273 && swInfo.mp3 === 262 && swInfo.m4a === 0 && swInfo.enMp3 === 90 && swInfo.zhMp3 === 64 && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.1.0-2026-12-26', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, keys: swInfo.keys }));
+check('离线缓存升级为全部 273 项（11 页面/数据/图标/说明 + 108 上游 mp3 + 154 自编 mp3），仅保留 v3.1.1 缓存', swInfo.count === 273 && swInfo.expected === 273 && swInfo.mp3 === 262 && swInfo.m4a === 0 && swInfo.enMp3 === 90 && swInfo.zhMp3 === 64 && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.1.1-2026-12-26', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, keys: swInfo.keys }));
 check('离线缓存包含 foundations.json、英文音频与 64 条中文释义音频（f_zh_*.mp3）', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon, JSON.stringify(swInfo));
 
 await context.setOffline(true);

@@ -26,7 +26,10 @@
   const pad2 = (n) => String(n).padStart(2, "0");
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   function fitStage() {
-    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    const vv = window.visualViewport;
+    const w = vv && vv.width || window.innerWidth || 1920;
+    const h = vv && vv.height || window.innerHeight || 1080;
+    const scale = Math.min(w / 1920, h / 1080);
     stage.style.setProperty("--stage-scale", String(Math.max(0.2, scale)));
   }
   let toastTimer = 0;
@@ -930,7 +933,7 @@
       {
         cls: "ch-words",
         action: "goto-words",
-        emoji: "🧸",
+        emoji: "🐻",
         anim: "sway",
         kicker: "第 2 站 · 看图听音",
         name: "常用单词",
@@ -979,7 +982,7 @@
           <div class="brand-stats">
             <span class="pill">⭐ <b>${fs.totalStars}</b> 颗星</span>
             <span class="pill">🔤 <b>${fs.seenLetters}</b> / ${fs.totalLetters} 字母</span>
-            <span class="pill">🧸 <b>${fs.seenWords}</b> / ${fs.totalWords} 单词</span>
+            <span class="pill">🐻 <b>${fs.seenWords}</b> / ${fs.totalWords} 单词</span>
           </div>
         </header>
         <div class="home-layout">
@@ -1844,6 +1847,12 @@
   async function boot() {
     fitStage();
     window.addEventListener("resize", fitStage);
+    window.addEventListener("orientationchange", fitStage);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", fitStage);
+      window.visualViewport.addEventListener("scroll", fitStage);
+    }
+    [80, 320, 900, 2e3].forEach((ms) => setTimeout(fitStage, ms));
     document.addEventListener("keydown", handleKeydown);
     scene.addEventListener("click", handleClick);
     window.addEventListener("hashchange", handleRoute);
