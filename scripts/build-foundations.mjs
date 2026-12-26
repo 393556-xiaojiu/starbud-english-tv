@@ -612,6 +612,8 @@ const BASE_FILES = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './data/lessons.json', './data/foundations.json', './data/emoji-map.js', './data/quiz-zh.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './audio/README.md',
+  // v3.6.1：音标内嵌字体（Noto Sans 子集，两个 woff2 合计约 14 KB），不依赖电视系统字体是否含 IPA 字形
+  './fonts/ipa-regular.woff2', './fonts/ipa-bold.woff2',
   ...fs.readdirSync(path.join(ROOT, 'icons', 'emoji')).filter(f => f.endsWith('.svg')).sort().map(f => `./icons/emoji/${f}`),
 ];
 const audioFiles = fs.readdirSync(AUDIO_DIR).filter(f => /\.(mp3|m4a|aac|ogg)$/i.test(f)).sort();

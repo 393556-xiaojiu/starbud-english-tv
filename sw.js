@@ -8,12 +8,14 @@
  *      命中后常驻 Service Worker 内存，翻页、重进分类不再反复读闪存；
  *   3) 复用同一个 cache 句柄，减少每个请求的异步 open 开销。
  * v3.6.0 内容更新：字母例词与单词卡增加美式音标（IPA，写入 data/foundations.json 的 ipa 字段，
- *   随 app.js / styles.css / foundations.json 一起预缓存），不新增任何资源文件；缓存名随版本升级，
- *   旧缓存会在新版本激活时自动清理。
+ *   随 app.js / styles.css / foundations.json 一起预缓存）。
+ * v3.6.1 字体修复：小米电视 Android 9（WebView 66）系统字体缺少 ɪ ʌ ə ɛ ɔ ˈ ˌ 等音标字形，
+ *   改为内嵌 Noto Sans 子集字体 fonts/ipa-regular.woff2 + fonts/ipa-bold.woff2（合计约 14 KB），
+ *   只作用于音标元素；音频等其余资源不变，缓存名随版本升级，旧缓存会在新版本激活时自动清理。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.6.0-2026-12-27';
+const SW_VERSION = 'v3.6.1-2026-12-27';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 
