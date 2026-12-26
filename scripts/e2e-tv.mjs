@@ -53,7 +53,7 @@ async function newPage(viewport) {
 
 const active = page => page.evaluate(() => {
   const a = document.activeElement;
-  return a ? { action: a.dataset?.action || null, id: a.dataset?.id || null, cat: a.dataset?.cat || null, idx: a.dataset?.index ?? null, optIdx: a.dataset?.optionIndex ?? null, val: a.dataset?.value ?? null, text: (a.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 70), outline: getComputedStyle(a).outlineWidth, inScene: Boolean(a.closest('#scene')) } : null;
+  return a ? { action: a.dataset?.action || null, id: a.dataset?.id || null, cat: a.dataset?.cat || null, idx: a.dataset?.index ?? null, optIdx: a.dataset?.optionIndex ?? null, val: a.dataset?.value ?? null, text: (a.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 70), outline: getComputedStyle(a).outlineWidth, outlineColor: getComputedStyle(a).outlineColor, shadow: getComputedStyle(a).boxShadow, inScene: Boolean(a.closest('#scene')) } : null;
 });
 
 async function shot(page, name) {
@@ -99,7 +99,12 @@ check('章节卡表情带 CSS 动画（animationName != none）', lobby0.cards.e
 check('首页统计初始为 0 / 26 字母、0 / 48 单词', lobby0.pills.some(p => p.includes('0') && p.includes('/ 26')) && lobby0.pills.some(p => p.includes('0') && p.includes('/ 48')), JSON.stringify(lobby0.pills));
 check('首页无横向/纵向溢出', lobby0.sceneH <= 1080 && lobby0.docW <= 1920, `sceneH=${lobby0.sceneH} docW=${lobby0.docW}`);
 const lobbyActive = await active(page);
-check('首页默认焦点在主按钮并带金色焦点环（6px）', lobbyActive.action === 'open-letter' && lobbyActive.id === 'a' && lobbyActive.outline === '6px', JSON.stringify(lobbyActive));
+check('首页默认焦点在主按钮且不再有黄色焦点框（描边透明、无金色光晕）', lobbyActive.action === 'open-letter' && lobbyActive.id === 'a' && lobbyActive.outline === '6px' && lobbyActive.outlineColor === 'rgba(0, 0, 0, 0)' && !/255, 216, 77/.test(lobbyActive.shadow), JSON.stringify(lobbyActive));
+{
+  const cssNow = await (await fetch(BASE + 'styles.css')).text();
+  const focusYellow = (cssNow.match(/:focus[^{}]*\{[^{}]*(#FFD84D|255,\s*216,\s*77)/g) || []);
+  check('样式表已无任何黄色 :focus 焦点框规则（v3.2.1 全站去黄框）', focusYellow.length === 0 && !/:focus/.test(cssNow.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\.focusable:focus\s*\{\s*outline-color:\s*transparent;\s*\}/g, '').replace(/\.focusable:focus \{[^}]*outline-color: transparent[^}]*\}/g, '')), JSON.stringify(focusYellow));
+}
 await shot(page, '01-lobby-1920');
 
 // 方向键：从主按钮 → 右进入右侧章节卡；三张章节卡横排，用 ←→ 切换；↓ 可进入下方按钮；← 回到主按钮
@@ -371,7 +376,7 @@ const wqSeq0 = await page.evaluate(() => window.__played.slice(0, 2));
 check('小测改名“👂 听一听 · 选图片”：3 个图片选项、6 个进度点、答题前选项不显示文字', wq0.opts === 3 && wq0.dots === 6 && wq0.words.every(w => w === '') && wq0.type.includes('听一听 · 选图片') && wq0.chip.includes('听一听 · 选图片') && wq0.count.includes('第 1 / 6 题'), JSON.stringify(wq0));
 check('答题前题面只显示大号英文「cat」、不提前显示中文（作答后才显示「猫」）', wq0.hasZh === false && wq0.en === 'cat' && wq0.qAria.includes('cat') && !wq0.qAria.includes('猫') && wq0.sub.includes('听英文') && !wq0.sub.includes('猫') && wq0.qEnFs >= 60, JSON.stringify({ hasZh: wq0.hasZh, en: wq0.en, qAria: wq0.qAria, sub: wq0.sub, qEnFs: wq0.qEnFs }));
 check('第 1 题进入后只自动朗读英文 1 次（f_word_cat.mp3，不读中文）', wqSeq0.join(',') === 'f_word_cat.mp3' && (pWq.paused === false || pWq.t > 0 || pWq.dur > 0), JSON.stringify({ wqSeq0, pWq }));
-check('选项默认焦点在第 1 个，表情带 CSS 动画', wqActive.action === 'wq-answer' && wqActive.optIdx === '0' && wqActive.outline === '6px' && wq0.emojiAnim.every(a => a && a !== 'none'), JSON.stringify({ wqActive, anims: wq0.emojiAnim }));
+check('选项默认焦点在第 1 个、无黄色焦点框，表情带 CSS 动画', wqActive.action === 'wq-answer' && wqActive.optIdx === '0' && wqActive.outline === '6px' && wqActive.outlineColor === 'rgba(0, 0, 0, 0)' && !/255, 216, 77/.test(wqActive.shadow) && wq0.emojiAnim.every(a => a && a !== 'none'), JSON.stringify({ wqActive, anims: wq0.emojiAnim }));
 check('小测无溢出，有“再听一遍（英文）”按钮且底部提示为“听英文选图片”', wq0.sceneH <= 1080 && wq0.replay.includes('再听一遍') && wq0.replay.includes('英文') && !wq0.replay.includes('中文') && wq0.tip.includes('听英文') && !wq0.tip.includes('中文'), JSON.stringify({ sceneH: wq0.sceneH, replay: wq0.replay, tip: wq0.tip }));
 await shot(page, '09-wordquiz-1920');
 
@@ -683,7 +688,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 440 项（原 393 项 + 46 条中文题干语音 + quiz-zh.json），仅保留 v3.2.0 缓存', swInfo.count === 440 && swInfo.expected === 440 && swInfo.mp3 === 308 && swInfo.m4a === 0 && swInfo.enMp3 === 90 && swInfo.zhMp3 === 64 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 119 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.2.0-2026-12-26b', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
+check('离线缓存升级为全部 440 项（原 393 项 + 46 条中文题干语音 + quiz-zh.json），仅保留 v3.2.1 缓存', swInfo.count === 440 && swInfo.expected === 440 && swInfo.mp3 === 308 && swInfo.m4a === 0 && swInfo.enMp3 === 90 && swInfo.zhMp3 === 64 && swInfo.qZhMp3 === 46 && swInfo.svgEmoji === 119 && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.2.1-2026-12-26', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, hasEmojiMap: swInfo.hasEmojiMap, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, keys: swInfo.keys }));
 check('离线缓存包含 foundations.json、英文音频、64 条中文释义音频（f_zh_*.mp3）与 46 条故事题中文题干语音（q_zh_*.mp3）', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3 }));
 
 await context.setOffline(true);

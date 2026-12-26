@@ -1,6 +1,6 @@
 # 星芽英语 TV（Starbud English TV）
 
-为**电视大屏 + 遥控器**设计的零基础英语启蒙应用（v3.2.0 三站式，**中文在前、英文在后**）。纯静态网页，零第三方运行时依赖，
+为**电视大屏 + 遥控器**设计的零基础英语启蒙应用（v3.2.1 三站式，**中文在前、英文在后**）。纯静态网页，零第三方运行时依赖，
 可直接在电视浏览器里打开，也可作为 Android TV / Tizen / webOS 网页应用的测试版本。
 
 - **在线版（GitHub Pages）**：<https://393556-xiaojiu.github.io/starbud-english-tv/>
@@ -8,7 +8,8 @@
 - **v3.1.1 / v3.1.2 电视兼容**：`app.js` 由 `app.src.js` 经 esbuild 降级到 Chrome / WebView 66 语法（去掉 `?.` / `??`），
   CSS 去掉了旧内核不支持的 flex `gap` 与 `inset`（改为相邻外边距与四方向定位）；舞台缩放改以 `visualViewport` 为准并在加载后多次补算（修复电视 WebView 首屏只放大露出中间的问题）；电视字体缺字的 🧸 换成 🐻。可在电视自带旧内核（如小米电视 Android 9 的系统 WebView 66）运行；
   v3.1.2 又把超过 128px 的大图表情改为本地 Twemoji SVG（`icons/emoji/`），修复电视上“苹果图空白”的问题；
-  v3.2.0 将句子故事「看图选一选」改成零基础也能懂的方式：**中文直接提问**（如颜色题只问“红色是哪个？”）+ 把答对那个图片放到题干圆底上 + 底部选项只留纯文字（Red / Blue / Green），并配 46 条中文题干语音（自动朗读与「🔊 再听一遍」都播中文）
+  v3.2.0 将句子故事「看图选一选」改成零基础也能懂的方式：**中文直接提问**（如颜色题只问“红色是哪个？”）+ 把答对那个图片放到题干圆底上 + 底部选项只留纯文字（Red / Blue / Green），并配 46 条中文题干语音（自动朗读与「🔊 再听一遍」都播中文）；
+  v3.2.1 按用户要求去掉全站所有黄色焦点框（`.focusable:focus` 金色描边与各控件的 `:focus` 金色光晕 / 放大），焦点与按键逻辑不变，画面更干净
 
 - 适用对象：英语零基础的孩子（界面与提示语按 6 岁左右儿童设计，家长可陪同）
 - 学习路线（首页大厅三张章节卡，由易到难）：
@@ -49,7 +50,7 @@ npx --yes serve -l 8099 .
 2. 电视浏览器对 MP3 与 `speechSynthesis` 的支持各不相同。自编字母 / 单词 / 中文释义音频与上游课程音频统一为 MP3 格式，
    浏览器不能解码时会自动回退到系统朗读（英文用 `en-US`，中文用 `zh-CN`）；仍失败才提示「电视浏览器暂时无法播放声音，请检查音量或换用 Chrome / Edge 浏览器」，不影响做题与进度保存（需要会用 Chrome / Edge 以外的浏览器时，建议先实测声音）。
 
-> 如果之前打开过 v1 / v2 / v3.0.x / v3.1.x 版本，浏览器会自动更新到 v3.2.0（Service Worker 缓存名升级为 `v3.2.0-2026-12-26b` 并清理旧缓存）；
+> 如果之前打开过 v1 / v2 / v3.0.x / v3.1.x / v3.2.0 版本，浏览器会自动更新到 v3.2.1（Service Worker 缓存名升级为 `v3.2.1-2026-12-26` 并清理旧缓存）；
 > 若仍看到旧界面或听到旧声音，请强制刷新一次（`Ctrl/Cmd + Shift + R`），让新的 Service Worker 接管并预缓存全部自然语音。
 >
 > **电视自带浏览器太旧时**：实测小米电视（MiTV-ANSP0，Android 9）自带 Chrome 只有 50 版（2016 年），不支持本应用的现代 CSS / JS，
@@ -60,7 +61,7 @@ npx --yes serve -l 8099 .
 
 | 页面 | 功能 | 遥控器操作 |
 | --- | --- | --- |
-| 首页（大厅） | 左侧主按钮「推荐下一步」+ 26 字母 / 48 单词 / 20 课进度统计；右侧三张章节卡（字母乐园 → 常用单词 → 句子故事） | 方向键移动（金色焦点框），OK 进入；`→` 切到章节卡，`←→` 在章节卡间切换 |
+| 首页（大厅） | 左侧主按钮「推荐下一步」+ 26 字母 / 48 单词 / 20 课进度统计；右侧三张章节卡（字母乐园 → 常用单词 → 句子故事） | 方向键移动（v3.2.1 起不再画黄色焦点框，按键逻辑不变），OK 进入；`→` 切到章节卡，`←→` 在章节卡间切换 |
 | 字母乐园（字母表） | 7 列 × 4 行 26 个字母格（已认识打 ✓），底部「从 Xx 开始」 | 方向键在网格内移动（行尾停住不跳出），OK 进入字母页 |
 | 字母详情页 | 巨幅 `A a` + 例词大图（🍎 apple 苹果）+ CSS 动画；进入自动按「字母名 → 例词英文 → 中文意思」（A → apple → 苹果）朗读，例词读完图片弹跳；26 格进度条；发音小提示 + 底栏显示本次朗读顺序 | `OK` 听一听（按同样顺序重播）；`←→` 切换「上一个 / 下一个字母」；最后一个字母后按钮变「学完啦 · 去学单词」 |
 | 单词书 | 8 类配色卡（动物 / 水果 / 颜色 / 数字 / 家人 / 身体 / 交通 / 食物），每类进度与最好星数 | 方向键选类，OK 进入；默认焦点在第一个未听完的分类 |
@@ -88,7 +89,7 @@ starbud-english-tv/
 ├── app.src.js              全部交互逻辑源码（原生 JS，无依赖；改代码改这里）
 ├── app.js                  由 app.src.js 经 esbuild 转译（目标 chrome66）生成，请勿手改
 ├── manifest.webmanifest    PWA 清单
-├── sw.js                   离线 Service Worker（预缓存 + 同源缓存优先，版本 v3.2.0-2026-12-26b）
+├── sw.js                   离线 Service Worker（预缓存 + 同源缓存优先，版本 v3.2.1-2026-12-26）
 ├── package.json            devDependencies：esbuild（仅重新生成 app.js 时需要）
 ├── precache.json           预缓存清单（440 项：基础文件 + emoji-map.js + quiz-zh.json + 119 个表情 SVG + 108 条上游 mp3 + 90 条自编英文 mp3 + 64 条自编中文 mp3 + 46 条中文题干 mp3）
 ├── data/lessons.json       20 节故事课程数据（由上游导出，含英文、译文、题目、音频索引）
@@ -132,22 +133,23 @@ node scripts/build-foundations.mjs --force    # 强制重新合成发音
 
 > 注意：`export-from-upstream.mjs` 生成的 118 项 `precache.json` 会被 `build-foundations.mjs` 扩展为 393 项（含 `icons/emoji/` 全部 SVG），再由 `build-quiz-zh.mjs` 补齐为 440 项（`quiz-zh.json` + 46 条 `q_zh_*.mp3`），几个脚本都跑时请把 `build-foundations.mjs` 放在 `build-emoji-assets.mjs` 之前、`build-quiz-zh.mjs` 放在最后；若改了字母 / 单词 / 课程里的表情，再跑一次 `node scripts/build-emoji-assets.mjs` 补齐素材；若改了看图选一选题目，再跑一次 `node scripts/build-quiz-zh.mjs`。
 
-## 四、已做的验证（v3 / v3.1.0 / v3.1.1 / v3.1.2 / v3.2.0）
+## 四、已做的验证（v3 / v3.1.0 / v3.1.1 / v3.1.2 / v3.2.0 / v3.2.1）
 
 - **v3.1.0 – v3.1.2 电视旧内核兼容**（小米电视 Android 9 · 系统 WebView 66 · TVBro 3.2.0，1920×1080 实测截图见 `.workbuddy/tv-debug/`）：
   - `app.js` 中 `?.` / `??` 已全部降级（esbuild target `chrome66`），`node --check` 通过；`styles.css` 中 flex `gap` 36 处改为 `> * + *` 外边距（列方向 `margin-top`、行方向 `margin-left`，`.pill > b` 与 `.para-play > i`、`.result-actions > *` 单独处理）、`inset: 0` 3 处改为四方向；
   - 降级后现代 Chrome 截图与降级前逐页比对一致（大厅 / 字母表 / 字母详情 / 单词书 / 动物分类 / 听一听 · 选图片 / 答题后），146 项端到端断言全部通过（v3.1.0 见 `audit/starbud-e2e-v3.4.log`，v3.1.1 见 `audit/starbud-e2e-v3.5.log`）；
   - v3.1.1：`fitStage()` 改用 `visualViewport.width/height` 并监听 `resize` / `orientationchange` / `visualViewport` 事件 + 80/320/900/2000ms 补算；🧸→🐻；
   - v3.1.2 大图表情修复（用户反馈“苹果照片没了🍎”）：实测电视系统 WebView 66 的彩色表情位图**字号超过 128px 就整块空白**（128px 正常、136px 起消失，CSS `transform: scale()` 放大也一样失效）；字母例词（196px）、单词卡（138px）、看图选一选（140px）、听一听 · 选图片（170px）改为 `<img class="em-img">` 引用本地 **Twemoji SVG**（`icons/emoji/*.svg` 119 个，`scripts/build-emoji-assets.mjs` 生成 `data/emoji-map.js`），表情字符保留在视觉隐藏的 `.em-sr` 中；电视实测字母 A 页苹果、动物 6 词卡、听一听选图片、故事看图选一选均正常显示且带动画；桌面 Chrome 147 项端到端断言全部通过（`audit/starbud-e2e-v3.6.log`，新增 SVG 表情与 393 项缓存断言）；
+  - **v3.2.1 去掉全站黄色焦点框**（用户反馈“把所有地方这个黄色框框去掉”）：删除 `.focusable:focus` 的黄色 `outline-color`（改透明，保留 6px 透明描边以压制浏览器默认轮廓），移除 `.btn` / `.cta` / `.lesson-card` / `.back-btn` / `.para-card` / `.listen-btn` / `.opt-card` / `.tile` / `.chapter-card` / `.ltile` / `.cat-card` / `.word-card` 的 `:focus` 规则（金色光晕、提亮、放大）及 `.word-card:focus .word-emoji`；方向键焦点与 `data-autofocus` 逻辑完全保留（遥控器按键照常操作，只是不再显示黄色框）；非焦点的黄色设计元素（星标、CTA 按钮、进度条当前点、章节点缀色）未动；端到端 **160 项**全部通过（`audit/starbud-e2e-v3.8.log`，新增“焦点描边透明、无金色光晕、样式表无任何黄色 `:focus` 规则”断言，缓存名 `starbud-en-tv-v3.2.1-2026-12-26`）。
   - 电视实测：TVBro（WebView 66）打开 `http://192.168.101.45:8099/` 与 GitHub Pages 地址，首页三张章节卡、字母 A/B 页 1920×1080 正常渲染；鼠标点击 / 触摸点击按钮可进入页面并写入进度（已认识 3 / 26、已听 1 / 48）；方向键可移动应用内焦点框。
   - **v3.2.0 句子故事「看图选一选」零基础改版**（用户反馈“这个太难，就问红色是哪个，然后红色圆圈图标放到题目上，底下答案不要有图标”）：`image_choice` 题型改为 ① 中文提问（颜色题统一“X 色是哪个？”，其余用 `questionZh`，如“谁发现了苹果？”“兔子心情怎么样？”）② 答对那个图片用 `bigEmoji()`（本地 Twemoji SVG）放进 `.quiz-pic` 题干圆底 ③ 选项 `.opt-card` 只输出 `.opt-text` 英文单词、不含任何图标 ④ 自动朗读 /「🔊 再听一遍」改播自编中文题干 `q_zh_<题目id>.mp3`（`data/quiz-zh.json`，46 条，zh-CN-XiaoxiaoNeural）；电视 TVBro 实测第 1 课第 1 题：红圆图 + “红色是哪个？” + Red / Blue / Green 三张纯文字卡，答错显示“正确答案是「Red」”、对勾 ✓ 与叉号 × 徽标均正常显示（电视缺少 ✕ 字形，徽标改用通用 `×`）；桌面 Chrome 159 项端到端断言全部通过（`audit/starbud-e2e-v3.7.log`，新增 12 项：中文题干 / 无英文原题、题干 SVG 图、选项无图标、自动播 q_zh 语音、再听一遍重播、第 2/3 题题干与图、答对 / 答错反馈、断网离线可用、1280×720 无溢出、440 项缓存）。
 - 语法：`node --check app.js`、`node --check sw.js`、`node --check scripts/build-foundations.mjs`、`node --check scripts/e2e-tv.mjs`
-- 端到端（Playwright + 系统 Chrome 无头，模拟电视遥控器按键，`--disable-audio-output` 使媒体时钟正常推进，1920×1080 与 1280×720 两档视口，**159 项断言全部通过**，最新日志 `audit/starbud-e2e-v3.7.log`）：
+- 端到端（Playwright + 系统 Chrome 无头，模拟电视遥控器按键，`--disable-audio-output` 使媒体时钟正常推进，1920×1080 与 1280×720 两档视口，**160 项断言全部通过**，最新日志 `audit/starbud-e2e-v3.8.log`）：
   - **朗读顺序（v3 核心）**：拦截 `HTMLMediaElement.prototype.play` 记录每次播放文件名并断言顺序 —— 字母页 `f_letter_a.mp3 → f_word_apple.mp3 → f_zh_apple.mp3`（A → apple → 苹果，重播同序、例词弹跳、`speaking` 正确退出）、单词卡 `f_zh_cat.mp3 → f_word_cat.mp3 → f_word_cat.mp3`（中文 → 英文 → 英文，状态「正在读：猫 → cat」→「✓ 听过了」）、小测进入与「再听一遍」均只读英文 `f_word_<词>.mp3`（不断言到任何 `f_zh_` 播放）；
   - **小测改名「听一听 · 选图片」**：答题前题面只有 78px 英文大字「cat」、无中文节点、无中文语音（6 题逐题断言只播 `f_word_<词>.mp3` 一次）；**选完后**题面出现中文「猫 · cat」与释义“cat 就是「猫」”；选项答题前为空字符串（不再显示 `?`）、答题后显示英文名；答对 / 答错分支、反馈后焦点到下一题；
   - 三站首页与文案、字母 A/B/Z 页、字母表 26 格与进度条、单词书 8 类 48 词、动物 / 水果分类、全部听完提示、成绩页 5/6 星与「下一类」、首页统计与存档持久化、刷新保持；
   - 第 3 站句子故事 20 课回归（听读 / 看图选一选 / 成绩页 / 下一课）；**v3.2.0 看图选一选**：第 1 题题干为中文“红色是哪个？”且不再出现英文原题、题干图 `icons/emoji/1f534.svg` 加载成功（≥100px）、3 张选项卡无任何 `img` / `.opt-emoji` 只含 `Red,Blue,Green`、进入自动播 `q_zh_l1_001_q1.mp3`（不播英文原题）、按「再听一遍」重播第 2 次、第 2 题（“谁发现了苹果？”🐰 / `1f430.svg`，Rabbit,Cat,Dog）与第 3 题（“兔子心情怎么样？”😊 / `1f60a.svg`，Happy,Sad,Angry）各自自动播 `q_zh_l1_001_q2/q3.mp3`、答对反馈“正确答案：Red / Rabbit”、答错反馈“正确答案是「Happy」”；层级返回与 5 条非法路由重定向；
-  - **Service Worker 440 项缓存**（11 页面 / 数据 / 图标 / 说明 + emoji-map.js + quiz-zh.json + 119 个表情 SVG + 108 条上游 MP3 + 90 条自编英文 MP3 + 64 条中文释义 MP3 + 46 条中文题干 MP3），仅保留 `starbud-en-tv-v3.2.0-2026-12-26b` 一个缓存；断网刷新后大厅可用、字母页离线播放 `f_letter_a → f_word_apple → f_zh_apple`、单词分类离线播放 `f_zh_cat → f_word_cat × 2`，故事看图选一选离线仍显示“红色是哪个？”+ 红圆图 + 纯文字选项并播 `q_zh_l1_001_q1.mp3`；
+  - **Service Worker 440 项缓存**（11 页面 / 数据 / 图标 / 说明 + emoji-map.js + quiz-zh.json + 119 个表情 SVG + 108 条上游 MP3 + 90 条自编英文 MP3 + 64 条中文释义 MP3 + 46 条中文题干 MP3），仅保留 `starbud-en-tv-v3.2.1-2026-12-26` 一个缓存；断网刷新后大厅可用、字母页离线播放 `f_letter_a → f_word_apple → f_zh_apple`、单词分类离线播放 `f_zh_cat → f_word_cat × 2`，故事看图选一选离线仍显示“红色是哪个？”+ 红圆图 + 纯文字选项并播 `q_zh_l1_001_q1.mp3`；
   - 全程无外部请求 / 无 console error / 无本地资源加载失败；1280×720 下大厅、字母表、字母详情、单词书、动物单词、听一听选图片、**故事看图选一选**七页无溢出、不压底栏；
   - v1 旧存档兼容、26 字母全学完提示与「学完啦 · 去学单词」、全部学完后推荐复习最弱一课、损坏与半损坏存档容错。
 - 测试报告与完整日志：`audit/starbud-e2e-report-v3.md`、`audit/starbud-e2e-v3.log`；
@@ -193,7 +195,7 @@ node scripts/build-foundations.mjs --force    # 强制重新合成发音
    APK 清单权限：INTERNET / ACCESS_NETWORK_STATE / READ & WRITE_EXTERNAL_STORAGE / CAMERA / RECORD_AUDIO / ACCESS_COARSE_LOCATION / POST_NOTIFICATIONS / WAKE_LOCK / QUERY_ALL_PACKAGES / REQUEST_INSTALL_PACKAGES（浏览器常见权限，摄像头麦克风定位供网页音视频与语音输入用）。卸载：`adb uninstall com.phlox.tvwebbrowser`。
 3. **使用方式**：
    - 鼠标：接上罗技 USB 接收器后，Chrome 50 与 TVBro 里都能看到箭头光标移动；应用内所有卡片 / 按钮都是原生 `<button>`，**鼠标左键直接点击即可**（Wi-Fi 下用 `adb shell input tap x y` 模拟点击，已验证可进入字母页并保存进度）。
-   - 遥控器：方向键可移动应用内金色焦点框；但 **TVBro 默认「虚拟光标」模式下，确定 / OK 键被它用来点击灰色圆点所在位置，不会按下当前焦点按钮**。
+   - 遥控器：方向键可移动应用内焦点（v3.2.1 起不显示黄色焦点框）；但 **TVBro 默认「虚拟光标」模式下，确定 / OK 键被它用来点击灰色圆点所在位置，不会按下当前焦点按钮**。
      解决：在 TVBro 页面里**长按遥控器 OK** 调出光标菜单 → 选带方向键图标的「直接导航 / Direct navigation」按钮（首次会弹出说明，确认即可）→ 方向键与 OK 都会直接发给网页，应用内焦点移动 + OK 确认全部生效；若遥控器没有长按 OK，可在 TVBro 设置 → 按键里给「Toggle direct navigation」绑定一个键。
    - 返回：TVBro 里短按「返回」键是打开 / 收起它自己的工具栏（不是应用内后退）；应用内各页左上角都有「← 字母表 / ← 单词书 / ← 首页」按钮可点，长按返回键才会网页后退。
 4. **电脑开机才可访问**：局域网地址 `http://<电脑IP>:8099/` 需要电脑开着并运行 `启动本地服务.command`；长期使用请用 GitHub Pages 在线版 <https://393556-xiaojiu.github.io/starbud-english-tv/>（HTTPS，可离线缓存，电脑无需开机）。
