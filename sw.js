@@ -25,10 +25,11 @@
  *   - 新增遥控方向键导航（math/assets/js/11-tv-dpad.js）、语速 1.15→1.0、文案去掉微信字样；
  *   - 预缓存新增 math/ 全部 474 项（445 语音 + 13 脚本 + 2 样式 + 1 页面 + 1 视频 + 12 图片），
  *     合计 1864 项。lib-three.min.js（约 0.9 MB）与 owl-model-data.js（约 1.1 MB）不进内存缓存，避免电视内存吃紧。
+ * v3.9.1 小修：首页第 4 站数学乐园图标由 🧮 改为 🔢（小米电视 Android 9 系统字体没有 🧮 字形），其余同 v3.9.0。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.9.0-2026-12-27';
+const SW_VERSION = 'v3.9.1-2026-12-27';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

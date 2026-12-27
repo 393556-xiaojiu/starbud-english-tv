@@ -1064,7 +1064,7 @@
       {
         cls: "ch-math",
         action: "goto-math",
-        emoji: "🧮",
+        emoji: "🔢",
         anim: "float",
         kicker: "第 4 站 · 动脑筋",
         name: "数学乐园",

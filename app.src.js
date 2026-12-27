@@ -1048,7 +1048,7 @@
     focusBySelector('[data-autofocus]');
   }
 
-  /* ---------------- 首页：三个学习章节 ---------------- */
+  /* ---------------- 首页：四个学习章节（v3.9.0 起加入数学乐园） ---------------- */
   function renderLobby() {
     stopHard();
     scene.classList.remove('hide-zh');
@@ -1099,7 +1099,7 @@
         foot: '去听故事 →',
       },
       {
-        cls: 'ch-math', action: 'goto-math', emoji: '🧮', anim: 'float',
+        cls: 'ch-math', action: 'goto-math', emoji: '🔢', anim: 'float',
         kicker: '第 4 站 · 动脑筋', name: '数学乐园', sub: '12 个游戏 · 一年级数学',
         desc: '凑十法、数一数、立体图形、找规律，600+ 道题随机出',
         value: Math.min(100, pct(mathInfo.correct, 600)), count: `累计答对 ${mathInfo.correct} 题 · ⭐ ${mathInfo.stars}`,
