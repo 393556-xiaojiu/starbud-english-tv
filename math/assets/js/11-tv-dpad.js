@@ -11,9 +11,8 @@
   var current = null, lastTick = 0;
 
   var style = document.createElement('style');
-  style.textContent = '.tv-focus{outline:5px solid #ff9f1c !important;outline-offset:3px;'
-    + 'box-shadow:inset 0 0 0 5px rgba(255,159,28,.92),0 0 0 6px rgba(255,255,255,.95),0 0 0 11px rgba(255,159,28,.72) !important;'
-    + 'z-index:6;position:relative;}';
+  /* v3.11.2：只保留焦点位置逻辑，不再画任何框（原多层橙框 + 原生 :focus 描边叠在一起，点过的按钮还一直留着） */
+  style.textContent = '.tv-focus{outline:none !important;box-shadow:none !important;}';
   (document.head || document.documentElement).appendChild(style);
 
   function isShown(el){

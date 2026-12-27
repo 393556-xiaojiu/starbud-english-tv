@@ -15,7 +15,8 @@ assets/
   js/                       普通 script、全局作用域，必须按文件名顺序加载，勿调序
     lib-three.min.js        Three.js 本地库（3D 图形/猫头鹰），勿改
     01-core.js              基础工具 + 本机存档（localStorage）
-    02-voice.js             语音：445 条 mp3 映射 VOICE_MAP/VOICE_SEGMENTS、分词拼接朗读
+    00-pinyin.js            汉字拼音表 + rubifyText()：题面/图形选项的汉字包成 span.py[data-py]（显示拼音、不改 textContent）
+    02-voice.js             语音：489 条 mp3 映射 VOICE_MAP/VOICE_SEGMENTS、分词拼接朗读（段间按词性/标点留停顿）
     03-svg-catalog.js       SVG 图形 + 12 个游戏目录 GAMES（加关卡先在这里登记）
     04-home-framework.js    首页渲染 + 通用游戏框架（计分/贴纸/结算）
     05-game-couten.js       凑十法闯关（拖圆凑十）
@@ -25,7 +26,8 @@ assets/
     09-pet-star.js          星星人宠物养成/小屋/打卡/猫头鹰 + 启动入口
     owl-model-data.js       猫头鹰 GLB 模型的 base64 内嵌（file:// 不能 fetch 本地模型）
     10-tv-remote.js         电视层：左上角返回/主页按钮、底部大字字幕、视频点按
-  voice/                    445 条中文讲解语音 mp3（64kbps 单声道），v001.mp3…
+    11-tv-dpad.js           遥控方向键指针（.tv-focus 单一高亮）+ 轻点
+  voice/                    489 条中文讲解语音 mp3（24kHz 64kbps 单声道，童声 xiaoyi），v001.mp3…v489.mp3
   img/                      星星人海报图 img-01.jpg、原画 webp 等
   cat/                      8 件装扮图片 acc-*.webp（蝴蝶结/帽子/眼镜/围巾/铃铛/皇冠/魔杖/披风）
   video/video-1.mp4         星星人待机视频（6 秒循环）
@@ -35,12 +37,14 @@ assets/
 
 按 1920×1080 真正横屏重排，不是放大手机版：
 
-- **首页**：左栏 500px（标题/星星数/今日任务/宠物卡）+ 右栏 12 个游戏 4 列 × 3 行（游戏地图 8 个 4×2 + 逻辑大冒险 4 个 4×1），贴纸图鉴和陪玩提示在下方滚动查看。
+- **主题（v3.11.5）**：与英语乐园一致的深紫星空渐变（base.css 末尾 v3.11.5 段；渐变与星点画在 fixed 的 body::before / body::after 上，html 底色 #120D30 兜底），卡片/按钮/画布/猫屋/打卡全部深色化，黄字强调、青绿表示答对。
+- **首页**：左栏 480px（标题单行 56px/星星数/今日任务/宠物卡）+ 右栏 12 个游戏 4 列 × 3 行（游戏地图 8 个 4×2 + 逻辑大冒险 4 个 4×1），贴纸图鉴和陪玩提示在下方滚动查看。
 - **游戏页**：左主区（题干/舞台/选项横排大按钮）+ 右侧栏 340px（星星人经验 + 小提示），侧栏不遮挡题目。
 - **小屋页**：左舞台（星星人视频）+ 右栏 520px（摸摸/喂鱼干/玩毛线球竖排大按钮 + 每日打卡），成长路线和换装衣橱整行在下方。
 - **打卡页**：左栏（连续/累计统计 + 今日任务 + 打卡按钮）+ 右栏（日历 + 连续奖励）。
 - 字号按钮（1920 基准）：正文 ≥28px、标题 ≥56px、可点按钮 ≥96×96px；1366×768 时 `tv-layout.css` 末尾媒体查询等比收紧。
-- 操作：遥控器移动指针 + OK 点击；拖拽玩法都有点选替代（点一下再点目标）；左上角固定「← 返回 / ⌂ 主页」；讲解语音点读并在底部显示大字字幕。
+- 一屏原则：全部 12 个游戏在 1920×1080 下首屏都不用滚动（选项底边 ≤ 975px，不被底部字幕压住）；凑十法拖满十后进入 `.couten-done` 紧凑态（十格框缩小、三步卡片单行、选项 92px 高），答对后 `.couten-solved` 收起十格框，反馈和「下一题」仍在首屏。
+- 操作：遥控器移动指针 + OK 点击；拖拽玩法都有点选替代（点一下再点目标）；「← 返回 / ⌂ 主页 / 英语乐园 →」在页面左上角随页面滚走（不再固定压住药丸/圆点）；讲解语音点读并在底部显示大字字幕（单行 36px，bottom 12px）。
 - 改电视排版只改 `assets/css/tv-layout.css`；改组件颜色外观改 `assets/css/base.css`（tv-layout 后加载，同名规则以 tv-layout 为准）。
 
 ## 怎么改
@@ -48,7 +52,10 @@ assets/
 ### 改题库 / 难度
 - 凑十法：`05-game-couten.js` 的 `buildCoutenRounds()`。
 - 其余 11 个游戏：`07-question-bank.js` 的 `buildQuestions(id)`，按游戏 id 分支，每个生成器产出 50+ 不重复题；改数字范围、题量、难度梯度都在对应分支里。题目对象字段照现有题目抄（题干 speak、答案、选项、讲解 explain 等）。
-- 改了题干文案注意语音：朗读先查 `02-voice.js` 的整句映射，查不到按数字/短语片段拼接，再查不到回退系统合成音；新句子最好补录 mp3 并登记映射。
+- 改了题干文案注意语音：朗读先查 `02-voice.js` 的整句映射，查不到按数字/短语片段拼接，再查不到回退系统合成音；新句子最好补录 mp3 并登记映射。改完用脚本把所有 setPrompt/speak/resultSpeak 文案跑一遍 tokenizeVoice，确认 0 条回退（残片为空）。
+- 题面/选项自动加拼音：`setPrompt()` 与图形选项 label 走 `rubifyText(text)`；`00-pinyin.js` 的 `PINYIN_MAP` 覆盖题库常用汉字（多音字 个 gè、长 cháng、数 shǔ、重 chóng、只 zhī 已手工覆盖），词组特例在 `PINYIN_PHRASES`（一样重、重复、数一数）。新增汉字要补进 PINYIN_MAP，否则该字不显示拼音。
+- 立体图形（图形小侦探）：`07-question-bank.js` 的 `SHAPE_DEFS` 9 种 —— cube 正方体 / cuboid 长方体 / cylinder 圆柱 / sphere 球 / cone 圆锥 / prism3 三棱柱 / pyramid4 四棱锥 / prism6 六棱柱 / frustum 圆台，各带 name/round/roll/hint；`08-game-render.js` 的 `drawSolid` 用 `prismFaces / pyramidFaces / frustumFaces` 投影，`setup3D(canvas, draw, yaw, pitch, {spin:0.008})` 空闲自动慢慢转，按住拖动可自己转（松手后 36 帧再恢复自转）。
+- 答对反馈：每题带 `result`（显示）与 `resultSpeak`（朗读），`markCorrect` 只显示/朗读「夸奖 + result」；长解释 `explain/explainSpeak` 仅在答错（第 2 次起追加）时出现。
 
 ### 加一个新关卡
 1. `03-svg-catalog.js` 的 `GAMES` 数组加一项：`{id, name, unit, desc, color, bg, icon}`，逻辑类加 `zone:"logic"`（首页自动出卡片，4 列网格自动排）。
@@ -59,7 +66,10 @@ assets/
 ### 换图片 / 语音 / 视频
 - 装扮：直接覆盖 `assets/cat/acc-*.webp`（保持文件名和透明底）。
 - 星星人海报：覆盖 `assets/img/img-01.jpg`；待机视频：覆盖 `assets/video/video-1.mp4`（建议 720×720、H.264、几秒循环、≤1MB）。
-- 语音：新 mp3 放 `assets/voice/`（64~96kbps 单声道），在 `02-voice.js` 的 `VOICE_MAP`（整句）或 `VOICE_SEGMENTS`（数字/短语片段）里登记「台词原文 → 文件名」。
+- 语音：新 mp3 放 `assets/voice/`（24kHz 64kbps 单声道 mp3，无 ID3 头也可），在 `02-voice.js` 的 `VOICE_MAP`（整句）或 `VOICE_SEGMENTS`（数字/短语片段）里登记「台词原文 → 文件名」。
+  - 现有 489 条全部由 edge-tts `zh-CN-XiaoyiNeural`（rate=+5%, pitch=+10Hz）重新合成，比旧音色更活泼；
+  - 分段假设 `VOICE_MAP` 300 条 + `VOICE_SEGMENTS` 189 条；数字 0–20、100 在 SEGMENTS 里单字/单念；
+  - 停顿规则在 `02-voice.js`：`VOICE_GAP_BASE=110`、`VOICE_GAP_OP=170`（数字与「加/减/等于/大于/小于/和/分成…」两侧）、`voicePauseFor`（逗号顿号 280ms、句号问号感叹号 420ms、空白 40ms）；`tokenizeVoice` 返回 `[{src, gap}]`，`chainVoice` 按 gap 用 setTimeout 接下一段。
 - 猫头鹰模型：把新 GLB 转 base64 替换 `assets/js/owl-model-data.js` 里的字符串（命令：`base64 -w0 owl.glb`）。
 
 ### 改宠物 / 打卡规则
@@ -73,9 +83,9 @@ assets/
 - CSS：`:has()`、`aspect-ratio`、`clamp()`、`inset:` 简写、`gap` 用在 flex 上（66 不支持，间距用 margin；grid 的 `grid-gap` 可以）、`focus-visible`（用 `focus`）。
 - 资源：全部相对路径 `./assets/...`，禁止以 `/` 开头；禁止任何外链（CDN、Google Fonts、图床、统计脚本）；禁止 fetch 本地文件（file:// 会被拦截，模型类资源用 base64 内嵌，见 owl-model-data.js）。
 - 语音用本地 mp3（不要 wav/ogg）；不自动播放讲解，点读 + 大字字幕。
-- 改完自查：在源码目录执行
-  `grep -rnE '\?\.|\?\?|:has\(|aspect-ratio|clamp\(' index.html assets/css assets/js/0*.js assets/js/10-*.js`
-  应无结果（lib-three.min.js 和 owl-model-data.js 除外，勿改）。
+- 改完自查：在本目录（math/）执行
+  `grep -rnE '\?\.|\?\?|:has\(|aspect-ratio|clamp\(' index.html assets/css assets/js/0*.js assets/js/10-*.js assets/js/11-*.js`
+  应无结果（lib-three.min.js 和 owl-model-data.js 除外，勿改；注释里也不要写这些字样）。
 
 ## 本地预览
 

@@ -153,6 +153,74 @@ function cylinderFaces(r, h, color, capColor){
   faces.push({ pts: bottom.slice().reverse(), color: color, normal: [0,-1,0] });
   return faces;
 }
+/* v3.11.5 新增立体图形：由面点自动求外法线，再交给 drawFaces3D 做光影 */
+function makeFace3D(pts, color){
+  var u = [pts[1][0]-pts[0][0], pts[1][1]-pts[0][1], pts[1][2]-pts[0][2]];
+  var w = [pts[2][0]-pts[0][0], pts[2][1]-pts[0][1], pts[2][2]-pts[0][2]];
+  var n = [u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]];
+  var mx = 0, my = 0, mz = 0;
+  pts.forEach(function(p){ mx += p[0]; my += p[1]; mz += p[2]; });
+  mx /= pts.length; my /= pts.length; mz /= pts.length;
+  if(n[0]*mx + n[1]*my + n[2]*mz < 0){ n = [-n[0], -n[1], -n[2]]; }
+  return { pts: pts, color: color, normal: n };
+}
+/* n 棱柱：上下两个 n 边形 + n 个侧面 */
+function prismFaces(n, r, h, color, capColor, rot0){
+  var faces = [], i, a1, a2, top = [], bottom = [];
+  rot0 = rot0 || 0;
+  for(i=0;i<n;i++){
+    a1 = i/n*Math.PI*2 + rot0; a2 = (i+1)/n*Math.PI*2 + rot0;
+    top.push([Math.cos(a1)*r, h/2, Math.sin(a1)*r]);
+    bottom.push([Math.cos(a1)*r, -h/2, Math.sin(a1)*r]);
+    faces.push(makeFace3D([
+      [Math.cos(a1)*r,-h/2,Math.sin(a1)*r],[Math.cos(a2)*r,-h/2,Math.sin(a2)*r],
+      [Math.cos(a2)*r, h/2,Math.sin(a2)*r],[Math.cos(a1)*r, h/2,Math.sin(a1)*r]
+    ], color));
+  }
+  faces.push({ pts: top, color: capColor, normal: [0,1,0] });
+  faces.push({ pts: bottom.slice().reverse(), color: color, normal: [0,-1,0] });
+  return faces;
+}
+/* n 棱锥：n 个三角形侧面 + 底面 */
+function pyramidFaces(n, r, h, color, rot0){
+  var faces = [], i, a1, a2, base = [], apex = [0, h/2, 0];
+  rot0 = rot0 || 0;
+  for(i=0;i<n;i++){
+    a1 = i/n*Math.PI*2 + rot0; a2 = (i+1)/n*Math.PI*2 + rot0;
+    base.push([Math.cos(a1)*r, -h/2, Math.sin(a1)*r]);
+    faces.push(makeFace3D([
+      [Math.cos(a1)*r,-h/2,Math.sin(a1)*r],[Math.cos(a2)*r,-h/2,Math.sin(a2)*r], apex
+    ], color));
+  }
+  faces.push({ pts: base.slice().reverse(), color: color, normal: [0,-1,0] });
+  return faces;
+}
+/* 圆台 / 圆锥：r2 接近 0 时就是圆锥 */
+function frustumFaces(r1, r2, h, color, capColor){
+  var seg = 28, faces = [], i, a1, a2, am, slope = (r1 - r2);
+  for(i=0;i<seg;i++){
+    a1 = i/seg*Math.PI*2; a2 = (i+1)/seg*Math.PI*2; am = (a1+a2)/2;
+    faces.push({ color: color, normal: [Math.cos(am)*h, slope, Math.sin(am)*h], pts: [
+      [Math.cos(a1)*r1,-h/2,Math.sin(a1)*r1],[Math.cos(a2)*r1,-h/2,Math.sin(a2)*r1],
+      [Math.cos(a2)*r2, h/2,Math.sin(a2)*r2],[Math.cos(a1)*r2, h/2,Math.sin(a1)*r2]
+    ]});
+  }
+  var bottom = [];
+  for(i=0;i<seg;i++){
+    var a = i/seg*Math.PI*2;
+    bottom.push([Math.cos(a)*r1, -h/2, Math.sin(a)*r1]);
+  }
+  faces.push({ pts: bottom.slice().reverse(), color: color, normal: [0,-1,0] });
+  if(r2 > 0.05){
+    var top = [];
+    for(i=0;i<seg;i++){
+      var b = i/seg*Math.PI*2;
+      top.push([Math.cos(b)*r2, h/2, Math.sin(b)*r2]);
+    }
+    faces.push({ pts: top, color: capColor, normal: [0,1,0] });
+  }
+  return faces;
+}
 function drawFaces3D(ctx, W, H, faces, yaw, pitch, scale){
   var cx = W/2, cy = H/2;
   var light = [-0.45, 0.75, 0.65];
@@ -249,10 +317,16 @@ function drawSphere3D(ctx, W, H, yaw, pitch, baseColor){
 }
 function drawSolid(ctx, W, H, q, yaw, pitch){
   var scale = Math.min(W,H)*0.34*(q.size||1);
-  if(q.shape === "cube") drawFaces3D(ctx,W,H, boxFaces(0,0,0, 0.8,0.8,0.8, q.colors[1]), yaw, pitch, scale);
-  else if(q.shape === "cuboid") drawFaces3D(ctx,W,H, boxFaces(0,0,0, 1.18,0.62,0.62, q.colors[1]), yaw, pitch, scale);
-  else if(q.shape === "cylinder") drawFaces3D(ctx,W,H, cylinderFaces(0.68,1.72, q.colors[1], q.colors[0]), yaw, pitch, scale);
-  else drawSphere3D(ctx,W,H, yaw, pitch, q.colors[1]);
+  var c1 = q.colors[1], c0 = q.colors[0], c2 = q.colors[2];
+  if(q.shape === "cube") drawFaces3D(ctx,W,H, boxFaces(0,0,0, 0.8,0.8,0.8, c1), yaw, pitch, scale);
+  else if(q.shape === "cuboid") drawFaces3D(ctx,W,H, boxFaces(0,0,0, 1.18,0.62,0.62, c1), yaw, pitch, scale);
+  else if(q.shape === "cylinder") drawFaces3D(ctx,W,H, cylinderFaces(0.68,1.72, c1, c0), yaw, pitch, scale);
+  else if(q.shape === "cone") drawFaces3D(ctx,W,H, frustumFaces(0.86, 0.0, 1.78, c1, c0), yaw, pitch, scale);
+  else if(q.shape === "prism3") drawFaces3D(ctx,W,H, prismFaces(3, 1.02, 1.56, c1, c0, Math.PI/2), yaw, pitch, scale);
+  else if(q.shape === "pyramid4") drawFaces3D(ctx,W,H, pyramidFaces(4, 1.0, 1.62, c1, Math.PI/4), yaw, pitch, scale);
+  else if(q.shape === "prism6") drawFaces3D(ctx,W,H, prismFaces(6, 0.88, 1.5, c1, c0, 0), yaw, pitch, scale);
+  else if(q.shape === "frustum") drawFaces3D(ctx,W,H, frustumFaces(0.9, 0.52, 1.5, c1, c2), yaw, pitch, scale);
+  else drawSphere3D(ctx,W,H, yaw, pitch, c1);
 }
 function drawCubeStack(ctx, W, H, blocks, yaw, pitch){
   var xs = blocks.map(function(b){return b[0];}), ys = blocks.map(function(b){return b[1];}), zs = blocks.map(function(b){return b[2];});
@@ -271,10 +345,12 @@ function drawCubeStack(ctx, W, H, blocks, yaw, pitch){
   var scale = Math.min(W,H)*0.78 / Math.max(2.2, extent*1.25);
   drawFaces3D(ctx,W,H, faces, yaw, pitch, scale);
 }
-/* 按住拖动连续旋转：手转到哪，画面展示哪个角度；松手保持，带轻微惯性 */
-function setup3D(canvas, drawFn, initYaw, initPitch){
+/* 按住拖动连续旋转；v3.11.5 起默认空闲自动缓慢自转（拖拽时暂停，松手惯性停下后继续转） */
+function setup3D(canvas, drawFn, initYaw, initPitch, opts){
   var yaw = initYaw, pitch = initPitch;
-  var velYaw = 0, velPitch = 0, raf = null;
+  var velYaw = 0, velPitch = 0, raf = null, dragging = false, settle = 0, lastX = 0, lastY = 0, pid = null;
+  var spin = (opts && opts.spin) || 0;
+  function clampPitch(v){ return Math.max(-1.25, Math.min(1.25, v)); }
   function draw(){
     var r = canvas.getBoundingClientRect();
     var dpr = window.devicePixelRatio || 1;
@@ -289,15 +365,28 @@ function setup3D(canvas, drawFn, initYaw, initPitch){
     canvas.setAttribute("data-yaw", yaw.toFixed(3));
     canvas.setAttribute("data-pitch", pitch.toFixed(3));
   }
+  function loop(){
+    raf = null;
+    if(dragging) return;
+    var moving = false;
+    if(Math.abs(velYaw) > 0.0006 || Math.abs(velPitch) > 0.0006){
+      yaw += velYaw; pitch = clampPitch(pitch + velPitch);
+      velYaw *= 0.92; velPitch *= 0.92; moving = true;
+    }else if(spin){
+      if(settle > 0) settle--; else yaw += spin;
+      moving = true;
+    }
+    if(moving){ draw(); if(!dragging) raf = requestAnimationFrame(loop); }
+  }
+  function kick(){ if(raf === null && !dragging && (spin || Math.abs(velYaw) > 0.0006 || Math.abs(velPitch) > 0.0006)) raf = requestAnimationFrame(loop); }
   draw();
-  requestAnimationFrame(draw);
-  var dragging = false, lastX = 0, lastY = 0, pid = null;
+  if(spin) kick();
   canvas.addEventListener("pointerdown", function(ev){
     ev.preventDefault();
     dragging = true; pid = ev.pointerId;
     lastX = ev.clientX; lastY = ev.clientY;
-    velYaw = 0; velPitch = 0;
-    if(raf) cancelAnimationFrame(raf);
+    velYaw = 0; velPitch = 0; settle = 0;
+    if(raf){ cancelAnimationFrame(raf); raf = null; }
     try{ canvas.setPointerCapture(pid); }catch(e){}
   });
   canvas.addEventListener("pointermove", function(ev){
@@ -306,20 +395,14 @@ function setup3D(canvas, drawFn, initYaw, initPitch){
     lastX = ev.clientX; lastY = ev.clientY;
     velYaw = dx * 0.012; velPitch = dy * 0.012;
     yaw += velYaw;
-    pitch = Math.max(-1.25, Math.min(1.25, pitch + velPitch));
+    pitch = clampPitch(pitch + velPitch);
     draw();
   });
   function endDrag(ev){
     if(!dragging || (ev && ev.pointerId !== pid)) return;
     dragging = false;
-    (function inertia(){
-      if(Math.abs(velYaw) < 0.0006 && Math.abs(velPitch) < 0.0006) return;
-      yaw += velYaw;
-      pitch = Math.max(-1.25, Math.min(1.25, pitch + velPitch));
-      velYaw *= 0.92; velPitch *= 0.92;
-      draw();
-      raf = requestAnimationFrame(inertia);
-    })();
+    settle = 36;
+    kick();
   }
   canvas.addEventListener("pointerup", endDrag);
   canvas.addEventListener("pointercancel", endDrag);
@@ -327,12 +410,14 @@ function setup3D(canvas, drawFn, initYaw, initPitch){
     var step = 0.18;
     if(ev.key === "ArrowLeft"){ yaw -= step; draw(); ev.preventDefault(); }
     else if(ev.key === "ArrowRight"){ yaw += step; draw(); ev.preventDefault(); }
-    else if(ev.key === "ArrowUp"){ pitch = Math.min(1.25, pitch+step); draw(); ev.preventDefault(); }
-    else if(ev.key === "ArrowDown"){ pitch = Math.max(-1.25, pitch-step); draw(); ev.preventDefault(); }
+    else if(ev.key === "ArrowUp"){ pitch = clampPitch(pitch+step); draw(); ev.preventDefault(); }
+    else if(ev.key === "ArrowDown"){ pitch = clampPitch(pitch-step); draw(); ev.preventDefault(); }
+    else return;
+    settle = 36; kick();
   });
   return {
     draw: draw,
-    setView: function(y,p){ velYaw = 0; velPitch = 0; yaw = y; pitch = p; draw(); }
+    setView: function(y,p){ velYaw = 0; velPitch = 0; yaw = y; pitch = p; draw(); settle = 36; kick(); }
   };
 }
 
@@ -340,7 +425,7 @@ function setup3D(canvas, drawFn, initYaw, initPitch){
 function renderQuestion(){
   hideFeedback();
   var qs = session.questions, q = qs[session.round];
-  session.wrongThis = false;
+  session.wrongThis = false; session.wrongN = 0;
   renderDots(qs.length, session.round);
   setPrompt("第 "+(session.round+1)+" 题 · "+q.prompt, q.speak);
   var body = "", opts = [], showOpts = true;
@@ -401,15 +486,22 @@ function renderQuestion(){
     opts = (q.optionsValues||numOptions(q.answer)).map(function(v){ return {value:v,label:v}; });
     showOpts = false;
   }else if(q.kind === "shapeChoice"){
+    /* v3.11.5：图形下面不再写“左边/右边”，直接选图形名字 */
     body = '<div class="shape-choice-row">'
-      + '<div class="shape-choice-item"><canvas class="canvas-stage small" id="shapeCanvasL" tabindex="0" role="img" aria-label="左边的立体图形，按住拖动可以旋转"></canvas><div>左边</div></div>'
-      + '<div class="shape-choice-item"><canvas class="canvas-stage small" id="shapeCanvasR" tabindex="0" role="img" aria-label="右边的立体图形，按住拖动可以旋转"></canvas><div>右边</div></div>'
-      + '</div><div class="drag-hint">按住图形拖一拖，转个角度看看</div>';
-    opts = q.options;
+      + '<div class="shape-choice-item"><canvas class="canvas-stage small" id="shapeCanvasL" tabindex="0" role="img" aria-label="左边这个立体图形，会自动旋转"></canvas></div>'
+      + '<div class="shape-choice-item"><canvas class="canvas-stage small" id="shapeCanvasR" tabindex="0" role="img" aria-label="右边这个立体图形，会自动旋转"></canvas></div>'
+      + '</div><div class="drag-hint">图形会慢慢旋转，按住它还可以自己转</div>';
+    opts = q.options.map(function(o){
+      var lb = (typeof rubifyText === "function") ? rubifyText(o.label) : o.label;
+      return { value:o.value, aria:o.aria, label:'<span class="opt-name">'+lb+'</span>' };
+    });
   }else if(q.kind === "shape"){
-    body = '<canvas class="canvas-stage" id="shapeCanvas" tabindex="0" role="img" aria-label="立体图形，按住拖动可以旋转"></canvas>'
-       + '<div class="drag-hint">按住图形拖一拖，转个角度看看每个角落</div>';
-    opts = (q.optionNames||shuffle(["正方体","长方体","圆柱","球"])).map(function(v){ return {value:v,label:'<span style="font-size:24px">'+v+'</span>'}; });
+    body = '<canvas class="canvas-stage" id="shapeCanvas" tabindex="0" role="img" aria-label="立体图形，会自动旋转"></canvas>'
+       + '<div class="drag-hint">图形会慢慢旋转，按住它还可以自己转</div>';
+    opts = (q.optionNames||["正方体","长方体","圆柱","球"]).map(function(v){
+      var lb = (typeof rubifyText === "function") ? rubifyText(v) : v;
+      return {value:v,aria:"选"+v,label:'<span class="opt-name">'+lb+'</span>'};
+    });
   }else if(q.kind === "cubes"){
     body = '<canvas class="canvas-stage tall" id="cubeCanvas" tabindex="0" role="img" aria-label="小正方体堆，按住拖动可以旋转"></canvas>'
        + '<div class="drag-hint">按住积木拖一拖，看看藏在后面的小正方体</div>'
@@ -471,11 +563,11 @@ function renderQuestion(){
   if(q.kind === "split" || q.kind === "join") setupSplitDrag(q);
   if(q.kind === "shape"){
     setup3D($("shapeCanvas"), function(ctx,W,H,yaw,pitch){ drawSolid(ctx,W,H,q,yaw,pitch); },
-      q.yaw!==undefined?q.yaw:-0.6, q.pitch!==undefined?q.pitch:0.42);
+      q.yaw!==undefined?q.yaw:-0.6, q.pitch!==undefined?q.pitch:0.42, {spin:0.008});
   }
   if(q.kind === "shapeChoice"){
-    setup3D($("shapeCanvasL"), function(ctx,W,H,yaw,pitch){ drawSolid(ctx,W,H,q.pair[0],yaw,pitch); }, q.pair[0].yaw, q.pair[0].pitch);
-    setup3D($("shapeCanvasR"), function(ctx,W,H,yaw,pitch){ drawSolid(ctx,W,H,q.pair[1],yaw,pitch); }, q.pair[1].yaw, q.pair[1].pitch);
+    setup3D($("shapeCanvasL"), function(ctx,W,H,yaw,pitch){ drawSolid(ctx,W,H,q.pair[0],yaw,pitch); }, q.pair[0].yaw, q.pair[0].pitch, {spin:0.008});
+    setup3D($("shapeCanvasR"), function(ctx,W,H,yaw,pitch){ drawSolid(ctx,W,H,q.pair[1],yaw,pitch); }, q.pair[1].yaw, q.pair[1].pitch, {spin:0.008});
   }
   if(q.kind === "cubes"){
     var ctl = setup3D($("cubeCanvas"), function(ctx,W,H,yaw,pitch){ drawCubeStack(ctx,W,H,q.blocks,yaw,pitch); }, -0.6, 0.5);
@@ -750,15 +842,18 @@ function markCorrect(q){
   if(!session.wrongThis){
     session.firstTry++; session.earned += 1; addStars(1);
   }
+  /* v3.11.5：答对只给简短肯定 + 结果（如“真棒！一共有 8 个。”），长解释留到答错时再说 */
   var p = praise();
-  var fb = p + " " + q.explain.replace(/</g,"&lt;");
+  var res = q.result !== undefined ? q.result : q.explain;
+  var fb = p + " " + res.replace(/</g,"&lt;");
   if(q.kind === "compare"){
-    fb += '<span class="koujue">'+(q.answer==="same" ? "两边一样大" : "大口朝大数，尖尖朝小数")+'</span>';
     var mid = $("vsMid");
     if(mid){ mid.textContent = q.sign; mid.classList.add("solved"); }
   }
   showFeedback(fb,"good");
-  speak(p + (q.explainSpeak!==undefined ? q.explainSpeak : q.explain));
+  var spRes = q.resultSpeak !== undefined ? q.resultSpeak
+    : (q.explainSpeak!==undefined ? q.explainSpeak : q.explain);
+  speak(p + spRes);
   soundGood(); starRain(10);
   if(q.kind === "frog"){
     var frog = $("frog");
@@ -783,8 +878,11 @@ function answerQuestion(q, btn){
     markCorrect(q);
   }else{
     session.wrongThis = true;
+    session.wrongN = (session.wrongN || 0) + 1;
     btn.classList.add("wrong"); btn.disabled = true;
-    showFeedback("没关系，再想一想。"+(q.hintDisplay||q.hint),"hint");
+    var wtext = "没关系，再想一想。" + (q.hintDisplay || q.hint);
+    if(session.wrongN >= 2 && q.explain) wtext += " " + q.explain;
+    showFeedback(wtext,"hint");
     speak("没关系，再想一想。"+(q.hintSpeak!==undefined?q.hintSpeak:q.hint));
     soundHint();
   }

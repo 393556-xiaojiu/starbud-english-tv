@@ -53,7 +53,8 @@ $("soundBtn").addEventListener("click", function(){
   else replaySpeak();
 });
 function setPrompt(text, speakText){
-  $("promptText").textContent = text;
+  /* v3.11.5：题面汉字上方加拼音（span.py 的 data-py 由 CSS ::before 画出，textContent 仍是纯文字） */
+  $("promptText").innerHTML = (typeof rubifyText === "function") ? rubifyText(text) : String(text).replace(/</g,"&lt;");
   speak(speakText || text);
 }
 function hideFeedback(){

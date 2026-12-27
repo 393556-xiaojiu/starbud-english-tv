@@ -91,11 +91,11 @@ const LETTER_WORDS = [
   ['z', 'zebra', '斑马', '🦓', 'wiggle', '/z/'],
 ];
 
-/* 常用单词 8 大类：颜色 6 个常用色；动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物 各 50 个常用词
+/* 常用单词 8 大类：颜色 15 个常用色（v3.4.0 由 6 色扩到 12 色，v3.11.4 再由 12 色扩到 15 色）；动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物 各 50 个常用词
  * 说明：标成 "x:xxx" 的 emoji 为系统表情里没有对应图案的词，由 scripts/build-custom-emoji.mjs
  *       生成同风格本地 SVG（icons/emoji/x-*.svg），其余全部使用 Twemoji 15.1。
  *       v3.7.0 起「水果」「身体」两类的 100 个词改用实物照片 "p:<fruit|body>-<slug>"：
- *       对应 icons/emoji/p-*.webp（400×400 白底实拍风格照片），由 build-emoji-assets.mjs 登记进
+ *       对应 icons/emoji/p-*.png（320×320 透明底实物照片，v3.11.3 起由白底 WebP 改为透明 PNG），由 build-emoji-assets.mjs 登记进
  *       data/emoji-map.js，运行时仍由 bigEmoji() 以 <img> 加载，离线预缓存。 */
 const NUM_EN_ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const NUM_EN_TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty'];
@@ -234,6 +234,9 @@ const CATEGORIES = [
       ['brown', '棕色', '🟤', 'bounce'],
       ['gray', '灰色', 'x:color-gray', 'wiggle'],
       ['gold', '金色', 'x:color-gold', 'pop'],
+      ['silver', '银色', 'x:color-silver', 'wiggle'],
+      ['beige', '米色', 'x:color-beige', 'sway'],
+      ['cyan', '青色', 'x:color-cyan', 'float'],
     ],
   },
   {
@@ -617,7 +620,7 @@ const BASE_FILES = [
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './audio/README.md',
   // v3.6.1：音标内嵌字体（Noto Sans 子集，两个 woff2 合计约 14 KB），不依赖电视系统字体是否含 IPA 字形
   './fonts/ipa-regular.woff2', './fonts/ipa-bold.woff2',
-  ...fs.readdirSync(path.join(ROOT, 'icons', 'emoji')).filter(f => /\.(svg|webp)$/.test(f)).sort().map(f => `./icons/emoji/${f}`),
+  ...fs.readdirSync(path.join(ROOT, 'icons', 'emoji')).filter(f => /\.(svg|png)$/.test(f)).sort().map(f => `./icons/emoji/${f}`),
 ];
 const audioFiles = fs.readdirSync(AUDIO_DIR).filter(f => /\.(mp3|m4a|aac|ogg)$/i.test(f)).sort();
 const precache = [...BASE_FILES, ...audioFiles.map(f => `./audio/${f}`)];

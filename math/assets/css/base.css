@@ -12,7 +12,7 @@
     padding-bottom:0;
   }
   button{font-family:inherit;cursor:pointer;touch-action:manipulation}
-  button:focus{outline:4px solid #ffb703;outline-offset:2px}
+  button:focus{outline:none}
   .wrap{max-width:1020px;margin:0 auto;padding:18px 16px 48px;position:relative}
 
   /* ---------- 首页 ---------- */
@@ -244,7 +244,7 @@
     touch-action:none;cursor:grab}
   .canvas-stage.tall{height:310px}
   .canvas-stage:active{cursor:grabbing}
-  .canvas-stage:focus{outline:4px solid #ffb703;outline-offset:2px}
+  .canvas-stage:focus{outline:none}
   .view-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
   /* 凑十场景压紧，尽量一屏看全 */
   .stage-area{gap:13px}
@@ -255,7 +255,7 @@
   /* 青蛙拖动 */
   .frog{touch-action:none;cursor:grab;background:none;border:0;padding:0}
   .frog.dragging{filter:drop-shadow(0 10px 10px rgba(36,50,74,.35))}
-  .frog:focus{outline:4px solid #ffb703;outline-offset:2px;border-radius:50%}
+  .frog:focus{outline:none}
   /* 逻辑大冒险：分类拖拽 */
   .classify-pile{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px;min-height:96px}
   .classify-item{width:92px;min-height:96px;border:4px solid #dbe7f2;background:#f7fbff;border-radius:20px;
@@ -522,7 +522,7 @@
   .cat-tap-layer{position:absolute;top:0;right:0;bottom:0;left:0;z-index:10;border:0;background:transparent;padding:0;margin:0;
     cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;border-radius:30px}
   .cat-tap-layer:active{cursor:grabbing}
-  .cat-tap-layer:focus{outline:4px solid #ffb703;outline-offset:-4px}
+  .cat-tap-layer:focus{outline:none}
   /* 视频被 iOS 拦截/暂停时的唤醒覆盖层：醒目大按钮，点一下必播 */
   .cat-wake{position:absolute;top:0;right:0;bottom:0;left:0;z-index:20;border:0;padding:0;margin:0;display:none;
     background:linear-gradient(180deg,rgba(255,240,246,0) 52%,rgba(255,214,232,.38));
@@ -602,7 +602,6 @@
     transform:translateX(-50%);cursor:pointer;user-select:none;-webkit-user-select:none;
     background:transparent;touch-action:manipulation;z-index:2}
   .xing-zone:focus{outline:none}
-  .xing-zone:focus{outline:4px solid #ffb703;outline-offset:-4px;border-radius:24px}
   .xing-shadow{position:absolute;left:50%;bottom:-1%;width:64%;height:4.4%;transform:translateX(-50%);
     border-radius:50%;background:rgba(150,80,60,.22);filter:blur(7px);z-index:0}
   .cat-scene[data-xing-state="joy"] .xing-shadow,.cat-scene[data-xing-state="play"] .xing-shadow{
@@ -708,3 +707,260 @@
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   }
+
+  /* ============================================================
+     v3.11.5 深紫星空主题（对齐英语乐园）
+     只覆盖配色与少量新组件外观；class / id 一个都不改。
+     ============================================================ */
+  html{background:#120D30}
+  body{
+    color:#fff;
+    background:#140F36;
+  }
+  /* 渐变与星点都画在 fixed 的伪元素上：页面比一屏长时，滚到下方仍是深紫星空（老 WebView 对 body 固定背景支持不稳） */
+  body::before{
+    content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(1100px 760px at 88% -12%, rgba(126,98,255,.42), transparent 62%),
+      radial-gradient(900px 700px at -8% 112%, rgba(39,196,176,.22), transparent 60%),
+      linear-gradient(160deg,#120D30 0%,#1A1240 48%,#241653 100%);
+  }
+  body::after{
+    content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none;opacity:.6;
+    background-image:
+      radial-gradient(circle 1.5px at 32px 44px, rgba(255,255,255,.8) 98%, transparent 100%),
+      radial-gradient(circle 1.2px at 128px 108px, rgba(255,255,255,.55) 98%, transparent 100%),
+      radial-gradient(circle 1.8px at 236px 72px, rgba(255,222,150,.7) 98%, transparent 100%),
+      radial-gradient(circle 1.1px at 76px 186px, rgba(255,255,255,.45) 98%, transparent 100%),
+      radial-gradient(circle 1.4px at 316px 152px, rgba(170,200,255,.55) 98%, transparent 100%);
+    background-size:260px 240px,190px 170px,420px 360px,150px 140px,340px 300px;
+    background-repeat:repeat;
+  }
+  .wrap{position:relative;z-index:1}
+
+  /* ---------- 首页 ---------- */
+  h1{color:#fff}
+  h1 .nine{color:#FFD84D}
+  .subtitle{color:rgba(255,255,255,.62)}
+  .star-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,226,122,.45);color:#FFE27A;box-shadow:none}
+  .hero{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 44px rgba(0,0,0,.3);border-radius:32px}
+  .hero::before{background:rgba(124,107,255,.28)}
+  .hero::after{background:rgba(255,226,122,.14)}
+  .hero-text p{color:rgba(255,255,255,.86)}
+  .task-btn{background:linear-gradient(135deg,#FFD84D,#FFAE3B);color:#2B1A00;box-shadow:0 10px 26px rgba(255,174,59,.34);border-radius:24px}
+  .task-btn:active{box-shadow:0 4px 14px rgba(255,174,59,.3)}
+  .task-btn .t2{color:rgba(43,26,0,.8);opacity:1}
+  .section-title h2{color:#fff}
+  .section-title span{color:rgba(255,255,255,.5)}
+  .card{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-bottom:1px solid rgba(255,255,255,.13);
+    border-radius:28px;box-shadow:0 16px 34px rgba(0,0,0,.26);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  .card .icon{box-shadow:0 8px 16px rgba(0,0,0,.22)}
+  .card h3{color:#fff}
+  .card .unit{color:#FFE27A}
+  .card .desc{color:rgba(255,255,255,.62)}
+  .progress-row{color:rgba(255,255,255,.55)}
+  .progress-row .pct{color:#FFE27A}
+  .bar{background:rgba(255,255,255,.12)}
+  .bar i{background:linear-gradient(90deg,#FFD84D,#FF9A5A)}
+  .done-tag{color:#7CF3D8!important}
+  .sticker{background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.2);color:rgba(255,255,255,.45)}
+  .sticker.got{background:rgba(255,226,122,.12);border:2px solid rgba(255,226,122,.6);color:#FFE9A8;box-shadow:0 8px 20px rgba(255,174,59,.16)}
+  .parent-note{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.66);box-shadow:none}
+  .parent-note b{color:#FFE27A}
+  .cat-home{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 34px rgba(0,0,0,.26)}
+  .cat-home-name{color:#fff}
+  .lv-badge{background:rgba(255,255,255,.18)}
+  .check-badge{background:rgba(52,211,153,.25);color:#9DF5CF}
+  .check-badge.no{background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);border:1px dashed rgba(255,255,255,.32)}
+  .exp-bar{background:rgba(255,255,255,.12)}
+  .exp-bar i{background:linear-gradient(90deg,#FFD84D,#FF9A5A)}
+  .cat-home-sub{color:rgba(255,255,255,.6)}
+  .cat-check-btn{background:linear-gradient(135deg,#FFD84D,#FFAE3B);color:#2B1A00;box-shadow:0 8px 20px rgba(255,174,59,.3)}
+  .game-cat-mini .mini-label{color:rgba(255,255,255,.68)}
+  .stage-tag{background:rgba(255,255,255,.1);color:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.2)}
+
+  /* ---------- 游戏页 ---------- */
+  .icon-btn{background:rgba(255,255,255,.09);color:#fff;border:2px solid rgba(255,255,255,.18);box-shadow:none}
+  .icon-btn:active{box-shadow:none}
+  .game-title{color:#fff}
+  .pill{background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.16)}
+  .pill.now{background:linear-gradient(135deg,#FFD84D,#FFAE3B);border-color:transparent;color:#2B1A00}
+  .pill.done{background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.5);color:#9DF5CF}
+  .dots i{background:rgba(255,255,255,.18)}
+  .dots i.now{background:#FFD84D}
+  .dots i.done{background:#34D399}
+  .prompt-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:32px;box-shadow:0 20px 44px rgba(0,0,0,.3)}
+  .prompt{color:#fff}
+  .listen-btn{background:rgba(124,107,255,.3);color:#ECE8FF;border:2px solid rgba(154,138,255,.55);box-shadow:0 6px 16px rgba(91,75,214,.3)}
+  .listen-btn:active{box-shadow:none}
+  .equation{color:#fff}
+  .equation .hl{color:#FFD84D}
+  .equation .blank,.balance-eq .blank{border:3px dashed #FFD84D;color:#FFE27A;background:rgba(255,226,122,.12)}
+  .options .opt{border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.09);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22);border-radius:24px}
+  .opt small{color:rgba(255,255,255,.62)}
+  .opt:active{box-shadow:0 3px 10px rgba(0,0,0,.2)}
+  .opt.right{background:rgba(52,211,153,.24);border-color:#34D399;color:#B9FFDD;box-shadow:0 0 0 2px rgba(52,211,153,.30),0 8px 20px rgba(0,0,0,.2)}
+  .opt.wrong{background:rgba(255,107,129,.2);border-color:#FF6B81;color:#FFC2CC;box-shadow:none;opacity:.72}
+  .opt:disabled{opacity:.5}
+  .opt.right:disabled{opacity:1}
+  .feedback.good{background:rgba(52,211,153,.18);color:#C9FFE4;border:2px solid rgba(52,211,153,.5);box-shadow:none}
+  .feedback.hint{background:rgba(255,226,122,.12);color:#FFE9B0;border:2px dashed rgba(255,226,122,.55)}
+  .next-btn{background:linear-gradient(135deg,#FFD84D,#FFAE3B);color:#2B1A00;box-shadow:0 10px 24px rgba(255,174,59,.35)}
+  .next-btn:active{box-shadow:0 4px 12px rgba(255,174,59,.3)}
+  .opt-name{display:inline-block;font-weight:900}
+
+  /* 题面注音：拼音由 .py 的 ::before 画在汉字正上方，textContent 不受影响 */
+  .py{position:relative;display:inline-block;padding-top:.56em;margin:0 .03em;line-height:1.2}
+  .py::before{content:attr(data-py);position:absolute;left:50%;top:0;transform:translateX(-50%);
+    font-size:.44em;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:0;
+    color:#FFE27A;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+  .pn{color:#7CF3D8;font-weight:900}
+
+  /* 凑十法分步卡片 */
+  .couten-task{font-size:24px;font-weight:800;color:rgba(255,255,255,.78);text-align:center;line-height:1.45;margin-top:-4px}
+  .eq-steps{display:flex;justify-content:center;flex-wrap:wrap;margin:0 auto}
+  .eq-step{display:flex;align-items:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);
+    border-radius:20px;padding:8px 16px;margin:4px 6px;color:#fff}
+  .eq-step.ok{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.12)}
+  .eq-step.ask{border-color:rgba(255,226,122,.65);background:rgba(255,226,122,.1)}
+  .eq-no{flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7C6BFF,#5B4BD6);
+    color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center;margin-right:10px}
+  .eq-step.ok .eq-no{background:linear-gradient(135deg,#34D399,#0FA474);color:#04291B}
+  .eq-step.ask .eq-no{background:linear-gradient(135deg,#FFD84D,#FFAE3B);color:#2B1A00}
+  .eq-text{font-size:30px;font-weight:900;letter-spacing:.02em}
+  .eq-step .hl{color:#FFD84D}
+  .eq-tag{margin-left:10px;font-size:18px;font-weight:800;color:rgba(255,255,255,.6);white-space:nowrap}
+  .eq-step.ok .eq-tag{color:#9DF5CF}
+  .eq-step.ask .eq-tag{color:#FFE27A}
+  .decomp{background:rgba(255,255,255,.05);border:1px dashed rgba(255,226,122,.4);border-radius:24px}
+  .decomp-main{color:#fff}
+  .decomp-main b{color:#FFD84D}
+  .decomp-sub{color:rgba(255,255,255,.7)}
+
+  /* 十格框 / 凑十 */
+  .tenframe{background:rgba(255,255,255,.08);border:3px solid rgba(255,214,120,.65);border-radius:22px}
+  .cell{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2)}
+  .cell.empty{border:2px dashed rgba(255,226,122,.75);background:rgba(255,226,122,.06)}
+  .cell.empty.drop-hot{border-color:#34D399;background:rgba(52,211,153,.25)}
+  .side-ball .tag{background:#34D399;color:#04291B;box-shadow:none}
+  .side-ball.counted .ball{outline:3px solid #34D399}
+  .plus-sign{color:rgba(255,255,255,.4)}
+  .side-ball.selected .ball,.chip.selected{outline:4px solid #FFD84D;transform:scale(1.08)}
+  .side-ball.circled .ball{outline:3px dashed #FFB84D;outline-offset:3px}
+  .drag-hint{color:#FFE9A8}
+
+  /* 点数星星 / 比大小 / 数轴 / 规律 */
+  .sky{border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .count-star .tag{background:#FFD84D;color:#2B1A00}
+  .count-count{color:#fff}
+  .vs-card{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);border-radius:24px}
+  .vs-card .num{color:#fff}
+  .vs-mid{color:rgba(255,255,255,.45)}
+  .vs-mid.solved{color:#34D399}
+  .opt .cmp-word{color:rgba(255,255,255,.72)}
+  .nl-track{background:rgba(255,255,255,.18)}
+  .nl-tick{background:rgba(255,255,255,.35)}
+  .nl-label{color:rgba(255,255,255,.68)}
+  .nl-badge{background:linear-gradient(135deg,#7C6BFF,#5B4BD6);color:#fff}
+  .nl-badge.target{background:rgba(255,255,255,.08);color:#FFD84D;border:2px dashed #FFD84D}
+  .nl-arc{border-color:#FFB84D}
+  .pattern-cell{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);border-radius:18px}
+  .pattern-cell.unknown{border:2px dashed #FFD84D;background:rgba(255,226,122,.08);color:#FFD84D}
+  .rotate-btn{background:rgba(124,107,255,.26);color:#ECE8FF;border:2px solid rgba(154,138,255,.5);box-shadow:none}
+  .rotate-btn:active{box-shadow:none}
+
+  /* 结算 */
+  .finish h3{color:#fff}
+  .finish p{color:rgba(255,255,255,.72)}
+  .finish .sticker-get{background:rgba(255,226,122,.12);border:2px solid rgba(255,226,122,.55);color:#FFE9A8}
+  .btn-green{background:linear-gradient(135deg,#FFD84D,#FFAE3B);color:#2B1A00;box-shadow:0 10px 24px rgba(255,174,59,.32)}
+  .btn-plain{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.2);box-shadow:none}
+  .finish-pet{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+  .finish-pet .fp-title{color:#fff}
+  .finish-pet .fp-sub{color:rgba(255,255,255,.65)}
+
+  /* 分与合 / 分类 */
+  .basket{background:rgba(124,107,255,.14);border:2px dashed rgba(154,138,255,.55);border-radius:24px}
+  .basket-label{color:#ECE8FF}
+  .basket.drop-hot{border-color:#34D399;background:rgba(52,211,153,.18)}
+  .classify-item{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);box-shadow:0 6px 14px rgba(0,0,0,.2);border-radius:22px}
+  .classify-item .iname{color:#fff}
+  .classify-item.selected{outline:4px solid #FFD84D}
+  .classify-basket{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.06)}
+  .classify-basket[data-cat-basket="0"]{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.55)}
+  .classify-basket[data-cat-basket="1"]{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.55)}
+  .classify-basket .basket-label{color:#fff}
+  .classify-basket.drop-hot{border-color:#FFD84D;background:rgba(255,226,122,.16)}
+  .mini-item .mini-name{color:rgba(255,255,255,.72)}
+
+  /* 逻辑大冒险图示 */
+  .queue-person .pname{color:rgba(255,255,255,.78)}
+  .queue-person.me .pname{color:#FFD84D}
+  .diagram-caption{color:rgba(255,255,255,.66)}
+  .relation-row{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff}
+  .balance-eq{color:#fff}
+  .shape-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+  .shape-card .slabel{color:#fff}
+  .shape-card .ssub{color:rgba(255,255,255,.62)}
+
+  /* 3D 画布 */
+  .canvas-stage{background:radial-gradient(circle at 50% 40%, #3C3183 0%, #2A1F5E 55%, #1A1340 100%);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.14), 0 16px 34px rgba(0,0,0,.3);border-radius:26px}
+  .shape-choice-item{color:rgba(255,255,255,.7)}
+
+  /* ---------- 星星人小屋 / 打卡 ---------- */
+  .cat-stage{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 44px rgba(0,0,0,.3)}
+  .cat-bubble{background:rgba(255,255,255,.12);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+  .cat-bubble::after{border-top-color:rgba(255,255,255,.12)}
+  .cat-scene{background:radial-gradient(circle at 50% 44%, #3C3183 0%, #241653 62%, #150F35 100%);
+    border:2px solid rgba(255,255,255,.16);box-shadow:0 20px 44px rgba(0,0,0,.35)}
+  .cat-hint{background:rgba(18,13,48,.78);color:#FFE9A8;box-shadow:none}
+  .cat-name-row{color:#fff}
+  .cat-stats-sub{color:rgba(255,255,255,.65)}
+  .name-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.82)}
+  .name-chip.on{background:linear-gradient(135deg,#FFD84D,#FFAE3B);border-color:transparent;color:#2B1A00}
+  .growth-cell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+  .growth-cell .gname{color:#fff}
+  .growth-cell .glv{color:rgba(255,255,255,.55)}
+  .growth-cell.locked .gname{color:rgba(255,255,255,.4)}
+  .growth-cell.now{border-color:#FFD84D;background:rgba(255,226,122,.12);box-shadow:0 12px 26px rgba(0,0,0,.28)}
+  .outfit-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 28px rgba(0,0,0,.24)}
+  .outfit-card .oname{color:#fff}
+  .outfit-card .ocond{color:rgba(255,255,255,.55)}
+  .outfit-card.wearing{border-color:#34D399;background:rgba(52,211,153,.14)}
+  .outfit-card .wear-tag{background:#34D399;color:#04291B}
+  .outfit-card .cat-photo{background:#2A1F5E}
+  .check-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 30px rgba(0,0,0,.24)}
+  .check-stat .num{color:#FFD84D}
+  .check-stat .lab{color:rgba(255,255,255,.65)}
+  .task-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.9);box-shadow:none}
+  .task-item .tick{border-color:rgba(255,255,255,.32)}
+  .task-item.done{color:#9DF5CF}
+  .task-item.done .tick{background:#34D399;border-color:#34D399}
+  .task-item .tprog{color:rgba(255,255,255,.5)}
+  .calendar{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 34px rgba(0,0,0,.26)}
+  .calendar h3{color:#fff}
+  .cal-head{color:rgba(255,255,255,.55)}
+  .cal-cell{background:rgba(255,255,255,.07);color:rgba(255,255,255,.82)}
+  .cal-cell.today{outline:2px solid #FFD84D;background:rgba(255,226,122,.14);color:#FFE27A}
+  .cal-cell.checked{background:rgba(124,107,255,.38);color:#fff}
+  .big-check-btn{background:linear-gradient(135deg,#FFD84D,#FFAE3B);color:#2B1A00;box-shadow:0 10px 24px rgba(255,174,59,.3)}
+  .big-check-btn:disabled{background:rgba(255,255,255,.1);color:rgba(255,255,255,.4);box-shadow:none}
+  .milestone{background:rgba(255,255,255,.06);border:2px dashed rgba(255,226,122,.5);color:#FFE9A8}
+  .milestone.got{background:rgba(255,226,122,.12);border-style:solid}
+  .stage-badge{border-color:rgba(255,226,122,.6);background:#241653}
+  .celebrate{background:radial-gradient(circle at 50% 42%, rgba(78,60,166,.97) 0%, rgba(40,26,96,.97) 60%, rgba(18,13,48,.98) 100%)}
+  .celebrate-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:32px;padding:24px 20px;
+    box-shadow:0 24px 60px rgba(0,0,0,.4)}
+  .celebrate h2{color:#fff}
+  .celebrate p{color:rgba(255,255,255,.82)}
+  .celebrate-cats .arrow{color:#FFD84D}
+  .celebrate-cats .cat-photo{border-color:rgba(255,255,255,.2);background:#241653}
+  .celebrate-btn{background:linear-gradient(135deg,#FFD84D,#FFAE3B);color:#2B1A00;box-shadow:0 10px 24px rgba(255,174,59,.32)}
+  .celebrate-rays{opacity:.14}
+
+  /* 遥控焦点：注入样式已把 outline/box-shadow 置 none，这里用滤镜光晕 + 描边提示当前位置 */
+  .tv-focus{filter:drop-shadow(0 0 12px rgba(255,226,122,.95)) brightness(1.12)}
+  .card.tv-focus,.opt.tv-focus,.pill.tv-focus,.name-chip.tv-focus,.outfit-card.tv-focus,.growth-cell.tv-focus,
+  .sticker.tv-focus,.btn-plain.tv-focus,.icon-btn.tv-focus,.listen-btn.tv-focus,.rotate-btn.tv-focus,
+  .classify-item.tv-focus,.basket.tv-focus,.task-item.tv-focus,.cal-cell.tv-focus{border-color:#FFE27A!important}

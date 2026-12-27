@@ -1541,6 +1541,36 @@
           "anim": "pop",
           "audio": "f_word_gold.mp3",
           "zhAudio": "f_zh_gold.mp3"
+        },
+        {
+          "id": "silver",
+          "en": "silver",
+          "zh": "银色",
+          "ipa": "ˈsɪlvɚ",
+          "emoji": "x:color-silver",
+          "anim": "wiggle",
+          "audio": "f_word_silver.mp3",
+          "zhAudio": "f_zh_silver.mp3"
+        },
+        {
+          "id": "beige",
+          "en": "beige",
+          "zh": "米色",
+          "ipa": "ˈbeɪʒ",
+          "emoji": "x:color-beige",
+          "anim": "sway",
+          "audio": "f_word_beige.mp3",
+          "zhAudio": "f_zh_beige.mp3"
+        },
+        {
+          "id": "cyan",
+          "en": "cyan",
+          "zh": "青色",
+          "ipa": "ˈsaɪæn",
+          "emoji": "x:color-cyan",
+          "anim": "float",
+          "audio": "f_word_cyan.mp3",
+          "zhAudio": "f_zh_cyan.mp3"
         }
       ]
     },

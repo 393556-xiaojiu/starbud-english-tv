@@ -18,12 +18,21 @@ function uniqueQuestions(count, gen){
   }
   return out;
 }
+/* v3.11.5：立体图形从 4 种扩到 9 种；round 表示有圆圆的面，roll 表示能滚动 */
 var SHAPE_DEFS={
-  cube:{name:"正方体", hint:"正方体方方正正的，每一面都是正方形，像魔方一样。"},
-  cuboid:{name:"长方体", hint:"长方体长长的，像一块砖头、一个文具盒。"},
-  cylinder:{name:"圆柱", hint:"圆柱上下是圆圆的面，侧面能滚，像易拉罐。"},
-  sphere:{name:"球", hint:"球圆溜溜的，没有平平的面，能到处滚。"}
+  cube:{name:"正方体", round:false, roll:false, hint:"正方体方方正正的，每一面都是正方形，像魔方一样。"},
+  cuboid:{name:"长方体", round:false, roll:false, hint:"长方体长长的，像一块砖头、一个文具盒。"},
+  cylinder:{name:"圆柱", round:true, roll:true, hint:"圆柱上下是圆圆的面，侧面能滚，像易拉罐。"},
+  sphere:{name:"球", round:false, roll:true, hint:"球圆溜溜的，没有平平的面，能到处滚。"},
+  cone:{name:"圆锥", round:true, roll:false, hint:"圆锥上面尖尖的，底下是圆圆的面，像冰淇淋蛋筒。"},
+  prism3:{name:"三棱柱", round:false, roll:false, hint:"三棱柱上下是两个三角形，侧面是长方形，像一块三棱镜。"},
+  pyramid4:{name:"四棱锥", round:false, roll:false, hint:"四棱锥底下是四边形，四个侧面都是三角形，像金字塔。"},
+  prism6:{name:"六棱柱", round:false, roll:false, hint:"六棱柱上下是两个六边形，像六角铅笔。"},
+  frustum:{name:"圆台", round:true, roll:false, hint:"圆台上下都是圆圆的面，上面小、下面大，像花盆、纸杯。"}
 };
+var SHAPE_ROLL_KEYS=["sphere","cylinder"];
+var SHAPE_ROUND_KEYS=["cylinder","cone","frustum"];
+var SHAPE_BOX_KEYS=["cube","cuboid","prism3","pyramid4","prism6"];
 var COUTEN_THEMES=[
   {name:"粉色的圆", emoji:"", ball:"pink"},
   {name:"饼干", emoji:"🍪", ball:""},
@@ -63,7 +72,9 @@ function buildQuestions(id){
         speak:"点一点星星，一颗一颗数，数完告诉我一共有几颗。",
         hint:"再慢慢数一遍，点过的星星上面有数字，最后一个数字就是一共有几颗。",
         explain:"一共有 "+n+" 颗星星，数得真仔细！",
-        explainSpeak:"一共有几颗，"+n };
+        explainSpeak:"一共有几颗，"+n,
+        result:"一共有 "+n+" 颗星星。",
+        resultSpeak:"一共有"+n+"颗星星。" };
     });
   }
   if(id==="compare"){
@@ -82,7 +93,11 @@ function buildQuestions(id){
         speak:"比一比，"+left+"和"+right+"，哪个大",
         hint:"数一数两边的圆点，或者想一想：数数的时候，越往后数的数越大。",
         explain:left+" "+sign+" "+right+"，"+ansText+"！",
-        explainSpeak:left+"和"+right+"，"+ansText };
+        explainSpeak:left+"和"+right+"，"+ansText,
+        result: ans==="same" ? left+" 等于 "+right+"，两边一样大。"
+          : left+(ans==="left"?" 大于 ":" 小于 ")+right+"。",
+        resultSpeak: ans==="same" ? left+"等于"+right+"，两边一样大。"
+          : left+(ans==="left"?"大于":"小于")+right+"。" };
     });
   }
   if(id==="split"){
@@ -100,7 +115,9 @@ function buildQuestions(id){
           hint:"从 "+known+" 往后数到 "+total+"，数了几个数，答案就是几。",
           hintSpeak:"想一想，"+total+"减"+known+"等于几",
           explain:total+" 分成 "+known+" 和 "+ans+"，记住了吗？",
-          explainSpeak:total+"分成"+known+"和"+ans };
+          explainSpeak:total+"分成"+known+"和"+ans,
+          result:total+" 可以分成 "+known+" 和 "+ans+"。",
+          resultSpeak:total+"可以分成"+known+"和"+ans+"。" };
       }
       var a=randInt(2,total-2), b=total-a;
       return { kind:"join", a:a, b:b, answer:total,
@@ -110,15 +127,18 @@ function buildQuestions(id){
         hint:"先记住大数 "+Math.max(a,b)+"，再往后数 "+Math.min(a,b)+" 个。",
         hintSpeak:"想一想，"+a+"加"+b+"等于几",
         explain:a+" 和 "+b+" 合起来是 "+total+"！",
-        explainSpeak:a+"加"+b+"等于"+total };
+        explainSpeak:a+"加"+b+"等于"+total,
+        result:a+" 加 "+b+" 等于 "+total+"。",
+        resultSpeak:a+"加"+b+"等于"+total+"。" };
     });
   }
   if(id==="shapes"){
-    var shapeKeys=["cube","cuboid","cylinder","sphere"];
+    var shapeKeys=Object.keys(SHAPE_DEFS);
     var palettes2=[
       ["#ffd166","#f4a259","#e76f51"],["#a8dadc","#457b9d","#1d3557"],
       ["#ffc8dd","#ff8fab","#e75480"],["#b9fbc0","#43c465","#2b9348"],
-      ["#cdb4f6","#9b5de5","#6d3bbf"],["#ffe5b4","#ffb703","#fb8500"]
+      ["#cdb4f6","#9b5de5","#6d3bbf"],["#ffe5b4","#ffb703","#fb8500"],
+      ["#9be7ff","#3aa6e0","#1f6fa8"],["#ffb3c1","#ff6b81","#c9184a"]
     ];
     function shapeItem2(k){
       var pi=randInt(0,palettes2.length-1);
@@ -129,32 +149,43 @@ function buildQuestions(id){
     }
     return uniqueQuestions(8, function(i){
       if(i>=6){
+        /* v3.11.5：不写“左边/右边”，选项直接写图形名字（如“圆柱”“正方体”） */
         var type = i===6 ? "roll" : "roundface";
-        var good = type==="roll" ? choiceOf(["sphere","cylinder"]) : "cylinder";
-        var bad = choiceOf(["cube","cuboid"]);
+        var good = type==="roll" ? choiceOf(SHAPE_ROLL_KEYS) : choiceOf(SHAPE_ROUND_KEYS);
+        var bad = choiceOf(SHAPE_BOX_KEYS);
         var pair = shuffle([shapeItem2(good), shapeItem2(bad)]);
         var side = pair[0].shape===good ? "left" : "right";
         var d=SHAPE_DEFS[good];
-        return { kind:"shapeChoice", pair:pair, answer:side, goodShape:good,
+        var nameL=SHAPE_DEFS[pair[0].shape].name, nameR=SHAPE_DEFS[pair[1].shape].name;
+        return { kind:"shapeChoice", pair:pair, answer:side, goodShape:good, askType:type,
           key:"shapeChoice|"+type+"|"+pair[0].shape+"|"+pair[1].shape+"|"+pair[0].paletteIdx+"|"+pair[1].paletteIdx,
-          options:[{value:"left",label:'<span style="font-size:24px">左边的</span>',aria:"选左边的"},
-                   {value:"right",label:'<span style="font-size:24px">右边的</span>',aria:"选右边的"}],
-          prompt:type==="roll" ? "哪个能滚动？按住图形拖一拖看看。" : "哪个有圆圆的面？按住图形拖一拖看看。",
-          speak:type==="roll" ? "哪个能滚动？按住图形拖一拖看看。" : "哪个有圆圆的面？按住图形拖一拖看看。",
-          hint:type==="roll" ? "球和圆柱能滚动，方方的图形不能滚动。" : "圆柱上下是圆圆的面，方方的图形没有圆面。",
-          hintSpeak:"想一想",
-          explain:(side==="left"?"左边的":"右边的")+d.name+(type==="roll"?"能滚动！":"有圆圆的面！")+d.hint,
-          explainSpeak:"这是"+d.name+"。"+d.hint };
+          options:[{value:"left",label:nameL,aria:"选左边的"+nameL},
+                   {value:"right",label:nameR,aria:"选右边的"+nameR}],
+          prompt:type==="roll" ? "哪个立体图形能滚动？" : "哪个立体图形有圆圆的面？",
+          speak:type==="roll" ? "哪个能滚动" : "哪个有圆圆的面",
+          hint:type==="roll" ? "球和圆柱圆溜溜的，能滚动；方方的图形不能滚动。"
+            : "圆柱、圆锥、圆台都有圆圆的面，方方的图形没有圆面。",
+          hintSpeak:"想一想，转一转",
+          explain:d.name+(type==="roll"?"能滚动！":"有圆圆的面！")+d.hint,
+          explainSpeak:"这是"+d.name+"。",
+          result:d.name+(type==="roll"?"能滚动。":"有圆圆的面。"),
+          resultSpeak:d.name+(type==="roll"?"能滚动。":"有圆圆的面。") };
       }
       var k=choiceOf(shapeKeys), item=shapeItem2(k), def=SHAPE_DEFS[k];
+      var others=shuffle(shapeKeys.filter(function(x){ return x!==k; }))
+        .slice(0,3).map(function(x){ return SHAPE_DEFS[x].name; });
       return { kind:"shape", shape:k, colors:item.colors, size:item.size,
         yaw:item.yaw, pitch:item.pitch, answer:def.name,
         key:"shape|"+k+"|"+item.paletteIdx+"|"+item.size+"|"+Math.round(item.yaw*2),
-        optionNames:shuffle(["正方体","长方体","圆柱","球"]),
-        prompt:"小侦探，这个立体图形叫什么名字？按住拖一拖，换个角度看看。",
+        optionNames:shuffle([def.name].concat(others)),
+        prompt:"小侦探，这个立体图形叫什么名字？",
         speak:"小侦探，这个立体图形叫什么名字？",
         hint:def.hint,
-        explain:"这是"+def.name+"。"+def.hint };
+        hintSpeak:"想一想，转一转",
+        explain:"这是"+def.name+"。"+def.hint,
+        explainSpeak:"这是"+def.name+"。",
+        result:"这是"+def.name+"。",
+        resultSpeak:"这是"+def.name+"。" };
     });
   }
   if(id==="cubes"){
@@ -189,12 +220,14 @@ function buildQuestions(id){
       return { kind:"cubes", blocks:blocks, answer:blocks.length,
         key:"cubes|"+blocks.map(function(b){return b.join(".");}).join(";"),
         optionsValues:numOptions(blocks.length,4),
-        prompt:"数一数，这里一共有几个小正方体？按住积木拖一拖，换个角度看看。",
+        prompt:"数一数，这里一共有几个小正方体？",
         speak:"数一数，一共有几个",
         hint:"一层一层数：先数最下面一层，再数上面一层，别漏掉藏在后面的。按住积木拖一拖，换个角度看看。",
         hintSpeak:"数一数，想一想",
         explain:"一共有 "+blocks.length+" 个小正方体，数对啦！",
-        explainSpeak:"一共有几个，"+blocks.length };
+        explainSpeak:"一共有几个，"+blocks.length,
+        result:"一共有 "+blocks.length+" 个。",
+        resultSpeak:"一共有"+blocks.length+"个。" };
     });
   }
   if(id==="frog"){
@@ -212,7 +245,9 @@ function buildQuestions(id){
           hint:"从 "+start+" 开始，一格一格往右数 "+jump+" 下，手指点着数。",
           hintSpeak:"想一想，"+start+"加"+jump+"等于几",
           explain:"从 "+start+" 跳 "+jump+" 格，落到 "+answer+"，跳得真远！",
-          explainSpeak:start+"加"+jump+"等于"+answer };
+          explainSpeak:start+"加"+jump+"等于"+answer,
+          result:start+" 加 "+jump+" 等于 "+answer+"。",
+          resultSpeak:start+"加"+jump+"等于"+answer+"。" };
       }
       do{ start=randInt(6,20); jump=randInt(1,9); answer=start-jump; }while(answer<0);
       return { kind:"frog", dir:dir, start:start, jump:jump, answer:answer,
@@ -222,7 +257,9 @@ function buildQuestions(id){
         hint:"从 "+start+" 开始，一格一格往左数 "+jump+" 下，手指点着数。",
         hintSpeak:"想一想，"+start+"减"+jump+"等于几",
         explain:"从 "+start+" 向左跳 "+jump+" 格，落到 "+answer+"，跳得真准！",
-        explainSpeak:start+"减"+jump+"等于"+answer };
+        explainSpeak:start+"减"+jump+"等于"+answer,
+        result:start+" 减 "+jump+" 等于 "+answer+"。",
+        resultSpeak:start+"减"+jump+"等于"+answer+"。" };
     });
   }
   if(id==="pattern"){
@@ -266,7 +303,9 @@ function buildQuestions(id){
         hint:"把规律读出来："+unitNames+"，这样重复。",
         hintSpeak:"找规律，想一想",
         explain:"规律是："+unitNames+"，这样重复。下一个是"+ans.name+"，你发现啦！",
-        explainSpeak:"" };
+        explainSpeak:"",
+        result:"下一个是"+ans.name+"。",
+        resultSpeak:"下一个是"+ans.name+"。" };
     });
   }
   if(id==="classify"){
@@ -343,7 +382,9 @@ function buildQuestions(id){
         hint:"想一想："+left+"和"+right+"，每张卡片属于哪一类？",
         hintSpeak:"想一想，"+left+"和"+right,
         explain:"分对啦，"+left+"和"+right+"分开了！",
-        explainSpeak:"分对啦，"+left+"和"+right };
+        explainSpeak:"分对啦，"+left+"和"+right,
+        result:"全部分对啦！",
+        resultSpeak:"全部分对啦！" };
     });
   }
   if(id==="queue"){
@@ -371,7 +412,9 @@ function buildQuestions(id){
           hint:"别忘了把自己也算上：前面 "+a+" 人，加自己 1 人，再加后面 "+b+" 人。",
           hintSpeak:"别忘了把自己也算上",
           explain:"前面 "+a+" 个，加自己，再加后面 "+b+" 个，一共 "+ans+" 个人！",
-          explainSpeak:a+"加1加"+b+"等于"+ans };
+          explainSpeak:a+"加1加"+b+"等于"+ans,
+          result:"一共有 "+ans+" 个人。",
+          resultSpeak:"一共有"+ans+"个人。" };
       }
       if(type===1){
         var n=round===0?randInt(4,7):randInt(7,10);
@@ -391,7 +434,9 @@ function buildQuestions(id){
           hint:"一共 "+n+" 人，去掉最前面和最后面两个人。",
           hintSpeak:"去掉最前面和最后面",
           explain:n+" 减 2 等于 "+ans2+"，中间有 "+ans2+" 个人！",
-          explainSpeak:n+"减2等于"+ans2 };
+          explainSpeak:n+"减2等于"+ans2,
+          result:"中间有 "+ans2+" 个人。",
+          resultSpeak:"中间有"+ans2+"个人。" };
       }
       var isHeight=((relationOffset+round)%2===0);
       var askMax=(round===0);
@@ -429,7 +474,9 @@ function buildQuestions(id){
         hint:"顺着比一比，把三个排一排顺序，再看"+askDisplay.replace("？","")+"。",
         hintSpeak:"想一想，"+stmts.map(stmtSpeak).join("，"),
         explain:answerSub.name+answerWord+"！",
-        explainSpeak:askMax?(answerSub.speak+adj):answerSub.speak };
+        explainSpeak:askMax?(answerSub.speak+adj):answerSub.speak,
+        result:answerSub.name+answerWord+"。",
+        resultSpeak:answerSub.name+answerWord+"。" };
     });
   }
   if(id==="balance"){
@@ -524,7 +571,9 @@ function buildQuestions(id){
         prompt:baseDisplay+"，"+qDisplay,
         speak:baseSpeak+"，"+qSpeak,
         hint:hint, hintSpeak:hintSpeak,
-        explain:explain, explainSpeak:explainSpeak };
+        explain:explain, explainSpeak:explainSpeak,
+        result:"等于 "+ans+" "+p.smallUnit+p.small+"。",
+        resultSpeak:"等于"+ans+smallSpeakUnit+p.small+"。" };
     });
   }
   if(id==="logicPattern"){
@@ -583,7 +632,9 @@ function buildQuestions(id){
           hint:"规律是："+unitNames+"，这样重复。",
           hintSpeak:hintSpeak,
           explain:"下一个是"+ansMat.name+"！",
-          explainSpeak:hintSpeak+"，"+ansMat.name };
+          explainSpeak:hintSpeak+"，"+ansMat.name,
+          result:"下一个是"+ansMat.name+"。",
+          resultSpeak:"下一个是"+ansMat.name+"。" };
       }
       if(type===1){
         var start=choiceOf([3,4]);
@@ -614,7 +665,9 @@ function buildQuestions(id){
           hint:"边数一个比一个多 1，也可以数一数边。",
           hintSpeak:"数一数，想一想",
           explain:polyNames[ansSide]+"有 "+ansSide+" 条边！",
-          explainSpeak:polyNames[ansSide]+ansSide+"条边" };
+          explainSpeak:polyNames[ansSide]+ansSide+"条边",
+          result:polyNames[ansSide]+"有 "+ansSide+" 条边。",
+          resultSpeak:polyNames[ansSide]+"有"+ansSide+"条边。" };
       }
       var mode2=round===0?["A","B"]:choiceOf([["A","A","B"],["A","B","B"]]);
       var startDir=choiceOf(["left","right"]);
@@ -640,7 +693,9 @@ function buildQuestions(id){
         hint:"规律是："+unitPhrases+"，这样重复。",
         hintSpeak:hintSpeak2,
         explain:"下一个"+dirPhrase(ansDir)+"！",
-        explainSpeak:dirPhrase(ansDir) };
+        explainSpeak:dirPhrase(ansDir),
+        result:"下一个"+dirPhrase(ansDir)+"。",
+        resultSpeak:"下一个"+dirPhrase(ansDir)+"。" };
     });
   }
   return [];

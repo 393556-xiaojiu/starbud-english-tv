@@ -54,16 +54,30 @@ function coutenRound(){
   var theme = r.theme || COUTEN_THEMES[0];
   var filled = 0, wrong = false, dragDone = false, selected = null;
 
-  setPrompt("第 "+(session.round+1)+" 题："+a+" 加 "+b+" 等于几？把"+theme.name+"拖进十格框，先凑成 10。",
+  setPrompt("第 "+(session.round+1)+" 题："+a+" 加 "+b+" 等于几？",
     a+"加"+b+"等于几");
 
+  /* v3.11.5：题面只留算式，操作说明放到十格框上方；凑十过程拆成 1→2→3 三步小卡片，
+     不再显示“9 + 5 = 10 + 4 = ?”这种看不懂的连等式 */
+  $("stageArea").classList.remove("couten-done");
+  $("stageArea").classList.remove("couten-solved");
   $("stageArea").innerHTML =
-    '<div class="equation" id="coutenEq">'+a+' + '+b+' = <span class="blank">?</span></div>'
+    '<div class="equation eq-main" id="coutenEq">'+a+' + '+b+' = <span class="blank">?</span></div>'
+    + '<div class="couten-task" id="coutenTask">把 '+theme.name+' 拖进十格框，先凑满 10（还差 '+need+' 个）</div>'
     + '<div class="couten-row"><div id="frameWrap">'+tenFrameHTML(a,0,theme)+'</div>'
     + '<div class="plus-sign">+</div>'+sideBallsHTML(b,theme)+'</div>'
-    + '<div class="drag-hint" id="coutenHint">按住'+theme.name+'，拖到十格框的空位上松手（还差 '+need+' 个凑满 10）</div>'
+    + '<div class="drag-hint" id="coutenHint">按住'+theme.name+'，拖到十格框的空位上松手</div>'
     + '<div class="decomp" id="coutenDecomp"></div>'
     + '<div class="answer-hidden" id="coutenOptions"></div>';
+
+  function stepsHTML(solved){
+    return '<div class="eq-steps">'
+      + '<div class="eq-step ok"><span class="eq-no">1</span><span class="eq-text">'+a+' + '+need+' = 10</span><span class="eq-tag">先凑成十</span></div>'
+      + '<div class="eq-step ok"><span class="eq-no">2</span><span class="eq-text">'+b+' 分成 '+need+' 和 '+rem+'</span><span class="eq-tag">拆开 '+b+'</span></div>'
+      + '<div class="eq-step '+(solved?'ok':'ask')+'" id="coutenStep3"><span class="eq-no">3</span><span class="eq-text">10 + '+rem+' = '
+      + (solved?'<span class="hl">'+answer+'</span>':'<span class="blank">?</span>')+'</span><span class="eq-tag">'+(solved?'算对啦':'再算一算')+'</span></div>'
+      + '</div>';
+  }
 
   function emptyCells(){
     return Array.prototype.slice.call(document.querySelectorAll("#frameWrap .cell.empty"));
@@ -99,14 +113,15 @@ function coutenRound(){
   }
   function completeDrag(){
     dragDone = true;
+    /* 凑满十后进入“看分解”阶段：加紧凑样式，把十格框、三步卡片和选项排在同一屏（1080 不滚动） */
+    $("stageArea").classList.add("couten-done");
     Array.prototype.forEach.call(document.querySelectorAll("[data-ball]:not(.gone)"), function(el){
       el.classList.add("circled");
     });
     $("coutenHint").textContent = "凑成 10 啦！圈起来的是剩下的 "+rem+" 个";
-    $("coutenEq").innerHTML = a+' + '+b+' = 10 + '+rem+' = <span class="blank">?</span>';
+    $("coutenTask").textContent = "先凑成十，再把剩下的 "+rem+" 个加上去";
     var decomp = $("coutenDecomp");
-    decomp.innerHTML = '<div class="decomp-main">'+b+' 分成 <b>'+need+'</b> 和 <b>'+rem+'</b></div>'
-      + '<div class="decomp-sub">先凑成 10，再加剩下的 '+rem+'，一共是几？</div>';
+    decomp.innerHTML = stepsHTML(false);
     decomp.className = "decomp show";
     var opts = numOptions(answer, 3);
     var box = $("coutenOptions");
@@ -126,14 +141,17 @@ function coutenRound(){
     var v = +btn.getAttribute("data-val");
     if(v === answer){
       btn.classList.add("right");
+      $("stageArea").classList.add("couten-solved");
       disableOpts("#coutenOptions");
       recordCorrect("couten");
       if(!wrong){ session.firstTry++; session.earned += 1; addStars(1); }
       setProgress("couten", session.round + 1);
       $("coutenEq").innerHTML = a+' + '+b+' = <span class="hl">'+answer+'</span>';
+      var decomp2 = $("coutenDecomp");
+      if(decomp2){ decomp2.innerHTML = stepsHTML(true); }
       var p = praise();
-      showFeedback(p+" "+a+" + "+b+" = 10 + "+rem+" = "+answer,"good");
-      speak(p+a+"加"+b+"等于"+answer);
+      showFeedback(p+" "+a+" 加 "+b+" 等于 "+answer+"。","good");
+      speak(p+a+"加"+b+"等于"+answer+"。");
       soundGood(); starRain(14);
       var last = session.round >= session.rounds.length - 1;
       showNext(last ? "完成闯关 ›" : "下一题 ›", function(){
@@ -146,7 +164,7 @@ function coutenRound(){
     }else{
       wrong = true;
       btn.classList.add("wrong"); btn.disabled = true; soundHint();
-      showFeedback("再想一想：10 后面再数 "+rem+" 个，是几？","hint");
+      showFeedback("再想一想：先凑成 10，再算 10 + "+rem+" 等于几？","hint");
       speak("没关系，再想一想。想一想，10加"+rem+"等于几");
     }
   }

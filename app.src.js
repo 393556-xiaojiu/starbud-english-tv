@@ -29,6 +29,10 @@
     lastResult: null,
     wquiz: null,
     lastWResult: null,
+    /* v3.11.0 单词游戏屋：state.games 为持久化的各游戏最好成绩；state.game 为当前对局（含 phase: pick / play / result） */
+    games: { mole: { best: 0, played: 0, correct: 0, bestCombo: 0 }, cannon: { best: 0, played: 0, correct: 0, bestCombo: 0 } },
+    game: null,
+    lastGameResult: null,
     wordPage: 0,
     autoplayLetterId: null,
     play: { mode: null, paraIndex: -1 },
@@ -44,7 +48,7 @@
   const quizTotal = cat => Math.min(QUIZ_SIZE, cat.words.length);
   /* 句子故事听读页（整篇 / 单句）朗读速度（v3.8.0）：放慢到 0.8 倍并保持音调，零基础孩子听得清、跟得上 */
   const STORY_RATE = 0.8;
-  /* 大图表情：优先用本地图片（Twemoji SVG + 自绘 x: SVG + 水果/身体实物照片 p: WebP，绕开电视旧内核 >128px 彩色表情空白的问题），未收录时退回原生表情字符 */
+  /* 大图表情：优先用本地图片（Twemoji SVG + 自绘 x: SVG + 水果/身体实物照片 p: 透明底 PNG，绕开电视旧内核 >128px 彩色表情空白的问题），未收录时退回原生表情字符 */
   function bigEmoji(e) {
     const map = window.STARBUD_EMOJI || {};
     const file = map[e];
@@ -81,7 +85,7 @@
   // 存储结构：{ version: 2, progress: { 课程进度 }, foundations: { letters: { id: {seen, seenAt} }, words: { catId: {seen:[], bestStars, attempts, total} } } }
   // 兼容旧版：只含 progress 的记录仍可读取；内容损坏时回退为空进度。
   function loadStore() {
-    const empty = { progress: {}, letters: {}, words: {} };
+    const empty = { progress: {}, letters: {}, words: {}, games: {} };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : null;
@@ -116,6 +120,15 @@
           total: Number.isFinite(Number(item.total)) ? Math.max(0, Number(item.total)) : 0,
         };
       }
+
+      /* v3.11.0 单词游戏屋成绩（mole / cannon）：最高一次答对题数、已玩局数、累计答对、最高连击；缺失或损坏时按 0 处理 */
+      const rawGames = parsed.games && typeof parsed.games === 'object' ? parsed.games : {};
+      for (const kind of ['mole', 'cannon']) {
+        const g = rawGames[kind];
+        if (!g || typeof g !== 'object') continue;
+        const safe = v => (Number.isFinite(Number(v)) ? Math.min(9999, Math.max(0, Math.floor(Number(v)))) : 0);
+        empty.games[kind] = { best: Math.min(10, safe(g.best)), played: safe(g.played), correct: safe(g.correct), bestCombo: safe(g.bestCombo) };
+      }
       return empty;
     } catch {
       return empty;
@@ -128,6 +141,7 @@
         version: 2,
         progress: state.progress,
         foundations: { letters: state.found.letters, words: state.found.words },
+        games: state.games,
       }));
     } catch {
       /* 电视浏览器禁用存储时，本次会话仍可继续学习 */
@@ -1152,6 +1166,14 @@
               </span>
               <span class="cta-arrow" aria-hidden="true">→</span>
             </button>
+            <button class="games-entry focusable" data-action="goto-games" aria-label="单词游戏屋：单词打地鼠、单词大炮打气球">
+              <span class="ge-icon" aria-hidden="true">🎮</span>
+              <span class="ge-text">
+                <strong>单词游戏屋</strong>
+                <small>🔨 打地鼠 · 🎈 大炮打气球 · 听音选词</small>
+              </span>
+              <span class="ge-arrow" aria-hidden="true">→</span>
+            </button>
             <div class="stat-row three">
               <div class="stat"><small>认识字母</small><strong>${fs.seenLetters}<em> / ${fs.totalLetters}</em></strong></div>
               <div class="stat"><small>听过单词</small><strong>${fs.seenWords}<em> / ${fs.totalWords}</em></strong></div>
@@ -1763,6 +1785,565 @@
     focusBySelector('[data-autofocus]');
   }
 
+  /* ---------------- 第 5 站：单词游戏屋（v3.11.0：单词打地鼠 + 单词大炮打气球；v3.11.3：单词模式显示「图 + 英文 + 中文」，两款游戏都用整类词库出题） ---------------- */
+  const GAME_SIZE = 10;
+  const GAME_KINDS = ['mole', 'cannon'];
+  const GAME_DEFS = {
+    mole: {
+      name: '单词打地鼠', en: 'WHACK-A-WORD', emoji: '🔨', cls: 'game-mole',
+      desc: '小地鼠一只只从洞里钻出来，听英文发音，用方向键找到对应的图片或单词，按 OK 一锤砸下去！',
+      pickTip: '听英文发音，砸中对应的图片或单词；10 题一局，砸错不要紧，可以再砸',
+      actionVerb: '砸中',
+      tags: ['🔊 听英文发音', '🖼️ 看图 · 看词选', '🔨 答错还能再砸'],
+    },
+    cannon: {
+      name: '单词大炮打气球', en: 'WORD CANNON', emoji: '🎈', cls: 'game-cannon',
+      desc: '气球飘在天空中，听英文发音，用方向键瞄准写着对应图片或单词的气球，按 OK 开炮打爆它！',
+      pickTip: '听英文发音，瞄准对应的图片或单词开炮；10 题一局，打错不要紧，可以再打',
+      actionVerb: '打爆',
+      tags: ['🔊 听英文发音', '🎯 方向键瞄准气球', '🎈 答错还能再打'],
+    },
+  };
+  /* 4 个气球的摆放位置（相对天空区域的百分比），对应 slots 0–3 */
+  const BALLOON_POS = [
+    { left: 3, top: 24 },
+    { left: 26, top: 2 },
+    { left: 51, top: 6 },
+    { left: 75, top: 20 },
+  ];
+
+  function getGameRecord(kind) {
+    const g = state.games?.[kind] || {};
+    return {
+      best: Math.min(GAME_SIZE, Math.max(0, Number(g.best) || 0)),
+      played: Math.max(0, Number(g.played) || 0),
+      correct: Math.max(0, Number(g.correct) || 0),
+      bestCombo: Math.max(0, Number(g.bestCombo) || 0),
+    };
+  }
+
+  /* 出题词库（v3.11.3）：始终用整类全部单词出题（50 个里随机抽 10 题、同一局不重复），
+     不再只限「已听过的词」——以前只听了几十个词时，两款游戏都只会反复出现那几个词；已听进度只作展示用 */
+  function gamePoolInfo(cat) {
+    const rec = getWordRecord(cat.id, cat.words.length);
+    const seenSet = new Set(rec.seen);
+    const seen = cat.words.filter(word => seenSet.has(word.id));
+    return { words: cat.words, fromSeen: false, seenCount: seen.length };
+  }
+
+  /* 4 选 1 选项：1 个正确 + 3 个干扰项；优先挑图 / 词都不同的干扰项，不够再放宽 */
+  function gameOptionsFor(target, pool) {
+    const others = pool.filter(word => word.id !== target.id && word.en !== target.en);
+    const distinct = others.filter(word => word.emoji !== target.emoji);
+    const picked = shuffleList(distinct).slice(0, 3);
+    if (picked.length < 3) {
+      for (const word of shuffleList(others)) {
+        if (picked.length >= 3) break;
+        if (!picked.includes(word)) picked.push(word);
+      }
+    }
+    return shuffleList([target, ...picked]);
+  }
+
+  function makeGame(kind, catId) {
+    const def = GAME_DEFS[kind];
+    if (!def) return null;
+    const cat = catId ? findCat(catId) : null;
+    if (catId && !cat) return null;
+    if (!cat) {
+      /* 还没选分类：先建一个「选词库」占位对局，选好分类后再 makeGame(kind, catId) 真正出题 */
+      return {
+        kind, catId: null, phase: 'pick', poolCount: 0, fromSeen: false,
+        index: 0, questions: [], answers: [], combo: 0, bestCombo: 0,
+        wrongThisRound: false, feedback: null, locked: false, firing: false, timer: 0,
+      };
+    }
+    const poolInfo = gamePoolInfo(cat);
+    const pool = poolInfo.words;
+    /* 抽 10 题目标词（词库不足 10 个时循环补足，且不让同一个词紧接着出现两次） */
+    const targets = [];
+    let guard = 0;
+    while (targets.length < GAME_SIZE && guard < 200) {
+      guard += 1;
+      for (const word of shuffleList(pool)) {
+        if (targets.length >= GAME_SIZE) break;
+        const last = targets[targets.length - 1];
+        if (last && last.id === word.id && pool.length > 1) continue;
+        targets.push(word);
+      }
+    }
+    const questions = targets.map((target, i) => {
+      /* 偶数题看图（大图 + 中文），奇数题看词（只给英文单词）：听的都是英文发音，一半练「音 → 图」，一半练「音 → 形」 */
+      const mode = i % 2 === 0 ? 'pic' : 'word';
+      const options = gameOptionsFor(target, pool);
+      const slots = kind === 'mole'
+        ? shuffleList([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, options.length)
+        : shuffleList([0, 1, 2, 3]).slice(0, options.length);
+      return { target, mode, options, slots };
+    });
+    return {
+      kind, catId, phase: 'play', poolCount: pool.length, fromSeen: poolInfo.fromSeen,
+      index: 0, questions, answers: [], combo: 0, bestCombo: 0,
+      wrongThisRound: false, feedback: null, locked: false, firing: false, timer: 0,
+    };
+  }
+
+  function playGamePrompt() {
+    const g = state.game;
+    if (!g || g.phase !== 'play') return;
+    const q = g.questions[g.index];
+    if (!q) return;
+    const token = newToken();
+    say({ file: q.target.audio }, q.target.en, null, token, 'en-US').then(result => {
+      if (token === audioToken && !result.ok && !result.cancelled) {
+        showToast('电视浏览器暂时无法播放声音，请检查音量');
+      }
+    });
+  }
+
+  /* 地鼠 / 气球里显示的内容（v3.11.4）：
+     大炮打气球（cannon）：所有题目、所有类别（pic 看图听音 / word 单词气球）都固定显示
+       「透明底大图 + 英文单词 + 中文名字」，三者始终可见，听英文时一起加深印象，不再等答对才补英文；
+     打地鼠（mole）：pic 模式 = 透明底大图 + 中文（答对后 .gopt-reveal 补出英文）；
+       word 模式 = 透明底大图 + 英文单词 + 中文名字（始终都显示）。 */
+  function gameOptionInner(opt, mode, kind) {
+    if (kind === 'mole' && mode === 'pic') {
+      return `<span class="gopt-pic" aria-hidden="true">${bigEmoji(opt.emoji)}</span><span class="gopt-zh">${esc(opt.zh)}</span><span class="gopt-reveal" lang="en">${esc(opt.en)}</span>`;
+    }
+    const len = String(opt.en).length;
+    const size = kind === 'mole' ? (len > 11 ? 30 : len > 8 ? 34 : 38) : (len > 11 ? 29 : len > 8 ? 33 : 38);
+    return `<span class="gopt-pic gopt-pic-w" aria-hidden="true">${bigEmoji(opt.emoji)}</span><span class="gopt-en" lang="en" style="font-size:${size}px">${esc(opt.en)}</span><span class="gopt-zh gopt-zh-w">${esc(opt.zh)}</span>`;
+  }
+
+  function updateGamePills() {
+    const g = state.game;
+    if (!g) return;
+    const firstTry = g.answers.filter(a => a.correct).length;
+    const set = (sel, html) => { const el = scene.querySelector(sel); if (el) el.innerHTML = html; };
+    set('[data-game-correct]', `⭐ 答对 <b>${firstTry}</b>`);
+    set('[data-game-combo]', `🔥 连击 <b>×${g.combo}</b>`);
+    set('[data-game-count]', `第 <b>${g.index + 1}</b> / ${g.questions.length} 题`);
+  }
+
+  /* 判定一次选择：打地鼠由 OK 直接触发；大炮由炮弹飞到气球后触发（fireCannon → commitGameHit）
+     打错的地鼠 / 气球加 data-dead="1" 不能再选（保留焦点不跳走）；答对后选中的那个保持可聚焦、焦点留在原处，
+     其余标灰并标 data-dead，答对后整题由 g.locked 锁定不会重复计分。 */
+  function commitGameHit(optIdx) {
+    const g = state.game;
+    if (!g || g.phase !== 'play' || g.feedback || g.locked) return;
+    const q = g.questions[g.index];
+    const opt = q?.options?.[optIdx];
+    if (!opt) return;
+    const askedIndex = g.index;
+    const actionName = g.kind === 'mole' ? 'game-hit' : 'cannon-fire';
+    const btn = scene.querySelector(`[data-action="${actionName}"][data-opt="${optIdx}"]`);
+    if (btn && btn.dataset.dead === '1') return;
+    const correct = opt.id === q.target.id;
+    if (correct) {
+      g.locked = true;
+      g.combo = g.wrongThisRound ? 0 : g.combo + 1;
+      if (g.combo > g.bestCombo) g.bestCombo = g.combo;
+      g.answers.push({ correct: !g.wrongThisRound });
+      g.feedback = { correct: true, given: optIdx };
+      /* 选中的亮起并补全「图 ↔ 词 / 词 ↔ 中文」，其余变暗并不可再选 */
+      scene.querySelectorAll('[data-action="game-hit"], [data-action="cannon-fire"]').forEach(el => {
+        const chosen = Number(el.dataset.opt) === optIdx;
+        el.classList.add(chosen ? 'is-correct' : 'is-dim');
+        if (!chosen) el.dataset.dead = '1';
+      });
+      const modeEl = scene.querySelector('[data-game-mode]');
+      if (modeEl) modeEl.innerHTML = `🎉 答对啦！<b lang="en">${esc(q.target.en)}</b><span class="game-answer-zh">${esc(q.target.zh)}</span>`;
+      updateGamePills();
+      sfx('correct');
+      celebrate();
+      /* 答对后 0.42 秒再把英文单词放慢（0.85 倍）读一遍，加深印象 */
+      const word = q.target;
+      const token = newToken();
+      wait(420).then(() => {
+        if (token !== audioToken || state.game !== g) return;
+        say({ file: word.audio }, word.en, null, token, 'en-US', 0.85);
+      });
+      if (g.timer) clearTimeout(g.timer);
+      g.timer = setTimeout(() => {
+        if (state.game !== g || g.index !== askedIndex || !g.feedback?.correct) return;
+        advanceGame();
+      }, 1900);
+    } else {
+      g.wrongThisRound = true;
+      g.combo = 0;
+      sfx('wrong');
+      if (btn) {
+        btn.classList.add('is-wrong');
+        btn.dataset.dead = '1';
+      }
+      updateGamePills();
+    }
+  }
+
+  /* 大炮炮管转向选中的气球（按炮管转轴与气球中心的连线计算角度） */
+  function aimCannon(optIdx) {
+    const barrel = scene.querySelector('.cannon-barrel');
+    const pivot = scene.querySelector('.cannon-pivot');
+    const btn = scene.querySelector(`[data-action="cannon-fire"][data-opt="${optIdx}"]`);
+    if (!barrel || !pivot || !btn) return;
+    const p = pivot.getBoundingClientRect();
+    const t = btn.getBoundingClientRect();
+    const dx = (t.left + t.width / 2) - (p.left + p.width / 2);
+    const dy = (t.top + t.height * 0.42) - (p.top + p.height / 2);
+    const deg = Math.atan2(dx, -dy) * 180 / Math.PI;
+    barrel.style.transform = `rotate(${Math.max(-72, Math.min(72, deg)).toFixed(1)}deg)`;
+  }
+
+  function fireCannon(optIdx) {
+    const g = state.game;
+    if (!g || g.phase !== 'play' || g.kind !== 'cannon' || g.feedback || g.locked || g.firing) return;
+    const btn = scene.querySelector(`[data-action="cannon-fire"][data-opt="${optIdx}"]`);
+    if (!btn || btn.dataset.dead === '1') return;
+    g.firing = true;
+    aimCannon(optIdx);
+    const ball = scene.querySelector('.cannon-ball');
+    const muzzle = scene.querySelector('.cannon-muzzle');
+    const sky = scene.querySelector('.cannon-sky');
+    if (ball && muzzle && sky) {
+      const s = sky.getBoundingClientRect();
+      const scale = sky.offsetWidth ? s.width / sky.offsetWidth : 1;
+      const m = muzzle.getBoundingClientRect();
+      const t = btn.getBoundingClientRect();
+      const x0 = (m.left + m.width / 2 - s.left) / scale;
+      const y0 = (m.top + m.height / 2 - s.top) / scale;
+      const x1 = (t.left + t.width / 2 - s.left) / scale;
+      const y1 = (t.top + t.height * 0.42 - s.top) / scale;
+      ball.style.transition = 'none';
+      ball.style.transform = 'translate(0px, 0px)';
+      ball.style.left = `${x0.toFixed(1)}px`;
+      ball.style.top = `${y0.toFixed(1)}px`;
+      ball.style.opacity = '1';
+      void ball.offsetWidth;
+      ball.style.transition = 'transform 0.3s cubic-bezier(0.3, 0.2, 0.6, 1), opacity 0.12s linear 0.24s';
+      ball.style.transform = `translate(${(x1 - x0).toFixed(1)}px, ${(y1 - y0).toFixed(1)}px)`;
+    }
+    const cannon = scene.querySelector('.cannon');
+    if (cannon) cannon.classList.add('is-firing');
+    sfx('tap');
+    wait(320).then(() => {
+      if (state.game !== g) return;
+      g.firing = false;
+      if (ball) { ball.style.transition = 'none'; ball.style.opacity = '0'; ball.style.transform = 'translate(0px, 0px)'; }
+      if (cannon) cannon.classList.remove('is-firing');
+      commitGameHit(optIdx);
+    });
+  }
+
+  function advanceGame() {
+    const g = state.game;
+    if (!g || g.phase !== 'play' || !g.feedback?.correct) return;
+    g.timer = 0;
+    g.feedback = null;
+    g.locked = false;
+    g.firing = false;
+    g.wrongThisRound = false;
+    if (g.index + 1 >= g.questions.length) { finishGame(); return; }
+    g.index += 1;
+    renderGamePlay({ autoplay: true });
+  }
+
+  function finishGame() {
+    const g = state.game;
+    if (!g) return;
+    stopHard();
+    if (g.timer) { clearTimeout(g.timer); g.timer = 0; }
+    const total = g.questions.length;
+    const solved = g.answers.length;
+    const firstTry = g.answers.filter(a => a.correct).length;
+    const rec = getGameRecord(g.kind);
+    const prevBest = Math.min(total, rec.best);
+    const best = Math.max(prevBest, firstTry);
+    state.games[g.kind] = {
+      best,
+      played: rec.played + 1,
+      correct: rec.correct + solved,
+      bestCombo: Math.max(rec.bestCombo, g.bestCombo),
+    };
+    saveProgress();
+    state.lastGameResult = {
+      kind: g.kind, catId: g.catId, total, solved, firstTry,
+      bestCombo: g.bestCombo, best, isNewBest: firstTry > prevBest,
+    };
+    g.phase = 'result';
+    sfx('complete');
+    renderGameResult();
+  }
+
+  /* ---------- 第 5 站：单词游戏屋首页（两款游戏入口） ---------- */
+  function renderGames() {
+    stopHard();
+    scene.classList.remove('hide-zh');
+    state.lesson = null;
+    state.quiz = null;
+    state.wquiz = null;
+    if (state.game && state.game.timer) clearTimeout(state.game.timer);
+    state.game = null;
+    state.play = { mode: null, paraIndex: -1 };
+    state.route = { name: 'games', id: null };
+
+    let totalPlayed = 0;
+    const cards = GAME_KINDS.map((kind, i) => {
+      const def = GAME_DEFS[kind];
+      const rec = getGameRecord(kind);
+      totalPlayed += rec.played;
+      const value = Math.round((rec.best / GAME_SIZE) * 100);
+      return `
+        <button class="game-card ${def.cls} focusable" data-action="goto-game" data-id="${kind}" ${i === 0 ? 'data-autofocus' : ''}
+          aria-label="${esc(def.name)}，最高一次答对 ${rec.best} / ${GAME_SIZE} 题${rec.played ? '，已玩 ' + rec.played + ' 局' : ''}">
+          <span class="gcard-top">
+            <span class="gcard-kicker">听音辨词 · ${GAME_SIZE} 题一局</span>
+            <span class="gcard-emoji anim-${i === 0 ? 'wiggle' : 'float'}" aria-hidden="true">${def.emoji}</span>
+          </span>
+          <span class="gcard-name">${esc(def.name)}</span>
+          <span class="gcard-en">${esc(def.en)}</span>
+          <span class="gcard-desc">${esc(def.desc)}</span>
+          <span class="gcard-tags">${def.tags.map(tag => `<span class="gcard-tag">${tag}</span>`).join('')}</span>
+          <span class="gcard-progress">
+            <span class="ch-bar"><i style="width:${value}%"></i></span>
+            <span class="gcard-count">最高一次答对 ⭐ ${rec.best} / ${GAME_SIZE}${rec.played ? ` · 已玩 ${rec.played} 局` : ' · 还没玩过，快来试试吧'}</span>
+          </span>
+          <span class="gcard-foot">${rec.played ? '再玩一局 →' : '开始玩 →'}</span>
+        </button>`;
+    }).join('');
+
+    scene.innerHTML = `
+      <div class="screen games-screen">
+        <header class="topbar">
+          <button class="back-btn focusable" data-action="home">← 首页</button>
+          <div class="lesson-title">
+            <span class="chip">第 5 站 · 玩中学</span>
+            <h1>单词游戏屋 <em>听发音 · ${GAME_SIZE} 题一局 · 边玩边记单词</em></h1>
+          </div>
+          <div class="top-pills"><span class="pill">🎮 已玩 <b>${totalPlayed}</b> 局</span></div>
+        </header>
+        <main class="games-main">
+          <div class="game-cards">${cards}</div>
+        </main>
+        <footer class="lesson-actions">
+          <div class="lesson-tip">选一个游戏按 <b>OK</b> 进去 → 先选一类单词 → 听英文发音，砸地鼠或开大炮打气球。答错不扣分、没有时间限制，慢慢听、慢慢选。</div>
+        </footer>
+      </div>`;
+    focusBySelector('[data-autofocus]');
+  }
+
+  /* ---------- 开局前：选一类单词 ---------- */
+  function renderGamePick() {
+    stopHard();
+    scene.classList.remove('hide-zh');
+    const g = state.game;
+    if (!g) return;
+    g.phase = 'pick';
+    const def = GAME_DEFS[g.kind];
+    if (!def) return;
+    state.route = { name: g.kind, id: null };
+    const f = state.data.foundations;
+    const seenInCat = cat => {
+      const ids = new Set(cat.words.map(word => word.id));
+      return getWordRecord(cat.id, cat.words.length).seen.filter(id => ids.has(id)).length;
+    };
+    /* 默认焦点（v3.11.3）：已听单词最多的那个分类（都没听过就是第一个分类）；出题一律用整类全部单词 */
+    const recCat = [...f.categories].sort((a, b) => seenInCat(b) - seenInCat(a))[0] || f.categories[0];
+
+    const cards = f.categories.map(cat => {
+      const info = gamePoolInfo(cat);
+      const seen = seenInCat(cat);
+      return `
+        <button class="gcat-card focusable cat-tint-${cat.tint}" data-action="start-game" data-kind="${g.kind}" data-cat="${cat.id}"
+          ${cat.id === recCat.id ? 'data-autofocus' : ''}
+          aria-label="${esc(cat.zh)} ${esc(cat.en)}，整类 ${cat.words.length} 个词出题">
+          <span class="gcat-emoji" aria-hidden="true">${cat.emoji}</span>
+          <span class="gcat-name">${esc(cat.zh)}</span>
+          <span class="gcat-en">${esc(cat.en)}</span>
+          <span class="gcat-note">整类 ${info.words.length} 个词</span>
+          <span class="gcat-progress">已听 ${seen} / ${cat.words.length}</span>
+        </button>`;
+    }).join('');
+
+    scene.innerHTML = `
+      <div class="screen games-screen pick-screen">
+        <header class="topbar">
+          <button class="back-btn focusable" data-action="goto-games">← 游戏屋</button>
+          <div class="lesson-title">
+            <span class="chip">第 5 站 · ${esc(def.name)}</span>
+            <h1>${def.emoji} ${esc(def.name)} <em>先选一类单词</em></h1>
+          </div>
+          <div class="top-pills"><span class="pill">🏆 最高 ⭐ <b>${getGameRecord(g.kind).best}</b> / ${GAME_SIZE}</span></div>
+        </header>
+        <main class="games-main pick-main">
+          <p class="pick-lead">听英文发音，${esc(def.actionVerb)}对应的图片或单词。每一类都用整类全部单词随机出题（一局 10 题，同一局不重复），没学过的词也能边玩边认识。</p>
+          <div class="gcat-grid">${cards}</div>
+        </main>
+        <footer class="lesson-actions"><div class="lesson-tip">${esc(def.pickTip)}</div></footer>
+      </div>`;
+    focusBySelector('[data-autofocus]');
+  }
+
+  /* ---------- 游戏中：打地鼠 / 大炮打气球 ---------- */
+  function renderGamePlay(opts = {}) {
+    stopHard();
+    scene.classList.remove('hide-zh');
+    const g = state.game;
+    if (!g || g.phase !== 'play') return;
+    const def = GAME_DEFS[g.kind];
+    const cat = findCat(g.catId);
+    if (!def || !cat) return;
+    state.route = { name: g.kind, id: g.catId };
+    const q = g.questions[g.index];
+    const total = g.questions.length;
+    const firstTry = g.answers.filter(a => a.correct).length;
+    const dots = g.questions.map((_, i) => {
+      const a = g.answers[i];
+      const cls = i === g.index ? 'active' : a ? (a.correct ? 'ok' : 'bad') : '';
+      return `<span class="qp-dot ${cls}"></span>`;
+    }).join('');
+    const promptText = `👂 听一听 · ${def.actionVerb}对应的${q.mode === 'pic' ? (g.kind === 'cannon' ? '图片气球' : '图片') : (g.kind === 'cannon' ? '单词气球' : '英文单词')}`;
+
+    let autofocusUsed = false;
+    let boardHtml = '';
+    if (g.kind === 'mole') {
+      const slotOpt = new Array(9).fill(-1);
+      q.slots.forEach((slot, optIdx) => { slotOpt[slot] = optIdx; });
+      const cells = [];
+      for (let slot = 0; slot < 9; slot += 1) {
+        const optIdx = slotOpt[slot];
+        if (optIdx < 0) { cells.push('<span class="mole-hole empty" aria-hidden="true"></span>'); continue; }
+        const opt = q.options[optIdx];
+        const delay = (slot % 3) * 0.08 + Math.floor(slot / 3) * 0.06;
+        const af = !autofocusUsed ? 'data-autofocus' : '';
+        if (!autofocusUsed) autofocusUsed = true;
+        cells.push(`
+          <button class="mole-hole mole-slot focusable" data-action="game-hit" data-opt="${optIdx}" data-slot="${slot}"
+            style="--pop-delay:${delay.toFixed(2)}s" ${af} aria-label="地鼠 ${optIdx + 1}：${q.mode === 'pic' ? esc(opt.zh) : esc(opt.en)}">
+            <span class="mole-face">${gameOptionInner(opt, q.mode, 'mole')}<span class="mole-badge" aria-hidden="true"></span></span>
+            <span class="mole-mound" aria-hidden="true"></span>
+          </button>`);
+      }
+      boardHtml = `
+        <div class="mole-board" data-answer="${q.options.findIndex(o => o.id === q.target.id)}" data-qmode="${q.mode}" data-word="${esc(q.target.en)}">
+          ${cells.join('')}
+        </div>`;
+    } else {
+      const balloons = q.options.map((opt, optIdx) => {
+        const pos = BALLOON_POS[q.slots[optIdx] ?? 0] || BALLOON_POS[0];
+        const af = !autofocusUsed ? 'data-autofocus' : '';
+        if (!autofocusUsed) autofocusUsed = true;
+        return `
+          <button class="balloon focusable" data-action="cannon-fire" data-opt="${optIdx}" data-slot="${q.slots[optIdx]}" style="left:${pos.left}%;top:${pos.top}%;--sway-delay:${(optIdx * 0.6).toFixed(1)}s"
+            ${af} aria-label="气球 ${optIdx + 1}：${esc(opt.en)} ${esc(opt.zh)}">
+            <span class="balloon-float">
+              <span class="balloon-body b-${q.slots[optIdx]}">${gameOptionInner(opt, q.mode, 'cannon')}<span class="balloon-badge" aria-hidden="true"></span></span>
+              <span class="balloon-string" aria-hidden="true"></span>
+            </span>
+          </button>`;
+      }).join('');
+      boardHtml = `
+        <div class="cannon-sky" data-answer="${q.options.findIndex(o => o.id === q.target.id)}" data-qmode="${q.mode}" data-word="${esc(q.target.en)}">
+          ${balloons}
+          <span class="cannon-ball" aria-hidden="true"></span>
+          <div class="cannon" aria-hidden="true">
+            <span class="cannon-pivot"></span>
+            <span class="cannon-barrel"><span class="cannon-muzzle"></span></span>
+            <span class="cannon-body"></span>
+          </div>
+        </div>`;
+    }
+
+    scene.innerHTML = `
+      <div class="screen games-screen game-screen ${g.kind === 'mole' ? 'mole-screen' : 'cannon-screen'}">
+        <header class="topbar">
+          <button class="back-btn focusable" data-action="goto-games">← 游戏屋</button>
+          <div class="quiz-progress">
+            <span class="chip">第 5 站 · ${esc(def.name)} · ${cat.emoji} ${esc(cat.zh)}</span>
+            <div class="qp-dots">${dots}</div>
+            <span class="qp-count" data-game-count>第 <b>${g.index + 1}</b> / ${total} 题</span>
+          </div>
+          <div class="top-pills">
+            <span class="pill" data-game-combo>🔥 连击 <b>×${g.combo}</b></span>
+            <span class="pill" data-game-correct>⭐ 答对 <b>${firstTry}</b></span>
+          </div>
+        </header>
+        <main class="game-main">
+          <div class="game-prompt">
+            <button class="listen-btn game-listen focusable" data-action="game-replay">🔊 再听一遍</button>
+            <div class="game-prompt-text">
+              <span class="game-mode" data-game-mode>${promptText}</span>
+              <span class="game-sub">单词来自「${esc(cat.zh)}」整类 ${g.poolCount} 个词随机出题 · 答错不扣分，可以再试</span>
+            </div>
+          </div>
+          <div class="game-board">${boardHtml}</div>
+        </main>
+      </div>`;
+
+    if (g.kind === 'cannon') {
+      scene.querySelectorAll('.balloon').forEach(el => {
+        el.addEventListener('focus', () => aimCannon(Number(el.dataset.opt)));
+      });
+    }
+    focusBySelector('[data-autofocus]');
+    if (opts.autoplay) playGamePrompt();
+  }
+
+  /* ---------- 游戏成绩页 ---------- */
+  function renderGameResult() {
+    stopHard();
+    scene.classList.remove('hide-zh');
+    const g = state.game;
+    const res = state.lastGameResult;
+    const def = res ? GAME_DEFS[res.kind] : null;
+    const cat = res ? findCat(res.catId) : null;
+    if (!g || !res || !def || !cat) { location.hash = '#/games'; return; }
+    state.route = { name: 'gameresult', id: res.kind };
+    const total = res.total;
+    const starsHtml = Array.from({ length: total }, (_, i) => `<span class="result-star ${i < res.firstTry ? 'on' : ''}">★</span>`).join('');
+    const confettiColors = ['#FFD84D', '#FF7A6B', '#32C7A0', '#8C7BFF', '#6FD6FF', '#FF9F43'];
+    const confetti = Array.from({ length: 26 }, (_, i) => {
+      const left = (i * 37 + 13) % 100;
+      const delay = ((i * 17) % 20) / 10;
+      const duration = 2.4 + ((i * 7) % 16) / 10;
+      const color = confettiColors[i % confettiColors.length];
+      const size = 12 + (i % 4) * 5;
+      return `<i style="left:${left}%;background:${color};width:${size}px;height:${size * (i % 2 ? 1 : 2)}px;animation-delay:${delay}s;animation-duration:${duration}s"></i>`;
+    }).join('');
+    const heading = res.firstTry === total
+      ? (res.kind === 'mole' ? '全对！打地鼠大王！' : '全对！神炮手！')
+      : res.firstTry === 0
+        ? '完成啦，再玩一次会更棒！'
+        : '太棒了，闯关成功！';
+    const rec = getGameRecord(res.kind);
+    const otherKind = res.kind === 'mole' ? 'cannon' : 'mole';
+    const otherDef = GAME_DEFS[otherKind];
+
+    scene.innerHTML = `
+      <div class="screen result-screen">
+        <div class="confetti" aria-hidden="true">${confetti}</div>
+        <div class="result-card">
+          <div class="result-mascot" aria-hidden="true">${def.emoji}</div>
+          <p class="eyebrow">WORD GAMES COMPLETE · ${esc(def.en)}</p>
+          <h1 class="result-title">${heading}</h1>
+          <p class="result-sub">${def.emoji} ${esc(def.name)} <em>· ${cat.emoji} ${esc(cat.zh)} ${esc(cat.en)}</em></p>
+          <div class="result-stars" aria-label="一次答对 ${res.firstTry} 题，共 ${total} 题">${starsHtml}</div>
+          <p class="result-score">一次答对 <b>${res.firstTry}</b> / ${total} 题 · 最高连击 ×${res.bestCombo}${res.isNewBest && res.firstTry > 0 ? ' · 新纪录！' : ''}</p>
+          <div class="result-actions result-actions-wq">
+            <div class="result-actions-row">
+              <button class="btn btn-primary focusable" data-action="restart-game" data-autofocus>🔄 再玩一局（${cat.emoji} ${esc(cat.zh)}）</button>
+            </div>
+            <div class="result-actions-row">
+              <button class="btn btn-ghost focusable" data-action="change-cat">🗂 换一类单词</button>
+              <button class="btn btn-ghost focusable" data-action="goto-game" data-id="${otherKind}">${otherDef.emoji} 去玩${esc(otherDef.name)}</button>
+              <button class="btn btn-ghost focusable" data-action="home">🏠 返回主页</button>
+            </div>
+          </div>
+          <p class="result-next">单词游戏屋 · ${esc(def.name)} 最高 ⭐ ${rec.best} / ${GAME_SIZE} · 已玩 ${rec.played} 局</p>
+        </div>
+      </div>`;
+    focusBySelector('[data-autofocus]');
+  }
+
   /* ---------------- 路由 ---------------- */
   function parseRoute() {
     const raw = location.hash.replace(/^#\/?/, '');
@@ -1770,7 +2351,7 @@
     return { name, id };
   }
 
-  const ROUTE_NAMES = ['home', 'stories', 'letters', 'letter', 'words', 'wordcat', 'wordquiz', 'wordresult', 'lesson', 'quiz', 'result'];
+  const ROUTE_NAMES = ['home', 'stories', 'letters', 'letter', 'words', 'wordcat', 'wordquiz', 'wordresult', 'games', 'mole', 'cannon', 'gameresult', 'lesson', 'quiz', 'result'];
 
   function handleRoute() {
     if (!state.data) return;
@@ -1781,6 +2362,11 @@
       return;
     }
     scene.classList.remove('hide-zh');
+    /* 离开游戏相关页面时清掉当前对局（同时取消待跳下一题的定时器），避免后台继续推进 / 误触发 */
+    if (!['mole', 'cannon', 'gameresult'].includes(name) && state.game) {
+      if (state.game.timer) clearTimeout(state.game.timer);
+      state.game = null;
+    }
 
     if (name === 'home') { renderLobby(); return; }
     if (name === 'stories') { renderHome(); return; }
@@ -1800,6 +2386,27 @@
       return;
     }
     if (name === 'wordresult') { renderWordResult(id); return; }
+
+    /* v3.11.0 第 5 站 · 单词游戏屋： #/games 游戏屋 → #/<游戏> 选词库 → #/<游戏>/<分类> 开局 → 成绩页 */
+    if (name === 'games') { renderGames(); return; }
+    if (name === 'mole' || name === 'cannon') {
+      if (id) {
+        if (!findCat(id)) { location.replace(`#/${name}`); return; }
+        state.game = makeGame(name, id);
+        if (!state.game) { location.replace(`#/${name}`); return; }
+        renderGamePlay({ autoplay: true });
+      } else {
+        state.game = makeGame(name, null);
+        if (!state.game) { location.replace('#/games'); return; }
+        renderGamePick();
+      }
+      return;
+    }
+    if (name === 'gameresult') {
+      if (state.game && state.lastGameResult && state.lastGameResult.kind === id) { renderGameResult(); return; }
+      location.replace('#/games');
+      return;
+    }
 
     // 以下为「句子故事」相关路由
     const lesson = findLesson(id);
@@ -1839,6 +2446,14 @@
       case 'wordquiz':
       case 'wordresult':
         location.hash = `#/wordcat/${route.id}`;
+        return;
+      case 'games':
+        location.hash = '#/home';
+        return;
+      case 'mole':
+      case 'cannon':
+      case 'gameresult':
+        location.hash = '#/games';
         return;
       case 'lesson':
       case 'result':
@@ -1926,6 +2541,75 @@
     return best;
   }
 
+  /* 单词游戏屋对局的方向键导航：
+     - 打地鼠：按 3×3 洞口（data-slot 0–8）上下左右找最近的、还能选的地鼠；最上一行再按 ↑ 到「再听一遍」
+     - 大炮：气球按 data-slot 0–3 从左到右横排，←→ 找左右相邻、还能选的气球；按 ↑ 到「再听一遍」
+     返回：下一个焦点元素；null 表示留在原地（到边界了）；undefined 表示当前焦点不在题目区，交给通用逻辑 */
+  function gameNavDirection(current, key) {
+    const board = scene.querySelector('.mole-board, .cannon-sky');
+    const listen = scene.querySelector('[data-action="game-replay"]');
+    if (!board) return undefined;
+    const inBoard = board.contains(current);
+    const onListen = Boolean(listen && current === listen);
+    /* 顶栏「← 游戏屋」等不在题目区的焦点不出手，交给通用方向键逻辑 */
+    if (!inBoard && !onListen) return undefined;
+    const opts = Array.from(board.querySelectorAll('.focusable')).filter(el => {
+      if (el.dataset.dead === '1') return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 2 && r.height > 2;
+    });
+    if (opts.length === 0) return null;
+    const isMole = board.classList.contains('mole-board');
+    const slotOf = el => Number(el.dataset.slot);
+    const sorted = [...opts].sort((a, b) => slotOf(a) - slotOf(b));
+    const nearestByX = (els, cx) => els.reduce((best, el) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - cx);
+      return d < best.d ? { el, d } : best;
+    }, { el: null, d: Infinity }).el;
+
+    if (onListen) {
+      if (key !== 'ArrowDown') return null;
+      const lr = listen.getBoundingClientRect();
+      return nearestByX(sorted, lr.left + lr.width / 2) || sorted[0];
+    }
+
+    const cur = slotOf(current);
+    if (isMole) {
+      const row = Math.floor(cur / 3);
+      const col = cur % 3;
+      if (key === 'ArrowLeft' || key === 'ArrowRight') {
+        const dir = key === 'ArrowLeft' ? -1 : 1;
+        const sameRow = opts.filter(el => Math.floor(slotOf(el) / 3) === row && ((slotOf(el) % 3) - col) * dir > 0);
+        sameRow.sort((a, b) => Math.abs((slotOf(a) % 3) - col) - Math.abs((slotOf(b) % 3) - col));
+        return sameRow[0] || null;
+      }
+      const dir = key === 'ArrowUp' ? -1 : 1;
+      const vertical = opts.filter(el => (Math.floor(slotOf(el) / 3) - row) * dir > 0);
+      if (vertical.length === 0) {
+        if (key === 'ArrowUp' && listen) return listen;
+        return null;
+      }
+      /* 同列优先，否则列距近的优先，再比行距 */
+      vertical.sort((a, b) => {
+        const sa = slotOf(a); const sb = slotOf(b);
+        const da = (Math.floor(sa / 3) - row) * dir + Math.abs((sa % 3) - col) * 0.65;
+        const db = (Math.floor(sb / 3) - row) * dir + Math.abs((sb % 3) - col) * 0.65;
+        return da - db;
+      });
+      return vertical[0];
+    }
+
+    /* 大炮打气球 */
+    if (key === 'ArrowLeft' || key === 'ArrowRight') {
+      const dir = key === 'ArrowLeft' ? -1 : 1;
+      const side = sorted.filter(el => (slotOf(el) - cur) * dir > 0);
+      return dir < 0 ? (side[side.length - 1] || null) : (side[0] || null);
+    }
+    if (key === 'ArrowUp' && listen) return listen;
+    return null;
+  }
+
   function handleKeydown(event) {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     const key = event.key;
@@ -1942,6 +2626,12 @@
     const current = active && active.closest ? active.closest('.focusable') : null;
     const candidates = getFocusables().filter(el => el !== current && !el.disabled);
     if (!current) { focusFirst(); return; }
+    /* 单词游戏屋对局中：方向键只在题目区（地鼠 / 气球 + 再听一遍）内移动 */
+    if (state.route.name === 'mole' || state.route.name === 'cannon') {
+      const gameNav = gameNavDirection(current, key);
+      if (gameNav === null) return;
+      if (gameNav) { focusEl(gameNav); return; }
+    }
     const next = pickDirection(current, candidates, key);
     if (next) { focusEl(next); return; }
     /* 单词页 5×2 网格：在行尾按 → / 行首按 ← 时自动翻到上一页 / 下一页，并落在新页同一行的第一张 / 最后一张 */
@@ -1986,6 +2676,57 @@
       case 'goto-math':
         location.href = 'math/index.html';
         break;
+      case 'goto-games':
+        if (location.hash === '#/games') renderGames();
+        else location.hash = '#/games';
+        break;
+      case 'goto-game': {
+        const kind = button.dataset.id;
+        if (!GAME_KINDS.includes(kind)) break;
+        const target = `#/${kind}`;
+        if (location.hash === target) { state.game = makeGame(kind, null); renderGamePick(); }
+        else location.hash = target;
+        break;
+      }
+      case 'start-game': {
+        const kind = button.dataset.kind;
+        const catId = button.dataset.cat;
+        if (!GAME_KINDS.includes(kind) || !findCat(catId)) break;
+        const target = `#/${kind}/${catId}`;
+        if (location.hash === target) {
+          state.game = makeGame(kind, catId);
+          if (state.game) renderGamePlay({ autoplay: true });
+        } else location.hash = target;
+        break;
+      }
+      case 'game-replay':
+        playGamePrompt();
+        break;
+      case 'game-hit':
+        commitGameHit(Number(button.dataset.opt));
+        break;
+      case 'cannon-fire':
+        fireCannon(Number(button.dataset.opt));
+        break;
+      case 'restart-game': {
+        const kind = state.game?.kind || state.lastGameResult?.kind;
+        const catId = state.game?.catId || state.lastGameResult?.catId;
+        if (!GAME_KINDS.includes(kind) || !findCat(catId)) break;
+        const target = `#/${kind}/${catId}`;
+        if (location.hash === target) {
+          state.game = makeGame(kind, catId);
+          if (state.game) renderGamePlay({ autoplay: true });
+        } else location.hash = target;
+        break;
+      }
+      case 'change-cat': {
+        const kind = state.game?.kind || state.lastGameResult?.kind;
+        if (!GAME_KINDS.includes(kind)) break;
+        const target = `#/${kind}`;
+        if (location.hash === target) { state.game = makeGame(kind, null); renderGamePick(); }
+        else location.hash = target;
+        break;
+      }
       case 'open-letter': {
         const id = button.dataset.id;
         if (!findLetter(id)) return;
@@ -2112,6 +2853,10 @@
       const store = loadStore();
       state.progress = store.progress;
       state.found = { letters: store.letters, words: store.words };
+      state.games = {
+        mole: { best: 0, played: 0, correct: 0, bestCombo: 0, ...(store.games?.mole || {}) },
+        cannon: { best: 0, played: 0, correct: 0, bestCombo: 0, ...(store.games?.cannon || {}) },
+      };
       handleRoute();
     } catch (error) {
       scene.innerHTML = `

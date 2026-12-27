@@ -55,9 +55,9 @@ for (const e of [...emojis].sort()) {
     missing.push(e);
     continue;
   }
-  /* v3.7.0 实物照片（水果 50 + 身体 50）：icons/emoji/p-*.webp（离线生成，不联网下载） */
+  /* v3.7.0 实物照片（水果 50 + 身体 50）：v3.11.3 起改为透明底 PNG（icons/emoji/p-*.png，320×320，离线生成，不联网下载） */
   if (e.startsWith('p:')) {
-    const photo = `p-${e.slice(2)}.webp`;
+    const photo = `p-${e.slice(2)}.png`;
     if (existsSync(path.join(OUT_DIR, photo))) { map[e] = photo; cached++; continue; }
     missing.push(e);
     continue;
@@ -86,11 +86,11 @@ writeFileSync(MAP_FILE, js);
 /* 同步 precache.json：保留已有条目，去掉旧的 icons/emoji/ 项后追加当前素材 */
 const precacheFile = path.join(ROOT, 'precache.json');
 const old = JSON.parse(readFileSync(precacheFile, 'utf8'));
-const assetFiles = readdirSync(OUT_DIR).filter((f) => /\.(svg|webp)$/.test(f)).sort();
+const assetFiles = readdirSync(OUT_DIR).filter((f) => /\.(svg|png)$/.test(f)).sort();
 const base = old.filter((u) => !u.startsWith('./icons/emoji/') && u !== './data/emoji-map.js');
 if (!base.includes('./data/emoji-map.js')) base.push('./data/emoji-map.js');
 const next = [...base, ...assetFiles.map((f) => `./icons/emoji/${f}`)];
 writeFileSync(precacheFile, JSON.stringify(next, null, 2) + '\n');
 
-console.log(JSON.stringify({ emojis: emojis.size, mapped: Object.keys(map).length, downloaded, cached, svgFiles: assetFiles.filter((f) => f.endsWith('.svg')).length, webpFiles: assetFiles.filter((f) => f.endsWith('.webp')).length, missing, precacheEntries: next.length }));
+console.log(JSON.stringify({ emojis: emojis.size, mapped: Object.keys(map).length, downloaded, cached, svgFiles: assetFiles.filter((f) => f.endsWith('.svg')).length, pngFiles: assetFiles.filter((f) => f.endsWith('.png')).length, missing, precacheEntries: next.length }));
 if (missing.length) process.exitCode = 1;

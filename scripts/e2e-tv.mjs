@@ -1,8 +1,8 @@
 // 星芽英语 TV v3.3 端到端验证脚本（Playwright + 系统 Chrome，模拟电视遥控器按键）
-// v3.3 重点：词库扩容 —— 8 类共 362 词（颜色 12 个常用色，动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物各 50 词）；
-//         分类页 5 列 × 2 行每页 10 卡 + 翻页（按钮与行尾/行首方向键自动翻页）；小测每轮随机抽 10 题（颜色 12 词也抽 10 题）；
+// v3.3 重点：词库扩容 —— 8 类共 365 词（颜色 15 个常用色：动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物各 50 词 + 颜色 15 词；v3.11.4 颜色由 12 色扩到 15 色）；
+//         分类页 5 列 × 2 行每页 10 卡 + 翻页（按钮与行尾/行首方向键自动翻页）；小测每轮随机抽 10 题（颜色 15 词也抽 10 题）；
 //         系统表情没有的词（数字 11–50、部分水果 / 人物 / 身体部位）改用自绘本地 SVG（x:xxx → icons/emoji/x-*.svg）。
-// 覆盖：三站首页、26 字母章节、362 词 + 动画 + 翻页 + 10 题小测 + 自定义图标、旧版句子故事回归、存档兼容/容错、SW 离线、1280×720。
+// 覆盖：三站首页、26 字母章节、365 词 + 动画 + 翻页 + 10 题小测 + 自定义图标、旧版句子故事回归、存档兼容/容错、SW 离线、1280×720。
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -99,7 +99,7 @@ check('首页主标题为“先认字母，再学单词。”', lobby0.hero.incl
 check('首页四张章节卡：字母乐园 → 常用单词 → 句子故事 → 数学乐园（第 4 站 · 动脑筋）', lobby0.cards.map(c => c.action).join(',') === 'goto-letters,goto-words,goto-stories,goto-math' && lobby0.cards[0].text.includes('字母乐园') && lobby0.cards[1].text.includes('常用单词') && lobby0.cards[2].text.includes('句子故事') && lobby0.cards[3].text.includes('数学乐园') && lobby0.cards[3].text.includes('第 4 站'), JSON.stringify(lobby0.cards.map(c => c.action)));
 check('首页“常用单词”章节卡说明已更新为“先中文后英文 + 听一听选图片”', lobby0.cards[1].desc.includes('先中文后英文') && lobby0.cards[1].desc.includes('听一听选图片'), lobby0.cards[1].desc);
 check('章节卡表情带 CSS 动画（animationName != none）', lobby0.cards.every(c => c.emojiAnim && c.emojiAnim !== 'none'), JSON.stringify(lobby0.cards.map(c => c.emojiAnim)));
-check('首页统计初始为 0 / 26 字母、0 / 362 单词，章节卡与导语同步为“8 类 · 362 个单词”', lobby0.pills.some(p => p.includes('0') && p.includes('/ 26')) && lobby0.pills.some(p => p.includes('0') && p.includes('/ 362')) && lobby0.wordsSub === '8 类 · 362 个单词' && lobby0.lead.includes('362 个常用单词'), JSON.stringify({ pills: lobby0.pills, sub: lobby0.wordsSub, lead: lobby0.lead }));
+check('首页统计初始为 0 / 26 字母、0 / 365 单词，章节卡与导语同步为“8 类 · 365 个单词”', lobby0.pills.some(p => p.includes('0') && p.includes('/ 26')) && lobby0.pills.some(p => p.includes('0') && p.includes('/ 365')) && lobby0.wordsSub === '8 类 · 365 个单词' && lobby0.lead.includes('365 个常用单词'), JSON.stringify({ pills: lobby0.pills, sub: lobby0.wordsSub, lead: lobby0.lead }));
 check('首页无横向/纵向溢出', lobby0.sceneH <= 1080 && lobby0.docW <= 1920, `sceneH=${lobby0.sceneH} docW=${lobby0.docW}`);
 const lobbyActive = await active(page);
 check('首页默认焦点在主按钮且不再有黄色焦点框（描边透明、无金色光晕）', lobbyActive.action === 'open-letter' && lobbyActive.id === 'a' && lobbyActive.outline === '6px' && lobbyActive.outlineColor === 'rgba(0, 0, 0, 0)' && !/255, 216, 77/.test(lobbyActive.shadow), JSON.stringify(lobbyActive));
@@ -323,8 +323,8 @@ const wordsPage = await page.evaluate(() => ({
 }));
 const wordsActive = await active(page);
 check('单词书渲染 8 类（4 列 × 2 行）', wordsPage.cards === 8 && wordsPage.cols === 4 && wordsPage.names.length === 8 && wordsPage.names[0].includes('动物') && wordsPage.names[7].includes('食物'), JSON.stringify({ cards: wordsPage.cards, cols: wordsPage.cols, names: wordsPage.names }));
-check('单词书标题更新为“先中文后英文 · 8 类 362 词”', wordsPage.title.includes('先中文后英文') && wordsPage.title.includes('8 类 362 词'), wordsPage.title);
-check('单词书 7 类各 50 个常用词、颜色类 12 个常用色（v3.4.0 颜色扩到 12）', wordsPage.descs.filter(d => d.includes('50 个常用词 · 先中文后英文')).length === 7 && wordsPage.descs.filter(d => d.includes('12 个常用词 · 先中文后英文')).length === 1 && wordsPage.counts.join(',') === '已听 0 / 50,已听 0 / 50,已听 0 / 12,已听 0 / 50,已听 0 / 50,已听 0 / 50,已听 0 / 50,已听 0 / 50' && wordsPage.pill.replace(/\s+/g, ' ').trim() === '已听 0 / 362', JSON.stringify({ descs: wordsPage.descs, counts: wordsPage.counts, pill: wordsPage.pill }));
+check('单词书标题更新为“先中文后英文 · 8 类 365 词”', wordsPage.title.includes('先中文后英文') && wordsPage.title.includes('8 类 365 词'), wordsPage.title);
+check('单词书 7 类各 50 个常用词、颜色类 15 个常用色（v3.11.4 颜色由 12 扩到 15）', wordsPage.descs.filter(d => d.includes('50 个常用词 · 先中文后英文')).length === 7 && wordsPage.descs.filter(d => d.includes('15 个常用词 · 先中文后英文')).length === 1 && wordsPage.counts.join(',') === '已听 0 / 50,已听 0 / 50,已听 0 / 15,已听 0 / 50,已听 0 / 50,已听 0 / 50,已听 0 / 50,已听 0 / 50' && wordsPage.pill.replace(/\s+/g, ' ').trim() === '已听 0 / 365', JSON.stringify({ descs: wordsPage.descs, counts: wordsPage.counts, pill: wordsPage.pill }));
 check('8 类卡片各有独立配色（cat-tint-0…7）', wordsPage.tints.join(',') === '0,1,2,3,4,5,6,7', wordsPage.tints.join(','));
 check('8 类表情全部带 CSS 动画', wordsPage.anims.every(a => a && a !== 'none'), JSON.stringify(wordsPage.anims));
 check('单词书默认焦点在第一类“动物”（尚有未听单词）', wordsActive.action === 'open-wordcat' && wordsActive.id === 'animals' && wordsActive.outline === '6px', JSON.stringify(wordsActive));
@@ -627,7 +627,7 @@ await page.keyboard.press('Enter');
 await page.waitForSelector('.lobby-screen', { timeout: 4000 });
 await sleep(300);
 const afterHome = await page.evaluate(() => ({ url: location.hash, pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()), cards: document.querySelectorAll('.chapter-card').length }));
-check('成绩页按「🏠 返回主页」回到首页大厅 #/home，进度保留（11 颗星、2 / 26 字母、4 / 362 单词）', afterHome.url === '#/home' && afterHome.cards === 4 && afterHome.pills.some(p => /\b11\b/.test(p)) && afterHome.pills.some(p => /2\s*\/\s*26/.test(p)) && afterHome.pills.some(p => /4\s*\/\s*362/.test(p)), JSON.stringify(afterHome));
+check('成绩页按「🏠 返回主页」回到首页大厅 #/home，进度保留（11 颗星、2 / 26 字母、4 / 365 单词）', afterHome.url === '#/home' && afterHome.cards === 4 && afterHome.pills.some(p => /\b11\b/.test(p)) && afterHome.pills.some(p => /2\s*\/\s*26/.test(p)) && afterHome.pills.some(p => /4\s*\/\s*365/.test(p)), JSON.stringify(afterHome));
 // 回到成绩页（按存档成绩渲染）再按 OK 进入下一类“水果”
 await page.evaluate(() => { location.hash = '#/wordresult/animals'; });
 await page.waitForSelector('.result-screen', { timeout: 4000 });
@@ -650,7 +650,7 @@ const fruitsActive = await active(page);
 check('成绩页按 OK 进入下一类“水果 Fruits”（共 50 词，第 1 页 10 张卡：apple…mango，焦点在 apple）', page.url().endsWith('#/wordcat/fruits') && fruits.title.includes('水果') && fruits.title.includes('共 50 词') && fruits.cards === 10 && fruits.first === 'apple' && fruits.en.join(',') === 'apple,banana,orange,grapes,watermelon,strawberry,lemon,peach,pineapple,mango' && fruits.pager === '第 1 / 5 页 · 第 1–10 个词' && fruitsActive.id === 'apple', JSON.stringify({ fruits, fruitsActive }));
 await shot(page, '13-wordcat-fruits-1920');
 
-// 水果翻到第 3 页：pear / plum / durian 等实物照片（p-fruit-*.webp）在应用内正常显示
+// 水果翻到第 3 页：pear / plum / durian 等透明底实物照片（p-fruit-*.png）在应用内正常显示
 await page.locator('.word-pager [data-action="word-page"][data-dir="1"]').focus();
 await page.keyboard.press('Enter');
 await sleep(160);
@@ -664,7 +664,7 @@ const fruitP3 = await page.evaluate(() => ({
   imgs: Array.from(document.querySelectorAll('.word-card')).map(c => { const im = c.querySelector('.word-emoji img.em-img'); return { id: c.dataset.id, src: im?.getAttribute('src') || '', hasImg: Boolean(im), ok: Boolean(im && im.complete && im.naturalWidth > 0) }; }),
   focus: document.activeElement?.dataset?.id,
 }));
-check('水果第 3 页 10 张卡：全部使用实物照片 WebP（p-fruit-pear / p-fruit-plum / p-fruit-durian 等）且加载成功', fruitP3.pager === '第 3 / 5 页 · 第 21–30 个词' && fruitP3.en.join(',') === 'green apple,pear,plum,pomegranate,persimmon,fig,papaya,dragon fruit,lychee,durian' && fruitP3.focus === 'green apple' && fruitP3.imgs.length === 10 && fruitP3.imgs.every(x => x.hasImg && x.ok && /^icons\/emoji\/p-fruit-[a-z]+\.webp$/.test(x.src)) && fruitP3.imgs.find(x => x.id === 'pear').src === 'icons/emoji/p-fruit-pear.webp' && fruitP3.imgs.find(x => x.id === 'plum').src === 'icons/emoji/p-fruit-plum.webp' && fruitP3.imgs.find(x => x.id === 'durian').src === 'icons/emoji/p-fruit-durian.webp', JSON.stringify(fruitP3));
+check('v3.11.3 水果第 3 页 10 张卡：全部使用透明底实物照片 PNG（p-fruit-pear / p-fruit-plum / p-fruit-durian 等，不再是白底 WebP）且加载成功', fruitP3.pager === '第 3 / 5 页 · 第 21–30 个词' && fruitP3.en.join(',') === 'green apple,pear,plum,pomegranate,persimmon,fig,papaya,dragon fruit,lychee,durian' && fruitP3.focus === 'green apple' && fruitP3.imgs.length === 10 && fruitP3.imgs.every(x => x.hasImg && x.ok && /^icons\/emoji\/p-fruit-[a-z]+\.png$/.test(x.src)) && fruitP3.imgs.find(x => x.id === 'pear').src === 'icons/emoji/p-fruit-pear.png' && fruitP3.imgs.find(x => x.id === 'plum').src === 'icons/emoji/p-fruit-plum.png' && fruitP3.imgs.find(x => x.id === 'durian').src === 'icons/emoji/p-fruit-durian.png', JSON.stringify(fruitP3));
 await shot(page, '13b-wordcat-fruits-page3-1920');
 
 // Escape → 单词书：动物卡显示已听 4 / 50 与小测 9 / 10，仍是推荐分类（还有 46 个词没听）
@@ -678,11 +678,11 @@ const words2 = await page.evaluate(() => ({
   topPill: document.querySelector('.top-pills .pill')?.textContent,
 }));
 const words2Active = await active(page);
-check('返回单词书：动物卡显示“已听 4 / 50”与“⭐ 小测最好 9 / 10”，进度条 8%，顶部“已听 4 / 362”', words2.animals.includes('已听 4 / 50') && words2.animals.includes('⭐ 小测最好 9 / 10') && words2.animalsBar === 'width:8%' && /已听\s*4\s*\/\s*362/.test(words2.topPill), JSON.stringify({ t: words2.animals, bar: words2.animalsBar, pill: words2.topPill }));
+check('返回单词书：动物卡显示“已听 4 / 50”与“⭐ 小测最好 9 / 10”，进度条 8%，顶部“已听 4 / 365”', words2.animals.includes('已听 4 / 50') && words2.animals.includes('⭐ 小测最好 9 / 10') && words2.animalsBar === 'width:8%' && /已听\s*4\s*\/\s*365/.test(words2.topPill), JSON.stringify({ t: words2.animals, bar: words2.animalsBar, pill: words2.topPill }));
 check('单词书推荐焦点仍停在“动物”（该分类还有 46 个词没听）', words2Active.action === 'open-wordcat' && words2Active.id === 'animals', JSON.stringify(words2Active));
 await shot(page, '14-words-after-quiz-1920');
 
-// Escape → 首页：统计 2 字母 + 9 单词小测 = 11 颗星；字母 2 / 26、单词 4 / 362
+// Escape → 首页：统计 2 字母 + 9 单词小测 = 11 颗星；字母 2 / 26、单词 4 / 365
 await page.keyboard.press('Escape');
 await page.waitForSelector('.lobby-screen', { timeout: 4000 });
 await sleep(350);
@@ -694,8 +694,8 @@ const lobby2 = await page.evaluate(() => ({
   chLetters: document.querySelector('.ch-letters')?.innerText.replace(/\s+/g, ' ').trim(),
   sceneH: document.getElementById('scene').scrollHeight,
 }));
-check('首页统计更新：⭐ 11 颗星（2 字母 + 9 单词小测）、2 / 26 字母、4 / 362 单词', lobby2.pills.some(p => /\b11\b/.test(p) && p.includes('颗星')) && lobby2.pills.some(p => /2\s*\/\s*26/.test(p)) && lobby2.pills.some(p => /4\s*\/\s*362/.test(p)), JSON.stringify(lobby2.pills));
-check('首页单词章节卡显示“已听 4 / 362”与小测 ⭐ 9', lobby2.chWords.includes('已听 4 / 362') && lobby2.chWords.includes('小测 ⭐ 9'), lobby2.chWords);
+check('首页统计更新：⭐ 11 颗星（2 字母 + 9 单词小测）、2 / 26 字母、4 / 365 单词', lobby2.pills.some(p => /\b11\b/.test(p) && p.includes('颗星')) && lobby2.pills.some(p => /2\s*\/\s*26/.test(p)) && lobby2.pills.some(p => /4\s*\/\s*365/.test(p)), JSON.stringify(lobby2.pills));
+check('首页单词章节卡显示“已听 4 / 365”与小测 ⭐ 9', lobby2.chWords.includes('已听 4 / 365') && lobby2.chWords.includes('小测 ⭐ 9'), lobby2.chWords);
 check('首页仍优先推荐未学完的字母 C（先字母，后单词）', lobby2.ctaAction === 'open-letter' && lobby2.ctaId === 'c', JSON.stringify({ a: lobby2.ctaAction, id: lobby2.ctaId }));
 await shot(page, '15-lobby-progress-1920');
 
@@ -704,7 +704,7 @@ await page.reload({ waitUntil: 'load' });
 await page.waitForSelector('.lobby-screen');
 await sleep(400);
 const lobbyReload = await page.evaluate(() => ({ pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()), ctaId: document.querySelector('.cta')?.dataset.id }));
-check('刷新页面后字母 / 单词 / 星星进度全部保持', lobbyReload.ctaId === 'c' && lobbyReload.pills.some(p => /2\s*\/\s*26/.test(p)) && lobbyReload.pills.some(p => /4\s*\/\s*362/.test(p)) && lobbyReload.pills.some(p => /\b11\b/.test(p)), JSON.stringify(lobbyReload.pills));
+check('刷新页面后字母 / 单词 / 星星进度全部保持', lobbyReload.ctaId === 'c' && lobbyReload.pills.some(p => /2\s*\/\s*26/.test(p)) && lobbyReload.pills.some(p => /4\s*\/\s*365/.test(p)) && lobbyReload.pills.some(p => /\b11\b/.test(p)), JSON.stringify(lobbyReload.pills));
 
 /* ---------- 第 3 站：句子故事（v1 流程回归） ---------- */
 await page.locator('.chapter-card[data-action="goto-stories"]').focus();
@@ -878,12 +878,14 @@ for (const [hash, expect] of [['#/letter/zzz', '#/letters'], ['#/wordcat/nope', 
   check(`非法路由 ${hash} 被重定向到 ${expect}`, page.url().endsWith(expect), page.url());
 }
 
-/* ---------- v3.4.0：颜色扩到 12 个常用色（红黄蓝绿紫粉 + 橙黑白棕灰金；2 页 + 10 题小测） ---------- */
+/* ---------- v3.4.0 颜色扩到 12 个常用色；v3.11.4 扩到 15 个常用色（红黄蓝绿紫粉 + 橙黑白棕灰金 + 银米青；2 页 + 10 题小测） ---------- */
 const colorsCat = found.categories.find(c => c.id === 'colors');
 const fruitsCat = found.categories.find(c => c.id === 'fruits');
 const colorEn = colorsCat.words.map(w => w.en).join(',');
 const colorZh = colorsCat.words.map(w => w.zh).join(',');
-check('词库颜色类扩到 12 个常用色（红黄蓝绿紫粉 + 橙黑白棕灰金），8 类总词数 362', found.categories.length === 8 && colorsCat.words.length === 12 && colorEn === 'red,yellow,blue,green,purple,pink,orange,black,white,brown,gray,gold' && colorZh === '红色,黄色,蓝色,绿色,紫色,粉色,橙色,黑色,白色,棕色,灰色,金色' && found.categories.reduce((sum, c) => sum + c.words.length, 0) === 362, JSON.stringify({ n: colorsCat.words.length, colorEn, colorZh }));
+check('v3.11.4 词库颜色类扩到 15 个常用色（红黄蓝绿紫粉 + 橙黑白棕灰金 + 银 silver / 米 beige / 青 cyan），8 类总词数 365', found.categories.length === 8 && colorsCat.words.length === 15 && colorEn === 'red,yellow,blue,green,purple,pink,orange,black,white,brown,gray,gold,silver,beige,cyan' && colorZh === '红色,黄色,蓝色,绿色,紫色,粉色,橙色,黑色,白色,棕色,灰色,金色,银色,米色,青色' && found.categories.reduce((sum, c) => sum + c.words.length, 0) === 365, JSON.stringify({ n: colorsCat.words.length, colorEn, colorZh }));
+const newColors114 = ['silver', 'beige', 'cyan'].map(id => colorsCat.words.find(w => w.id === id));
+check('v3.11.4 新增 3 色数据完整：silver 银色 / beige 米色 / cyan 青色 带美式音标（ˈsɪlvɚ / ˈbeɪʒ / ˈsaɪæn）、自绘圆点 x:color-*、英文音频 f_word_*.mp3 与中文音频 f_zh_*.mp3', newColors114.every((w, i) => w && w.en === ['silver', 'beige', 'cyan'][i] && w.zh === ['银色', '米色', '青色'][i] && w.ipa === ['ˈsɪlvɚ', 'ˈbeɪʒ', 'ˈsaɪæn'][i] && w.emoji === 'x:color-' + w.en && w.audio === 'f_word_' + w.en + '.mp3' && w.zhAudio === 'f_zh_' + w.en + '.mp3') && colorsCat.words.find(w => w.id === 'silver').anim === 'wiggle' && colorsCat.words.find(w => w.id === 'beige').anim === 'sway' && colorsCat.words.find(w => w.id === 'cyan').anim === 'float', JSON.stringify(newColors114));
 check('颜色 orange（橙色）中文音频单独命名 f_zh_orange-color.mp3，英文 f_word_orange.mp3 与水果 orange（橙子）共用不串音', colorsCat.words.find(w => w.id === 'orange').zhAudio === 'f_zh_orange-color.mp3' && colorsCat.words.find(w => w.id === 'orange').audio === 'f_word_orange.mp3' && colorsCat.words.find(w => w.id === 'orange').zh === '橙色' && fruitsCat.words.find(w => w.id === 'orange').zhAudio === 'f_zh_orange.mp3' && fruitsCat.words.find(w => w.id === 'orange').zh === '橙子', JSON.stringify({ colorOrange: colorsCat.words.find(w => w.id === 'orange'), fruitOrange: fruitsCat.words.find(w => w.id === 'orange') }));
 
 await page.evaluate(() => { location.hash = '#/wordcat/colors'; });
@@ -907,16 +909,16 @@ const colP1 = await page.evaluate(() => ({
   sceneH: document.getElementById('scene').scrollHeight,
 }));
 const colP1Active = await active(page);
-check('颜色分类 12 词分 2 页：第 1 页 10 张卡（5 列 × 2 行：red…brown），标题“共 12 词”、顶栏“已听 0 / 12”“⭐ 小测 0 / 10”、翻页条“第 1 / 2 页 · 第 1–10 个词”（上一页禁用、下一页可用）', colP1.title.includes('颜色') && colP1.title.includes('Colors') && colP1.title.includes('共 12 词') && colP1.cards === 10 && colP1.cols === 5 && colP1.rows === 2 && colP1.en.join(',') === 'red,yellow,blue,green,purple,pink,orange,black,white,brown' && colP1.zh.join(',') === '红色,黄色,蓝色,绿色,紫色,粉色,橙色,黑色,白色,棕色' && colP1.pager === '第 1 / 2 页 · 第 1–10 个词' && colP1.prevDisabled === true && colP1.nextDisabled === false && /已听\s*0\s*\/\s*12/.test(colP1.pill) && /小测\s*0\s*\/\s*10/.test(colP1.quizPill) && colP1.sceneH <= 1080, JSON.stringify({ title: colP1.title, cards: colP1.cards, en: colP1.en, pager: colP1.pager, prev: colP1.prevDisabled, next: colP1.nextDisabled, pill: colP1.pill, quizPill: colP1.quizPill }));
+check('v3.11.4 颜色分类 15 词分 2 页：第 1 页 10 张卡（5 列 × 2 行：red…brown），标题“共 15 词”、顶栏“已听 0 / 15”“⭐ 小测 0 / 10”、翻页条“第 1 / 2 页 · 第 1–10 个词”（上一页禁用、下一页可用）', colP1.title.includes('颜色') && colP1.title.includes('Colors') && colP1.title.includes('共 15 词') && colP1.cards === 10 && colP1.cols === 5 && colP1.rows === 2 && colP1.en.join(',') === 'red,yellow,blue,green,purple,pink,orange,black,white,brown' && colP1.zh.join(',') === '红色,黄色,蓝色,绿色,紫色,粉色,橙色,黑色,白色,棕色' && colP1.pager === '第 1 / 2 页 · 第 1–10 个词' && colP1.prevDisabled === true && colP1.nextDisabled === false && /已听\s*0\s*\/\s*15/.test(colP1.pill) && /小测\s*0\s*\/\s*10/.test(colP1.quizPill) && colP1.sceneH <= 1080, JSON.stringify({ title: colP1.title, cards: colP1.cards, en: colP1.en, pager: colP1.pager, prev: colP1.prevDisabled, next: colP1.nextDisabled, pill: colP1.pill, quizPill: colP1.quizPill }));
 const cImg = id => colP1.imgs.find(x => x.id === id)?.src;
 check('颜色第 1 页 10 张卡图标全部加载成功：红黄蓝绿紫粉沿用 Twemoji（1f534/1f7e1/1f535/1f7e2/1f7e3/1f338），新增橙 1f7e0、黑 26ab、白自绘 x-color-white、棕 1f7e4', colP1.imgs.length === 10 && colP1.imgs.every(x => x.ok) && cImg('red') === 'icons/emoji/1f534.svg' && cImg('yellow') === 'icons/emoji/1f7e1.svg' && cImg('blue') === 'icons/emoji/1f535.svg' && cImg('green') === 'icons/emoji/1f7e2.svg' && cImg('purple') === 'icons/emoji/1f7e3.svg' && cImg('pink') === 'icons/emoji/1f338.svg' && cImg('orange') === 'icons/emoji/1f7e0.svg' && cImg('black') === 'icons/emoji/26ab.svg' && cImg('white') === 'icons/emoji/x-color-white.svg' && cImg('brown') === 'icons/emoji/1f7e4.svg' && colP1.anims.every(a => a && a !== 'none'), JSON.stringify(colP1.imgs));
 check('颜色第 1 页默认焦点在第一个未听色 red', colP1Active.action === 'play-word' && colP1Active.cat === 'colors' && colP1Active.id === 'red', JSON.stringify(colP1Active));
 await shot(page, '25-colors-page1-1920');
 
-// 翻到第 2 页：仅 gray / gold 两张卡（自绘圆点）
+// 翻到第 2 页：5 张卡（gray / gold / silver / beige / cyan，全部自绘圆点）
 await page.locator('.word-pager [data-action="word-page"][data-dir="1"]').focus();
 await page.keyboard.press('Enter');
-await page.waitForFunction(() => document.querySelectorAll('.word-card').length === 2 && [...document.querySelectorAll('.word-card .word-emoji img.em-img')].every(i => i.complete), null, { timeout: 6000 }).catch(() => {});
+await page.waitForFunction(() => document.querySelectorAll('.word-card').length === 5 && [...document.querySelectorAll('.word-card .word-emoji img.em-img')].every(i => i.complete), null, { timeout: 6000 }).catch(() => {});
 await sleep(300);
 const colP2 = await page.evaluate(() => ({
   cards: document.querySelectorAll('.word-card').length,
@@ -931,7 +933,7 @@ const colP2 = await page.evaluate(() => ({
   sceneH: document.getElementById('scene').scrollHeight,
 }));
 const colP2Active = await active(page);
-check('翻到颜色第 2 页：仅 2 张卡（gray 灰色 / gold 金色，自绘 x-color-gray.svg、x-color-gold.svg），翻页条“第 2 / 2 页 · 第 11–12 个词”，上一页可用、下一页禁用，焦点在 gray，卡片无溢出', colP2.cards === 2 && colP2.en.join(',') === 'gray,gold' && colP2.zh.join(',') === '灰色,金色' && colP2.pager === '第 2 / 2 页 · 第 11–12 个词' && colP2.prevDisabled === false && colP2.nextDisabled === true && colP2.imgs.length === 2 && colP2.imgs.every(x => x.ok) && colP2.imgs.find(x => x.id === 'gray').src === 'icons/emoji/x-color-gray.svg' && colP2.imgs.find(x => x.id === 'gold').src === 'icons/emoji/x-color-gold.svg' && colP2Active.action === 'play-word' && colP2Active.id === 'gray' && colP2.sceneH <= 1080 && colP2.cardH > 300, JSON.stringify({ colP2, colP2Active }));
+check('v3.11.4 翻到颜色第 2 页：5 张卡（gray 灰色 / gold 金色 / silver 银色 / beige 米色 / cyan 青色，全部为自绘圆点 x-color-*.svg），翻页条“第 2 / 2 页 · 第 11–15 个词”，上一页可用、下一页禁用，焦点在 gray，卡片无溢出', colP2.cards === 5 && colP2.en.join(',') === 'gray,gold,silver,beige,cyan' && colP2.zh.join(',') === '灰色,金色,银色,米色,青色' && colP2.pager === '第 2 / 2 页 · 第 11–15 个词' && colP2.prevDisabled === false && colP2.nextDisabled === true && colP2.imgs.length === 5 && colP2.imgs.every(x => x.ok && x.src === 'icons/emoji/x-color-' + x.id + '.svg') && colP2Active.action === 'play-word' && colP2Active.id === 'gray' && colP2.sceneH <= 1080 && colP2.cardH > 300, JSON.stringify({ colP2, colP2Active }));
 await shot(page, '25b-colors-page2-1920');
 
 // 听 gray：f_zh_gray → f_word_gray × 2
@@ -942,26 +944,39 @@ await sleep(120);
 const graySeq = await page.evaluate(() => window.__played.slice());
 check('第 2 页灰色 gray 按 OK 按「中文 → 英文 → 英文」朗读：f_zh_gray → f_word_gray × 2', grayDone && graySeq.join(',') === 'f_zh_gray.mp3,f_word_gray.mp3,f_word_gray.mp3', JSON.stringify({ grayDone, graySeq }));
 
+// v3.11.4 新增颜色：第 2 页银色 silver 按 OK → f_zh_silver → f_word_silver × 2
+await page.locator('.word-card[data-id="silver"]').focus();
+await page.evaluate(() => { window.__played.length = 0; });
+await page.keyboard.press('Enter');
+await sleep(170);
+const silverPlay = await page.evaluate(() => { const c = document.querySelector('.word-card[data-id="silver"]'); return { playing: c?.classList.contains('is-playing'), state: c?.querySelector('.word-state')?.textContent, zh: c?.querySelector('.word-zh')?.textContent }; });
+const pSilver = await playerInfo(page);
+check('v3.11.4 银色 silver 卡片中文为“银色”，按 OK 先播 f_zh_silver.mp3、显示“正在读：银色 → silver”', silverPlay.zh === '银色' && pSilver.file === 'f_zh_silver.mp3' && silverPlay.playing === true && silverPlay.state.includes('正在读：银色 → silver'), JSON.stringify({ silverPlay, pSilver }));
+const silverDone = await page.waitForFunction(() => { const c = document.querySelector('.word-card[data-id="silver"]'); return c && c.classList.contains('seen') && !c.classList.contains('is-playing'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
+await sleep(120);
+const silverSeq = await page.evaluate(() => window.__played.slice());
+check('v3.11.4 银色 silver 完整朗读顺序为 f_zh_silver → f_word_silver × 2', silverDone && silverSeq.join(',') === 'f_zh_silver.mp3,f_word_silver.mp3,f_word_silver.mp3', JSON.stringify({ silverDone, silverSeq }));
+
 // 点「◀ 上一页」回第 1 页，听 orange：中文用专属 f_zh_orange-color.mp3（不串水果的“橙子”）
 await page.locator('.word-pager [data-action="word-page"][data-dir="-1"]').focus();
 await page.keyboard.press('Enter');
 await page.waitForFunction(() => document.querySelectorAll('.word-card').length === 10, null, { timeout: 4000 }).catch(() => {});
 await sleep(250);
 const colBack = await page.evaluate(() => ({ pager: document.querySelector('.pager-info')?.textContent.replace(/\s+/g, ' ').trim(), focus: document.activeElement?.dataset?.id, focusAction: document.activeElement?.dataset?.action, pill: document.querySelector('[data-wc-pill]')?.textContent }));
-check('从颜色第 2 页点「◀ 上一页」回到第 1 页：翻页条“第 1 / 2 页 · 第 1–10 个词”，焦点自动落在第一个未听色 red，顶部“已听 1 / 12”', colBack.pager === '第 1 / 2 页 · 第 1–10 个词' && colBack.focus === 'red' && colBack.focusAction === 'play-word' && /已听\s*1\s*\/\s*12/.test(colBack.pill), JSON.stringify(colBack));
+check('从颜色第 2 页点「◀ 上一页」回到第 1 页：翻页条“第 1 / 2 页 · 第 1–10 个词”，焦点自动落在第一个未听色 red，顶部“已听 2 / 15”（gray + silver）', colBack.pager === '第 1 / 2 页 · 第 1–10 个词' && colBack.focus === 'red' && colBack.focusAction === 'play-word' && /已听\s*2\s*\/\s*15/.test(colBack.pill), JSON.stringify(colBack));
 await page.locator('.word-card[data-id="orange"]').focus();
 await page.evaluate(() => { window.__played.length = 0; });
 await page.keyboard.press('Enter');
 await sleep(170);
 const orangePlay = await page.evaluate(() => { const c = document.querySelector('.word-card[data-id="orange"]'); return { playing: c?.classList.contains('is-playing'), state: c?.querySelector('.word-state')?.textContent, zh: c?.querySelector('.word-zh')?.textContent, pill: document.querySelector('[data-wc-pill]')?.textContent }; });
 const pOrange = await playerInfo(page);
-check('橙色 orange 卡片中文为“橙色”，按 OK 先播专属中文释义 f_zh_orange-color.mp3（不是水果的 f_zh_orange.mp3），卡片显示“正在读：橙色 → orange”，顶部“已听 2 / 12”', orangePlay.zh === '橙色' && pOrange.file === 'f_zh_orange-color.mp3' && orangePlay.playing === true && orangePlay.state.includes('正在读：橙色 → orange') && /已听\s*2\s*\/\s*12/.test(orangePlay.pill), JSON.stringify({ orangePlay, pOrange }));
+check('橙色 orange 卡片中文为“橙色”，按 OK 先播专属中文释义 f_zh_orange-color.mp3（不是水果的 f_zh_orange.mp3），卡片显示“正在读：橙色 → orange”，顶部“已听 3 / 15”', orangePlay.zh === '橙色' && pOrange.file === 'f_zh_orange-color.mp3' && orangePlay.playing === true && orangePlay.state.includes('正在读：橙色 → orange') && /已听\s*3\s*\/\s*15/.test(orangePlay.pill), JSON.stringify({ orangePlay, pOrange }));
 const orangeDone = await page.waitForFunction(() => { const c = document.querySelector('.word-card[data-id="orange"]'); return c && c.classList.contains('seen') && !c.classList.contains('is-playing'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
 await sleep(120);
 const orangeSeq = await page.evaluate(() => window.__played.slice());
 check('橙色 orange 完整朗读顺序为 f_zh_orange-color → f_word_orange × 2', orangeDone && orangeSeq.join(',') === 'f_zh_orange-color.mp3,f_word_orange.mp3,f_word_orange.mp3', JSON.stringify({ orangeDone, orangeSeq }));
 
-// 颜色小测：12 词随机抽 10 题，全对 → 10 / 10、10 颗星
+// 颜色小测：15 词随机抽 10 题，全对 → 10 / 10、10 颗星
 await page.locator('[data-action="start-wordquiz"]').focus();
 await page.keyboard.press('Enter');
 await page.waitForSelector('.quiz-screen', { timeout: 4000 });
@@ -977,7 +992,7 @@ const cq0 = await page.evaluate(() => ({
   hasZh: Boolean(document.querySelector('.quiz-q .qq-zh')),
   sceneH: document.getElementById('scene').scrollHeight,
 }));
-check('颜色小测每轮 10 题（从 12 色随机抽 10 题不重复）：10 个进度点、“第 1 / 10 题”、三选一，答题前只显示英文不露中文', cq0.url === '#/wordquiz/colors' && cq0.dots === 10 && cq0.count.includes('第 1 / 10 题') && cq0.opts === 3 && cq0.hasZh === false && Boolean(colorsCat.words.find(w => w.en === cq0.en)) && cq0.sceneH <= 1080, JSON.stringify(cq0));
+check('颜色小测每轮 10 题（从 15 色随机抽 10 题不重复）：10 个进度点、“第 1 / 10 题”、三选一，答题前只显示英文不露中文', cq0.url === '#/wordquiz/colors' && cq0.dots === 10 && cq0.count.includes('第 1 / 10 题') && cq0.opts === 3 && cq0.hasZh === false && Boolean(colorsCat.words.find(w => w.en === cq0.en)) && cq0.sceneH <= 1080, JSON.stringify(cq0));
 await shot(page, '25c-colors-quiz-1920');
 let cqLog = [];
 let cqAllOk = true;
@@ -1021,11 +1036,11 @@ const cqRes = await page.evaluate(() => ({
   rows: document.querySelectorAll('.result-actions-wq .result-actions-row').length,
   missing: /undefined|NaN/.test(document.querySelector('.result-card')?.innerText || ''),
 }));
-check('颜色小测 10 道题为 12 色中随机抽出的 10 个不同单词，每题 3 个选项均为同类颜色且大图加载成功、答题前不露中文', cqLog.length === 10 && new Set(cqLog.map(x => x.en)).size === 10 && cqLog.every(x => x.ok) && cqLog.every(x => colorsCat.words.some(w => w.en === x.en)), JSON.stringify({ distinct: new Set(cqLog.map(x => x.en)).size, words: cqLog.map(x => x.en), allOk: cqAllOk }));
+check('v3.11.4 颜色小测 10 道题为 15 色中随机抽出的 10 个不同单词，每题 3 个选项均为同类颜色且大图加载成功、答题前不露中文', cqLog.length === 10 && new Set(cqLog.map(x => x.en)).size === 10 && cqLog.every(x => x.ok) && cqLog.every(x => colorsCat.words.some(w => w.en === x.en)), JSON.stringify({ distinct: new Set(cqLog.map(x => x.en)).size, words: cqLog.map(x => x.en), allOk: cqAllOk }));
 check('颜色小测 10 题全对：成绩页「全对！听力小达人！」答对 10 / 10、点亮 10 颗星（共 10 颗）、新纪录', cqRes.url === '#/wordresult/colors' && cqRes.title === '全对！听力小达人！' && cqRes.sub.includes('颜色') && cqRes.score.includes('答对 10 / 10') && cqRes.score.includes('新纪录') && cqRes.starsOn === 10 && cqRes.starsAll === 10 && !cqRes.missing, JSON.stringify(cqRes));
 check('颜色成绩页默认焦点在「下一类：🔢 数字 Numbers →」，第二行两行按钮结构保留「🏠 返回主页」', cqRes.active === 'open-wordcat' && cqRes.activeId === 'numbers' && cqRes.activeText.includes('下一类') && cqRes.activeText.includes('数字') && cqRes.next.includes('共 50 个词') && cqRes.homeBtn && cqRes.rows === 2, JSON.stringify({ active: cqRes.active, id: cqRes.activeId, t: cqRes.activeText, next: cqRes.next, rows: cqRes.rows }));
 await shot(page, '25d-colors-result-1920');
-check('颜色小测成绩写入存档（colors: bestStars=10 / attempts=1 / total=10 / seen=[gray, orange]）', await page.evaluate(k => { const c = JSON.parse(localStorage.getItem(k) || '{}')?.foundations?.words?.colors; return c?.bestStars === 10 && c?.attempts === 1 && c?.total === 10 && c?.seen?.length === 2 && c.seen.includes('gray') && c.seen.includes('orange'); }, KEY));
+check('颜色小测成绩写入存档（colors: bestStars=10 / attempts=1 / total=10 / seen=[gray, silver, orange]）', await page.evaluate(k => { const c = JSON.parse(localStorage.getItem(k) || '{}')?.foundations?.words?.colors; return c?.bestStars === 10 && c?.attempts === 1 && c?.total === 10 && c?.seen?.length === 3 && c.seen.includes('gray') && c.seen.includes('silver') && c.seen.includes('orange'); }, KEY));
 await page.evaluate(() => { location.hash = '#/words'; });
 await page.waitForSelector('.words-screen', { timeout: 4000 });
 await sleep(350);
@@ -1035,40 +1050,49 @@ const wordsCol = await page.evaluate(() => ({
   colorsDesc: document.querySelector('.cat-card[data-id="colors"] .cc-desc')?.textContent.trim(),
   topPill: document.querySelector('.top-pills .pill')?.textContent,
 }));
-check('单词书颜色卡同步：“12 个常用词 · 先中文后英文”、已听 2 / 12、⭐ 小测最好 10 / 10、进度条 17%，顶部“已听 6 / 362”（动物 4 + 颜色 2）', wordsCol.colorsDesc === '12 个常用词 · 先中文后英文' && wordsCol.colors.includes('已听 2 / 12') && wordsCol.colors.includes('⭐ 小测最好 10 / 10') && wordsCol.colorsBar === 'width:17%' && /已听\s*6\s*\/\s*362/.test(wordsCol.topPill), JSON.stringify(wordsCol));
+check('单词书颜色卡同步：“15 个常用词 · 先中文后英文”、已听 3 / 15、⭐ 小测最好 10 / 10、进度条 20%，顶部“已听 7 / 365”（动物 4 + 颜色 3）', wordsCol.colorsDesc === '15 个常用词 · 先中文后英文' && wordsCol.colors.includes('已听 3 / 15') && wordsCol.colors.includes('⭐ 小测最好 10 / 10') && wordsCol.colorsBar === 'width:20%' && /已听\s*7\s*\/\s*365/.test(wordsCol.topPill), JSON.stringify(wordsCol));
 
-/* ---------- v3.7.0：水果 50 + 身体 50 改用实物照片（icons/emoji/p-*.webp，400×400） ---------- */
+/* ---------- v3.7.0：水果 50 + 身体 50 改用实物照片；v3.11.3：白底 WebP → 透明底 PNG（icons/emoji/p-*.png，320×320，调色板 + tRNS） ---------- */
 const fnd = await (await fetch(BASE + 'data/foundations.json')).json();
 const photoMapSrc = await (await fetch(BASE + 'data/emoji-map.js')).text();
 const photoMap = JSON.parse(photoMapSrc.match(/window\.STARBUD_EMOJI = (\{[\s\S]*\});/)[1]);
 const fruitWords = fnd.categories.find(c => c.id === 'fruits').words;
 const bodyWords = fnd.categories.find(c => c.id === 'body').words;
 const photoKeys = [...fruitWords.map(w => ({ w: w.id, key: w.emoji, want: 'p:fruit-' + w.id.replace(/ /g, '') })), ...bodyWords.map(w => ({ w: w.id, key: w.emoji, want: 'p:body-' + w.id.replace(/ /g, '') }))];
-const photoKeyBad = photoKeys.filter(x => x.key !== x.want || !/^p-(fruit|body)-[a-z]+\.webp$/.test(photoMap[x.key] || ''));
+const photoKeyBad = photoKeys.filter(x => x.key !== x.want || !/^p-(fruit|body)-[a-z]+\.png$/.test(photoMap[x.key] || ''));
 const photoFiles = [...new Set(photoKeys.map(x => photoMap[x.want]))];
 const allOldGone = [...fruitWords, ...bodyWords].every(w => !/^x:/.test(w.emoji)) && !Object.keys(photoMap).some(k => /^x:(fruit|body)-/.test(k));
+const oldWebpLeft = Object.values(photoMap).filter(v => /\.webp$/i.test(v));
 const photoLoad = await page.evaluate(async (files) => {
-  const bad = []; const dims = {}; let bytes = 0;
+  const bad = []; const dims = {}; const meta = {}; let bytes = 0; let withTrns = 0;
+  const PNG_SIG = [137, 80, 78, 71, 13, 10, 26, 10];
   await Promise.all(files.map(async (f) => {
     const url = 'icons/emoji/' + f;
     try {
       const res = await fetch(url); const buf = await res.arrayBuffer(); bytes += buf.byteLength;
-      const head = new Uint8Array(buf.slice(0, 12));
-      const riff = String.fromCharCode(...head.slice(0, 4)) === 'RIFF' && String.fromCharCode(...head.slice(8, 12)) === 'WEBP';
+      const head = new Uint8Array(buf.slice(0, 33));
+      const sig = PNG_SIG.every((b, i) => head[i] === b);
+      const dv = new DataView(buf.slice(0, 33));
+      const w = dv.getUint32(16), h = dv.getUint32(20), bitDepth = head[24], colorType = head[25];
+      /* 调色板 PNG（colorType 3）带 tRNS 透明表 → 背景真正透明；RGBA（colorType 6）自带 alpha */
+      const bytesU8 = new Uint8Array(buf);
+      let hasTrns = false;
+      for (let i = 33; i < bytesU8.length - 3; i += 1) { if (bytesU8[i] === 116 && bytesU8[i + 1] === 82 && bytesU8[i + 2] === 78 && bytesU8[i + 3] === 83) { hasTrns = true; break; } }
+      if (hasTrns) withTrns += 1;
       const ok = await new Promise((resolve) => { const i = new Image(); i.onload = () => resolve({ w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => resolve({ w: 0, h: 0 }); i.src = url; });
-      dims[f] = ok.w + 'x' + ok.h;
-      if (!res.ok || res.headers.get('content-type') !== 'image/webp' || !riff || buf.byteLength < 1500 || ok.w !== 400 || ok.h !== 400) bad.push({ f, status: res.status, type: res.headers.get('content-type'), riff, bytes: buf.byteLength, dims: dims[f] });
+      dims[f] = ok.w + 'x' + ok.h; meta[f] = { w, h, bitDepth, colorType, hasTrns, bytes: buf.byteLength };
+      if (!res.ok || res.headers.get('content-type') !== 'image/png' || !sig || w !== 320 || h !== 320 || ok.w !== 320 || ok.h !== 320 || !(colorType === 3 && hasTrns) || buf.byteLength < 2000) bad.push({ f, status: res.status, type: res.headers.get('content-type'), sig, w, h, colorType, hasTrns, bytes: buf.byteLength });
     } catch (e) { bad.push({ f, err: String(e) }); }
   }));
-  return { count: files.length, bad, bytes, dimsSample: { 'p-fruit-loquat.webp': dims['p-fruit-loquat.webp'], 'p-body-eyebrow.webp': dims['p-body-eyebrow.webp'], 'p-fruit-watermelon.webp': dims['p-fruit-watermelon.webp'] } };
+  return { count: files.length, bad, bytes, withTrns, dimsSample: { 'p-fruit-loquat.png': dims['p-fruit-loquat.png'], 'p-body-eyebrow.png': dims['p-body-eyebrow.png'], 'p-fruit-watermelon.png': dims['p-fruit-watermelon.png'] }, metaSample: { 'p-fruit-banana.png': meta['p-fruit-banana.png'], 'p-body-hair.png': meta['p-body-hair.png'] } };
 }, photoFiles);
-check('v3.7.0 水果 50 + 身体 50 词全部改为实物照片：「水果」「身体」两类 foundations.json 的 emoji 键均为 p:fruit-<slug> / p:body-<slug>（50 + 50），emoji-map.js 中一一对应 p-*.webp 文件，旧 x:fruit-* / x:body-* 键已清除', photoKeys.length === 100 && photoKeyBad.length === 0 && photoFiles.length === 100 && allOldGone && photoFiles.every(f => /^p-(fruit|body)-[a-z]+\.webp$/.test(f)), JSON.stringify({ keys: photoKeys.length, files: photoFiles.length, bad: photoKeyBad.slice(0, 5), allOldGone }));
-check('v3.7.0 实物照片资源：100 张 p-*.webp 均可访问、content-type=image/webp、RIFF/WEBP 文件头合法、每张 400×400、单张 ≥1.5 KB，全部合计 ≤ 2 MB（离线随预缓存下载）', photoLoad.count === 100 && photoLoad.bad.length === 0 && photoLoad.bytes > 500000 && photoLoad.bytes <= 2000000 && photoLoad.dimsSample['p-fruit-loquat.webp'] === '400x400' && photoLoad.dimsSample['p-body-eyebrow.webp'] === '400x400', JSON.stringify({ count: photoLoad.count, bad: photoLoad.bad.slice(0, 5), bytes: photoLoad.bytes, sample: photoLoad.dimsSample }));
+check('v3.11.3 水果 50 + 身体 50 词全部为透明底实物照片：「水果」「身体」两类 foundations.json 的 emoji 键均为 p:fruit-<slug> / p:body-<slug>（50 + 50），emoji-map.js 里全部指向 p-*.png（已无任何 p-*.webp 引用），旧 x:fruit-* / x:body-* 键已清除', photoKeys.length === 100 && photoKeyBad.length === 0 && photoFiles.length === 100 && allOldGone && oldWebpLeft.length === 0 && photoFiles.every(f => /^p-(fruit|body)-[a-z]+\.png$/.test(f)), JSON.stringify({ keys: photoKeys.length, files: photoFiles.length, bad: photoKeyBad.slice(0, 5), allOldGone, oldWebpLeft: oldWebpLeft.slice(0, 5) }));
+check('v3.11.3 透明 PNG 资源：100 张 p-*.png 均可访问、content-type=image/png、PNG 签名合法、每张 320×320、全部为带 tRNS 的调色板透明图（去掉了白底）、单张 ≥ 2 KB 且合计 ≤ 3 MB', photoLoad.count === 100 && photoLoad.bad.length === 0 && photoLoad.withTrns === 100 && photoLoad.bytes > 1500000 && photoLoad.bytes <= 3000000 && photoLoad.dimsSample['p-fruit-loquat.png'] === '320x320' && photoLoad.dimsSample['p-body-eyebrow.png'] === '320x320' && photoLoad.dimsSample['p-fruit-watermelon.png'] === '320x320', JSON.stringify({ count: photoLoad.count, bad: photoLoad.bad.slice(0, 5), bytes: photoLoad.bytes, withTrns: photoLoad.withTrns, sample: photoLoad.dimsSample, meta: photoLoad.metaSample }));
 
-/* ---------- Service Worker 离线缓存（v3.9.0：1864 项 = 1390 项英语资源 + 474 项数学乐园 math/：1 页面 + 13 脚本 + 2 样式 + 445 语音 + 1 视频 + 12 图片） ---------- */
+/* ---------- Service Worker 离线缓存（v3.11.5：1918 项 = 1399 项英语资源 + 519 项数学乐园 math/：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片） ---------- */
 const swSource = await (await fetch(BASE + 'sw.js')).text();
 const swCode = swSource.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-check("v3.10.1 Service Worker：缓存名升级为 v3.10.1（旧缓存自动清理），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并新增 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.10.1-2026-12-27'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
+check("v3.11.5 Service Worker：缓存名升级为 v3.11.5（旧缓存自动清理，数学乐园新增 00-pinyin.js 与 44 条语音共 489 条），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.5-2026-12-27'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -1111,15 +1135,18 @@ const swInfo = await page.evaluate(async (base) => {
     hasMathOwl: urls.some(u => u.endsWith('/math/assets/js/owl-model-data.js')),
     hasMathVoice1: urls.some(u => u.endsWith('/math/assets/voice/v001.mp3')),
     hasMathVoice445: urls.some(u => u.endsWith('/math/assets/voice/v445.mp3')),
+    hasMathVoice489: urls.some(u => u.endsWith('/math/assets/voice/v489.mp3')),
+    hasMathPinyin: urls.some(u => u.endsWith('/math/assets/js/00-pinyin.js')),
     hasMathVideo: urls.some(u => u.endsWith('/math/assets/video/video-1.mp4')),
     hasMathCatBell: urls.some(u => u.endsWith('/math/assets/cat/acc-bell.webp')),
     hasZhEleven: urls.some(u => u.endsWith('f_zh_eleven.mp3')),
     hasZhDurian: urls.some(u => u.endsWith('f_zh_durian.mp3')),
     hasCustomNum11: urls.some(u => u.endsWith('icons/emoji/x-num-11.svg')),
-    hasPhotoPear: urls.some(u => u.endsWith('icons/emoji/p-fruit-pear.webp')),
-    hasPhotoHead: urls.some(u => u.endsWith('icons/emoji/p-body-head.webp')),
+    hasPhotoPear: urls.some(u => u.endsWith('icons/emoji/p-fruit-pear.png')),
+    hasPhotoHead: urls.some(u => u.endsWith('icons/emoji/p-body-head.png')),
     hasCustomFriend: urls.some(u => u.endsWith('icons/emoji/x-people-friend.svg')),
-    photoCount: urls.filter(u => u.includes('/icons/emoji/p-') && u.endsWith('.webp')).length,
+    photoCount: urls.filter(u => u.includes('/icons/emoji/p-') && u.endsWith('.png')).length,
+    oldPhotoWebp: urls.filter(u => u.includes('/icons/emoji/p-') && u.endsWith('.webp')).length,
     hasOldFruitBodySvg: urls.some(u => /\/icons\/emoji\/x-(fruit|body)-/.test(u)),
     hasZhOrange: urls.some(u => u.endsWith('/f_zh_orange.mp3')),
     hasZhOrangeColor: urls.some(u => u.endsWith('/f_zh_orange-color.mp3')),
@@ -1132,6 +1159,15 @@ const swInfo = await page.evaluate(async (base) => {
     hasCustomColorWhite: urls.some(u => u.endsWith('icons/emoji/x-color-white.svg')),
     hasCustomColorGray: urls.some(u => u.endsWith('icons/emoji/x-color-gray.svg')),
     hasCustomColorGold: urls.some(u => u.endsWith('icons/emoji/x-color-gold.svg')),
+    hasCustomColorSilver: urls.some(u => u.endsWith('icons/emoji/x-color-silver.svg')),
+    hasCustomColorBeige: urls.some(u => u.endsWith('icons/emoji/x-color-beige.svg')),
+    hasCustomColorCyan: urls.some(u => u.endsWith('icons/emoji/x-color-cyan.svg')),
+    hasWordSilver: urls.some(u => u.endsWith('/f_word_silver.mp3')),
+    hasZhSilver: urls.some(u => u.endsWith('/f_zh_silver.mp3')),
+    hasWordBeige: urls.some(u => u.endsWith('/f_word_beige.mp3')),
+    hasZhBeige: urls.some(u => u.endsWith('/f_zh_beige.mp3')),
+    hasWordCyan: urls.some(u => u.endsWith('/f_word_cyan.mp3')),
+    hasZhCyan: urls.some(u => u.endsWith('/f_zh_cyan.mp3')),
     hasFontRegular: urls.some(u => u.endsWith('fonts/ipa-regular.woff2')),
     hasFontBold: urls.some(u => u.endsWith('fonts/ipa-bold.woff2')),
     fonts: urls.filter(u => u.includes('/fonts/')).map(u => u.replace(/^.*\/fonts\//, '')),
@@ -1140,7 +1176,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 1864 项（英语 1390 项：13 页面/数据 + 2 字体 + 955 音频（含 36 条答案语音 qa_*.mp3）+ 320 表情 SVG + 100 张照片；数学乐园 math/ 474 项：1 页面 + 13 脚本 + 2 样式 + 445 语音 + 1 视频 + 12 图片），仅保留 v3.10.1 缓存', swInfo.count === 1864 && swInfo.expected === 1864 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1400 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 320 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 474 && swInfo.mathMp3 === 445 && swInfo.mathJs === 13 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.10.1-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
+check('v3.11.5 离线缓存升级为全部 1918 项（英语 1399 项：13 页面/数据 + 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片，含新增 00-pinyin.js 与 v489.mp3），仅保留 v3.11.5 缓存', swInfo.count === 1918 && swInfo.expected === 1918 && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.5-2026-12-27' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
 /* ---------- v3.8.0：故事答对英文朗读（36 条答案语音）+ 听读慢速 + 答对喝彩 ---------- */
 const ansAnswers = [...new Set(lessons.flatMap(l => l.quiz.filter(q => q.type === 'image_choice').map(q => q.answer)))];
 const ansLoad = await page.evaluate(async (list) => {
@@ -1161,9 +1197,10 @@ check('v3.8.0 故事练习答案英文语音：36 个看图选一选答案各有
 check('v3.8.0 离线缓存含 36 条答案语音与礼花筒图标：qa_happy.mp3 / qa_echo_valley.mp3 / icons/emoji/1f389.svg', swInfo.ansMp3 === 36 && swInfo.hasAnsHappy && swInfo.hasAnsEcho && swInfo.hasPartyPopper, JSON.stringify({ ansMp3: swInfo.ansMp3, happy: swInfo.hasAnsHappy, echo: swInfo.hasAnsEcho, popper: swInfo.hasPartyPopper }));
 const v380Assets = { app: await (await fetch(BASE + 'app.js')).text(), css: await (await fetch(BASE + 'styles.css')).text() };
 check('v3.8.0 实现要点：app.js 含 STORY_RATE = 0.8 并传给整篇朗读、playQuizAnswerAudio 播放 qa_ 答案语音、celebrate 礼花动画与 2300ms 自动移除、两处答对调用 celebrate；styles.css 含 .cheer-layer / .cheer-popper / .cheer-p / @keyframes cheerPop / cheerBurst 且 prefers-reduced-motion 下隐藏', /const STORY_RATE = 0\.8;/.test(v380Assets.app) && /, STORY_RATE\)/.test(v380Assets.app) && v380Assets.app.includes('playQuizAnswerAudio') && v380Assets.app.includes('qa_${question.answer}.mp3') && v380Assets.app.includes('setTimeout(() => layer.remove(), 2300)') && (v380Assets.app.match(/celebrate\(\)/g) || []).length >= 3 && ['.cheer-layer', '.cheer-popper', '.cheer-p', '@keyframes cheerPop', '@keyframes cheerBurst', '.cheer-layer { display: none; }'].every(s => v380Assets.css.includes(s)), JSON.stringify({ hasRate: v380Assets.app.includes('const STORY_RATE = 0.8;'), hasCss: v380Assets.css.includes('@keyframes cheerBurst') }));
-check('离线缓存包含 foundations.json、395 条英文字母/单词音频、370 条中文释义音频（f_zh_*.mp3，含颜色 orange 专用的 f_zh_orange-color.mp3）、46 条故事题中文题干语音（q_zh_*.mp3）与新增词音频', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46 && swInfo.hasWordEleven && swInfo.hasZhEleven && swInfo.hasZhDurian, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3, hasWordEleven: swInfo.hasWordEleven, hasZhEleven: swInfo.hasZhEleven, hasZhDurian: swInfo.hasZhDurian }));
-check('离线缓存包含自绘 SVG 图标（数字 11–50 号牌、人物 x-people-*、白灰金三色圆点）与水果/身体实物照片（p-fruit-pear.webp、p-body-head.webp 等 100 张 WebP）', swInfo.hasCustomNum11 && swInfo.hasCustomFriend && swInfo.hasPhotoPear && swInfo.hasPhotoHead && swInfo.hasCustomColorWhite && swInfo.hasCustomColorGray && swInfo.hasCustomColorGold, JSON.stringify({ num11: swInfo.hasCustomNum11, pear: swInfo.hasPhotoPear, friend: swInfo.hasCustomFriend, head: swInfo.hasPhotoHead, white: swInfo.hasCustomColorWhite, gray: swInfo.hasCustomColorGray, gold: swInfo.hasCustomColorGold }));
+check('v3.11.4 离线缓存包含 foundations.json、398 条英文字母/单词音频、373 条中文释义音频（f_zh_*.mp3，含颜色 orange 专用的 f_zh_orange-color.mp3）、46 条故事题中文题干语音（q_zh_*.mp3）与新增词音频', swInfo.hasFoundations && swInfo.hasLetterA && swInfo.hasWordApple && swInfo.hasZhApple && swInfo.hasZhCat && swInfo.hasZhWatermelon && swInfo.hasQuizZh && swInfo.hasQZhQ1 && swInfo.qZhMp3 === 46 && swInfo.hasWordEleven && swInfo.hasZhEleven && swInfo.hasZhDurian, JSON.stringify({ hasFoundations: swInfo.hasFoundations, hasQuizZh: swInfo.hasQuizZh, hasQZhQ1: swInfo.hasQZhQ1, qZhMp3: swInfo.qZhMp3, hasWordEleven: swInfo.hasWordEleven, hasZhEleven: swInfo.hasZhEleven, hasZhDurian: swInfo.hasZhDurian }));
+check('离线缓存包含自绘 SVG 图标（数字 11–50 号牌、人物 x-people-*、白灰金三色圆点）与水果/身体透明底实物照片（p-fruit-pear.png、p-body-head.png 等 100 张 PNG，旧 p-*.webp 已清理）', swInfo.hasCustomNum11 && swInfo.hasCustomFriend && swInfo.hasPhotoPear && swInfo.hasPhotoHead && swInfo.hasCustomColorWhite && swInfo.hasCustomColorGray && swInfo.hasCustomColorGold, JSON.stringify({ num11: swInfo.hasCustomNum11, pear: swInfo.hasPhotoPear, friend: swInfo.hasCustomFriend, head: swInfo.hasPhotoHead, white: swInfo.hasCustomColorWhite, gray: swInfo.hasCustomColorGray, gold: swInfo.hasCustomColorGold }));
 check('离线缓存包含新增 6 个颜色词的音频与图标（orange-color 中文释义与水果橙子并存；black / white / brown / gray / gold 音频；橙黑白棕 Twemoji 圆点）', swInfo.hasZhOrange && swInfo.hasZhOrangeColor && swInfo.hasZhGray && swInfo.hasWordGold && swInfo.hasZhGold && swInfo.hasColorOrange && swInfo.hasColorBlack && swInfo.hasColorBrown, JSON.stringify({ zhOrange: swInfo.hasZhOrange, zhOrangeColor: swInfo.hasZhOrangeColor, zhGray: swInfo.hasZhGray, wordGold: swInfo.hasWordGold, zhGold: swInfo.hasZhGold, cOrange: swInfo.hasColorOrange, cBlack: swInfo.hasColorBlack, cBrown: swInfo.hasColorBrown }));
+check('v3.11.4 离线缓存包含新增 3 色的 6 条语音与 3 个自绘圆点（f_word_silver / f_zh_silver、f_word_beige / f_zh_beige、f_word_cyan / f_zh_cyan 与 x-color-silver / x-color-beige / x-color-cyan）', swInfo.hasWordSilver && swInfo.hasZhSilver && swInfo.hasWordBeige && swInfo.hasZhBeige && swInfo.hasWordCyan && swInfo.hasZhCyan && swInfo.hasCustomColorSilver && swInfo.hasCustomColorBeige && swInfo.hasCustomColorCyan, JSON.stringify({ wS: swInfo.hasWordSilver, zS: swInfo.hasZhSilver, wB: swInfo.hasWordBeige, zB: swInfo.hasZhBeige, wC: swInfo.hasWordCyan, zC: swInfo.hasZhCyan, iS: swInfo.hasCustomColorSilver, iB: swInfo.hasCustomColorBeige, iC: swInfo.hasCustomColorCyan }));
 
 /* ---------- v3.6.0：美式音标（IPA）数据与渲染 ---------- */
 const ipaMapJson = await (await fetch(BASE + 'scripts/ipa-map.json')).json();
@@ -1172,7 +1209,7 @@ const ipaRe = /^[a-zæɑɔəɚɝɛɪʊʌʃʒθðŋɡˈˌ ]+$/;
 const ipaBad = ipaAll.filter(x => !x.ipa || !ipaRe.test(x.ipa) || x.ipa.split(' ').some(t => (t.match(/ˈ/g) || []).length > 1 || (t.match(/ˌ/g) || []).length > 1));
 const ipaTbl = Object.fromEntries(ipaAll.map(x => [x.w, x.ipa]));
 const ipaJsonKeys = Object.keys(ipaMapJson);
-check('v3.6.0 音标数据：foundations.json version 3，26 个字母例词 + 362 个单词共 388 条全部带美式音标（对应 ipa-map.json 的 369 个不重复词并逐条一致），每个单词（含缩写 UFO 的单字母）至多一个主重音 ˈ 与一个次重音 ˌ 且整条音标至少标一处重音，字符全部属于 IPA 音标集', fnd.version === 3 && ipaAll.length === 388 && ipaBad.length === 0 && ipaJsonKeys.length === 369 && ipaAll.every(x => ipaMapJson[x.w] === x.ipa) && ipaTbl.monkey === 'ˈmʌŋki' && ipaTbl.cat === 'ˈkæt' && ipaTbl.apple === 'ˈæpəl' && ipaTbl.orange === 'ˈɔrɪndʒ' && ipaTbl.thirteen === 'ˌθɝˈtin' && ipaTbl.kangaroo === 'ˌkæŋɡəˈru' && ipaTbl['ice cream'] === 'ˈaɪs ˈkrim' && ipaTbl['twenty-one'] === 'ˈtwɛnti ˈwʌn' && ipaTbl['twenty-six'] === 'ˈtwɛnti ˈsɪks' && ipaTbl['high-speed train'] === 'ˈhaɪ ˈspid ˈtreɪn' && ipaTbl.UFO === 'ˌju ɛf ˈoʊ', JSON.stringify({ version: fnd.version, total: ipaAll.length, bad: ipaBad.slice(0, 3), sample: { monkey: ipaTbl.monkey, thirteen: ipaTbl.thirteen, kangaroo: ipaTbl.kangaroo } }));
+check('v3.11.4 音标数据：foundations.json version 3，26 个字母例词 + 365 个单词共 391 条全部带美式音标（对应 ipa-map.json 的 372 个不重复词并逐条一致），每个单词（含缩写 UFO 的单字母）至多一个主重音 ˈ 与一个次重音 ˌ 且整条音标至少标一处重音，字符全部属于 IPA 音标集', fnd.version === 3 && ipaAll.length === 391 && ipaBad.length === 0 && ipaJsonKeys.length === 372 && ipaAll.every(x => ipaMapJson[x.w] === x.ipa) && ipaTbl.monkey === 'ˈmʌŋki' && ipaTbl.cat === 'ˈkæt' && ipaTbl.apple === 'ˈæpəl' && ipaTbl.orange === 'ˈɔrɪndʒ' && ipaTbl.thirteen === 'ˌθɝˈtin' && ipaTbl.kangaroo === 'ˌkæŋɡəˈru' && ipaTbl['ice cream'] === 'ˈaɪs ˈkrim' && ipaTbl['twenty-one'] === 'ˈtwɛnti ˈwʌn' && ipaTbl['twenty-six'] === 'ˈtwɛnti ˈsɪks' && ipaTbl['high-speed train'] === 'ˈhaɪ ˈspid ˈtreɪn' && ipaTbl.UFO === 'ˌju ɛf ˈoʊ' && ipaTbl.silver === 'ˈsɪlvɚ' && ipaTbl.beige === 'ˈbeɪʒ' && ipaTbl.cyan === 'ˈsaɪæn', JSON.stringify({ version: fnd.version, total: ipaAll.length, bad: ipaBad.slice(0, 3), sample: { monkey: ipaTbl.monkey, thirteen: ipaTbl.thirteen, kangaroo: ipaTbl.kangaroo } }));
 const ipaAssets = { app: await (await fetch(BASE + 'app.js')).text(), css: await (await fetch(BASE + 'styles.css')).text() };
 check('v3.6.0 音标渲染：app.js 中字母页 .le-ipa 位于 .le-word 与 .le-zh 之间、单词卡 .word-ipa 位于 .word-en 与 .word-zh 之间，均按 word.ipa / letter.ipa 输出 /…/；styles.css 含 .word-ipa（21px 单行药丸）与 .le-ipa（40px 单行）规则', ipaAssets.app.includes('class="word-ipa"') && ipaAssets.app.includes('class="le-ipa"') && ipaAssets.app.includes('word.ipa ?') && ipaAssets.app.includes('letter.ipa ?') && ipaAssets.app.indexOf('class="word-en"') < ipaAssets.app.indexOf('class="word-ipa"') && ipaAssets.app.indexOf('class="word-ipa"') < ipaAssets.app.indexOf('class="word-zh"') && ipaAssets.app.indexOf('class="le-word"') < ipaAssets.app.indexOf('class="le-ipa"') && ipaAssets.app.indexOf('class="le-ipa"') < ipaAssets.app.indexOf('class="le-zh"') && /\.word-ipa \{[^}]*font-size: 21px[^}]*white-space: nowrap/.test(ipaAssets.css) && /\.le-ipa > span \{[^}]*font-size: 40px[^}]*white-space: nowrap/.test(ipaAssets.css), JSON.stringify({ appHint: ipaAssets.app.includes('class="word-ipa"') && ipaAssets.app.includes('class="le-ipa"'), cssHint: ipaAssets.css.includes('.word-ipa') && ipaAssets.css.includes('.le-ipa') }));
 
@@ -1347,6 +1384,62 @@ for (let i = 0; i < 10 && !cellPlaced; i++) {
 }
 check('数学乐园遥控作答：方向键选中圆片并按 OK 轻点（selected）、再移到十格框空位按 OK 放入格子', ballPicked && ballSel >= 1 && cellPlaced, JSON.stringify({ ballPicked, ballSel, cellPlaced }));
 await shot(page, '24-math-couten-1920');
+/* ---------- v3.11.5 数学乐园 8 项改进：主题/拼音/凑十法分步/停顿/立体图形与自动旋转/简短反馈 ---------- */
+const m315 = await page.evaluate(async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  openGame('couten'); await sleep(140);
+  const pr = document.getElementById('promptText');
+  const couten = {
+    prompt: pr.textContent.trim(),
+    py: pr.querySelectorAll('.py').length,
+    pyAttr: pr.querySelector('.py') ? pr.querySelector('.py').getAttribute('data-py') : '',
+    eq: document.getElementById('coutenEq').textContent.replace(/\s+/g, ' ').trim(),
+    eqMarks: (document.getElementById('coutenEq').textContent.match(/=/g) || []).length,
+    hasStepsBefore: !!document.querySelector('.eq-steps'),
+    task: (document.getElementById('coutenTask') || {}).textContent || '',
+  };
+  openGame('shapes'); await sleep(160);
+  const st = document.getElementById('stageArea');
+  const c = document.getElementById('shapeCanvas');
+  const shapes = {
+    kind: session.questions[session.round].kind,
+    opts: [...st.querySelectorAll('.opt .opt-name')].map(e => e.textContent.trim()),
+    hasLeftRight: /左边|右边/.test(st.textContent),
+    pyInOpts: st.querySelectorAll('.opt .py').length,
+    yaw0: c ? c.getAttribute('data-yaw') : null,
+  };
+  await sleep(1300);
+  shapes.yaw1 = c ? c.getAttribute('data-yaw') : null;
+  session.round = 6; renderQuestion(); await sleep(200);
+  const q2 = session.questions[session.round];
+  const st2 = document.getElementById('stageArea');
+  const wa = document.getElementById('shapeCanvasL'), wb = document.getElementById('shapeCanvasR');
+  const sc = {
+    kind: q2.kind,
+    opts: [...st2.querySelectorAll('.opt .opt-name')].map(e => e.textContent.trim()),
+    names: [SHAPE_DEFS[q2.pair[0].shape].name, SHAPE_DEFS[q2.pair[1].shape].name],
+    hasLeftRight: /左边|右边/.test(st2.textContent),
+    answerVal: q2.answer,
+    yawA: wa ? wa.getAttribute('data-yaw') : null, yawB: wb ? wb.getAttribute('data-yaw') : null,
+    shapeKeys: Object.keys(SHAPE_DEFS),
+  };
+  await sleep(1300);
+  sc.yawA2 = wa ? wa.getAttribute('data-yaw') : null;
+  sc.yawB2 = wb ? wb.getAttribute('data-yaw') : null;
+  const goodBtn = [...st2.querySelectorAll('.opt')].find(b => b.getAttribute('data-val') === q2.answer);
+  if (goodBtn) goodBtn.click();
+  await sleep(80);
+  const fbGood = document.getElementById('feedback').textContent.replace(/\s+/g, ' ').trim();
+  return { couten, shapes, sc, fbGood, hasRubify: typeof rubifyText === 'function', gapBase: VOICE_GAP_BASE, gapOp: VOICE_GAP_OP, opsCount: Object.keys(VOICE_OPS).length, wrongSpeakN: typeof session.wrongN };
+});
+// v3.11.2：点过按钮后不再叠出多个橙框（原生 :focus 描边 + .tv-focus 都不画），且最多只有 1 个 .tv-focus
+const mathRing = await page.evaluate(() => {
+  const lb = document.getElementById('listenBtn');
+  lb.click();
+  const cs = getComputedStyle(lb);
+  return { rings: document.querySelectorAll('.tv-focus').length, activeId: document.activeElement?.id, outline: cs.outlineStyle, width: cs.outlineWidth, shadow: cs.boxShadow, focusedIsRing: lb.classList.contains('tv-focus') };
+});
+check('v3.11.2 数学页去掉所有焦点框：点击「听一听」后焦点在按钮上，但 outline 与 box-shadow 都为 none（只保留 1 个 .tv-focus 位置标记）', mathRing.focusedIsRing && mathRing.activeId === 'listenBtn' && mathRing.rings === 1 && mathRing.outline === 'none' && mathRing.shadow === 'none', JSON.stringify(mathRing));
 await page.locator('#tvExit').click();
 await page.waitForLoadState('load');
 await page.waitForSelector('.lobby-screen', { timeout: 9000 }).catch(() => {});
@@ -1355,8 +1448,16 @@ const mathBack = await page.evaluate(() => ({ path: location.pathname, lobby: Bo
 check('数学乐园“英语乐园 →”按钮返回小九英语启蒙首页大厅（4 张章节卡）', !/math/.test(mathBack.path) && mathBack.lobby && mathBack.cards === 4, JSON.stringify(mathBack));
 const mathAudio = await page.evaluate(async () => { const r = await fetch('math/assets/voice/v001.mp3'); const b = await r.arrayBuffer(); const h = new Uint8Array(b.slice(0, 3)); return { ok: r.ok, type: r.headers.get('content-type'), bytes: b.byteLength, mp3: String.fromCharCode(...h) === 'ID3' || (h[0] === 0xFF && (h[1] & 0xE0) === 0xE0) }; });
 check('数学乐园本地语音可访问：math/assets/voice/v001.mp3（audio/mpeg、MP3 帧头合法、≥ 4 KB）', mathAudio.ok && mathAudio.type === 'audio/mpeg' && mathAudio.mp3 && mathAudio.bytes > 4000, JSON.stringify(mathAudio));
-const mathSrc = { idx: await (await fetch(BASE + 'math/index.html')).text(), remote: await (await fetch(BASE + 'math/assets/js/10-tv-remote.js')).text(), voice: await (await fetch(BASE + 'math/assets/js/02-voice.js')).text(), dpad: await (await fetch(BASE + 'math/assets/js/11-tv-dpad.js')).text(), tvCss: await (await fetch(BASE + 'math/assets/css/tv-layout.css')).text(), couten: await (await fetch(BASE + 'math/assets/js/05-game-couten.js')).text() };
+const mathSrc = { idx: await (await fetch(BASE + 'math/index.html')).text(), remote: await (await fetch(BASE + 'math/assets/js/10-tv-remote.js')).text(), voice: await (await fetch(BASE + 'math/assets/js/02-voice.js')).text(), dpad: await (await fetch(BASE + 'math/assets/js/11-tv-dpad.js')).text(), tvCss: await (await fetch(BASE + 'math/assets/css/tv-layout.css')).text(), baseCss: await (await fetch(BASE + 'math/assets/css/base.css')).text(), couten: await (await fetch(BASE + 'math/assets/js/05-game-couten.js')).text(), pinyin: await (await fetch(BASE + 'math/assets/js/00-pinyin.js')).text(), qb: await (await fetch(BASE + 'math/assets/js/07-question-bank.js')).text(), render: await (await fetch(BASE + 'math/assets/js/08-game-render.js')).text() };
 check('v3.9.0–v3.9.2 数学乐园修改要点：引入 11-tv-dpad.js、视口 width=1920（电视 960 CSS 像素视口下整页等比缩小）、去掉“星星人视频 v9”与微信字样、顶部新增“英语乐园 →”返回 ../index.html、语速 1.15→1.0、方向键脚本含 .tv-focus 与 pointerdown/pointerup 轻点', mathSrc.idx.includes('11-tv-dpad.js') && !mathSrc.idx.includes('星星人视频') && !mathSrc.idx.includes('微信') && mathSrc.remote.includes('tvExit') && mathSrc.remote.includes("../index.html") && mathSrc.voice.includes('var VOICE_RATE = 1.0;') && !mathSrc.voice.includes('var VOICE_RATE = 1.15;') && mathSrc.dpad.includes('tv-focus') && mathSrc.dpad.includes("pointerdown") && mathSrc.dpad.includes("pointerup") && mathSrc.dpad.includes('scrollBy') && mathSrc.idx.includes('name="viewport" content="width=1920"') && mathSrc.tvCss.includes('pointer-events:none') && mathSrc.couten.includes('scrollIntoView'), JSON.stringify({ dpad: mathSrc.dpad.length, rate10: mathSrc.voice.includes('var VOICE_RATE = 1.0;'), hasWechat: mathSrc.idx.includes('微信'), viewport: (mathSrc.idx.match(/<meta name="viewport"[^>]*>/) || [''])[0] }));
+check('v3.11.2 数学页朗读引擎升级为 Web Audio 逐段拼接（不再用 <audio>.load() 预热/队列，避免电视端只念一个数字就停），所有 :focus 描边与 .tv-focus 多层橙框均已去掉', mathSrc.voice.includes('createBufferSource') && mathSrc.voice.includes('decodeAudioData') && mathSrc.voice.includes('function chainVoice') && mathSrc.voice.includes('ensureVoiceCtx()') && !mathSrc.voice.includes('getVoiceAudio(srcs[i])') && !mathSrc.voice.includes('.load(); }catch') && mathSrc.dpad.includes('.tv-focus{outline:none !important;box-shadow:none !important;}') && !mathSrc.dpad.includes('#ff9f1c') && mathSrc.tvCss.includes(':focus{outline:none !important}') && !mathSrc.tvCss.includes('button:focus{outline:6px solid #ffb703') && !mathSrc.baseCss.includes('button:focus{outline:4px solid #ffb703') && !mathSrc.baseCss.includes('.canvas-stage:focus{outline:4px solid') && !mathSrc.baseCss.includes('.frog:focus{outline:4px solid') && !mathSrc.baseCss.includes('.cat-tap-layer:focus{outline:4px solid') && !mathSrc.baseCss.includes('outline:4px solid #ffb703;outline-offset:-4px'), JSON.stringify({ webAudio: mathSrc.voice.includes('createBufferSource'), decode: mathSrc.voice.includes('decodeAudioData'), chain: mathSrc.voice.includes('function chainVoice'), dpadPlain: mathSrc.dpad.includes('.tv-focus{outline:none !important;box-shadow:none !important;}'), tvFocusNone: mathSrc.tvCss.includes(':focus{outline:none !important}') }));
+check('v3.11.5 数学乐园换成深紫星空主题并重排：深紫渐变 + 星点层（fixed 伪元素）、黄字强调、快捷导航 absolute 不再压住药丸/圆点', mathSrc.baseCss.includes('radial-gradient(1100px 760px at 88% -12%') && mathSrc.baseCss.includes('linear-gradient(160deg,#120D30 0%,#1A1240 48%,#241653 100%)') && mathSrc.baseCss.includes('html{background:#120D30}') && mathSrc.tvCss.includes('#tvNav{position:absolute') && mathSrc.tvCss.includes('#tvSubtitle{position:fixed;left:50%;bottom:12px') && mathSrc.tvCss.includes('.py::before') && mathSrc.tvCss.includes('.opt-name'), JSON.stringify({ grad: mathSrc.baseCss.includes('#120D30'), navAbs: mathSrc.tvCss.includes('#tvNav{position:absolute') }));
+check('v3.11.5 题面与图形选项加拼音：00-pinyin.js 提供 rubifyText/PINYIN_MAP，题面每个汉字包成 span.py[data-py]，textContent 仍是纯文字（含连续“等于几”）', mathSrc.idx.includes('00-pinyin.js') && m315.hasRubify && m315.couten.py >= 4 && /^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+$/.test(m315.couten.pyAttr) && m315.couten.prompt.includes('等于几') && mathSrc.pinyin.includes('function rubifyText') && mathSrc.pinyin.includes('PINYIN_MAP') && mathSrc.pinyin.includes('class=\"py\" data-py=') && mathSrc.pinyin.includes('class=\"pn\"'), JSON.stringify({ py: m315.couten.py, attr: m315.couten.pyAttr, prompt: m315.couten.prompt }));
+check('v3.11.5 凑十法题面不再显示“9 + 5 = 10 + 4 = ?”连等式：题面算式只有一个等号，拖满十后出现 1/2/3 三步分解卡片', m315.couten.eqMarks === 1 && /^\d+ \+ \d+ = \?$/.test(m315.couten.eq) && !m315.couten.hasStepsBefore && mathSrc.couten.includes('function stepsHTML') && mathSrc.couten.includes('couten-done') && mathSrc.couten.includes('couten-solved') && mathSrc.couten.includes('先凑成十') && mathSrc.couten.includes('拆开') && !mathSrc.couten.includes('decomp-main'), JSON.stringify({ eq: m315.couten.eq, marks: m315.couten.eqMarks, stepsBefore: m315.couten.hasStepsBefore }));
+check('v3.11.5 语音逐词留停顿：tokenizeVoice 返回 {src,gap}，加减等于等算式词两侧 170ms、标点 280/420ms，排队播放按 gap 延时且用 list[idx].src 取音频', mathSrc.voice.includes('VOICE_GAP_BASE = 110, VOICE_GAP_OP = 170') && mathSrc.voice.includes('function voicePauseFor') && mathSrc.voice.includes('VOICE_OPS') && mathSrc.voice.includes('getVoiceBuffer(list[idx].src') && mathSrc.voice.includes('items[items.length-1].gap = g') && mathSrc.voice.includes('setTimeout(function(){ if(gen === voiceGen) chainVoice') && m315.gapBase === 110 && m315.gapOp === 170 && m315.opsCount >= 8, JSON.stringify({ gapBase: m315.gapBase, gapOp: m315.gapOp, ops: m315.opsCount }));
+check('v3.11.5 立体图形扩到 9 种（正方体/长方体/圆柱/球/圆锥/三棱柱/四棱锥/六棱柱/圆台），图形题去掉“左边/右边”文字、选项直接写图形名并带拼音', m315.sc.shapeKeys.length === 9 && ['cube', 'cuboid', 'cylinder', 'sphere', 'cone', 'prism3', 'pyramid4', 'prism6', 'frustum'].every(k => m315.sc.shapeKeys.includes(k)) && m315.shapes.hasLeftRight === false && m315.shapes.pyInOpts >= 2 && m315.sc.kind === 'shapeChoice' && m315.sc.hasLeftRight === false && m315.sc.opts.join(',') === m315.sc.names.join(',') && mathSrc.qb.includes('SHAPE_ROLL_KEYS') && mathSrc.qb.includes('SHAPE_ROUND_KEYS') && mathSrc.qb.includes('SHAPE_BOX_KEYS'), JSON.stringify({ keys: m315.sc.shapeKeys, shapeOpts: m315.shapes.opts, scOpts: m315.sc.opts, names: m315.sc.names }));
+check('v3.11.5 图形自动慢慢旋转：shape 与 shapeChoice 的画布 yaw 在 1.3 秒内持续变化（两张对比画布都在转）', m315.shapes.yaw0 !== m315.shapes.yaw1 && m315.sc.yawA !== m315.sc.yawA2 && m315.sc.yawB !== m315.sc.yawB2 && mathSrc.render.includes('prismFaces') && mathSrc.render.includes('pyramidFaces') && mathSrc.render.includes('frustumFaces') && mathSrc.render.includes('{spin:0.008}'), JSON.stringify({ yaw: [m315.shapes.yaw0, m315.shapes.yaw1], pair: [m315.sc.yawA, m315.sc.yawA2, m315.sc.yawB, m315.sc.yawB2] }));
+check('v3.11.5 答对只说“真棒！+ 结果”的简短肯定（如“这是圆柱。”“圆柱能滚动。”），长解释仅答错第二次起才追加', /^(真棒！|太厉害了！|答对啦，你真聪明！|好样的！|就是这样，继续加油！)\s/.test(m315.fbGood) && m315.fbGood.length <= 32 && /这是|能滚动|有圆圆的面|一共有/.test(m315.fbGood) && m315.wrongSpeakN === 'number' && mathSrc.render.includes('q.result !== undefined ? q.result : q.explain') && mathSrc.render.includes('session.wrongN >= 2 && q.explain') && mathSrc.qb.includes('resultSpeak:') && mathSrc.render.includes('var spRes = q.resultSpeak !== undefined'), JSON.stringify({ fb: m315.fbGood, len: m315.fbGood.length }));
 
 check('全程无外部网络请求（仅访问本地 127.0.0.1）', logs.external.length === 0, JSON.stringify(logs.external.slice(0, 5)));
 check('全程无页面脚本错误 / 控制台 error', logs.errors.length === 0, JSON.stringify(logs.errors.slice(0, 6)));
@@ -1475,7 +1576,7 @@ const legacy = await p3.evaluate(() => ({
   pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()),
   statStories: Array.from(document.querySelectorAll('.stat-row .stat')).map(s => s.innerText.replace(/\s+/g, ' ').trim()),
 }));
-check('旧版 v1 存档（仅 progress）被 v2 正确读取：故事 1 / 20、2 颗星，字母单词从零开始（0 / 26、0 / 362）', legacy.ctaId === 'a' && legacy.chStories.includes('已学完 1 / 20') && legacy.statStories.some(s => s.includes('1 / 20')) && legacy.pills.some(p => /\b2\b/.test(p)) && legacy.pills.some(p => /0\s*\/\s*26/.test(p)) && legacy.pills.some(p => /0\s*\/\s*362/.test(p)), JSON.stringify(legacy));
+check('旧版 v1 存档（仅 progress）被 v2 正确读取：故事 1 / 20、2 颗星，字母单词从零开始（0 / 26、0 / 365）', legacy.ctaId === 'a' && legacy.chStories.includes('已学完 1 / 20') && legacy.statStories.some(s => s.includes('1 / 20')) && legacy.pills.some(p => /\b2\b/.test(p)) && legacy.pills.some(p => /0\s*\/\s*26/.test(p)) && legacy.pills.some(p => /0\s*\/\s*365/.test(p)), JSON.stringify(legacy));
 await shot(p3, '22-lobby-legacy-1920');
 
 // 2) 已认识 a–y，进入 z → 26 字母全部认识提示 + 下一站按钮变“学完啦 · 去学单词”
@@ -1506,7 +1607,7 @@ await p3.keyboard.press('Enter');
 await p3.waitForSelector('.words-screen', { timeout: 4000 });
 check('按“学完啦 · 去学单词”进入单词书', p3.url().endsWith('#/words'), p3.url());
 
-// 3) 26 字母 + 362 单词 + 20 课全部完成 → 首页主 CTA 落到句子故事复习
+// 3) 26 字母 + 365 单词 + 20 课全部完成 → 首页主 CTA 落到句子故事复习
 await p3.evaluate((arg) => {
   const letters = {};
   arg.f.letters.forEach(l => { letters[l.id] = { seen: true, seenAt: '2026-12-25T00:00:00.000Z' }; });
@@ -1528,8 +1629,8 @@ const allDone = await p3.evaluate(() => ({
   chStories: document.querySelector('.ch-stories')?.innerText.replace(/\s+/g, ' ').trim(),
   statStories: Array.from(document.querySelectorAll('.stat-row .stat')).map(s => s.innerText.replace(/\s+/g, ' ').trim()),
 }));
-check('全部学完：字母 26/26、单词 362/362、故事 20/20 且首页推荐落到句子故事最弱一课 l1_005（复习）', allDone.ctaAction === 'open-lesson' && allDone.ctaId === 'l1_005' && allDone.ctaText.includes('第 3 站') && allDone.ctaText.includes('句子故事') && allDone.ctaText.includes('复习') && allDone.ctaText.includes('Good Morning') && allDone.chLetters.includes('已认识 26 / 26') && allDone.chWords.includes('已听 362 / 362') && allDone.statStories.some(s => s.includes('20 / 20')), JSON.stringify(allDone));
-check('全部学完时顶部统计：字母 26/26、单词 362/362、总星数 = 26 字母 + 80 单词星（7 类 × 10 + 颜色 10）+ 47 课程星 = 153', allDone.pills.some(p => /26\s*\/\s*26/.test(p)) && allDone.pills.some(p => /362\s*\/\s*362/.test(p)) && allDone.pills.some(p => /\b153\b/.test(p)) && allDone.chWords.includes('小测 ⭐ 80'), JSON.stringify({ pills: allDone.pills, chWords: allDone.chWords }));
+check('全部学完：字母 26/26、单词 365/365、故事 20/20 且首页推荐落到句子故事最弱一课 l1_005（复习）', allDone.ctaAction === 'open-lesson' && allDone.ctaId === 'l1_005' && allDone.ctaText.includes('第 3 站') && allDone.ctaText.includes('句子故事') && allDone.ctaText.includes('复习') && allDone.ctaText.includes('Good Morning') && allDone.chLetters.includes('已认识 26 / 26') && allDone.chWords.includes('已听 365 / 365') && allDone.statStories.some(s => s.includes('20 / 20')), JSON.stringify(allDone));
+check('全部学完时顶部统计：字母 26/26、单词 365/365、总星数 = 26 字母 + 80 单词星（7 类 × 10 + 颜色 10）+ 47 课程星 = 153', allDone.pills.some(p => /26\s*\/\s*26/.test(p)) && allDone.pills.some(p => /365\s*\/\s*365/.test(p)) && allDone.pills.some(p => /\b153\b/.test(p)) && allDone.chWords.includes('小测 ⭐ 80'), JSON.stringify({ pills: allDone.pills, chWords: allDone.chWords }));
 await shot(p3, '24-lobby-all-done-1920');
 
 // 3b) 动物类已听 49 个（只差最后一个 hedgehog）：进入分类自动定位到第 5 页，听完最后一个触发“单词都听完啦”
@@ -1593,7 +1694,7 @@ const bodyP2 = await p3.evaluate(() => ({
   en: Array.from(document.querySelectorAll('.word-card .word-en')).map(e => e.textContent),
   imgs: Array.from(document.querySelectorAll('.word-card')).map(c => { const im = c.querySelector('.word-emoji img.em-img'); return { id: c.dataset.id, src: im?.getAttribute('src') || '', ok: Boolean(im && im.complete && im.naturalWidth > 0) }; }),
 }));
-check('身体类第 2 页：10 张卡全部使用实物照片 WebP（骨头 / 心脏 / 肺 / 肌肉 / 指甲 / 头发 / 血液 / 头 / 脸 / 额头），加载成功且无旧 x-body-*.svg 残留', bodyP2.pager === '第 2 / 5 页 · 第 11–20 个词' && bodyP2.en.join(',') === 'bone,heart,lung,muscle,nail,hair,blood,head,face,forehead' && bodyP2.imgs.length === 10 && bodyP2.imgs.every(x => x.ok && /^icons\/emoji\/p-body-[a-z]+\.webp$/.test(x.src)) && bodyP2.imgs.find(x => x.id === 'heart').src === 'icons/emoji/p-body-heart.webp' && bodyP2.imgs.find(x => x.id === 'hair').src === 'icons/emoji/p-body-hair.webp' && bodyP2.imgs.find(x => x.id === 'head').src === 'icons/emoji/p-body-head.webp' && bodyP2.imgs.find(x => x.id === 'face').src === 'icons/emoji/p-body-face.webp', JSON.stringify(bodyP2.imgs));
+check('v3.11.3 身体类第 2 页：10 张卡全部使用透明底实物照片 PNG（骨头 / 心脏 / 肺 / 肌肉 / 指甲 / 头发 / 血液 / 头 / 脸 / 额头），加载成功且无旧 x-body-*.svg / p-body-*.webp 残留', bodyP2.pager === '第 2 / 5 页 · 第 11–20 个词' && bodyP2.en.join(',') === 'bone,heart,lung,muscle,nail,hair,blood,head,face,forehead' && bodyP2.imgs.length === 10 && bodyP2.imgs.every(x => x.ok && /^icons\/emoji\/p-body-[a-z]+\.png$/.test(x.src)) && bodyP2.imgs.find(x => x.id === 'heart').src === 'icons/emoji/p-body-heart.png' && bodyP2.imgs.find(x => x.id === 'hair').src === 'icons/emoji/p-body-hair.png' && bodyP2.imgs.find(x => x.id === 'head').src === 'icons/emoji/p-body-head.png' && bodyP2.imgs.find(x => x.id === 'face').src === 'icons/emoji/p-body-face.png', JSON.stringify(bodyP2.imgs));
 await shot(p3, '24c-wordcat-body-page2-1920');
 
 // 4) 损坏存档 / 半损坏 v2 存档容错
@@ -1610,7 +1711,7 @@ await p3.reload({ waitUntil: 'load' });
 await p3.waitForSelector('.lobby-screen');
 await sleep(300);
 const partial = await p3.evaluate(() => ({ pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()), ctaId: document.querySelector('.cta')?.dataset.id }));
-check('半损坏的 v2 存档被逐项清洗：仅保留有效 a + 单词 cat（非法项/负数/字符串忽略）', partial.pills.some(p => /1\s*\/\s*26/.test(p)) && partial.pills.some(p => /1\s*\/\s*362/.test(p)) && partial.ctaId === 'b' && v3.logs.errors.length === 0, JSON.stringify({ partial, err: v3.logs.errors }));
+check('半损坏的 v2 存档被逐项清洗：仅保留有效 a + 单词 cat（非法项/负数/字符串忽略）', partial.pills.some(p => /1\s*\/\s*26/.test(p)) && partial.pills.some(p => /1\s*\/\s*365/.test(p)) && partial.ctaId === 'b' && v3.logs.errors.length === 0, JSON.stringify({ partial, err: v3.logs.errors }));
 check('兼容性测试全程无外部请求 / 无失败资源', v3.logs.external.length === 0 && v3.logs.failed.filter(u => !u.includes('ERR_ABORTED')).length === 0, JSON.stringify({ ext: v3.logs.external.slice(0, 3), failed: v3.logs.failed.slice(0, 3) }));
 await v3.context.close();
 
@@ -1628,7 +1729,7 @@ const b101 = await p101.evaluate(() => ({ title: document.title, code: (document
 check('v3.10.1 SW 接管后仍能打开 backup.html（不再被回退成应用首页）：显示备份码与统计，空存档一页放得下', sw101 && b101.title === '小九英语启蒙 · 进度备份' && b101.code > 20 && b101.meta.startsWith('共 0 项存档，备份码 ') && b101.fit && b101.hint.includes('全部拍下来') && b101.lobby === 0, JSON.stringify({ sw101, ...b101 }));
 
 // 长备份码（接近真实存档体量）在 1080p 下自动分页，每页都放得下，▶ ◀ 可翻页
-const bigStore = JSON.stringify({ version: 2, progress: { l1_001: { completed: true, bestStars: 3, total: 3, attempts: 2, completedAt: '2026-12-27T02:47:33.561Z' }, l1_002: { completed: true, bestStars: 2, total: 2, attempts: 1, completedAt: '2026-12-26T18:49:53.366Z' } }, foundations: { letters: { a: { seen: true }, q: { seen: true }, r: { seen: true }, l: { seen: true } }, words: Object.fromEntries(['animals', 'fruits', 'colors', 'family', 'body', 'numbers', 'food'].map((c, i) => [c, { seen: Array.from({ length: [11, 11, 12, 10, 10, 1, 1][i] }, (_, j) => c + j), bestStars: [6, 6, 10, 2, 4, 0, 0][i], attempts: 1, total: 10 }])) } });
+const bigStore = JSON.stringify({ version: 2, progress: { l1_001: { completed: true, bestStars: 3, total: 3, attempts: 2, completedAt: '2026-12-27T02:47:33.561Z' }, l1_002: { completed: true, bestStars: 2, total: 2, attempts: 1, completedAt: '2026-12-26T18:49:53.366Z' } }, foundations: { letters: { a: { seen: true }, q: { seen: true }, r: { seen: true }, l: { seen: true } }, words: Object.fromEntries(['animals', 'fruits', 'colors', 'family', 'body', 'numbers', 'food'].map((c, i) => [c, { seen: Array.from({ length: [11, 11, 15, 10, 10, 1, 1][i] }, (_, j) => c + j), bestStars: [6, 6, 10, 2, 4, 0, 0][i], attempts: 1, total: 10 }])) } });
 const bigMath = JSON.stringify({ stars: 1, correct: { a: 1 }, pet: { name: '团子', exp: 1, fish: 4 } });
 await p101.goto(BASE + 'index.html', { waitUntil: 'load' });
 await p101.evaluate(([k, v, m]) => { localStorage.setItem(k, v); localStorage.setItem('xiaojiu-math-v1', m); }, [KEY, bigStore, bigMath]);
@@ -1655,9 +1756,637 @@ const r101 = await p101b.evaluate(() => ({ title: document.title, msg: document.
 await p101b.waitForURL(/index\.html$/, { timeout: 6000 }).catch(() => {});
 await sleep(1200);
 const r101store = await p101b.evaluate(() => { const g = JSON.parse(localStorage.getItem('starbud-english-tv-v1') || '{}'); const f = g.foundations || {}; let w = 0; Object.keys(f.words || {}).forEach(k => { w += (f.words[k].seen || []).length; }); return { url: location.href, letters: Object.keys(f.letters || {}).length, words: w, math: Boolean(localStorage.getItem('xiaojiu-math-v1')), lobby: document.querySelectorAll('.lobby-screen').length }; });
-check('v3.10.1 恢复页 restore.html#<码>：容忍码中带入的换行空白，正确统计「字母记录 4 个 / 已听单词 56 个」（修复之前误读顶层恒为 0），写入存档后跳回首页', r101.title === '小九英语启蒙 · 进度恢复' && r101.msg.includes('已恢复 2 项') && r101.msg.includes('字母记录 4 个 / 已听单词 56 个') && r101store.url.endsWith('/index.html') && r101store.letters === 4 && r101store.words === 56 && r101store.math === true && r101store.lobby === 1, JSON.stringify({ r101, r101store }));
+check('v3.10.1 恢复页 restore.html#<码>：容忍码中带入的换行空白，正确统计「字母记录 4 个 / 已听单词 59 个」（修复之前误读顶层恒为 0；v3.11.4 颜色 15 词使测试存档多 3 个已听词），写入存档后跳回首页', r101.title === '小九英语启蒙 · 进度恢复' && r101.msg.includes('已恢复 2 项') && r101.msg.includes('字母记录 4 个 / 已听单词 59 个') && r101store.url.endsWith('/index.html') && r101store.letters === 4 && r101store.words === 59 && r101store.math === true && r101store.lobby === 1, JSON.stringify({ r101, r101store }));
 await t101b.close();
 await t101.close();
+
+/* ---------- v3.11.0：第 5 站 · 单词游戏屋（单词打地鼠 + 单词大炮打气球） ---------- */
+const t110 = await newPage({ width: 1920, height: 1080 });
+const p110 = t110.page;
+const animalsCat = found.categories.find(c => c.id === 'animals');
+const gameState = () => p110.evaluate(() => {
+  const board = document.querySelector('.mole-board, .cannon-sky');
+  const screen = document.querySelector('.mole-screen') ? 'mole' : document.querySelector('.cannon-screen') ? 'cannon' : null;
+  const opts = Array.from(document.querySelectorAll('.mole-slot, .balloon'));
+  const a = document.activeElement;
+  return {
+    screen, hash: location.hash,
+    sceneH: document.getElementById('scene').scrollHeight, docW: document.documentElement.scrollWidth,
+    answer: board?.dataset.answer ?? null, qmode: board?.dataset.qmode || null, word: board?.dataset.word || null,
+    count: (document.querySelector('[data-game-count]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+    mode: (document.querySelector('[data-game-mode]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+    combo: (document.querySelector('[data-game-combo]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+    correctPill: (document.querySelector('[data-game-correct]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+    dots: Array.from(document.querySelectorAll('.qp-dot')).map(d => d.className.replace('qp-dot', '').trim()),
+    sub: document.querySelector('.game-sub')?.textContent || '',
+    opts: opts.map(el => ({ action: el.dataset.action, opt: Number(el.dataset.opt), slot: Number(el.dataset.slot), dead: el.dataset.dead === '1', cls: el.className, focused: el === a })),
+    holes: document.querySelectorAll('.mole-hole').length,
+    emptyHoles: document.querySelectorAll('.mole-hole.empty').length,
+    focus: a ? { action: a.dataset?.action || null, opt: a.dataset?.opt != null ? Number(a.dataset.opt) : null, slot: a.dataset?.slot != null ? Number(a.dataset.slot) : null, inScene: Boolean(a.closest('#scene')) } : null,
+    played: window.__played.slice(),
+  };
+});
+const focus110 = () => p110.evaluate(() => {
+  const a = document.activeElement;
+  return a ? { action: a.dataset?.action || null, opt: a.dataset?.opt != null ? Number(a.dataset.opt) : null, slot: a.dataset?.slot != null ? Number(a.dataset.slot) : null, inScene: Boolean(a.closest('#scene')) } : null;
+});
+const waitQ110 = (n, timeout = 8000) => p110.waitForFunction(k => ((document.querySelector('[data-game-count]')?.innerText || '').replace(/\s+/g, ' ')).includes(`第 ${k} / 10 题`), n, { timeout }).then(() => true).catch(() => false);
+const countIn = (list, x) => list.filter(v => v === x).length;
+
+await p110.goto(BASE, { waitUntil: 'load' });
+await p110.waitForSelector('.lobby-screen', { timeout: 8000 });
+await sleep(450);
+
+const ge110 = await p110.evaluate(() => {
+  const e = document.querySelector('.games-entry');
+  if (!e) return null;
+  const r = e.getBoundingClientRect();
+  const cta = document.querySelector('.cta').getBoundingClientRect();
+  const stats = document.querySelector('.stat-row').getBoundingClientRect();
+  return { action: e.dataset.action, text: e.innerText.replace(/\s+/g, ' ').trim(), h: Math.round(r.height), focusable: e.classList.contains('focusable'), belowCta: r.top >= cta.bottom - 1, aboveStats: r.bottom <= stats.top + 1, sceneH: document.getElementById('scene').scrollHeight, chapters: document.querySelectorAll('.chapter-card').length };
+});
+check('v3.11.0 首页新增「单词游戏屋」入口：位于主按钮下方、统计卡上方、可聚焦，文案含打地鼠 / 大炮打气球，章节卡仍为 4 张且首页无溢出', Boolean(ge110) && ge110.action === 'goto-games' && ge110.focusable && ge110.text.includes('单词游戏屋') && ge110.text.includes('打地鼠') && ge110.text.includes('大炮打气球') && ge110.belowCta && ge110.aboveStats && ge110.h >= 64 && ge110.sceneH <= 1080 && ge110.chapters === 4, JSON.stringify(ge110));
+await shot(p110, '25-lobby-games-entry-1920');
+
+// 键盘：主按钮 ↓ 到游戏屋入口 → Enter 进入游戏屋
+await p110.locator('.cta').focus();
+await p110.keyboard.press('ArrowDown');
+const down110 = await focus110();
+check('v3.11.0 方向键 ↓ 从首页主按钮移到「单词游戏屋」入口', down110.action === 'goto-games', JSON.stringify(down110));
+await p110.keyboard.press('Enter');
+await p110.waitForSelector('.games-screen', { timeout: 5000 });
+await sleep(450);
+const games110 = await p110.evaluate(() => ({
+  hash: location.hash,
+  cards: Array.from(document.querySelectorAll('.game-card')).map(c => ({ id: c.dataset.id, action: c.dataset.action, name: c.querySelector('.gcard-name')?.textContent || '', en: c.querySelector('.gcard-en')?.textContent || '', h: Math.round(c.getBoundingClientRect().height), w: Math.round(c.getBoundingClientRect().width), tags: Array.from(c.querySelectorAll('.gcard-tag')).map(t => t.textContent), count: c.querySelector('.gcard-count')?.textContent || '', foot: c.querySelector('.gcard-foot')?.textContent || '', auto: c.hasAttribute('data-autofocus'), anim: getComputedStyle(c.querySelector('.gcard-emoji')).animationName })),
+  pill: (document.querySelector('.top-pills .pill')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  title: (document.querySelector('.lesson-title h1')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  sceneH: document.getElementById('scene').scrollHeight,
+  focus: document.activeElement?.dataset?.id || null,
+}));
+check('v3.11.0 单词游戏屋首页 #/games：两张并排游戏卡（单词打地鼠 WHACK-A-WORD / 单词大炮打气球 WORD CANNON），各 3 个玩法标签 + 最高成绩进度 + 默认焦点在第 1 张，无溢出', games110.hash === '#/games' && games110.cards.length === 2 && games110.cards.map(c => c.id).join(',') === 'mole,cannon' && games110.cards.every(c => c.action === 'goto-game' && c.h >= 600 && c.w >= 800 && c.tags.length === 3 && c.count.includes('最高一次答对') && c.count.includes('0 / 10') && c.count.includes('还没玩过') && c.foot.includes('开始玩') && c.anim !== 'none') && games110.cards[0].name === '单词打地鼠' && games110.cards[0].en === 'WHACK-A-WORD' && games110.cards[1].name === '单词大炮打气球' && games110.cards[1].en === 'WORD CANNON' && games110.cards[0].tags.join('|') === '🔊 听英文发音|🖼️ 看图 · 看词选|🔨 答错还能再砸' && games110.cards[1].tags.join('|') === '🔊 听英文发音|🎯 方向键瞄准气球|🎈 答错还能再打' && games110.pill.includes('已玩') && games110.pill.includes('0') && games110.title.includes('单词游戏屋') && games110.sceneH <= 1080 && games110.focus === 'mole' && games110.cards[0].auto, JSON.stringify(games110));
+await shot(p110, '26-games-1920');
+await p110.keyboard.press('ArrowRight');
+const cardRight = await focus110();
+await p110.keyboard.press('ArrowLeft');
+const cardLeft = await focus110();
+check('v3.11.0 游戏屋 ←→ 在两款游戏之间切换焦点', cardRight.action === 'goto-game' && cardLeft.action === 'goto-game', JSON.stringify({ cardRight, cardLeft }));
+
+// 进入打地鼠 → 选词库
+await p110.keyboard.press('Enter');
+await p110.waitForSelector('.pick-screen', { timeout: 5000 });
+await sleep(400);
+const pick110 = await p110.evaluate(() => ({
+  hash: location.hash,
+  title: (document.querySelector('.lesson-title h1')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  chip: document.querySelector('.lesson-title .chip')?.textContent || '',
+  lead: document.querySelector('.pick-lead')?.textContent || '',
+  pill: (document.querySelector('.top-pills .pill')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  cats: Array.from(document.querySelectorAll('.gcat-card')).map(c => ({ cat: c.dataset.cat, kind: c.dataset.kind, action: c.dataset.action, name: c.querySelector('.gcat-name')?.textContent || '', note: c.querySelector('.gcat-note')?.textContent || '', prog: c.querySelector('.gcat-progress')?.textContent || '', auto: c.hasAttribute('data-autofocus'), h: Math.round(c.getBoundingClientRect().height), w: Math.round(c.getBoundingClientRect().width) })),
+  sceneH: document.getElementById('scene').scrollHeight,
+  focus: { action: document.activeElement?.dataset?.action || null, cat: document.activeElement?.dataset?.cat || null },
+}));
+check('v3.11.0 选词库页 #/mole：8 类单词 4×2 彩色卡（动物 / 水果 / 颜色 / 数字 / 人物 / 身体 / 交通 / 食物），未听过任何词时提示“整类 N 个词出题”，默认焦点在动物卡', pick110.hash === '#/mole' && pick110.cats.length === 8 && pick110.cats.map(c => c.cat).join(',') === 'animals,fruits,colors,numbers,family,body,vehicles,food' && pick110.cats.every(c => c.kind === 'mole' && c.action === 'start-game' && c.h >= 300 && c.w >= 380 && c.prog.startsWith('已听 0 /')) && pick110.cats.find(c => c.cat === 'animals').note === '整类 50 个词' && pick110.cats.find(c => c.cat === 'colors').note === '整类 15 个词' && pick110.cats.filter(c => c.auto).length === 1 && pick110.focus.action === 'start-game' && pick110.focus.cat === 'animals' && pick110.title.includes('单词打地鼠') && pick110.title.includes('先选一类单词') && pick110.chip.includes('第 5 站') && pick110.lead.includes('砸中对应的图片或单词') && pick110.pill.includes('最高 ⭐') && pick110.pill.includes('0') && pick110.sceneH <= 1080, JSON.stringify(pick110));
+await shot(p110, '27-pick-mole-1920');
+
+// 开局：动物类 → 打地鼠第 1 题（看图听音）
+await p110.locator('.gcat-card[data-cat="animals"]').click();
+await p110.waitForSelector('.mole-screen', { timeout: 5000 });
+await sleep(1000);
+let q110 = await gameState();
+const w110a = animalsCat.words.find(w => w.en === q110.word);
+const moleBoard110 = await p110.evaluate(() => {
+  const faces = Array.from(document.querySelectorAll('.mole-slot')).map(s => { const f = s.querySelector('.mole-face'); const fr = f.getBoundingClientRect(); const sr = s.getBoundingClientRect(); return { opt: Number(s.dataset.opt), inCell: fr.left >= sr.left - 1 && fr.right <= sr.right + 1 && fr.top >= sr.top - 1 && fr.bottom <= sr.bottom + 1, h: Math.round(fr.height), over: f.scrollHeight > f.clientHeight + 1, visible: getComputedStyle(f).opacity !== '0' }; });
+  const board = document.querySelector('.mole-board').getBoundingClientRect();
+  return { faces, boardBottom: Math.round(board.bottom), boardW: Math.round(board.width), anim: getComputedStyle(document.querySelector('.mole-face')).animationName };
+});
+check('v3.11.0 打地鼠对局 #/mole/animals 第 1 题：3×3 洞口里钻出 4 只地鼠（4 个选项 + 5 个空洞），看图听音模式（大图 + 中文），自动播放该词英文音频，焦点在地鼠上', q110.screen === 'mole' && q110.hash === '#/mole/animals' && q110.count === '第 1 / 10 题' && q110.qmode === 'pic' && q110.mode.includes('砸中对应的图片') && q110.sub.includes('整类 50 个词') && q110.opts.length === 4 && q110.opts.every(o => o.action === 'game-hit') && new Set(q110.opts.map(o => o.slot)).size === 4 && q110.opts.every(o => o.slot >= 0 && o.slot <= 8) && q110.holes === 9 && q110.emptyHoles === 5 && q110.answer !== null && q110.opts.some(o => o.opt === Number(q110.answer)) && new Set(q110.opts.map(o => o.opt)).size === 4 && Boolean(w110a) && q110.played.includes(w110a.audio) && q110.focus.action === 'game-hit' && q110.sceneH <= 1080, JSON.stringify({ q110: { count: q110.count, qmode: q110.qmode, mode: q110.mode, opts: q110.opts, holes: q110.holes, empty: q110.emptyHoles, played: q110.played, focus: q110.focus }, word: w110a }));
+check('v3.11.0 打地鼠地鼠卡片完整落在洞口格子里（不溢出、不遮挡文字）且有弹出动画', moleBoard110.faces.length === 4 && moleBoard110.faces.every(f => f.inCell && !f.over && f.visible && f.h >= 70) && moleBoard110.anim === 'moleUp' && moleBoard110.boardBottom <= 1080 && moleBoard110.boardW >= 1200, JSON.stringify(moleBoard110));
+await shot(p110, '28-mole-pic-1920');
+
+// 方向键导航：只在地鼠与「再听一遍」之间移动，不跑出题目区
+const navLog110 = [];
+for (const k of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'ArrowDown']) {
+  await p110.keyboard.press(k);
+  await sleep(60);
+  navLog110.push({ k, ...(await focus110()) });
+}
+check('v3.11.0 打地鼠方向键只在题目区内移动（焦点始终是地鼠或“再听一遍”，不会跳到顶栏返回键）', navLog110.every(n => (n.action === 'game-hit' && n.inScene) || n.action === 'game-replay'), JSON.stringify(navLog110));
+const playedBeforeReplay = (await gameState()).played.length;
+await p110.locator('[data-action="game-replay"]').click();
+await sleep(250);
+const afterReplay = await focus110();
+const playedAfterReplay = (await gameState()).played;
+check('v3.11.0 点「再听一遍」重新播放当前单词英文音频', afterReplay.action === 'game-replay' && playedAfterReplay.length === playedBeforeReplay + 1 && playedAfterReplay[playedAfterReplay.length - 1] === w110a.audio, JSON.stringify({ afterReplay, played: playedAfterReplay.slice(-2) }));
+await p110.keyboard.press('ArrowDown');
+await sleep(60);
+const afterDown = await focus110();
+let upLoop = [];
+for (let i = 0; i < 5; i += 1) { await p110.keyboard.press('ArrowUp'); await sleep(50); const f = await focus110(); upLoop.push(f.action); if (f.action === 'game-replay') break; }
+check('v3.11.0 从「再听一遍」按 ↓ 回到地鼠，从地鼠一路按 ↑ 能回到「再听一遍」', afterDown.action === 'game-hit' && upLoop[upLoop.length - 1] === 'game-replay', JSON.stringify({ afterDown, upLoop }));
+
+// 答对第 1 题
+const beforeAnswer110 = (await gameState()).played.length;
+await p110.locator(`.mole-slot[data-opt="${q110.answer}"]`).click();
+await sleep(520);
+const fb110a = await p110.evaluate(() => ({
+  correct: Array.from(document.querySelectorAll('.mole-slot.is-correct')).map(s => Number(s.dataset.opt)),
+  dim: document.querySelectorAll('.mole-slot.is-dim').length,
+  wrong: document.querySelectorAll('.mole-slot.is-wrong').length,
+  mode: (document.querySelector('[data-game-mode]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  combo: (document.querySelector('[data-game-combo]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  correctPill: (document.querySelector('[data-game-correct]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  reveal: Array.from(document.querySelectorAll('.mole-slot .gopt-reveal')).map(e => getComputedStyle(e).display),
+  disabled: document.querySelectorAll('.mole-slot[disabled]').length,
+  cheer: document.querySelectorAll('.cheer-layer').length,
+  focus: { action: document.activeElement?.dataset?.action || null, opt: document.activeElement?.dataset?.opt != null ? Number(document.activeElement.dataset.opt) : null },
+  played: window.__played.slice(),
+}));
+await sleep(700);
+const playedAfterFb110 = (await gameState()).played;
+check('v3.11.0 打地鼠答对：选中的地鼠亮起 ✓ 并补全英文，其余 3 只变暗 ✕ 显示另一半；提示“答对啦！单词 + 中文”，连击 ×1、答对 1，放礼花喝彩，焦点留在选中的地鼠上', fb110a.correct.join(',') === String(q110.answer) && fb110a.dim === 3 && fb110a.wrong === 0 && fb110a.mode.includes('答对啦') && fb110a.mode.includes(w110a.en) && fb110a.mode.includes(w110a.zh) && fb110a.combo.includes('×1') && fb110a.correctPill.includes('1') && fb110a.reveal.length === 4 && fb110a.reveal.every(d => d === 'block') && fb110a.disabled === 0 && fb110a.cheer === 1 && fb110a.focus.action === 'game-hit' && fb110a.focus.opt === Number(q110.answer), JSON.stringify({ fb110a, word: w110a }));
+const reReadM110 = playedAfterFb110.slice(beforeAnswer110);
+check('v3.11.0 答对后 ~0.4 秒再慢慢把英文单词读一遍（放慢语速重读 1 次、不重复出声；连同出题那次共 2 次）', countIn(reReadM110, w110a.audio) === 1 && countIn(playedAfterFb110, w110a.audio) >= 2, JSON.stringify({ reRead: reReadM110, total: countIn(playedAfterFb110, w110a.audio) }));
+await shot(p110, '29-mole-correct-1920');
+const nextToQ2 = await waitQ110(2);
+await sleep(750);
+
+// 第 2 题：看词听音（只给英文单词）
+q110 = await gameState();
+const w110b = animalsCat.words.find(w => w.en === q110.word);
+check('v3.11.3 答对约 1.9 秒后自动进入第 2 题：换成看单词模式（透明底图片 + 英文单词 + 中文名字，中文始终显示），自动播放新单词音频，进度点第 1 题变绿', nextToQ2 && q110.count === '第 2 / 10 题' && q110.qmode === 'word' && q110.mode.includes('英文单词') && q110.opts.length === 4 && q110.opts.every(o => o.action === 'game-hit' && !o.dead) && q110.dots[0] === 'ok' && q110.dots[1] === 'active' && q110.focus.action === 'game-hit' && Boolean(w110b) && q110.played[q110.played.length - 1] === w110b.audio && q110.combo.includes('×1') && q110.correctPill.includes('1'), JSON.stringify({ count: q110.count, qmode: q110.qmode, mode: q110.mode, dots: q110.dots, played: q110.played.slice(-1), focus: q110.focus }));
+const wordOptsM110 = await p110.evaluate(() => Array.from(document.querySelectorAll('.mole-slot')).map(s => {
+  const pic = s.querySelector('.gopt-pic'); const en = s.querySelector('.gopt-en'); const zh = s.querySelector('.gopt-zh'); const rv = s.querySelector('.gopt-reveal');
+  const img = pic ? pic.querySelector('img.em-img') : null;
+  const pr = pic ? pic.getBoundingClientRect() : null; const er = en ? en.getBoundingClientRect() : null; const zr = zh ? zh.getBoundingClientRect() : null;
+  const zcs = zh ? getComputedStyle(zh) : null;
+  return {
+    en: (en?.textContent || '').trim(), enSize: en ? parseFloat(getComputedStyle(en).fontSize) : 0,
+    img: img ? img.getAttribute('src') : null, imgLoaded: img ? (img.complete && img.naturalWidth > 0) : false,
+    picTop: pr ? pr.top : 0, picBottom: pr ? pr.bottom : 0, picW: pr ? Math.round(pr.width) : 0, picH: pr ? Math.round(pr.height) : 0,
+    enTop: er ? er.top : 0, enBottom: er ? er.bottom : 0,
+    reveal: rv ? rv.getBoundingClientRect().width : null, zh: (zh?.textContent || '').trim(),
+    zhShown: Boolean(zh && zcs.display !== 'none' && zcs.visibility !== 'hidden' && parseFloat(zcs.opacity) > 0.9 && zr.width > 0 && zr.height > 0),
+    zhTop: zr ? zr.top : 0, zhBottom: zr ? zr.bottom : 0, zhSize: zcs ? parseFloat(zcs.fontSize) : 0,
+    faceH: Math.round(s.querySelector('.mole-face').getBoundingClientRect().height), cellH: Math.round(s.getBoundingClientRect().height),
+  };
+}));
+const expectWordImgM = wordOptsM110.map(o => { const w = animalsCat.words.find(x => x.en === o.en); return w ? `icons/emoji/${encodeURIComponent(photoMap[w.emoji] || '')}` : null; });
+check('v3.11.3 打地鼠单词模式：每只地鼠都显示「透明底图片 + 英文单词 + 中文名字」——图在上、词在中、中文在下且始终可见（不再等答对才显示），图片加载完成，整只地鼠完整落在洞口格内', wordOptsM110.length === 4 && wordOptsM110.every((o, i) => o.en && o.img === expectWordImgM[i] && o.imgLoaded && o.picH >= 56 && o.picW >= 56 && o.picBottom <= o.enTop + 1 && o.picTop < o.enTop && o.enSize >= 28 && o.enSize <= 40 && o.zh && o.zhShown && o.zhTop >= o.enBottom - 1 && o.zhSize >= 20 && o.zhSize <= 24 && o.reveal === null && o.faceH <= o.cellH - 10) && new Set(wordOptsM110.map(o => o.zh)).size === 4, JSON.stringify(wordOptsM110));
+await shot(p110, '30-mole-word-1920');
+
+// 先点错一只，再点对
+const wrongOpt110 = q110.opts.find(o => o.opt !== Number(q110.answer)).opt;
+const beforeWrong110 = (await gameState()).played.length;
+await p110.locator(`.mole-slot[data-opt="${wrongOpt110}"]`).click();
+await sleep(360);
+const wr110 = await gameState();
+check('v3.11.0 打地鼠点错：那只变红 ✕ 且不能再选（data-dead），连击归零但答对题数不扣，可以继续点别的', wr110.opts.filter(o => o.cls.includes('is-wrong')).length === 1 && wr110.opts.find(o => o.opt === wrongOpt110).cls.includes('is-wrong') && wr110.opts.find(o => o.opt === wrongOpt110).dead && wr110.opts.filter(o => !o.dead).length === 3 && wr110.opts.filter(o => o.cls.includes('is-dim') || o.cls.includes('is-correct')).length === 0 && wr110.combo.includes('×0') && wr110.correctPill.includes('1') && wr110.mode.includes('听一听') && wr110.focus.opt === wrongOpt110 && wr110.played.length === beforeWrong110, JSON.stringify({ opts: wr110.opts, combo: wr110.combo, correctPill: wr110.correctPill, focus: wr110.focus }));
+await shot(p110, '31-mole-wrong-1920');
+await p110.locator(`.mole-slot[data-opt="${wrongOpt110}"]`).click();
+await sleep(320);
+const wrAgain110 = await gameState();
+check('v3.11.0 再点已经打错的地鼠没有反应（不加错、不重新扣连击、不重播）', wrAgain110.opts.filter(o => o.cls.includes('is-wrong')).length === 1 && wrAgain110.opts.find(o => o.opt === wrongOpt110).dead && wrAgain110.played.length === beforeWrong110 && wrAgain110.combo.includes('×0'), JSON.stringify({ wrong: wrAgain110.opts.filter(o => o.cls.includes('is-wrong')).length, playedDelta: wrAgain110.played.length - beforeWrong110 }));
+await p110.locator(`.mole-slot[data-opt="${q110.answer}"]`).click();
+await sleep(520);
+const wrThenRight110 = await p110.evaluate(() => ({
+  correct: Array.from(document.querySelectorAll('.mole-slot.is-correct')).map(s => Number(s.dataset.opt)),
+  wrong: document.querySelectorAll('.mole-slot.is-wrong').length,
+  combo: (document.querySelector('[data-game-combo]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  correctPill: (document.querySelector('[data-game-correct]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  mode: (document.querySelector('[data-game-mode]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+}));
+check('v3.11.0 打错后再打对：同样锁定并进入下一题，但这一题只算“一次答对”0 题（⭐ 仍为 1），连击重新从 0 开始', wrThenRight110.correct.join(',') === String(q110.answer) && wrThenRight110.wrong === 1 && wrThenRight110.correctPill.includes('1') && wrThenRight110.combo.includes('×0') && wrThenRight110.mode.includes('答对啦'), JSON.stringify(wrThenRight110));
+const nextToQ3 = await waitQ110(3);
+await sleep(300);
+const q3State110 = await gameState();
+check('v3.11.0 第 2 题（打错后补对）的进度点变红，第 1 题保持绿色', nextToQ3 && q3State110.dots[0] === 'ok' && q3State110.dots[1] === 'bad' && q3State110.dots[2] === 'active' && q3State110.qmode === 'pic', JSON.stringify(q3State110.dots));
+
+// 打完剩余 8 题（全部一次答对）；同时记录 10 题的目标词（v3.11.3：整类 50 词里不重复抽 10 题）
+const moleWords110 = [w110a.en, w110b.en];
+let moleLoopBad = null;
+for (let n = 3; n <= 10; n += 1) {
+  const cur = await gameState();
+  if (cur.answer === null || !cur.opts.some(o => o.opt === Number(cur.answer) && !o.dead)) { moleLoopBad = { n, cur }; break; }
+  moleWords110.push(cur.word);
+  await p110.locator(`.mole-slot[data-opt="${cur.answer}"]`).click();
+  await sleep(260);
+  if (n < 10) {
+    const ok = await waitQ110(n + 1);
+    if (!ok) { moleLoopBad = { n, stuck: true }; break; }
+    await sleep(240);
+  }
+}
+await p110.waitForSelector('.result-screen', { timeout: 8000 });
+await sleep(750);
+const res110 = await p110.evaluate(() => ({
+  title: document.querySelector('.result-title')?.textContent || '',
+  eyebrow: document.querySelector('.result-card .eyebrow')?.textContent || '',
+  sub: (document.querySelector('.result-sub')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  stars: document.querySelectorAll('.result-star').length,
+  on: document.querySelectorAll('.result-star.on').length,
+  score: (document.querySelector('.result-score')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  mascot: document.querySelector('.result-mascot')?.textContent || '',
+  btns: Array.from(document.querySelectorAll('.result-actions .btn')).map(b => ({ action: b.dataset.action, id: b.dataset.id || null, text: b.innerText.replace(/\s+/g, ' ').trim(), auto: b.hasAttribute('data-autofocus') })),
+  next: (document.querySelector('.result-next')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  store: JSON.parse(localStorage.getItem('starbud-english-tv-v1') || '{}').games || null,
+  hash: location.hash,
+  sceneH: document.getElementById('scene').scrollHeight,
+}));
+const moleBtns = res110.btns.map(b => b.action).join(',');
+check('v3.11.0 打地鼠成绩页：10 颗星亮 9 颗，“一次答对 9 / 10 题 · 最高连击 ×8 · 新纪录！”，下一行按钮“再玩一局（🐶 动物）/ 换一类单词 / 去玩单词大炮打气球 / 返回主页”，焦点在再玩一局', moleLoopBad === null && res110.title === '太棒了，闯关成功！' && res110.eyebrow.includes('WORD GAMES COMPLETE') && res110.eyebrow.includes('WHACK-A-WORD') && res110.sub.includes('单词打地鼠') && res110.sub.includes('动物') && res110.mascot === '🔨' && res110.stars === 10 && res110.on === 9 && res110.score === '一次答对 9 / 10 题 · 最高连击 ×8 · 新纪录！' && res110.btns.length === 4 && moleBtns === 'restart-game,change-cat,goto-game,home' && res110.btns[0].text.includes('再玩一局') && res110.btns[0].text.includes('动物') && res110.btns[0].text.includes('🐶') && res110.btns[0].auto && res110.btns[1].text.includes('换一类') && res110.btns[2].id === 'cannon' && res110.btns[2].text.includes('单词大炮打气球') && res110.btns[3].text.includes('返回主页') && res110.next.includes('最高 ⭐ 9 / 10') && res110.next.includes('已玩 1 局') && res110.hash === '#/mole/animals' && res110.sceneH <= 1080, JSON.stringify({ moleLoopBad, res110 }));
+check('v3.11.3 打地鼠一局 10 题：目标词互不重复（从整类 50 个词里抽 10 个不同的词出题，不再反复只考少数几个词）', moleWords110.length === 10 && new Set(moleWords110).size === 10 && moleWords110.every(w => animalsCat.words.some(x => x.en === w)), JSON.stringify(moleWords110));
+check('v3.11.0 游戏成绩写入本机存档 games.mole：best 9 / played 1 / correct 10（含补对的那题）/ bestCombo 8，不影响原有存档字段', res110.store && res110.store.mole && res110.store.mole.best === 9 && res110.store.mole.played === 1 && res110.store.mole.correct === 10 && res110.store.mole.bestCombo === 8 && res110.store.cannon && res110.store.cannon.played === 0, JSON.stringify(res110.store));
+await shot(p110, '32-mole-result-1920');
+
+// 再玩一局（Enter）→ 重新开局；Esc 返回游戏屋看进度
+await p110.keyboard.press('Enter');
+await p110.waitForSelector('.mole-screen', { timeout: 5000 });
+await sleep(900);
+const restart110 = await gameState();
+check('v3.11.0 成绩页按 OK 重新开始一局（仍在动物类，回到第 1 题，地鼠全部可点，进度点重置）', restart110.screen === 'mole' && restart110.count === '第 1 / 10 题' && restart110.opts.length === 4 && restart110.opts.every(o => !o.dead) && restart110.dots.filter(d => d === 'active').length === 1 && restart110.dots.filter(d => d === 'ok' || d === 'bad').length === 0 && restart110.combo.includes('×0') && restart110.correctPill.includes('0'), JSON.stringify({ count: restart110.count, dots: restart110.dots, opts: restart110.opts.map(o => o.dead) }));
+await p110.keyboard.press('Escape');
+await p110.waitForSelector('.games-screen', { timeout: 5000 });
+await sleep(400);
+const gamesAfter110 = await p110.evaluate(() => ({
+  hash: location.hash,
+  counts: Array.from(document.querySelectorAll('.gcard-count')).map(e => e.textContent || ''),
+  pills: Array.from(document.querySelectorAll('.top-pills .pill')).map(e => e.innerText.replace(/\s+/g, ' ').trim()),
+}));
+check('v3.11.0 游戏中/成绩页按遥控“返回”回到游戏屋：打地鼠显示“最高一次答对 ⭐ 9 / 10 · 已玩 1 局”，大炮仍是“还没玩过”，顶部“已玩 1 局”', gamesAfter110.hash === '#/games' && gamesAfter110.counts[0].includes('最高一次答对 ⭐ 9 / 10') && gamesAfter110.counts[0].includes('已玩 1 局') && gamesAfter110.counts[1].includes('还没玩过') && gamesAfter110.pills.join(' ').includes('1'), JSON.stringify(gamesAfter110));
+
+// 进入大炮打气球
+await p110.keyboard.press('ArrowRight');
+await sleep(80);
+const cannonFocus110 = await focus110();
+await p110.keyboard.press('Enter');
+await p110.waitForSelector('.pick-screen', { timeout: 5000 });
+await sleep(400);
+const pickCannon110 = await p110.evaluate(() => ({
+  hash: location.hash,
+  title: (document.querySelector('.lesson-title h1')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  pill: (document.querySelector('.top-pills .pill')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  kinds: [...new Set(Array.from(document.querySelectorAll('.gcat-card')).map(c => c.dataset.kind))],
+  autoCat: document.querySelector('.gcat-card[data-autofocus]')?.dataset?.cat || null,
+}));
+check('v3.11.0 选“单词大炮打气球”进入选词库 #/cannon：8 类都带 data-kind=cannon，最高 ⭐ 0 / 10', cannonFocus110.action === 'goto-game' && pickCannon110.hash === '#/cannon' && pickCannon110.title.includes('单词大炮打气球') && pickCannon110.title.includes('先选一类单词') && pickCannon110.kinds.join(',') === 'cannon' && pickCannon110.autoCat === 'animals' && pickCannon110.pill.includes('0'), JSON.stringify({ cannonFocus110, pickCannon110 }));
+await shot(p110, '33-pick-cannon-1920');
+await p110.locator('.gcat-card[data-cat="animals"]').click();
+await p110.waitForSelector('.cannon-screen', { timeout: 5000 });
+await sleep(1100);
+q110 = await gameState();
+const w110c = animalsCat.words.find(w => w.en === q110.word);
+const sky110 = await p110.evaluate(() => {
+  const sky = document.querySelector('.cannon-sky');
+  const sr = sky.getBoundingClientRect();
+  const balloons = Array.from(document.querySelectorAll('.balloon')).map(b => {
+    const r = b.getBoundingClientRect();
+    const body = b.querySelector('.balloon-body');
+    const br = body.getBoundingClientRect();
+    return { opt: Number(b.dataset.opt), slot: Number(b.dataset.slot), inSky: r.left >= sr.left - 2 && r.right <= sr.right + 2 && r.top >= sr.top - 2 && r.bottom <= sr.bottom + 2, bodyInSky: br.left >= sr.left - 2 && br.right <= sr.right + 2 && br.top >= sr.top - 2 && br.bottom <= sr.bottom + 2, over: body.scrollHeight > body.clientHeight + 1, w: Math.round(r.width), h: Math.round(r.height), sway: getComputedStyle(b.querySelector('.balloon-float')).animationName };
+  });
+  return {
+    skyTop: Math.round(sr.top), skyBottom: Math.round(sr.bottom), skyW: Math.round(sr.width), balloons,
+    barrel: document.querySelector('.cannon-barrel')?.style.transform || '',
+    parts: ['.cannon', '.cannon-pivot', '.cannon-barrel', '.cannon-muzzle', '.cannon-body', '.cannon-ball'].every(sel => Boolean(document.querySelector(sel))),
+    cannonInSky: (() => { const c = document.querySelector('.cannon').getBoundingClientRect(); return c.bottom <= sr.bottom + 1 && c.top > sr.top + sr.height * 0.5; })(),
+  };
+});
+check('v3.11.0 大炮对局 #/cannon/animals 第 1 题：4 个气球飘在天空中（4 个选项互不重叠、都在天空内），看图听音模式自动播放英文音频，焦点在气球上', q110.screen === 'cannon' && q110.hash === '#/cannon/animals' && q110.count === '第 1 / 10 题' && q110.qmode === 'pic' && q110.mode.includes('打爆对应的图片气球') && q110.opts.length === 4 && q110.opts.every(o => o.action === 'cannon-fire') && q110.opts.map(o => o.slot).sort().join(',') === '0,1,2,3' && Boolean(w110c) && q110.played.includes(w110c.audio) && q110.focus.action === 'cannon-fire' && q110.sceneH <= 1080, JSON.stringify({ count: q110.count, qmode: q110.qmode, mode: q110.mode, opts: q110.opts, played: q110.played.slice(-1), focus: q110.focus, word: w110c }));
+check('v3.11.0 大炮画面：天空 + 4 个气球 + 大炮（炮管 / 炮口 / 炮身 / 炮弹）齐全，气球和炮身都在天空内不溢出，气球带左右轻轻摆动的动画', sky110.parts && sky110.balloons.length === 4 && sky110.balloons.every(b => b.inSky && b.bodyInSky && !b.over && b.w >= 280 && b.sway === 'balloonSway') && sky110.cannonInSky && sky110.skyBottom <= 1080 && sky110.skyW >= 1700, JSON.stringify(sky110));
+check('v3.11.0 大炮焦点落在气球上时炮管自动转向该气球（rotate 角度）', /^rotate\(-?\d+(\.\d+)?deg\)$/.test(sky110.barrel), sky110.barrel);
+const picOptsC114 = await p110.evaluate(() => Array.from(document.querySelectorAll('.balloon')).map(b => {
+  const body = b.querySelector('.balloon-body');
+  const pic = body.querySelector('.gopt-pic'); const en = body.querySelector('.gopt-en'); const zh = body.querySelector('.gopt-zh'); const rv = body.querySelector('.gopt-reveal');
+  const img = pic ? pic.querySelector('img.em-img') : null;
+  const pr = pic ? pic.getBoundingClientRect() : null; const zr = zh ? zh.getBoundingClientRect() : null;
+  const zcs = zh ? getComputedStyle(zh) : null;
+  /* 气球持续轻摆，上下顺序与所在位置用相对气球体的 offset 值（不受摆动旋转影响） */
+  const off = el => el ? { top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, left: el.offsetLeft, right: el.offsetLeft + el.offsetWidth } : null;
+  const po = off(pic), eo = off(en), zo = off(zh);
+  return {
+    en: (en?.textContent || '').trim(), enSize: en ? parseFloat(getComputedStyle(en).fontSize) : 0,
+    img: img ? img.getAttribute('src') : null, imgLoaded: img ? (img.complete && img.naturalWidth > 0) : false,
+    picTop: po ? po.top : 0, picBottom: po ? po.bottom : 0, picW: pr ? Math.round(pr.width) : 0, picH: pr ? Math.round(pr.height) : 0,
+    enTop: eo ? eo.top : 0, enBottom: eo ? eo.bottom : 0,
+    reveal: rv ? rv.getBoundingClientRect().width : null, zh: (zh?.textContent || '').trim(),
+    zhShown: Boolean(zh && zcs.display !== 'none' && zcs.visibility !== 'hidden' && parseFloat(zcs.opacity) > 0.9 && zr.width > 0 && zr.height > 0),
+    zhTop: zo ? zo.top : 0, zhSize: zcs ? parseFloat(zcs.fontSize) : 0,
+    inBody: Boolean(po && eo && zo && pr && zr) && po.left >= 0 && po.right <= body.clientWidth + 1 && zo.bottom <= body.clientHeight + 1 && pr.top >= body.getBoundingClientRect().top - 8 && zr.bottom <= body.getBoundingClientRect().bottom + 8,
+    label: b.getAttribute('aria-label') || '',
+  };
+}));
+const animalsEnSetC = new Set(animalsCat.words.map(w => w.en));
+check('v3.11.4 大炮第 1 题（看图听音）气球不再只有图 + 中文：每个气球都显示「透明底图片 + 英文单词 + 中文名字」，英文单词始终可见（与第 2 题完全一致，页面里没有隐藏的 .gopt-reveal），图在上、词在中、中文在下，图片加载完成，三者都在气球内，4 个英文互不相同且都属于动物类', picOptsC114.length === 4 && picOptsC114.every(o => o.en && animalsEnSetC.has(o.en) && o.img && o.imgLoaded && o.reveal === null && o.picH >= 60 && o.picW >= 60 && o.picBottom <= o.enTop + 1 && o.picTop < o.enTop && o.enSize >= 28 && o.enSize <= 40 && o.zh && o.zhShown && o.zhTop >= o.enBottom - 1 && o.zhSize >= 21 && o.zhSize <= 25 && o.inBody && o.label.includes(o.en)) && new Set(picOptsC114.map(o => o.en)).size === 4 && new Set(picOptsC114.map(o => o.zh)).size === 4, JSON.stringify(picOptsC114));
+await shot(p110, '34-cannon-pic-1920');
+
+// 大炮方向键：←→ 按气球左右位置移动，↑ 到“再听一遍”，↓ 回气球（首焦气球的槽位是随机分布的，按所在位置选方向）
+const f0 = await focus110();
+const enabledSlots = q110.opts.map(o => o.slot).sort((a, b) => a - b);
+const moveDir = f0.slot < enabledSlots[enabledSlots.length - 1] ? 'ArrowRight' : 'ArrowLeft';
+const backDir = moveDir === 'ArrowRight' ? 'ArrowLeft' : 'ArrowRight';
+const expectMove = moveDir === 'ArrowRight'
+  ? enabledSlots.find(s => s > f0.slot)
+  : [...enabledSlots].reverse().find(s => s < f0.slot);
+await p110.keyboard.press(moveDir);
+await sleep(120);
+const fR = await focus110();
+const barrelAfterR = await p110.evaluate(() => document.querySelector('.cannon-barrel')?.style.transform || '');
+await p110.keyboard.press(backDir);
+await sleep(120);
+const fL = await focus110();
+await p110.keyboard.press('ArrowUp');
+await sleep(80);
+const fU = await focus110();
+await p110.keyboard.press('ArrowDown');
+await sleep(80);
+const fD = await focus110();
+check('v3.11.0 大炮方向键：按 →/← 移到相邻气球（炮管跟着重新瞄准）、再按回来回到原气球、↑ 到“再听一遍”、↓ 回到气球，不会跳到顶栏', fR.action === 'cannon-fire' && fR.slot === expectMove && fL.action === 'cannon-fire' && fL.slot === f0.slot && fU.action === 'game-replay' && fD.action === 'cannon-fire' && barrelAfterR !== sky110.barrel, JSON.stringify({ f0, moveDir, expectMove, fR, fL, fU, fD, barrelBefore: sky110.barrel, barrelAfterR }));
+
+// 答对第 1 题（开炮 → 炮弹飞 0.3 秒 → 命中）
+const beforeCannonAns = (await gameState()).played.length;
+await p110.locator(`.balloon[data-opt="${q110.answer}"]`).click();
+await sleep(140);
+const firing110 = await p110.evaluate(() => ({ firing: Boolean(document.querySelector('.cannon.is-firing')), ballOpacity: Number(getComputedStyle(document.querySelector('.cannon-ball')).opacity), correct: document.querySelectorAll('.balloon.is-correct').length }));
+await sleep(1100);
+const fbC110 = await p110.evaluate(() => ({
+  correct: Array.from(document.querySelectorAll('.balloon.is-correct')).map(b => Number(b.dataset.opt)),
+  dim: document.querySelectorAll('.balloon.is-dim').length,
+  wrong: document.querySelectorAll('.balloon.is-wrong').length,
+  firing: Boolean(document.querySelector('.cannon.is-firing')),
+  mode: (document.querySelector('[data-game-mode]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  combo: (document.querySelector('[data-game-combo]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  correctPill: (document.querySelector('[data-game-correct]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  reveal: Array.from(document.querySelectorAll('.balloon .gopt-reveal')).map(e => getComputedStyle(e).display),
+  disabled: document.querySelectorAll('.balloon[disabled]').length,
+  focus: { action: document.activeElement?.dataset?.action || null, opt: document.activeElement?.dataset?.opt != null ? Number(document.activeElement.dataset.opt) : null },
+  played: window.__played.slice(),
+  barrel: document.querySelector('.cannon-barrel')?.style.transform || '',
+}));
+check('v3.11.4 大炮开炮：按下 OK 后炮身会后坐、炮弹沿瞄准方向飞向气球，约 0.3 秒命中后气球亮起 ✓ 并放礼花（每个气球本来就显示图 + 英文 + 中文，不再有答对才出现的隐藏英文），其余 3 个变暗，提示“答对啦！单词 + 中文”', firing110.firing === true && firing110.ballOpacity > 0 && firing110.correct === 0 && fbC110.correct.join(',') === String(q110.answer) && fbC110.dim === 3 && fbC110.wrong === 0 && fbC110.firing === false && fbC110.mode.includes('答对啦') && fbC110.mode.includes(w110c.en) && fbC110.mode.includes(w110c.zh) && fbC110.combo.includes('×1') && fbC110.correctPill.includes('1') && fbC110.reveal.length === 0 && fbC110.disabled === 0 && fbC110.focus.action === 'cannon-fire' && fbC110.focus.opt === Number(q110.answer) && /^rotate\(-?\d+(\.\d+)?deg\)$/.test(fbC110.barrel), JSON.stringify({ firing110, fbC110: { ...fbC110, played: undefined } }));
+const reReadC110 = fbC110.played.slice(beforeCannonAns);
+check('v3.11.0 大炮答对后慢慢再读一遍英文（放慢语速重读 1 次，开炮本身不额外配音；连同出题那次共 2 次）', countIn(reReadC110, w110c.audio) === 1 && countIn(fbC110.played, w110c.audio) >= 2, JSON.stringify({ reRead: reReadC110, total: countIn(fbC110.played, w110c.audio) }));
+await shot(p110, '35-cannon-hit-1920');
+const cannonNext2 = await waitQ110(2);
+await sleep(800);
+q110 = await gameState();
+const w110d = animalsCat.words.find(w => w.en === q110.word);
+check('v3.11.3 大炮自动进入第 2 题：换成单词气球模式（透明底图片 + 英文单词 + 中文名字，中文始终显示），自动播放新词音频，第 1 题进度点变绿', cannonNext2 && q110.count === '第 2 / 10 题' && q110.qmode === 'word' && q110.mode.includes('单词气球') && q110.opts.length === 4 && q110.opts.every(o => o.action === 'cannon-fire' && !o.dead) && q110.dots[0] === 'ok' && q110.dots[1] === 'active' && q110.focus.action === 'cannon-fire' && Boolean(w110d) && q110.played[q110.played.length - 1] === w110d.audio, JSON.stringify({ count: q110.count, qmode: q110.qmode, mode: q110.mode, dots: q110.dots, played: q110.played.slice(-1), word: w110d }));
+const wordOptsC110 = await p110.evaluate(() => Array.from(document.querySelectorAll('.balloon')).map(b => {
+  const body = b.querySelector('.balloon-body');
+  const pic = body.querySelector('.gopt-pic'); const en = body.querySelector('.gopt-en'); const zh = body.querySelector('.gopt-zh'); const rv = body.querySelector('.gopt-reveal');
+  const img = pic ? pic.querySelector('img.em-img') : null;
+  const pr = pic ? pic.getBoundingClientRect() : null; const zr = zh ? zh.getBoundingClientRect() : null;
+  const zcs = zh ? getComputedStyle(zh) : null;
+  /* 气球一直在左右轻摆（rotate），rect 会被旋转带偏几像素；上下顺序与是否在气球内用相对气球体的 offset 值判断 */
+  const off = el => el ? { top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, left: el.offsetLeft, right: el.offsetLeft + el.offsetWidth } : null;
+  const po = off(pic), eo = off(en), zo = off(zh);
+  return {
+    en: (en?.textContent || '').trim(), enSize: en ? parseFloat(getComputedStyle(en).fontSize) : 0,
+    img: img ? img.getAttribute('src') : null, imgLoaded: img ? (img.complete && img.naturalWidth > 0) : false,
+    picTop: po ? po.top : 0, picBottom: po ? po.bottom : 0, picW: pr ? Math.round(pr.width) : 0, picH: pr ? Math.round(pr.height) : 0,
+    enTop: eo ? eo.top : 0, enBottom: eo ? eo.bottom : 0,
+    reveal: rv ? rv.getBoundingClientRect().width : null, zh: (zh?.textContent || '').trim(),
+    zhShown: Boolean(zh && zcs.display !== 'none' && zcs.visibility !== 'hidden' && parseFloat(zcs.opacity) > 0.9 && zr.width > 0 && zr.height > 0),
+    zhTop: zo ? zo.top : 0, zhBottom: zo ? zo.bottom : 0, zhSize: zcs ? parseFloat(zcs.fontSize) : 0,
+    inBody: Boolean(po && eo && zo && pr && zr) && po.left >= 0 && po.right <= body.clientWidth + 1 && zo.bottom <= body.clientHeight + 1 && pr.top >= body.getBoundingClientRect().top - 8 && zr.bottom <= body.getBoundingClientRect().bottom + 8,
+  };
+}));
+const expectWordImgC = wordOptsC110.map(o => { const w = animalsCat.words.find(x => x.en === o.en); return w ? `icons/emoji/${encodeURIComponent(photoMap[w.emoji] || '')}` : null; });
+check('v3.11.3 大炮单词气球模式：每个气球都显示「透明底图片 + 英文单词 + 中文名字」——图在上、词在中、中文在下且始终可见（不再等答对才显示），图片加载完成，三者都在气球内、4 个中文互不相同', wordOptsC110.length === 4 && wordOptsC110.every((o, i) => o.en && o.img === expectWordImgC[i] && o.imgLoaded && o.picH >= 60 && o.picW >= 60 && o.picBottom <= o.enTop + 1 && o.picTop < o.enTop && o.enSize >= 28 && o.enSize <= 40 && o.zh && o.zhShown && o.zhTop >= o.enBottom - 1 && o.zhSize >= 21 && o.zhSize <= 25 && o.reveal === null && o.inBody) && new Set(wordOptsC110.map(o => o.zh)).size === 4, JSON.stringify(wordOptsC110));
+await shot(p110, '36-cannon-word-1920');
+const cwrong110 = q110.opts.find(o => o.opt !== Number(q110.answer)).opt;
+await p110.locator(`.balloon[data-opt="${cwrong110}"]`).click();
+await sleep(800);
+const cwr110 = await gameState();
+check('v3.11.0 大炮打错气球：那个气球变灰 ✕ 不能再打（data-dead），连击归零但答对题数不扣，可以继续打别的', cwr110.opts.filter(o => o.cls.includes('is-wrong')).map(o => o.opt).join(',') === String(cwrong110) && cwr110.opts.find(o => o.opt === cwrong110).dead && cwr110.opts.filter(o => !o.dead).length === 3 && cwr110.combo.includes('×0') && cwr110.correctPill.includes('1') && cwr110.focus.opt === cwrong110 && cwr110.mode.includes('听一听'), JSON.stringify({ opts: cwr110.opts, combo: cwr110.combo, correctPill: cwr110.correctPill, focus: cwr110.focus }));
+await shot(p110, '37-cannon-wrong-1920');
+const pLenBefore = cwr110.played.length;
+await p110.locator(`.balloon[data-opt="${cwrong110}"]`).click();
+await sleep(600);
+const cwrAgain = await gameState();
+check('v3.11.0 再打一次已经打错的气球没有反应（不发射、不重播）', cwrAgain.played.length === pLenBefore && cwrAgain.opts.filter(o => o.cls.includes('is-wrong')).length === 1, JSON.stringify({ delta: cwrAgain.played.length - pLenBefore }));
+await p110.locator(`.balloon[data-opt="${q110.answer}"]`).click();
+await sleep(700);
+const cwrThenRight = await p110.evaluate(() => ({
+  correct: Array.from(document.querySelectorAll('.balloon.is-correct')).map(b => Number(b.dataset.opt)),
+  wrong: document.querySelectorAll('.balloon.is-wrong').length,
+  combo: (document.querySelector('[data-game-combo]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  correctPill: (document.querySelector('[data-game-correct]')?.innerText || '').replace(/\s+/g, ' ').trim(),
+}));
+check('v3.11.0 大炮打错后再打对：这一题不计入“一次答对”（⭐ 仍为 1），连击从 0 重新开始', cwrThenRight.correct.join(',') === String(q110.answer) && cwrThenRight.wrong === 1 && cwrThenRight.correctPill.includes('1') && cwrThenRight.combo.includes('×0'), JSON.stringify(cwrThenRight));
+await waitQ110(3);
+await sleep(300);
+const cq3 = await gameState();
+check('v3.11.0 大炮第 2 题（打错后补对）进度点变红，第 1 题保持绿色', cq3.dots[0] === 'ok' && cq3.dots[1] === 'bad' && cq3.dots[2] === 'active', JSON.stringify(cq3.dots));
+let cannonLoopBad = null;
+for (let n = 3; n <= 10; n += 1) {
+  const cur = await gameState();
+  if (cur.answer === null || !cur.opts.some(o => o.opt === Number(cur.answer) && !o.dead)) { cannonLoopBad = { n, cur }; break; }
+  await p110.locator(`.balloon[data-opt="${cur.answer}"]`).click();
+  await sleep(620);
+  if (n < 10) {
+    const ok = await waitQ110(n + 1);
+    if (!ok) { cannonLoopBad = { n, stuck: true }; break; }
+    await sleep(240);
+  }
+}
+await p110.waitForSelector('.result-screen', { timeout: 9000 });
+await sleep(750);
+const resC110 = await p110.evaluate(() => ({
+  title: document.querySelector('.result-title')?.textContent || '',
+  eyebrow: document.querySelector('.result-card .eyebrow')?.textContent || '',
+  sub: (document.querySelector('.result-sub')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  stars: document.querySelectorAll('.result-star').length,
+  on: document.querySelectorAll('.result-star.on').length,
+  score: (document.querySelector('.result-score')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  mascot: document.querySelector('.result-mascot')?.textContent || '',
+  btns: Array.from(document.querySelectorAll('.result-actions .btn')).map(b => ({ action: b.dataset.action, id: b.dataset.id || null, text: b.innerText.replace(/\s+/g, ' ').trim(), auto: b.hasAttribute('data-autofocus') })),
+  next: (document.querySelector('.result-next')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  store: JSON.parse(localStorage.getItem('starbud-english-tv-v1') || '{}').games || null,
+  hash: location.hash,
+  sceneH: document.getElementById('scene').scrollHeight,
+}));
+check('v3.11.0 大炮成绩页：10 颗星亮 9 颗，“一次答对 9 / 10 题 · 最高连击 ×8 · 新纪录！”，按钮“再玩一局（🐶 动物）/ 换一类单词 / 去玩单词打地鼠 / 返回主页”，焦点在再玩一局', cannonLoopBad === null && resC110.title === '太棒了，闯关成功！' && resC110.eyebrow.includes('WORD CANNON') && resC110.sub.includes('单词大炮打气球') && resC110.sub.includes('动物') && resC110.mascot === '🎈' && resC110.stars === 10 && resC110.on === 9 && resC110.score === '一次答对 9 / 10 题 · 最高连击 ×8 · 新纪录！' && resC110.btns.map(b => b.action).join(',') === 'restart-game,change-cat,goto-game,home' && resC110.btns[0].text.includes('再玩一局') && resC110.btns[0].auto && resC110.btns[2].id === 'mole' && resC110.btns[2].text.includes('单词打地鼠') && resC110.next.includes('最高 ⭐ 9 / 10') && resC110.next.includes('已玩 1 局') && resC110.hash === '#/cannon/animals' && resC110.sceneH <= 1080, JSON.stringify({ cannonLoopBad, resC110 }));
+check('v3.11.0 存档 games 两款游戏互不影响：mole 仍为 9 / 1，cannon 写入 9 / 1 / 10 / 8', resC110.store && resC110.store.mole.best === 9 && resC110.store.mole.played === 1 && resC110.store.cannon.best === 9 && resC110.store.cannon.played === 1 && resC110.store.cannon.correct === 10 && resC110.store.cannon.bestCombo === 8, JSON.stringify(resC110.store));
+await shot(p110, '38-cannon-result-1920');
+
+// 换一类单词 → 回游戏屋 → 回首页
+await p110.locator('[data-action="change-cat"]').click();
+await p110.waitForSelector('.pick-screen', { timeout: 5000 });
+await sleep(400);
+const changeCat110 = await p110.evaluate(() => ({
+  hash: location.hash,
+  title: (document.querySelector('.lesson-title h1')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  pill: (document.querySelector('.top-pills .pill')?.innerText || '').replace(/\s+/g, ' ').trim(),
+  kinds: [...new Set(Array.from(document.querySelectorAll('.gcat-card')).map(c => c.dataset.kind))],
+}));
+check('v3.11.0 成绩页点“换一类单词”回到大炮的选词库，顶部显示最高 ⭐ 9 / 10', changeCat110.hash === '#/cannon' && changeCat110.title.includes('单词大炮打气球') && changeCat110.title.includes('先选一类单词') && changeCat110.pill.includes('9') && changeCat110.kinds.join(',') === 'cannon', JSON.stringify(changeCat110));
+await p110.keyboard.press('Escape');
+await p110.waitForSelector('.games-screen', { timeout: 5000 });
+await sleep(400);
+const gamesFinal110 = await p110.evaluate(() => ({
+  hash: location.hash,
+  counts: Array.from(document.querySelectorAll('.gcard-count')).map(e => e.textContent || ''),
+  foots: Array.from(document.querySelectorAll('.gcard-foot')).map(e => e.textContent || ''),
+  bars: Array.from(document.querySelectorAll('.gcard-progress .ch-bar i')).map(e => e.style.width),
+  pill: (document.querySelector('.top-pills .pill')?.innerText || '').replace(/\s+/g, ' ').trim(),
+}));
+check('v3.11.0 游戏屋进度同步：两款游戏都显示“最高一次答对 ⭐ 9 / 10 · 已玩 1 局”，进度条 90%，按钮变“再玩一局 →”，顶部“已玩 2 局”', gamesFinal110.hash === '#/games' && gamesFinal110.counts.every(c => c.includes('最高一次答对 ⭐ 9 / 10') && c.includes('已玩 1 局')) && gamesFinal110.foots.every(f => f.includes('再玩一局')) && gamesFinal110.bars.join(',') === '90%,90%' && gamesFinal110.pill.includes('2'), JSON.stringify(gamesFinal110));
+await shot(p110, '39-games-progress-1920');
+
+// 重新加载后进度仍在（存档持久化）
+await p110.reload({ waitUntil: 'load' });
+await p110.waitForSelector('.games-screen', { timeout: 8000 });
+await sleep(500);
+const reload110 = await p110.evaluate(() => ({ hash: location.hash, counts: Array.from(document.querySelectorAll('.gcard-count')).map(e => e.textContent || ''), sceneH: document.getElementById('scene').scrollHeight }));
+check('v3.11.0 刷新页面（#/games）后游戏成绩仍在：两款游戏都保留“最高一次答对 ⭐ 9 / 10 · 已玩 1 局”', reload110.hash === '#/games' && reload110.counts.length === 2 && reload110.counts.every(c => c.includes('⭐ 9 / 10') && c.includes('已玩 1 局')) && reload110.sceneH <= 1080, JSON.stringify(reload110));
+await p110.locator('[data-action="home"]').first().click();
+await p110.waitForSelector('.lobby-screen', { timeout: 5000 });
+await sleep(350);
+const homeBack110 = await p110.evaluate(() => ({ hash: location.hash, sceneH: document.getElementById('scene').scrollHeight, entry: Boolean(document.querySelector('.games-entry')) }));
+check('v3.11.0 从游戏屋点“← 首页”回到大厅，首页无溢出、游戏屋入口仍在', homeBack110.hash === '#/home' && homeBack110.sceneH <= 1080 && homeBack110.entry, JSON.stringify(homeBack110));
+
+// v3.11.3 词库：始终用整类全部单词出题（不再只限已听过的词——以前只听 6 个词时两款游戏只会反复出这 6 个词），
+// 选词库卡片统一写“整类 N 个词”，已听进度只作展示；默认焦点落在已听最多的分类
+const seen6 = animalsCat.words.slice(0, 6).map(w => w.id);
+const seen6en = animalsCat.words.slice(0, 6).map(w => w.en);
+const allColors = colorsCat.words.map(w => w.id);
+await p110.evaluate(arg => {
+  localStorage.setItem(arg.key, JSON.stringify({ version: 2, progress: {}, foundations: { letters: {}, words: { animals: { seen: arg.seen6, bestStars: 0, attempts: 0, total: 50 }, colors: { seen: arg.allColors, bestStars: 0, attempts: 0, total: 15 } } }, games: { mole: { best: 9, played: 1, correct: 10, bestCombo: 8 }, cannon: { best: 9, played: 1, correct: 10, bestCombo: 8 } } }));
+}, { key: KEY, seen6, allColors });
+await p110.evaluate(() => { location.hash = '#/mole'; });
+await p110.reload({ waitUntil: 'load' });
+await p110.waitForSelector('.pick-screen', { timeout: 8000 });
+await sleep(500);
+const pickSeen110 = await p110.evaluate(() => ({
+  animals: { note: document.querySelector('.gcat-card[data-cat="animals"] .gcat-note')?.textContent || '', prog: document.querySelector('.gcat-card[data-cat="animals"] .gcat-progress')?.textContent || '' },
+  colors: { note: document.querySelector('.gcat-card[data-cat="colors"] .gcat-note')?.textContent || '', prog: document.querySelector('.gcat-card[data-cat="colors"] .gcat-progress')?.textContent || '' },
+  fruits: { note: document.querySelector('.gcat-card[data-cat="fruits"] .gcat-note')?.textContent || '', prog: document.querySelector('.gcat-card[data-cat="fruits"] .gcat-progress')?.textContent || '' },
+  notes: Array.from(document.querySelectorAll('.gcat-card .gcat-note')).map(e => e.textContent || ''),
+  lead: document.querySelector('.pick-lead')?.textContent || '',
+  autoCat: document.querySelector('.gcat-card[data-autofocus]')?.dataset?.cat || null,
+}));
+check('v3.11.4 整类词库（不再只出听过的词）：动物已听 6 个也写“整类 50 个词”、颜色 15 个全听也写“整类 15 个词”、水果 0 个写“整类 50 个词”，8 张卡都不再出现“用已听过的 N 个词”，已听进度保留，默认焦点落在已听最多的颜色类', pickSeen110.animals.note === '整类 50 个词' && pickSeen110.animals.prog === '已听 6 / 50' && pickSeen110.colors.note === '整类 15 个词' && pickSeen110.colors.prog === '已听 15 / 15' && pickSeen110.fruits.note === '整类 50 个词' && pickSeen110.fruits.prog === '已听 0 / 50' && pickSeen110.notes.every(n => /^整类 \d+ 个词$/.test(n)) && pickSeen110.lead.includes('每一类都用整类全部单词随机出题') && pickSeen110.autoCat === 'colors', JSON.stringify(pickSeen110));
+await shot(p110, '40-pick-seen-1920');
+await p110.locator('.gcat-card[data-cat="animals"]').click();
+await p110.waitForSelector('.mole-screen', { timeout: 5000 });
+await sleep(900);
+const animalsEnSet = new Set(animalsCat.words.map(w => w.en));
+const animalsZhSet = new Set(animalsCat.words.map(w => w.zh));
+const qSeen110 = await gameState();
+const seenOpts110 = await p110.evaluate(() => Array.from(document.querySelectorAll('.mole-slot')).map(s => ({ en: s.querySelector('.gopt-en')?.textContent || '', zh: s.querySelector('.gopt-zh')?.textContent || '' })));
+check('v3.11.3 动物已听 6 个词但词库仍用整类：副标题写“单词来自「动物」整类 50 个词随机出题”（不再写“已听过的 6 个词”），第 1 题目标词来自整类 50 词', qSeen110.sub.includes('单词来自「动物」整类 50 个词随机出题') && !qSeen110.sub.includes('已听过') && qSeen110.opts.length === 4 && qSeen110.qmode === 'pic' && Boolean(qSeen110.word) && animalsEnSet.has(qSeen110.word), JSON.stringify({ sub: qSeen110.sub, word: qSeen110.word, seen6en }));
+check('v3.11.3 打地鼠 4 个选项（看图模式）中文互不相同且都属于动物类；已听过的 6 个词不再锁死词库（是否出现没听过的词都可以）', seenOpts110.length === 4 && seenOpts110.every(o => animalsZhSet.has(o.zh)) && new Set(seenOpts110.map(o => o.zh)).size === 4, JSON.stringify(seenOpts110));
+
+// v3.11.3 水果类打地鼠：选项里的实物照片全部换成透明底 PNG（p-fruit-*.png），不再用白底 WebP
+await p110.evaluate(() => { location.hash = '#/mole/fruits'; });
+await p110.waitForSelector('.mole-screen', { timeout: 5000 });
+await sleep(1000);
+const fruitMole110 = await p110.evaluate(() => ({
+  hash: location.hash,
+  sub: document.querySelector('.game-sub')?.textContent || '',
+  opts: Array.from(document.querySelectorAll('.mole-slot')).map(s => { const img = s.querySelector('img.em-img'); return { en: (s.querySelector('.gopt-en')?.textContent || '').trim(), zh: (s.querySelector('.gopt-zh')?.textContent || '').trim(), src: img?.getAttribute('src') || '', ok: Boolean(img && img.complete && img.naturalWidth > 0), w: img?.naturalWidth || 0, h: img?.naturalHeight || 0 }; }),
+}));
+const fruitZhSet = new Set(fruitWords.map(w => w.zh));
+check('v3.11.3 水果类对局（看图模式）：4 个选项图片全部是透明底 PNG（icons/emoji/p-fruit-*.png，320×320）且加载成功，中文互不相同且都是水果类，副标题写“单词来自「水果」整类 50 个词随机出题”', fruitMole110.hash === '#/mole/fruits' && fruitMole110.sub.includes('单词来自「水果」整类 50 个词随机出题') && fruitMole110.opts.length === 4 && fruitMole110.opts.every(o => /^icons\/emoji\/p-fruit-[a-z]+\.png$/.test(o.src) && o.ok && o.w === 320 && o.h === 320 && o.zh && fruitZhSet.has(o.zh)) && new Set(fruitMole110.opts.map(o => o.zh)).size === 4, JSON.stringify(fruitMole110));
+await shot(p110, '44-mole-fruit-png-1920');
+
+// v3.11.4 颜色类（15 色）大炮对局：所有气球都是「圆点图标 + 英文单词 + 中文名字」，词库为整类 15 个词
+await p110.evaluate(() => { location.hash = '#/cannon/colors'; });
+await p110.waitForSelector('.cannon-screen', { timeout: 5000 });
+await sleep(1100);
+const colorsEnSet = new Set(colorsCat.words.map(w => w.en));
+const colorsZhSet = new Set(colorsCat.words.map(w => w.zh));
+const colorCannon114 = await p110.evaluate(() => ({
+  hash: location.hash,
+  sub: document.querySelector('.game-sub')?.textContent || '',
+  opts: Array.from(document.querySelectorAll('.balloon')).map(b => {
+    const body = b.querySelector('.balloon-body');
+    const img = body.querySelector('img.em-img');
+    const en = body.querySelector('.gopt-en'); const zh = body.querySelector('.gopt-zh');
+    const rv = body.querySelector('.gopt-reveal');
+    const zcs = zh ? getComputedStyle(zh) : null;
+    /* 气球持续轻摆，用相对气球体的 offset 值判断三者位置（不受旋转影响） */
+    const off = el => el ? { top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, left: el.offsetLeft, right: el.offsetLeft + el.offsetWidth } : null;
+    const eo = off(en), zo = off(zh);
+    return { en: (en?.textContent || '').trim(), zh: (zh?.textContent || '').trim(), src: img?.getAttribute('src') || '', ok: Boolean(img && img.complete && img.naturalWidth > 0), reveal: rv ? 1 : 0, zhShown: Boolean(zh && zcs && zcs.display !== 'none' && parseFloat(zcs.opacity) > 0.9 && zo && zo.bottom > zo.top), inBody: Boolean(eo && zo) && eo.left >= 0 && eo.right <= body.clientWidth + 1 && zo.bottom <= body.clientHeight + 1 && zo.top >= eo.bottom - 1, label: b.getAttribute('aria-label') || '' };
+  }),
+  sceneH: document.getElementById('scene').scrollHeight,
+}));
+check('v3.11.4 颜色类大炮对局：副标题“单词来自「颜色」整类 15 个词随机出题”，4 个气球都显示「圆点图标 + 英文单词 + 中文名字」（无隐藏英文），图标为 Twemoji 或自绘 x-color-*.svg 且加载成功，4 个词都属于颜色类 15 词且互不相同，三者都在气球内', colorCannon114.hash === '#/cannon/colors' && colorCannon114.sub.includes('单词来自「颜色」整类 15 个词随机出题') && colorCannon114.opts.length === 4 && colorCannon114.opts.every(o => o.en && colorsEnSet.has(o.en) && o.zh && colorsZhSet.has(o.zh) && /^icons\/emoji\/(x-color-(white|gray|gold|silver|beige|cyan)|1f534|1f7e1|1f535|1f7e2|1f7e3|1f338|1f7e0|26ab|1f7e4)\.svg$/.test(o.src) && o.ok && o.reveal === 0 && o.zhShown && o.inBody && o.label.includes(o.en) && o.label.includes(o.zh)) && new Set(colorCannon114.opts.map(o => o.en)).size === 4 && new Set(colorCannon114.opts.map(o => o.zh)).size === 4 && colorCannon114.sceneH <= 1080, JSON.stringify(colorCannon114));
+await shot(p110, '45-cannon-colors-1920');
+
+// 容错：非法分类 / 无成绩直接进成绩页 / 损坏的 games 存档
+await p110.evaluate(() => { location.hash = '#/mole/nope'; });
+await sleep(700);
+const badCat110 = await p110.evaluate(() => ({ hash: location.hash, pick: document.querySelectorAll('.pick-screen').length, title: (document.querySelector('.lesson-title h1')?.innerText || '').replace(/\s+/g, ' ').trim() }));
+check('v3.11.0 非法分类 #/mole/nope 自动退回打地鼠选词库 #/mole', badCat110.hash === '#/mole' && badCat110.pick === 1 && badCat110.title.includes('单词打地鼠'), JSON.stringify(badCat110));
+await p110.evaluate(() => { location.hash = '#/gameresult/mole'; });
+await sleep(700);
+const badRes110 = await p110.evaluate(() => ({ hash: location.hash, games: document.querySelectorAll('.games-screen').length, cards: document.querySelectorAll('.game-card').length }));
+check('v3.11.0 没有成绩时直接打开 #/gameresult/mole 会退回游戏屋 #/games，不白屏', badRes110.hash === '#/games' && badRes110.games === 1 && badRes110.cards === 2, JSON.stringify(badRes110));
+await p110.evaluate(arg => {
+  const cur = JSON.parse(localStorage.getItem(arg.key) || '{}');
+  cur.games = { mole: { best: 'abc', played: -2, correct: 'x' }, cannon: { best: 99, played: 3, correct: 5, bestCombo: 100000 }, nope: { best: 5 } };
+  localStorage.setItem(arg.key, JSON.stringify(cur));
+}, { key: KEY });
+await p110.reload({ waitUntil: 'load' });
+await p110.waitForSelector('.games-screen', { timeout: 8000 });
+await sleep(500);
+const corrupt110 = await p110.evaluate(() => ({
+  counts: Array.from(document.querySelectorAll('.gcard-count')).map(e => e.textContent || ''),
+  boxes: Array.from(document.querySelectorAll('.game-card')).map(e => e.querySelector('.gcard-kicker')?.textContent || ''),
+  pills: Array.from(document.querySelectorAll('.brand-stats .pill').length),
+  store: JSON.parse(localStorage.getItem('starbud-english-tv-v1') || '{}'),
+}));
+check('v3.11.0 损坏的 games 存档被逐项清洗：mole 非法值归 0（还没玩过）、cannon 最高分封顶 10 题、已玩 3 局、未知游戏忽略，原有学习进度不丢', corrupt110.counts[0].includes('⭐ 0 / 10') && corrupt110.counts[0].includes('还没玩过') && corrupt110.counts[1].includes('⭐ 10 / 10') && corrupt110.counts[1].includes('已玩 3 局') && corrupt110.store.foundations && corrupt110.store.foundations.words && corrupt110.store.foundations.words.animals && corrupt110.store.foundations.words.animals.seen.length === 6, JSON.stringify({ counts: corrupt110.counts, store: corrupt110.store.games }));
+check('v3.11.0 游戏流程全程 1920×1080 无外部请求 / 无脚本错误', t110.logs.external.length === 0 && t110.logs.errors.length === 0, JSON.stringify({ ext: t110.logs.external.slice(0, 3), err: t110.logs.errors.slice(0, 5) }));
+await t110.context.close();
+
+/* ---------- v3.11.0：1280×720 下游戏屋 / 打地鼠 / 大炮打气球布局 ---------- */
+const t110v = await newPage({ width: 1280, height: 720 });
+const p110v = t110v.page;
+await p110v.goto(BASE, { waitUntil: 'load' });
+await p110v.waitForSelector('.lobby-screen', { timeout: 8000 });
+await sleep(450);
+const lobby720g = await p110v.evaluate(() => ({
+  scrollW: document.documentElement.scrollWidth, scrollH: document.documentElement.scrollHeight,
+  entryH: Math.round(document.querySelector('.games-entry').getBoundingClientRect().height),
+  sceneH: document.getElementById('scene').scrollHeight,
+}));
+check('v3.11.0 1280×720 首页含游戏屋入口仍无溢出（入口高 ≥ 44px）', lobby720g.scrollW <= 1280 && lobby720g.scrollH <= 720 && lobby720g.entryH >= 44 && lobby720g.sceneH <= 1080, JSON.stringify(lobby720g));
+await p110v.evaluate(() => { location.hash = '#/games'; });
+await p110v.waitForSelector('.games-screen', { timeout: 5000 });
+await sleep(450);
+const games720 = await p110v.evaluate(() => {
+  const cards = Array.from(document.querySelectorAll('.game-card')).map(c => { const r = c.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height), over: c.scrollHeight > c.clientHeight + 1 }; });
+  return { scrollW: document.documentElement.scrollWidth, scrollH: document.documentElement.scrollHeight, cards, vh: window.innerHeight, vw: window.innerWidth };
+});
+check('v3.11.0 1280×720 游戏屋两卡并排不溢出（卡片完整在视口内、内容不超出卡片）', games720.scrollW <= 1280 && games720.scrollH <= 720 && games720.cards.length === 2 && games720.cards.every(c => c.top >= 0 && c.bottom <= 720 && c.w >= 520 && c.h >= 380 && !c.over), JSON.stringify(games720));
+await shot(p110v, '41-games-1280');
+await p110v.evaluate(() => { location.hash = '#/mole/animals'; });
+await p110v.waitForSelector('.mole-screen', { timeout: 5000 });
+await sleep(1000);
+const mole720 = await p110v.evaluate(() => {
+  const board = document.querySelector('.mole-board').getBoundingClientRect();
+  const faces = Array.from(document.querySelectorAll('.mole-slot')).map(s => { const f = s.querySelector('.mole-face'); const fr = f.getBoundingClientRect(); const sr = s.getBoundingClientRect(); return { inCell: fr.left >= sr.left - 1 && fr.right <= sr.right + 1 && fr.top >= sr.top - 1 && fr.bottom <= sr.bottom + 1, over: f.scrollHeight > f.clientHeight + 1 }; });
+  return { scrollW: document.documentElement.scrollWidth, scrollH: document.documentElement.scrollHeight, boardTop: Math.round(board.top), boardBottom: Math.round(board.bottom), boardW: Math.round(board.width), faces, faceH: Math.round(document.querySelector('.mole-face').getBoundingClientRect().height) };
+});
+check('v3.11.0 1280×720 打地鼠对局无溢出：洞口面板完整在视口内，4 只地鼠都落在各自洞口格内不压字', mole720.scrollW <= 1280 && mole720.scrollH <= 720 && mole720.boardTop >= 0 && mole720.boardBottom <= 720 && mole720.boardW >= 900 && mole720.faces.length === 4 && mole720.faces.every(f => f.inCell && !f.over) && mole720.faceH >= 50, JSON.stringify(mole720));
+await shot(p110v, '42-mole-1280');
+await p110v.evaluate(() => { location.hash = '#/cannon/animals'; });
+await p110v.waitForSelector('.cannon-screen', { timeout: 5000 });
+await sleep(1000);
+const cannon720 = await p110v.evaluate(() => {
+  const sky = document.querySelector('.cannon-sky').getBoundingClientRect();
+  const balloons = Array.from(document.querySelectorAll('.balloon')).map(b => { const r = b.getBoundingClientRect(); const body = b.querySelector('.balloon-body'); const br = body.getBoundingClientRect(); return { inSky: r.left >= sky.left - 2 && r.right <= sky.right + 2 && r.top >= sky.top - 2 && r.bottom <= sky.bottom + 2, bodyInSky: br.top >= sky.top - 2 && br.bottom <= sky.bottom + 2 && br.left >= sky.left - 2 && br.right <= sky.right + 2, over: body.scrollHeight > body.clientHeight + 1 }; });
+  return { scrollW: document.documentElement.scrollWidth, scrollH: document.documentElement.scrollHeight, skyTop: Math.round(sky.top), skyBottom: Math.round(sky.bottom), balloons };
+});
+check('v3.11.0 1280×720 大炮打气球无溢出：天空面板在视口内，4 个气球都在天空内且文字不超出气球', cannon720.scrollW <= 1280 && cannon720.scrollH <= 720 && cannon720.skyTop >= 0 && cannon720.skyBottom <= 720 && cannon720.balloons.length === 4 && cannon720.balloons.every(b => b.inSky && b.bodyInSky && !b.over), JSON.stringify(cannon720));
+await shot(p110v, '43-cannon-1280');
+check('v3.11.0 1280×720 游戏流程无外部请求、无脚本错误', t110v.logs.external.length === 0 && t110v.logs.errors.length === 0, JSON.stringify({ ext: t110v.logs.external.slice(0, 3), err: t110v.logs.errors.slice(0, 3) }));
+await t110v.context.close();
 
 await browser.close();
 const failed = results.filter(r => !r.ok);

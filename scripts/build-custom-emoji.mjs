@@ -2,7 +2,7 @@
 /* 生成“系统表情里没有对应图案”的自定义本地 SVG 图标（与 Twemoji 同尺寸 512 画布、扁平可爱风）
  * 产物：icons/emoji/x-<name>.svg（x-num-11…50、x-people-*、x-color-*）
  * 应用在 data/foundations.json 里用 "x:<name>" 作为 emoji 键，build-emoji-assets.mjs 会把它登记进 emoji-map.js。
- * v3.7.0 起水果（x-fruit-*）与身体（x-body-*）改用实物照片 icons/emoji/p-*.webp（emoji 键 "p:..."），
+ * v3.7.0 起水果（x-fruit-*）与身体（x-body-*）改用实物照片 icons/emoji/p-*.png（emoji 键 "p:..."），
  *   下面 fruits / body 的旧自绘代码仅留作历史参考，不再写入文件；脚本会把残留的 x-fruit-*.svg / x-body-*.svg 清掉。
  * 用法：node scripts/build-custom-emoji.mjs
  */
@@ -548,7 +548,7 @@ const body = {
   joint: () => bodyFront(['joint']),
 };
 
-/* ---------------- 颜色（3 个自绘：白 / 灰 / 金；红黄蓝绿紫用 Twemoji 圆点、粉用樱花、橙黑白棕用 Twemoji 圆点） ---------------- */
+/* ---------------- 颜色（6 个自绘：白 / 灰 / 金 / 银 / 米 / 青；红黄蓝绿紫用 Twemoji 圆点、粉用樱花、橙黑白棕用 Twemoji 圆点） ---------------- */
 /* 与 Twemoji 圆点同风格：满幅扁圆 + 细描边 + 左上柔光；白色与金色在系统表情里没有对应圆点，白色另加淡描边保证在浅色卡片上也看得清 */
 const colorCircle = (fill, shade, extra = '') =>
   `<circle cx="256" cy="256" r="244" fill="${fill}"/>` +
@@ -564,12 +564,23 @@ const colors = {
     hi(190, 168, 86, 50, -32, 0.42) +
     `<path d="M356 92 L 374 132 L 414 150 L 374 168 L 356 208 L 338 168 L 298 150 L 338 132 Z" fill="#FFF4C2"/>` +
     `<path d="M412 228 L 422 250 L 444 260 L 422 270 L 412 292 L 402 270 L 380 260 L 402 250 Z" fill="#FFF4C2" opacity="0.9"/>`),
+  /* v3.11.4 新增 3 色：银（冷灰 + 亮银内环 + 斜向反光）、米（暖奶油色 + 亮内环）、青（明亮水蓝 + 亮青内环） */
+  silver: () => colorCircle('#B9C4D0', '#8895A5',
+    `<circle cx="256" cy="256" r="206" fill="none" stroke="#E9F0F6" stroke-width="11" opacity="0.6"/>` +
+    hi(196, 176, 84, 50, -32, 0.5) +
+    hi(336, 352, 62, 30, -32, 0.2)),
+  beige: () => colorCircle('#F2E3C9', '#D8BF98',
+    `<circle cx="256" cy="256" r="206" fill="none" stroke="#FFF8EA" stroke-width="12" opacity="0.65"/>` +
+    hi(196, 176, 84, 50, -32, 0.55)),
+  cyan: () => colorCircle('#1FC3DC', '#0E9BB5',
+    `<circle cx="256" cy="256" r="206" fill="none" stroke="#A8F0FA" stroke-width="11" opacity="0.6"/>` +
+    hi(196, 176, 84, 50, -32, 0.4)),
 };
 
 /* ---------------- 组装写入 ---------------- */
 const files = {};
 for (let n = 11; n <= 50; n += 1) files[`num-${n}`] = numIcon(n);
-/* v3.7.0：x-fruit-* / x-body-* 已由实物照片 p-*.webp 取代，不再生成（fruits / body 对象留作历史参考） */
+/* v3.7.0：x-fruit-* / x-body-* 已由实物照片 p-*.png 取代，不再生成（fruits / body 对象留作历史参考） */
 for (const [name, draw] of Object.entries(people)) files[`people-${name}`] = draw();
 for (const [name, draw] of Object.entries(colors)) files[`color-${name}`] = wrap(draw());
 
@@ -580,4 +591,4 @@ for (const f of fs.readdirSync(OUT_DIR)) {
 for (const [name, svg] of Object.entries(files)) {
   fs.writeFileSync(path.join(OUT_DIR, `x-${name}.svg`), svg);
 }
-console.log(JSON.stringify({ generated: Object.keys(files).length, numbers: 40, people: Object.keys(people).length, colors: Object.keys(colors).length, legacyNotWritten: { fruits: Object.keys(fruits).length, body: Object.keys(body).length, note: 'v3.7.0 起改用 p-*.webp 实物照片' }, svgDir: path.relative(ROOT, OUT_DIR) }));
+console.log(JSON.stringify({ generated: Object.keys(files).length, numbers: 40, people: Object.keys(people).length, colors: Object.keys(colors).length, legacyNotWritten: { fruits: Object.keys(fruits).length, body: Object.keys(body).length, note: 'v3.7.0 起改用 p-*.png 实物照片' }, svgDir: path.relative(ROOT, OUT_DIR) }));
