@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920" />
+<title>小九英语启蒙 · 进度备份</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #FFF9EC; }
+  body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; color: #241C4F; }
+  .wrap { width: 1920px; height: 1080px; box-sizing: border-box; padding: 36px 56px; display: flex; flex-direction: column; }
+  h1 { font-size: 46px; margin: 0 0 10px; }
+  .hint { font-size: 24px; color: #6B5E3C; margin: 0 0 18px; }
+  #code { flex: 1; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 27px; line-height: 1.5; font-weight: 700; letter-spacing: 0.5px; white-space: pre-wrap; word-break: break-all; background: #fff; border: 3px solid #FFD84D; border-radius: 18px; padding: 22px 26px; overflow: hidden; }
+  .foot { display: flex; justify-content: space-between; font-size: 24px; color: #6B5E3C; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>小九英语启蒙 · 进度备份码</h1>
+  <p class="hint">本页只读取本机浏览器里保存的学习进度，不会上传任何内容。请把下方方框里的备份码拍下来。</p>
+  <div id="code">正在读取…</div>
+  <div class="foot"><span id="meta"></span><span>小九英语启蒙 · 进度备份工具</span></div>
+</div>
+<script>
+(function () {
+  function b64url(utf8) {
+    var bin = '';
+    for (var i = 0; i < utf8.length; i++) bin += String.fromCharCode(utf8[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function encode(str) {
+    var bytes = unescape(encodeURIComponent(str));
+    return b64url(bytes);
+  }
+  try {
+    var data = {};
+    var n = 0;
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      data[k] = localStorage.getItem(k);
+      n++;
+    }
+    var json = JSON.stringify({ v: 1, at: Date.now(), data: data });
+    var code = encode(json);
+    // 每 72 个字符换行，方便拍摄 / 抄写
+    var lines = [];
+    for (var p = 0; p < code.length; p += 72) lines.push(code.slice(p, p + 72));
+    document.getElementById('code').textContent = lines.join('\n');
+    document.getElementById('meta').textContent = '共 ' + n + ' 项存档，备份码 ' + code.length + ' 字符，原始 ' + json.length + ' 字节';
+  } catch (e) {
+    document.getElementById('code').textContent = '读取失败：' + (e && e.message ? e.message : e);
+  }
+})();
+</script>
+</body>
+</html>
