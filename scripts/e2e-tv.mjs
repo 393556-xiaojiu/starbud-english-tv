@@ -1068,7 +1068,7 @@ check('v3.7.0 实物照片资源：100 张 p-*.webp 均可访问、content-type=
 /* ---------- Service Worker 离线缓存（v3.9.0：1864 项 = 1390 项英语资源 + 474 项数学乐园 math/：1 页面 + 13 脚本 + 2 样式 + 445 语音 + 1 视频 + 12 图片） ---------- */
 const swSource = await (await fetch(BASE + 'sw.js')).text();
 const swCode = swSource.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-check("v3.10.0 Service Worker：缓存名升级为 v3.10.0（旧缓存自动清理），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并新增 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.10.0-2026-12-27'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
+check("v3.10.1 Service Worker：缓存名升级为 v3.10.1（旧缓存自动清理），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并新增 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.10.1-2026-12-27'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -1140,7 +1140,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 1864 项（英语 1390 项：13 页面/数据 + 2 字体 + 955 音频（含 36 条答案语音 qa_*.mp3）+ 320 表情 SVG + 100 张照片；数学乐园 math/ 474 项：1 页面 + 13 脚本 + 2 样式 + 445 语音 + 1 视频 + 12 图片），仅保留 v3.10.0 缓存', swInfo.count === 1864 && swInfo.expected === 1864 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1400 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 320 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 474 && swInfo.mathMp3 === 445 && swInfo.mathJs === 13 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.10.0-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
+check('离线缓存升级为全部 1864 项（英语 1390 项：13 页面/数据 + 2 字体 + 955 音频（含 36 条答案语音 qa_*.mp3）+ 320 表情 SVG + 100 张照片；数学乐园 math/ 474 项：1 页面 + 13 脚本 + 2 样式 + 445 语音 + 1 视频 + 12 图片），仅保留 v3.10.1 缓存', swInfo.count === 1864 && swInfo.expected === 1864 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1400 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 320 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 474 && swInfo.mathMp3 === 445 && swInfo.mathJs === 13 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.10.1-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
 /* ---------- v3.8.0：故事答对英文朗读（36 条答案语音）+ 听读慢速 + 答对喝彩 ---------- */
 const ansAnswers = [...new Set(lessons.flatMap(l => l.quiz.filter(q => q.type === 'image_choice').map(q => q.answer)))];
 const ansLoad = await page.evaluate(async (list) => {
@@ -1613,6 +1613,51 @@ const partial = await p3.evaluate(() => ({ pills: Array.from(document.querySelec
 check('半损坏的 v2 存档被逐项清洗：仅保留有效 a + 单词 cat（非法项/负数/字符串忽略）', partial.pills.some(p => /1\s*\/\s*26/.test(p)) && partial.pills.some(p => /1\s*\/\s*362/.test(p)) && partial.ctaId === 'b' && v3.logs.errors.length === 0, JSON.stringify({ partial, err: v3.logs.errors }));
 check('兼容性测试全程无外部请求 / 无失败资源', v3.logs.external.length === 0 && v3.logs.failed.filter(u => !u.includes('ERR_ABORTED')).length === 0, JSON.stringify({ ext: v3.logs.external.slice(0, 3), failed: v3.logs.failed.slice(0, 3) }));
 await v3.context.close();
+
+
+/* ---------- v3.10.1：备份 / 恢复工具页在 SW 接管后可达 + 长备份码 1080p 自动分页 + 恢复码容错 ---------- */
+const t101 = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+const p101 = await t101.newPage();
+await p101.goto(BASE + 'index.html', { waitUntil: 'load' });
+await p101.evaluate(() => navigator.serviceWorker.ready);
+const sw101 = await p101.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 15000 }).then(() => true).catch(() => false);
+await sleep(600);
+await p101.goto(BASE + 'backup.html', { waitUntil: 'load' });
+await sleep(400);
+const b101 = await p101.evaluate(() => ({ title: document.title, code: (document.getElementById('code')?.textContent || '').length, meta: document.getElementById('meta')?.textContent || '', hint: document.getElementById('hint')?.textContent || '', fit: (() => { const c = document.getElementById('code'); return c.scrollHeight <= c.clientHeight + 1; })(), lobby: document.querySelectorAll('.lobby-screen').length }));
+check('v3.10.1 SW 接管后仍能打开 backup.html（不再被回退成应用首页）：显示备份码与统计，空存档一页放得下', sw101 && b101.title === '小九英语启蒙 · 进度备份' && b101.code > 20 && b101.meta.startsWith('共 0 项存档，备份码 ') && b101.fit && b101.hint.includes('全部拍下来') && b101.lobby === 0, JSON.stringify({ sw101, ...b101 }));
+
+// 长备份码（接近真实存档体量）在 1080p 下自动分页，每页都放得下，▶ ◀ 可翻页
+const bigStore = JSON.stringify({ version: 2, progress: { l1_001: { completed: true, bestStars: 3, total: 3, attempts: 2, completedAt: '2026-12-27T02:47:33.561Z' }, l1_002: { completed: true, bestStars: 2, total: 2, attempts: 1, completedAt: '2026-12-26T18:49:53.366Z' } }, foundations: { letters: { a: { seen: true }, q: { seen: true }, r: { seen: true }, l: { seen: true } }, words: Object.fromEntries(['animals', 'fruits', 'colors', 'family', 'body', 'numbers', 'food'].map((c, i) => [c, { seen: Array.from({ length: [11, 11, 12, 10, 10, 1, 1][i] }, (_, j) => c + j), bestStars: [6, 6, 10, 2, 4, 0, 0][i], attempts: 1, total: 10 }])) } });
+const bigMath = JSON.stringify({ stars: 1, correct: { a: 1 }, pet: { name: '团子', exp: 1, fish: 4 } });
+await p101.goto(BASE + 'index.html', { waitUntil: 'load' });
+await p101.evaluate(([k, v, m]) => { localStorage.setItem(k, v); localStorage.setItem('xiaojiu-math-v1', m); }, [KEY, bigStore, bigMath]);
+await p101.goto(BASE + 'backup.html', { waitUntil: 'load' });
+await sleep(400);
+const rdPage = () => p101.evaluate(() => { const c = document.getElementById('code'); return { t: c.textContent, fit: c.scrollHeight <= c.clientHeight + 1, meta: document.getElementById('meta').textContent, hint: document.getElementById('hint').textContent }; });
+const pg1 = await rdPage();
+await p101.keyboard.press('ArrowRight');
+await sleep(150);
+const pg2 = await rdPage();
+await p101.keyboard.press('ArrowLeft');
+await sleep(150);
+const pg1b = await rdPage();
+const m101 = pg1.meta.match(/第 (\d+) \/ (\d+) 页$/);
+check('v3.10.1 长备份码在 1080p 自动分页：每页都完整放得下不被裁切（scrollHeight ≤ clientHeight），▶ 翻下一页 / ◀ 翻回上一页，提示语说明分页拍照', Boolean(m101) && Number(m101[2]) >= 2 && pg1.fit && pg2.fit && pg2.t !== pg1.t && pg2.meta.includes('第 2 / ' + m101[2] + ' 页') && pg1b.t === pg1.t && pg1.hint.includes('已自动分页') && pg1.t.length + pg2.t.length > 2000, JSON.stringify({ pages: m101 && m101[2], p1len: pg1.t.length, p2len: pg2.t.length, fit: [pg1.fit, pg2.fit], meta1: pg1.meta, meta2: pg2.meta }));
+
+// 恢复页：直接带恢复码打开（模拟重装后首次打开），容忍码中带入的换行空白
+const rcode = Buffer.from(JSON.stringify({ v: 1, at: 1, data: { [KEY]: bigStore, 'xiaojiu-math-v1': bigMath } }), 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const t101b = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+const p101b = await t101b.newPage();
+await p101b.goto(BASE + 'restore.html#' + rcode.replace(/(.{80})/g, '$1\n  '), { waitUntil: 'load' });
+await sleep(300);
+const r101 = await p101b.evaluate(() => ({ title: document.title, msg: document.getElementById('msg').textContent }));
+await p101b.waitForURL(/index\.html$/, { timeout: 6000 }).catch(() => {});
+await sleep(1200);
+const r101store = await p101b.evaluate(() => { const g = JSON.parse(localStorage.getItem('starbud-english-tv-v1') || '{}'); const f = g.foundations || {}; let w = 0; Object.keys(f.words || {}).forEach(k => { w += (f.words[k].seen || []).length; }); return { url: location.href, letters: Object.keys(f.letters || {}).length, words: w, math: Boolean(localStorage.getItem('xiaojiu-math-v1')), lobby: document.querySelectorAll('.lobby-screen').length }; });
+check('v3.10.1 恢复页 restore.html#<码>：容忍码中带入的换行空白，正确统计「字母记录 4 个 / 已听单词 56 个」（修复之前误读顶层恒为 0），写入存档后跳回首页', r101.title === '小九英语启蒙 · 进度恢复' && r101.msg.includes('已恢复 2 项') && r101.msg.includes('字母记录 4 个 / 已听单词 56 个') && r101store.url.endsWith('/index.html') && r101store.letters === 4 && r101store.words === 56 && r101store.math === true && r101store.lobby === 1, JSON.stringify({ r101, r101store }));
+await t101b.close();
+await t101.close();
 
 await browser.close();
 const failed = results.filter(r => !r.ok);

@@ -29,10 +29,12 @@
  * v3.9.2 适配：math/index.html 视口 meta 由 width=device-width 改为 width=1920（电视 WebView 只有 960 CSS 像素宽，原先被放大 2 倍只露出左上角）。
  * v3.9.3 小修：数学页底部字幕条 pointer-events:none（不再挡住下方选项）+ 答对方向键高亮元素贴底时自动上滚 + 凑十法答案出现后自动滚入视野。
  * v3.10.0 听一听·选图片：选项图下方始终显示中文释义（上面题面答题前仍只显示英文）；index.html 增加 PNG 图标声明（192×192，老内核浏览器兼容）。预缓存仍为 1864 项。
+ * v3.10.1 修复：未预缓存的同源页面导航（backup.html / restore.html）先走网络取真实页面，失败（离线）才回退 index.html；
+ *   旧逻辑无条件回退 index.html，导致这两个工具页在 SW 接管后永远打不开（只显示应用首页）。缓存名随版本升级，预缓存仍为 1864 项。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.10.0-2026-12-27';
+const SW_VERSION = 'v3.10.1-2026-12-27';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 
@@ -98,13 +100,15 @@ self.addEventListener('fetch', (event) => {
           const mathIndex = await cache.match(new URL('./math/index.html', scope).href);
           if (mathIndex) return mathIndex;
         }
+        // v3.10.1：未预缓存的同源页面（如 backup.html / restore.html）先向网络取真实页面；
+        // 旧逻辑直接回退 index.html，导致这两个工具页在 SW 接管后永远打不开；离线时仍回退 index.html。
+        try {
+          const fresh = await fetch(req);
+          if (fresh && fresh.ok) return fresh;
+        } catch (err) { /* 离线：继续回退 index.html */ }
         const index = (await cache.match(new URL('./index.html', scope).href)) || (await cache.match(scope));
         if (index) return index;
-        try {
-          return await fetch(req);
-        } catch (err) {
-          return new Response('离线且未找到缓存页面', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-        }
+        return new Response('离线且未找到缓存页面', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       })()
     );
     return;

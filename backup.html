@@ -17,7 +17,7 @@
 <body>
 <div class="wrap">
   <h1>小九英语启蒙 · 进度备份码</h1>
-  <p class="hint">本页只读取本机浏览器里保存的学习进度，不会上传任何内容。请把下方方框里的备份码拍下来。</p>
+  <p class="hint" id="hint">本页只读取本机浏览器里保存的学习进度，不会上传任何内容。请把下方方框里的备份码全部拍下来。</p>
   <div id="code">正在读取…</div>
   <div class="foot"><span id="meta"></span><span>小九英语启蒙 · 进度备份工具</span></div>
 </div>
@@ -32,6 +32,16 @@
     var bytes = unescape(encodeURIComponent(str));
     return b64url(bytes);
   }
+  var box = document.getElementById('code');
+  var meta = document.getElementById('meta');
+  var hint = document.getElementById('hint');
+  function showError(e) {
+    box.textContent = '读取失败：' + (e && e.message ? e.message : e);
+  }
+  function fits(text) {
+    box.textContent = text;
+    return box.scrollHeight <= box.clientHeight + 1;
+  }
   try {
     var data = {};
     var n = 0;
@@ -42,13 +52,41 @@
     }
     var json = JSON.stringify({ v: 1, at: Date.now(), data: data });
     var code = encode(json);
-    // 每 72 个字符换行，方便拍摄 / 抄写
-    var lines = [];
-    for (var p = 0; p < code.length; p += 72) lines.push(code.slice(p, p + 72));
-    document.getElementById('code').textContent = lines.join('\n');
-    document.getElementById('meta').textContent = '共 ' + n + ' 项存档，备份码 ' + code.length + ' 字符，原始 ' + json.length + ' 字节';
+    var info = '共 ' + n + ' 项存档，备份码 ' + code.length + ' 字符，原始 ' + json.length + ' 字节';
+
+    if (fits(code)) {
+      meta.textContent = info;
+      return;
+    }
+    /* v3.10.1：1080p 电视一页放不下长备份码（之前会被 overflow:hidden 裁掉且看不到后面部分）。
+       二分找出每页最多能放下的字符数，分页展示，按遥控器 ◀ ▶ 或点击翻页，逐页拍照。 */
+    var lo = 60, hi = code.length, perPage = 60;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (fits(code.slice(0, mid))) { perPage = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    var pages = [];
+    for (var p = 0; p < code.length; p += perPage) pages.push(code.slice(p, p + perPage));
+    var page = 0;
+    function render() {
+      box.textContent = pages[page];
+      meta.textContent = info + ' · 第 ' + (page + 1) + ' / ' + pages.length + ' 页';
+      hint.textContent = '备份码较长，已自动分页：按遥控器 ◀ ▶（或点击方框）翻页，请把 ' + pages.length + ' 页全部拍下来。';
+    }
+    function go(delta) {
+      var next = page + delta;
+      if (next < 0 || next >= pages.length) return;
+      page = next;
+      render();
+    }
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown' || ev.key === 'PageDown') { ev.preventDefault(); go(1); }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp' || ev.key === 'PageUp') { ev.preventDefault(); go(-1); }
+    });
+    box.addEventListener('click', function () { if (page + 1 < pages.length) go(1); else go(-1); });
+    render();
   } catch (e) {
-    document.getElementById('code').textContent = '读取失败：' + (e && e.message ? e.message : e);
+    showError(e);
   }
 })();
 </script>

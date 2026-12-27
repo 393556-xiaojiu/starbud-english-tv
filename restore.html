@@ -31,9 +31,10 @@
   }
   var msg = document.getElementById('msg');
   try {
-    var raw = (location.hash || '').replace(/^#/, '');
+    // v3.10.1：容忍从文件 / 聊天里复制时带入的空格、换行与 URL 编码
+    var raw = decodeURIComponent((location.hash || '').replace(/^#/, '')).replace(/\s+/g, '');
     if (!raw) throw new Error('没有收到恢复码');
-    var obj = JSON.parse(decodeB64url(decodeURIComponent(raw)));
+    var obj = JSON.parse(decodeB64url(raw));
     if (!obj || !obj.data) throw new Error('恢复码格式不对');
     var keys = Object.keys(obj.data);
     for (var i = 0; i < keys.length; i++) localStorage.setItem(keys[i], obj.data[keys[i]]);
@@ -41,8 +42,9 @@
     var info = [];
     try {
       var g = JSON.parse(localStorage.getItem('starbud-english-tv-v1') || '{}');
-      var lseen = g.letters ? Object.keys(g.letters).length : 0;
-      var wseen = 0, cats = g.words || {};
+      var fd = (g && g.foundations) || {};   // v3.10.1：字母/单词挂在 foundations 下（之前误读顶层，统计恒显示 0）
+      var lseen = fd.letters ? Object.keys(fd.letters).length : 0;
+      var wseen = 0, cats = fd.words || {};
       Object.keys(cats).forEach(function (c) { wseen += (cats[c].seen || []).length; });
       info.push('字母记录 ' + lseen + ' 个 / 已听单词 ' + wseen + ' 个');
     } catch (e2) {}
