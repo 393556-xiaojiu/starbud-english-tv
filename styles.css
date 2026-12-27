@@ -1445,7 +1445,7 @@ h1, h2, p { margin: 0; }
 .wq-opt { justify-content: center; }
 .wq-opt > * + * { margin-top: 8px; }
 .wq-emoji { font-size: 170px; line-height: 1; }
-/* 选项文字答题前留空（只靠图片选），答题后才显示英文 */
+/* 选项图下方始终显示中文释义（答题前也显示，看图认词加深印象）；上面题面答题前只显示英文 */
 .wq-word { min-height: 50px; font-size: 40px; font-weight: 900; line-height: 1.1; color: #241C4F; }
 .wq-opt.correct .wq-word { color: #127A58; }
 

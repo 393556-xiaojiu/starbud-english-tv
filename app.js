@@ -1564,7 +1564,7 @@
         <button class="opt-card wq-opt focusable ${cls}" data-action="wq-answer" data-id="${opt.id}" data-option-index="${i}" ${fb ? "disabled" : ""} aria-label="图 ${i + 1}">
           ${badge}
           <span class="wq-emoji" aria-hidden="true">${bigEmoji(opt.emoji)}</span>
-          <span class="wq-word" lang="en">${fb ? esc(opt.en) : ""}</span>
+          <span class="wq-word">${esc(opt.zh)}</span>
         </button>`;
     }).join("");
     const footer = fb ? `

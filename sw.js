@@ -28,10 +28,11 @@
  * v3.9.1 小修：首页第 4 站数学乐园图标由 🧮 改为 🔢（小米电视 Android 9 系统字体没有 🧮 字形），其余同 v3.9.0。
  * v3.9.2 适配：math/index.html 视口 meta 由 width=device-width 改为 width=1920（电视 WebView 只有 960 CSS 像素宽，原先被放大 2 倍只露出左上角）。
  * v3.9.3 小修：数学页底部字幕条 pointer-events:none（不再挡住下方选项）+ 答对方向键高亮元素贴底时自动上滚 + 凑十法答案出现后自动滚入视野。
+ * v3.10.0 听一听·选图片：选项图下方始终显示中文释义（上面题面答题前仍只显示英文）；index.html 增加 PNG 图标声明（192×192，老内核浏览器兼容）。预缓存仍为 1864 项。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.9.3-2026-12-27';
+const SW_VERSION = 'v3.10.0-2026-12-27';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 
