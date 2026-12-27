@@ -22,7 +22,8 @@ button:focus{outline:6px solid #ffb703;outline-offset:3px}
 /* 底部大字字幕条 */
 #tvSubtitle{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9998;max-width:1500px;
   background:rgba(23,58,99,.92);color:#fff;font-size:40px;font-weight:800;line-height:1.35;
-  padding:18px 36px;border-radius:24px;text-align:center;display:none}
+  padding:18px 36px;border-radius:24px;text-align:center;display:none;
+  pointer-events:none} /* v3.9.3：字幕条只做提示，不拦截下方按钮的点击/触摸 */
 
 /* ================= 首页：左栏 + 右栏游戏墙 ================= */
 .tv-home-layout{display:grid;grid-template-columns:500px 1fr;grid-gap:28px;align-items:start}

@@ -58,6 +58,14 @@
       try{ el.setAttribute('tabindex', '-1'); }catch(e){}
     }
     try{ el.focus({ preventScroll: !!(opts && opts.noScroll) }); }catch(e){ try{ el.focus(); }catch(e2){} }
+    // v3.9.3：高亮元素在屏幕下方被字幕条 / 视口边缘挡住时，自动往上滚一点
+    if(!(opts && opts.noScroll)){
+      try{
+        var r = el.getBoundingClientRect();
+        var bottomLimit = window.innerHeight - 150;
+        if(r.bottom > bottomLimit) window.scrollBy(0, Math.min(r.bottom - bottomLimit + 24, 600));
+      }catch(e3){}
+    }
   }
   function next(el, dir){
     var list = all();

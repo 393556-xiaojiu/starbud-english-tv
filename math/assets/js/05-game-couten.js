@@ -117,6 +117,8 @@ function coutenRound(){
     Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(btn){
       btn.addEventListener("click", function(){ chooseAnswer(btn); });
     });
+    /* v3.9.3：答案选项出现后，若在屏幕下方看不见就轻轻滚上来（电视 1080 高度下刚好露出） */
+    try{ box.scrollIntoView({ block: "nearest" }); }catch(e){ try{ box.scrollIntoView(false); }catch(e2){} }
     soundGood();
     speak("凑成十，"+b+"分成"+need+"和"+rem+"，10加"+rem+"等于几");
   }
