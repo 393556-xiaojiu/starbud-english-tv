@@ -78,10 +78,10 @@ const store = page => page.evaluate(k => JSON.parse(localStorage.getItem(k) || '
 const { context, page, logs } = await newPage({ width: 1920, height: 1080 });
 await page.goto(BASE, { waitUntil: 'load' });
 await page.waitForSelector('.lobby-screen', { timeout: 8000 });
-await page.waitForFunction(() => document.querySelectorAll('.chapter-card').length === 3, null, { timeout: 5000 });
+await page.waitForFunction(() => document.querySelectorAll('.chapter-card').length === 4, null, { timeout: 5000 });
 await sleep(500);
 
-check('首页（v2 大厅）渲染 3 张章节卡', await page.locator('.chapter-card').count() === 3);
+check('首页（v2 大厅）渲染 4 张章节卡（字母 / 单词 / 句子 / 数学）', await page.locator('.chapter-card').count() === 4);
 const lobby0 = await page.evaluate(() => ({
   title: document.title,
   desc: document.querySelector('meta[name="description"]')?.content || '',
@@ -96,7 +96,7 @@ const lobby0 = await page.evaluate(() => ({
 }));
 check('首页主 CTA 推荐“第 1 站 · 字母乐园 · 认识字母 Aa · apple”', lobby0.ctaAction === 'open-letter' && lobby0.ctaId === 'a' && lobby0.ctaText.includes('第 1 站') && lobby0.ctaText.includes('Aa') && lobby0.ctaText.includes('apple') && lobby0.ctaText.includes('苹果'), JSON.stringify({ a: lobby0.ctaAction, id: lobby0.ctaId, t: lobby0.ctaText }));
 check('首页主标题为“先认字母，再学单词。”', lobby0.hero.includes('先认字母') && lobby0.hero.includes('再学单词'), lobby0.hero);
-check('首页三张章节卡：字母乐园 → 常用单词 → 句子故事', lobby0.cards.map(c => c.action).join(',') === 'goto-letters,goto-words,goto-stories' && lobby0.cards[0].text.includes('字母乐园') && lobby0.cards[1].text.includes('常用单词') && lobby0.cards[2].text.includes('句子故事'), JSON.stringify(lobby0.cards.map(c => c.action)));
+check('首页四张章节卡：字母乐园 → 常用单词 → 句子故事 → 数学乐园（第 4 站 · 动脑筋）', lobby0.cards.map(c => c.action).join(',') === 'goto-letters,goto-words,goto-stories,goto-math' && lobby0.cards[0].text.includes('字母乐园') && lobby0.cards[1].text.includes('常用单词') && lobby0.cards[2].text.includes('句子故事') && lobby0.cards[3].text.includes('数学乐园') && lobby0.cards[3].text.includes('第 4 站'), JSON.stringify(lobby0.cards.map(c => c.action)));
 check('首页“常用单词”章节卡说明已更新为“先中文后英文 + 听一听选图片”', lobby0.cards[1].desc.includes('先中文后英文') && lobby0.cards[1].desc.includes('听一听选图片'), lobby0.cards[1].desc);
 check('章节卡表情带 CSS 动画（animationName != none）', lobby0.cards.every(c => c.emojiAnim && c.emojiAnim !== 'none'), JSON.stringify(lobby0.cards.map(c => c.emojiAnim)));
 check('首页统计初始为 0 / 26 字母、0 / 362 单词，章节卡与导语同步为“8 类 · 362 个单词”', lobby0.pills.some(p => p.includes('0') && p.includes('/ 26')) && lobby0.pills.some(p => p.includes('0') && p.includes('/ 362')) && lobby0.wordsSub === '8 类 · 362 个单词' && lobby0.lead.includes('362 个常用单词'), JSON.stringify({ pills: lobby0.pills, sub: lobby0.wordsSub, lead: lobby0.lead }));
@@ -179,9 +179,15 @@ check('方向键→ 在章节卡间从“字母乐园”移到“常用单词”
 await page.keyboard.press('ArrowRight');
 const right3 = await active(page);
 check('方向键→ 继续移到“句子故事”', right3.action === 'goto-stories', JSON.stringify(right3));
+await page.keyboard.press('ArrowRight');
+const right4 = await active(page);
+check('方向键→ 从“句子故事”继续移到第 4 张卡“数学乐园”', right4.action === 'goto-math', JSON.stringify(right4));
 await page.keyboard.press('ArrowLeft');
 const left1 = await active(page);
-check('方向键← 从“句子故事”回到“常用单词”', left1.action === 'goto-words', JSON.stringify(left1));
+check('方向键← 从第 4 张卡“数学乐园”回到“句子故事”', left1.action === 'goto-stories', JSON.stringify(left1));
+await page.keyboard.press('ArrowLeft');
+const left2 = await active(page);
+check('方向键← 从“句子故事”回到“常用单词”', left2.action === 'goto-words', JSON.stringify(left2));
 await page.keyboard.press('ArrowLeft');
 await page.keyboard.press('ArrowLeft');
 const backCta = await active(page);
@@ -620,7 +626,7 @@ await page.keyboard.press('Enter');
 await page.waitForSelector('.lobby-screen', { timeout: 4000 });
 await sleep(300);
 const afterHome = await page.evaluate(() => ({ url: location.hash, pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()), cards: document.querySelectorAll('.chapter-card').length }));
-check('成绩页按「🏠 返回主页」回到首页大厅 #/home，进度保留（11 颗星、2 / 26 字母、4 / 362 单词）', afterHome.url === '#/home' && afterHome.cards === 3 && afterHome.pills.some(p => /\b11\b/.test(p)) && afterHome.pills.some(p => /2\s*\/\s*26/.test(p)) && afterHome.pills.some(p => /4\s*\/\s*362/.test(p)), JSON.stringify(afterHome));
+check('成绩页按「🏠 返回主页」回到首页大厅 #/home，进度保留（11 颗星、2 / 26 字母、4 / 362 单词）', afterHome.url === '#/home' && afterHome.cards === 4 && afterHome.pills.some(p => /\b11\b/.test(p)) && afterHome.pills.some(p => /2\s*\/\s*26/.test(p)) && afterHome.pills.some(p => /4\s*\/\s*362/.test(p)), JSON.stringify(afterHome));
 // 回到成绩页（按存档成绩渲染）再按 OK 进入下一类“水果”
 await page.evaluate(() => { location.hash = '#/wordresult/animals'; });
 await page.waitForSelector('.result-screen', { timeout: 4000 });
@@ -1058,10 +1064,10 @@ const photoLoad = await page.evaluate(async (files) => {
 check('v3.7.0 水果 50 + 身体 50 词全部改为实物照片：「水果」「身体」两类 foundations.json 的 emoji 键均为 p:fruit-<slug> / p:body-<slug>（50 + 50），emoji-map.js 中一一对应 p-*.webp 文件，旧 x:fruit-* / x:body-* 键已清除', photoKeys.length === 100 && photoKeyBad.length === 0 && photoFiles.length === 100 && allOldGone && photoFiles.every(f => /^p-(fruit|body)-[a-z]+\.webp$/.test(f)), JSON.stringify({ keys: photoKeys.length, files: photoFiles.length, bad: photoKeyBad.slice(0, 5), allOldGone }));
 check('v3.7.0 实物照片资源：100 张 p-*.webp 均可访问、content-type=image/webp、RIFF/WEBP 文件头合法、每张 400×400、单张 ≥1.5 KB，全部合计 ≤ 2 MB（离线随预缓存下载）', photoLoad.count === 100 && photoLoad.bad.length === 0 && photoLoad.bytes > 500000 && photoLoad.bytes <= 2000000 && photoLoad.dimsSample['p-fruit-loquat.webp'] === '400x400' && photoLoad.dimsSample['p-body-eyebrow.webp'] === '400x400', JSON.stringify({ count: photoLoad.count, bad: photoLoad.bad.slice(0, 5), bytes: photoLoad.bytes, sample: photoLoad.dimsSample }));
 
-/* ---------- Service Worker 离线缓存（v3.8.0：1390 项 = 13 个页面/数据/清单文件 + 2 个内嵌音标字体 + 955 条音频 + 320 个表情 SVG + 100 张水果/身体实物照片 WebP） ---------- */
+/* ---------- Service Worker 离线缓存（v3.9.0：1864 项 = 1390 项英语资源 + 474 项数学乐园 math/：1 页面 + 13 脚本 + 2 样式 + 445 语音 + 1 视频 + 12 图片） ---------- */
 const swSource = await (await fetch(BASE + 'sw.js')).text();
 const swCode = swSource.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-check("v3.8.0 Service Worker：缓存名升级为 v3.8.0（旧缓存自动清理），并保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch 遍历全部缓存、非音频小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄）", swSource.includes("SW_VERSION = 'v3.8.0-2026-12-27'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache ='), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()') }));
+check("v3.9.0 Service Worker：缓存名升级为 v3.9.0（旧缓存自动清理），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并新增 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.9.0-2026-12-27'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -1093,6 +1099,19 @@ const swInfo = await page.evaluate(async (base) => {
     hasQuizZh: urls.some(u => u.endsWith('data/quiz-zh.json')),
     hasQZhQ1: urls.some(u => u.endsWith('q_zh_l1_001_q1.mp3')),
     hasWordEleven: urls.some(u => u.endsWith('f_word_eleven.mp3')),
+    mathCount: urls.filter(u => /\/math\//.test(u)).length,
+    mathMp3: urls.filter(u => /\/math\/assets\/voice\/v\d+\.mp3$/.test(u)).length,
+    mathJs: urls.filter(u => /\/math\/assets\/js\/[^/]+\.js$/.test(u)).length,
+    mathCss: urls.filter(u => /\/math\/assets\/css\/[^/]+\.css$/.test(u)).length,
+    mathImg: urls.filter(u => /\/math\/assets\/(img|cat)\/[^/]+\.(webp|jpg)$/.test(u)).length,
+    hasMathIndex: urls.some(u => u.endsWith('/math/index.html')),
+    hasMathDpad: urls.some(u => u.endsWith('/math/assets/js/11-tv-dpad.js')),
+    hasMathThree: urls.some(u => u.endsWith('/math/assets/js/lib-three.min.js')),
+    hasMathOwl: urls.some(u => u.endsWith('/math/assets/js/owl-model-data.js')),
+    hasMathVoice1: urls.some(u => u.endsWith('/math/assets/voice/v001.mp3')),
+    hasMathVoice445: urls.some(u => u.endsWith('/math/assets/voice/v445.mp3')),
+    hasMathVideo: urls.some(u => u.endsWith('/math/assets/video/video-1.mp4')),
+    hasMathCatBell: urls.some(u => u.endsWith('/math/assets/cat/acc-bell.webp')),
     hasZhEleven: urls.some(u => u.endsWith('f_zh_eleven.mp3')),
     hasZhDurian: urls.some(u => u.endsWith('f_zh_durian.mp3')),
     hasCustomNum11: urls.some(u => u.endsWith('icons/emoji/x-num-11.svg')),
@@ -1120,7 +1139,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('离线缓存升级为全部 1390 项（13 页面/数据 + 2 个内嵌音标字体 + 955 条音频（含 36 条答案语音 qa_*.mp3）+ 320 个表情 SVG（含礼花筒 1f389.svg）+ 100 张水果/身体实物照片 WebP，旧 x-fruit/x-body 自绘 SVG 已不在缓存），仅保留 v3.8.0 缓存', swInfo.count === 1390 && swInfo.expected === 1390 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 955 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 320 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.8.0-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, fonts: swInfo.fonts, mp3: swInfo.mp3, m4a: swInfo.m4a, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, svgEmoji: swInfo.svgEmoji, photoCount: swInfo.photoCount, hasPhotoPear: swInfo.hasPhotoPear, hasPhotoHead: swInfo.hasPhotoHead, oldSvg: swInfo.hasOldFruitBodySvg, keys: swInfo.keys }));
+check('离线缓存升级为全部 1864 项（英语 1390 项：13 页面/数据 + 2 字体 + 955 音频（含 36 条答案语音 qa_*.mp3）+ 320 表情 SVG + 100 张照片；数学乐园 math/ 474 项：1 页面 + 13 脚本 + 2 样式 + 445 语音 + 1 视频 + 12 图片），仅保留 v3.9.0 缓存', swInfo.count === 1864 && swInfo.expected === 1864 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1400 && swInfo.m4a === 0 && swInfo.enMp3 === 395 && swInfo.zhMp3 === 370 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 320 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 474 && swInfo.mathMp3 === 445 && swInfo.mathJs === 13 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.9.0-2026-12-27', JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
 /* ---------- v3.8.0：故事答对英文朗读（36 条答案语音）+ 听读慢速 + 答对喝彩 ---------- */
 const ansAnswers = [...new Set(lessons.flatMap(l => l.quiz.filter(q => q.type === 'image_choice').map(q => q.answer)))];
 const ansLoad = await page.evaluate(async (list) => {
@@ -1180,7 +1199,32 @@ await page.goto(BASE + '#/home', { waitUntil: 'load' });
 await page.waitForSelector('.lobby-screen', { timeout: 6000 }).catch(() => {});
 await sleep(350);
 const offlineHome = await page.evaluate(() => ({ lobby: Boolean(document.querySelector('.lobby-screen')), cards: document.querySelectorAll('.chapter-card').length, ctaId: document.querySelector('.cta')?.dataset.id }));
-check('断网后刷新仍能打开三站首页大厅', offlineHome.lobby && offlineHome.cards === 3 && offlineHome.ctaId === 'c', JSON.stringify(offlineHome));
+check('断网后刷新仍能打开首页大厅（4 张章节卡）', offlineHome.lobby && offlineHome.cards === 4 && offlineHome.ctaId === 'c', JSON.stringify(offlineHome));
+
+/* ---------- v3.9.0 断网：内置数学乐园 math/ 子页面可离线打开，遥控方向键可用 ---------- */
+await page.goto(BASE + 'math/index.html', { waitUntil: 'load' });
+await page.waitForSelector('#homeView .card', { timeout: 8000 }).catch(() => {});
+await sleep(700);
+const offlineMath = await page.evaluate(() => ({
+  path: location.pathname, title: document.title,
+  cards: document.querySelectorAll('#gameGrid .card').length, logic: document.querySelectorAll('#logicGrid .card').length,
+  nav: ['tvBack', 'tvHome', 'tvExit'].map(id => document.getElementById(id)?.textContent.trim()),
+  dpad: Boolean(document.querySelector('script[src*="11-tv-dpad.js"]')),
+  debug: document.body.innerHTML.includes('星星人视频'), wechat: document.body.innerHTML.includes('微信'),
+  sub: document.getElementById('tvSubtitle') ? 'ok' : '',
+}));
+check('断网状态下内置数学乐园可完整打开（math/index.html，来自预缓存）：8 个主游戏 + 4 个逻辑游戏、顶部“返回 / 主页 / 英语乐园 →”三个按钮、无调试字样与微信文案', /\/math\/index\.html$/.test(offlineMath.path) && /小九数学乐园/.test(offlineMath.title) && offlineMath.cards === 8 && offlineMath.logic === 4 && offlineMath.nav.join('|') === '← 返回|⌂ 主页|英语乐园 →' && offlineMath.dpad && offlineMath.debug === false && offlineMath.wechat === false, JSON.stringify(offlineMath));
+await page.keyboard.press('ArrowRight');
+await sleep(280);
+const offlineMathFocus = await page.evaluate(() => ({ id: document.activeElement?.id, ring: document.querySelectorAll('.tv-focus').length }));
+check('断网状态下数学乐园遥控方向键可用：首次按下高亮“今日小任务”（.tv-focus 1 个）', offlineMathFocus.id === 'taskBtn' && offlineMathFocus.ring === 1, JSON.stringify(offlineMathFocus));
+await page.keyboard.press('Enter');
+await sleep(900);
+const offlineMathGame = await page.evaluate(() => ({ shown: getComputedStyle(document.getElementById('gameView')).display !== 'none', home: getComputedStyle(document.getElementById('homeView')).display === 'none', title: document.getElementById('gameTitle')?.textContent || '', prompt: document.getElementById('promptText')?.textContent.trim().slice(0, 30) || '' }));
+check('断网状态下数学乐园按 OK 进入凑十法闯关：游戏页切换成功并显示题干', offlineMathGame.shown && offlineMathGame.home && offlineMathGame.title === '凑十法闯关' && offlineMathGame.prompt.includes('等于几'), JSON.stringify(offlineMathGame));
+await page.goto(BASE + '#/home', { waitUntil: 'load' });
+await page.waitForSelector('.lobby-screen', { timeout: 8000 }).catch(() => {});
+await sleep(300);
 await page.evaluate(() => { window.__played.length = 0; location.hash = '#/letter/a'; });
 await page.waitForSelector('.letter-screen', { timeout: 5000 }).catch(() => {});
 const offlinePop = await page.waitForSelector('.le-pic.pop', { timeout: 7000 }).then(() => true).catch(() => false);
@@ -1247,6 +1291,72 @@ const offlinePrompt = await page.evaluate(() => {
 check('断网状态下句子故事看图选一选仍可用（中文题干“红色是哪个？”+ 红圆图 + 纯文字选项 + 中文题干语音 q_zh_l1_001_q1.mp3）', offlineQZh && offlinePrompt.prompt === '红色是哪个？' && offlinePrompt.pic === 'icons/emoji/1f534.svg' && offlinePrompt.picW > 0 && offlinePrompt.opts === 'Red,Blue,Green' && !offlinePrompt.toast, JSON.stringify({ offlineQZh, offlinePrompt }));
 await context.setOffline(false);
 
+/* ---------- v3.9.0：大厅第 4 张卡进入内置数学乐园 + 遥控作答 + 返回英语乐园 ---------- */
+await page.goto(BASE + '#/home', { waitUntil: 'load' });
+await page.waitForSelector('.lobby-screen', { timeout: 8000 }).catch(() => {});
+await sleep(350);
+const mathCard = await page.evaluate(() => {
+  const c = document.querySelector('.chapter-card[data-action="goto-math"]');
+  if (!c) return null;
+  return { text: c.innerText.replace(/\s+/g, ' ').trim().slice(0, 100), cls: c.className, emoji: c.querySelector('.ch-emoji')?.textContent || '' };
+});
+check('首页第 4 张章节卡“数学乐园”：第 4 站 · 动脑筋 / 12 个游戏 · 一年级数学 / 去玩数学 →', Boolean(mathCard) && mathCard.cls.includes('ch-math') && mathCard.text.includes('数学乐园') && mathCard.text.includes('第 4 站') && mathCard.text.includes('12 个游戏') && mathCard.text.includes('去玩数学'), JSON.stringify(mathCard));
+await page.locator('.chapter-card[data-action="goto-math"]').click();
+await page.waitForLoadState('load');
+await page.waitForSelector('#homeView .card', { timeout: 9000 }).catch(() => {});
+await sleep(700);
+const mathIn = await page.evaluate(() => ({
+  path: location.pathname, title: document.title,
+  cards: document.querySelectorAll('#gameGrid .card').length, logic: document.querySelectorAll('#logicGrid .card').length,
+  nav: ['tvBack', 'tvHome', 'tvExit'].map(id => document.getElementById(id)?.textContent.trim()),
+  dpad: Boolean(document.querySelector('script[src*="11-tv-dpad.js"]')),
+}));
+check('点击数学乐园卡片进入 math/index.html：数学首页正常渲染（8 主游戏 + 4 逻辑游戏）并带“英语乐园 →”按钮', /\/math\/index\.html$/.test(mathIn.path) && /小九数学乐园/.test(mathIn.title) && mathIn.cards === 8 && mathIn.logic === 4 && mathIn.nav.join('|') === '← 返回|⌂ 主页|英语乐园 →' && mathIn.dpad, JSON.stringify(mathIn));
+await shot(page, '21-math-home-1920');
+await page.keyboard.press('ArrowRight');
+await sleep(280);
+const mathFocus1 = await page.evaluate(() => ({ id: document.activeElement?.id, ring: document.querySelectorAll('.tv-focus').length }));
+check('数学乐园遥控：首次按方向键高亮“今日小任务”', mathFocus1.id === 'taskBtn' && mathFocus1.ring === 1, JSON.stringify(mathFocus1));
+await shot(page, '22-math-focus-1920');
+await page.keyboard.press('Enter');
+await sleep(950);
+const mathGame1 = await page.evaluate(() => ({ shown: getComputedStyle(document.getElementById('gameView')).display !== 'none', title: document.getElementById('gameTitle')?.textContent || '', prompt: document.getElementById('promptText')?.textContent.trim().slice(0, 30) || '' }));
+check('数学乐园：按 OK 进入凑十法闯关，显示标题与题干', mathGame1.shown && mathGame1.title === '凑十法闯关' && mathGame1.prompt.includes('等于几'), JSON.stringify(mathGame1));
+await shot(page, '23-math-game-1920');
+// 遥控轻点圆片：方向键找到圆片 → OK 选中 → 向左找到十格框空位 → OK 放入
+let ballPicked = false, cellPlaced = false;
+for (let i = 0; i < 8 && !ballPicked; i++) {
+  await page.keyboard.press(i === 0 ? 'ArrowRight' : 'ArrowRight');
+  await sleep(180);
+  const cur = await page.evaluate(() => document.activeElement?.hasAttribute?.('data-ball'));
+  if (cur) ballPicked = true;
+}
+await page.keyboard.press('Enter');
+await sleep(350);
+const ballSel = await page.evaluate(() => document.querySelectorAll('[data-ball].selected').length);
+for (let i = 0; i < 10 && !cellPlaced; i++) {
+  await page.keyboard.press('ArrowLeft');
+  await sleep(160);
+  const isCell = await page.evaluate(() => /cell/.test(document.activeElement?.className || ''));
+  if (isCell) {
+    await page.keyboard.press('Enter');
+    await sleep(400);
+    cellPlaced = await page.evaluate(() => document.querySelectorAll('#frameWrap .cell:not(.empty)').length > 0);
+  }
+}
+check('数学乐园遥控作答：方向键选中圆片并按 OK 轻点（selected）、再移到十格框空位按 OK 放入格子', ballPicked && ballSel >= 1 && cellPlaced, JSON.stringify({ ballPicked, ballSel, cellPlaced }));
+await shot(page, '24-math-couten-1920');
+await page.locator('#tvExit').click();
+await page.waitForLoadState('load');
+await page.waitForSelector('.lobby-screen', { timeout: 9000 }).catch(() => {});
+await sleep(400);
+const mathBack = await page.evaluate(() => ({ path: location.pathname, lobby: Boolean(document.querySelector('.lobby-screen')), cards: document.querySelectorAll('.chapter-card').length }));
+check('数学乐园“英语乐园 →”按钮返回小九英语启蒙首页大厅（4 张章节卡）', !/math/.test(mathBack.path) && mathBack.lobby && mathBack.cards === 4, JSON.stringify(mathBack));
+const mathAudio = await page.evaluate(async () => { const r = await fetch('math/assets/voice/v001.mp3'); const b = await r.arrayBuffer(); const h = new Uint8Array(b.slice(0, 3)); return { ok: r.ok, type: r.headers.get('content-type'), bytes: b.byteLength, mp3: String.fromCharCode(...h) === 'ID3' || (h[0] === 0xFF && (h[1] & 0xE0) === 0xE0) }; });
+check('数学乐园本地语音可访问：math/assets/voice/v001.mp3（audio/mpeg、MP3 帧头合法、≥ 4 KB）', mathAudio.ok && mathAudio.type === 'audio/mpeg' && mathAudio.mp3 && mathAudio.bytes > 4000, JSON.stringify(mathAudio));
+const mathSrc = { idx: await (await fetch(BASE + 'math/index.html')).text(), remote: await (await fetch(BASE + 'math/assets/js/10-tv-remote.js')).text(), voice: await (await fetch(BASE + 'math/assets/js/02-voice.js')).text(), dpad: await (await fetch(BASE + 'math/assets/js/11-tv-dpad.js')).text() };
+check('v3.9.0 数学乐园修改要点：引入 11-tv-dpad.js、去掉“星星人视频 v9”与微信字样、顶部新增“英语乐园 →”返回 ../index.html、语速 1.15→1.0、方向键脚本含 .tv-focus 与 pointerdown/pointerup 轻点', mathSrc.idx.includes('11-tv-dpad.js') && !mathSrc.idx.includes('星星人视频') && !mathSrc.idx.includes('微信') && mathSrc.remote.includes('tvExit') && mathSrc.remote.includes("../index.html") && mathSrc.voice.includes('var VOICE_RATE = 1.0;') && !mathSrc.voice.includes('var VOICE_RATE = 1.15;') && mathSrc.dpad.includes('tv-focus') && mathSrc.dpad.includes("pointerdown") && mathSrc.dpad.includes("pointerup"), JSON.stringify({ dpad: mathSrc.dpad.length, rate10: mathSrc.voice.includes('var VOICE_RATE = 1.0;'), hasWechat: mathSrc.idx.includes('微信') }));
+
 check('全程无外部网络请求（仅访问本地 127.0.0.1）', logs.external.length === 0, JSON.stringify(logs.external.slice(0, 5)));
 check('全程无页面脚本错误 / 控制台 error', logs.errors.length === 0, JSON.stringify(logs.errors.slice(0, 6)));
 const realFailed = logs.failed.filter(u => !u.includes('ERR_ABORTED'));
@@ -1272,7 +1382,7 @@ const v2home = await p720.evaluate(() => {
   return { scale: getComputedStyle(stage).getPropertyValue('--stage-scale').trim(), w: Math.round(r.width), h: Math.round(r.height), scrollW: document.documentElement.scrollWidth, scrollH: document.documentElement.scrollHeight, ctaH: Math.round(cta.height), cards };
 });
 check('1280×720 下舞台等比缩放（scale≈0.667）且无滚动溢出', Math.abs(parseFloat(v2home.scale) - (1280 / 1920)) < 0.001 && v2home.scrollW <= 1280 && v2home.scrollH <= 720, JSON.stringify(v2home));
-check('1280×720 首页主按钮高度 ≥ 80px、三张章节卡等高', v2home.ctaH >= 80 && v2home.cards.length === 3 && v2home.cards.every(h => h >= 280), JSON.stringify(v2home));
+check('1280×720 首页主按钮高度 ≥ 80px、四张章节卡等高', v2home.ctaH >= 80 && v2home.cards.length === 4 && v2home.cards.every(h => h >= 280), JSON.stringify(v2home));
 await shot(p720, '20-lobby-1280');
 
 const layouts = [
@@ -1492,7 +1602,7 @@ await p3.reload({ waitUntil: 'load' });
 await p3.waitForSelector('.lobby-screen', { timeout: 8000 });
 await sleep(300);
 const broken = await p3.evaluate(() => ({ cards: document.querySelectorAll('.chapter-card').length, ctaId: document.querySelector('.cta')?.dataset.id, pills: Array.from(document.querySelectorAll('.brand-stats .pill')).map(p => p.innerText.replace(/\s+/g, ' ').trim()) }));
-check('localStorage 内容损坏时自动回退为空进度且不崩溃', broken.cards === 3 && broken.ctaId === 'a' && broken.pills.some(p => /0\s*\/\s*26/.test(p)) && v3.logs.errors.length === 0, JSON.stringify({ broken, err: v3.logs.errors }));
+check('localStorage 内容损坏时自动回退为空进度且不崩溃', broken.cards === 4 && broken.ctaId === 'a' && broken.pills.some(p => /0\s*\/\s*26/.test(p)) && v3.logs.errors.length === 0, JSON.stringify({ broken, err: v3.logs.errors }));
 
 await p3.evaluate(k => localStorage.setItem(k, JSON.stringify({ version: 2, progress: 'oops', foundations: { letters: { a: { seen: true }, b: 'bad', c: { seen: false } }, words: { animals: { seen: ['cat', 'ghost', 42, 'cat'], bestStars: 'abc', attempts: -3, total: 'x' }, nope: null } } })), KEY);
 await p3.reload({ waitUntil: 'load' });

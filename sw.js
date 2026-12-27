@@ -20,20 +20,25 @@
  * v3.8.0 体验升级：句子故事答对后新增慢速英文朗读（audio/qa_*.mp3，36 条答案语音）；答对时角落礼花筒
  *   喝彩动画（icons/emoji/1f389.svg）；听读页整篇 / 单句朗读放慢到 0.8 倍（音频文件不变）。
  *   预缓存 1390 项（13 基础 + 2 字体 + 320 SVG + 100 照片 + 955 音频）。缓存名随版本升级。
+ * v3.9.0 数学乐园：内置「小九数学乐园」（math/ 子目录，原 Muse 独立版），全新离线可用：
+ *   - 首页大厅第 4 张卡片进入 math/index.html，「英语乐园 →」按钮回到首页；
+ *   - 新增遥控方向键导航（math/assets/js/11-tv-dpad.js）、语速 1.15→1.0、文案去掉微信字样；
+ *   - 预缓存新增 math/ 全部 474 项（445 语音 + 13 脚本 + 2 样式 + 1 页面 + 1 视频 + 12 图片），
+ *     合计 1864 项。lib-three.min.js（约 0.9 MB）与 owl-model-data.js（约 1.1 MB）不进内存缓存，避免电视内存吃紧。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.8.0-2026-12-27';
+const SW_VERSION = 'v3.9.0-2026-12-27';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 
 let cachePromise = null;
 const openCache = () => cachePromise || (cachePromise = caches.open(CACHE_NAME));
 
-// 非音频文件（HTML / JS / CSS / JSON / SVG，全部约 1.5 MB）命中后常驻内存；
-// mp3 体积大、一次只播一条，不常驻。
+// 非音频文件（HTML / JS / CSS / JSON / SVG，约 1.5 MB）命中后常驻内存；
+// mp3、mp4 与数学 3D 的两个大脚本（lib-three / owl-model-data）不常驻。
 const memCache = new Map();
-const isMemFile = (url) => !/\.mp3$/i.test(url);
+const isMemFile = (url) => !/\.(mp3|mp4)$/i.test(url) && !/\/(lib-three\.min|owl-model-data)\.js$/i.test(url);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -83,6 +88,11 @@ self.addEventListener('fetch', (event) => {
         if (exact) {
           memCache.set(req.url, exact.clone());
           return exact;
+        }
+        // 数学乐园（math/ 子目录）离线打开目录地址时回退到 math/index.html
+        if (/\/math\/(index\.html)?$/.test(url.pathname)) {
+          const mathIndex = await cache.match(new URL('./math/index.html', scope).href);
+          if (mathIndex) return mathIndex;
         }
         const index = (await cache.match(new URL('./index.html', scope).href)) || (await cache.match(scope));
         if (index) return index;

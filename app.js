@@ -1009,6 +1009,18 @@
     const st = getStats();
     const step = getNextStep();
     const pct = (a, b) => Math.round(a / Math.max(1, b) * 100);
+    let mathInfo = { stars: 0, correct: 0 };
+    try {
+      const rawMath = localStorage.getItem("xiaojiu-math-v1");
+      const parsedMath = rawMath && JSON.parse(rawMath);
+      if (parsedMath) {
+        mathInfo.stars = Number(parsedMath.stars) || 0;
+        if (parsedMath.correct && typeof parsedMath.correct === "object") {
+          mathInfo.correct = Object.keys(parsedMath.correct).reduce((sum, k) => sum + (Number(parsedMath.correct[k]) || 0), 0);
+        }
+      }
+    } catch (err) {
+    }
     const chapters = [
       {
         cls: "ch-letters",
@@ -1048,6 +1060,19 @@
         value: pct(st.completed, st.total),
         count: `已学完 ${st.completed} / ${st.total} 课`,
         foot: "去听故事 →"
+      },
+      {
+        cls: "ch-math",
+        action: "goto-math",
+        emoji: "🧮",
+        anim: "float",
+        kicker: "第 4 站 · 动脑筋",
+        name: "数学乐园",
+        sub: "12 个游戏 · 一年级数学",
+        desc: "凑十法、数一数、立体图形、找规律，600+ 道题随机出",
+        value: Math.min(100, pct(mathInfo.correct, 600)),
+        count: `累计答对 ${mathInfo.correct} 题 · ⭐ ${mathInfo.stars}`,
+        foot: "去玩数学 →"
       }
     ];
     const cards = chapters.map((ch) => `
@@ -1104,8 +1129,8 @@
           </section>
           <section class="chapter-panel" aria-label="学习路线">
             <div class="chapter-head">
-              <div><h2>今天想学什么？</h2><p>零基础路线：字母 → 单词 → 句子，一步一步来</p></div>
-              <span class="map-count">3 个章节</span>
+              <div><h2>今天想学什么？</h2><p>学习路线：字母 → 单词 → 句子 → 数学，一步一步来</p></div>
+              <span class="map-count">${chapters.length} 个章节</span>
             </div>
             <div class="chapter-grid">${cards}</div>
           </section>
@@ -1917,6 +1942,9 @@
       case "goto-words":
       case "words":
         location.hash = "#/words";
+        break;
+      case "goto-math":
+        location.href = "math/index.html";
         break;
       case "open-letter": {
         const id = button.dataset.id;

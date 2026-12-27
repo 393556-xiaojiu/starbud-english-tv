@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="./assets/img/img-01.jpg">
+<title>小九数学乐园 · 小九英语启蒙</title>
+<!-- 样式：base.css 基础组件样式；tv-layout.css 电视 1920x1080 横屏重排（后加载覆盖） -->
+<link rel="stylesheet" href="./assets/css/base.css">
+<link rel="stylesheet" href="./assets/css/tv-layout.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ 首页 ============ -->
+  <main id="homeView">
+   <div class="tv-home-layout">
+    <div class="tv-home-side">
+    <div class="topbar">
+      <div>
+        <h1>小九<span class="nine">数学</span>乐园</h1>
+        <p class="subtitle">一年级数学 · 每个游戏 50+ 题 · 每天玩 5 分钟</p>
+      </div>
+      <div class="star-pill" aria-label="累计星星">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffb703" stroke="#e08a00" stroke-width="1.2" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <span id="starTotal">0</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="mascot" id="mascot" aria-hidden="true"></div>
+      <div class="hero-text">
+        <p>小九，今天我们一起闯关吧！拖一拖、转一转，动手玩数学。</p>
+        <button class="task-btn" id="taskBtn">
+          <span class="t1">今日小任务</span>
+          <span class="t2" id="taskSub">凑十法闯关 · 拖圆凑成十 · 6 道题 · 约 5 分钟</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="cat-home" id="catHomeCard" aria-label="我的星星人宠物"></section>
+    </div><!-- /tv-home-side -->
+    <div class="tv-home-main">
+    <div class="section-title"><h2>游戏地图</h2><span>每样 50+ 题，每局随机抽 8 题</span></div>
+    <section class="grid" id="gameGrid"></section>
+
+    <div class="section-title"><h2>逻辑大冒险</h2><span>每样 50+ 题 · 每局随机抽 6 题 · 动脑筋推理</span></div>
+    <section class="grid" id="logicGrid"></section>
+
+    <div class="section-title"><h2>贴纸图鉴</h2><span>累计答对 10 题，解锁一张贴纸</span></div>
+    <section class="stickers" id="stickerBook"></section>
+
+    <div class="parent-note">
+      <b>陪玩小提示：</b>让小九自己拖、自己数、自己转图形，答错了不用急，游戏会给提示让她再试一次，不扣星星。拖不动的时候，点一下圆片再点目标位置也可以。
+      题干有语音朗读，点「听一听」可以重听；如果电视没声音，用遥控器把音量调大一点。
+      12 个游戏每个有 50 道以上不重复的题目，每局随机抽题（课本游戏 8 题、逻辑游戏 6 题）、越往后越难；卡片上是累计答对数，累计答对 10 题解锁贴纸。
+      答对题星星人涨经验、赚小鱼干，完成一局后去「每日打卡」盖星星印，升级能长大、解锁装扮，断签不清零、不惩罚。星星、进度和宠物都保存在这台设备的浏览器里，换设备或清缓存会重新开始。
+    </div>
+    </div><!-- /tv-home-main -->
+   </div><!-- /tv-home-layout -->
+  </main>
+
+  <!-- ============ 游戏页 ============ -->
+  <main id="gameView">
+    <div class="game-top">
+      <button class="icon-btn" id="backBtn" aria-label="回到乐园">‹ 乐园</button>
+      <div class="game-title" id="gameTitle"></div>
+      <button class="icon-btn" id="soundBtn" aria-label="开关声音">声音开</button>
+    </div>
+    <div class="stage-pills" id="stagePills"></div>
+    <div class="dots" id="roundDots"></div>
+   <div class="tv-game-layout">
+    <section class="prompt-card">
+      <div class="prompt-row">
+        <p class="prompt" id="promptText"></p>
+        <button class="listen-btn" id="listenBtn">听一听</button>
+      </div>
+      <div class="stage-area" id="stageArea"></div>
+      <div class="feedback" id="feedback" role="status"></div>
+      <button class="next-btn" id="nextBtn">下一题 ›</button>
+    </section>
+    <aside class="tv-game-side">
+      <div class="game-cat-mini" id="gameCatMini" aria-label="宠物经验"></div>
+      <div class="tv-tip"><b>小提示</b><br>点「听一听」读题<br>拖不动就点选<br>答错了再试试</div>
+    </aside>
+   </div><!-- /tv-game-layout -->
+  </main>
+
+  <!-- ============ 星星人小屋页 ============ -->
+  <main id="catView">
+    <div class="game-top">
+      <button class="icon-btn" id="catBackBtn" aria-label="回到乐园">‹ 乐园</button>
+      <div class="game-title">星星人小屋</div>
+      <button class="icon-btn" id="catCheckBtn" aria-label="去打卡">打卡 ⭐</button>
+    </div>
+   <div class="tv-cat-layout">
+    <section class="cat-stage" id="catStage">
+      <div class="cat-bubble" id="catBubble">你好呀！我是星星人，每天陪你一起学数学！</div>
+      <div class="cat-scene" id="catScene" data-xing-state="idle">
+        <span class="cat-hint" aria-hidden="true">👆 点一点星星人</span>
+        <div class="xing-zone" id="xingZone" role="button" tabindex="0" aria-label="星星人：点一点它会蹦跳撒星星">
+          <div class="xing-shadow" aria-hidden="true"></div>
+          <div class="xing-pose" id="xingPose"><div class="xing-motion" id="xingMotion"><div class="xing-tap" id="xingTap">
+            <video class="xing-video" id="xingVideo" src="./assets/video/video-1.mp4"
+              poster="./assets/img/img-01.jpg"
+              muted loop playsinline preload="auto"
+              aria-label="戴着圣诞帽、围着红白围巾的星星人，正在呼吸、眨眼、歪头"></video>
+            <div class="xing-cape-host" id="xingCapeHost" aria-hidden="true"></div>
+            <div class="xing-outfit-host" id="xingOutfitHost" aria-hidden="true"></div>
+          </div></div></div>
+        </div>
+        <div class="xing-particles" id="xingParticles" aria-hidden="true"></div>
+        <div class="xing-yarn" id="xingYarn" aria-hidden="true"></div>
+        <div class="xing-fish" id="xingFish" aria-hidden="true">🐟</div>
+        <button class="cat-wake" id="xingWake" aria-label="点一下唤醒星星人">
+          <span class="wake-pill">▶ 点一下唤醒星星人<small>它睡着啦，点这里叫醒它</small></span>
+        </button>
+      </div>
+      <div class="cat-name-row"><span class="stage-badge" id="catStageBadge" aria-hidden="true"></span><span id="catNameLabel">团子</span>
+        <span class="lv-badge" id="catLvBadge">Lv.1</span>
+        <span class="stage-tag" id="catStageTag">小星星</span></div>
+      <div class="cat-home-sub" style="margin-top:5px">点一点星星人会蹦跳撒星星 · 摸摸、喂鱼干、玩毛线球都能涨经验</div>
+      <div class="cat-stats">
+        <div class="exp-bar"><i id="catExpFill" style="width:0%"></i></div>
+        <div class="cat-stats-sub"><span id="catExpText">经验 0 / 15</span>
+          <span id="catFishText">🐟 小鱼干 3 条</span></div>
+      </div>
+      <div class="name-chips" id="nameChips" aria-label="给宠物起名"></div>
+    </section>
+    <div class="tv-cat-side">
+    <div class="interact-row">
+      <button class="interact-btn pet" id="petBtn"><span class="emo">🤲</span>摸摸<small id="petBtnSub">+1 经验 · 今天还能摸 5 次</small></button>
+      <button class="interact-btn feed" id="feedBtn"><span class="emo">🐟</span>喂小鱼干<small>花 3 条 · +2 经验</small></button>
+      <button class="interact-btn ball" id="ballBtn"><span class="emo">🧶</span>玩毛线球<small id="ballBtnSub">+1 经验 · 今天还能玩 3 次</small></button>
+    </div>
+    <button class="check-banner" id="catCheckBanner">⭐ 每日打卡<small id="catCheckBannerSub">完成任意一局就能打卡，+5 经验</small></button>
+    </div><!-- /tv-cat-side -->
+   </div><!-- /tv-cat-layout -->
+    <div class="section-title"><h2>成长路线</h2><span>升级就能长大，越来越闪亮哦</span></div>
+    <section class="growth-route" id="growthRoute"></section>
+    <div class="section-title"><h2>换装衣橱</h2><span>点一下穿上，再点一下脱下</span></div>
+    <section class="wardrobe" id="wardrobe"></section>
+  </main>
+
+  <!-- ============ 打卡页 ============ -->
+  <main id="checkView">
+    <div class="game-top">
+      <button class="icon-btn" id="checkBackBtn" aria-label="回到乐园">‹ 乐园</button>
+      <div class="game-title">每日打卡</div>
+      <button class="icon-btn" id="checkCatBtn" aria-label="去看星星人">星星人 ⭐</button>
+    </div>
+   <div class="tv-check-layout">
+    <div class="tv-check-main">
+    <section class="check-summary">
+      <div class="check-stat"><div class="num" id="streakNum">0 天</div><div class="lab">连续打卡</div></div>
+      <div class="check-stat"><div class="num" id="totalCheckNum">0 天</div><div class="lab">累计打卡（不清零）</div></div>
+    </section>
+    <div class="section-title"><h2>今日小任务</h2><span>做完任意一局，就能打卡</span></div>
+    <section class="task-list" id="todayTasks"></section>
+    <button class="big-check-btn" id="doCheckBtn">⭐ 今日打卡<small>+5 经验，盖一个小星星印</small></button>
+    </div><!-- /tv-check-main -->
+    <div class="tv-check-side">
+    <div class="section-title"><h2>打卡日历</h2><span>星星印是打过卡的日子</span></div>
+    <section class="calendar" id="calendarBox"></section>
+    <div class="section-title"><h2>连续打卡奖励</h2><span>断了也没关系，累计天数不清零</span></div>
+    <section class="milestone-row" id="milestoneRow"></section>
+    </div><!-- /tv-check-side -->
+   </div><!-- /tv-check-layout -->
+  </main>
+</div>
+
+<div class="celebrate" id="celebrateBox" role="dialog" aria-label="宠物升级庆祝">
+  <div class="celebrate-rays"></div>
+  <div class="celebrate-card">
+    <h2 id="celebrateTitle">升级啦！</h2>
+    <div class="celebrate-cats" id="celebrateCats"></div>
+    <p id="celebrateText"></p>
+    <button class="celebrate-btn" id="celebrateBtn">太棒啦！</button>
+  </div>
+</div>
+
+
+<!-- 脚本：普通 script 按序加载（Chromium 66 兼容，勿用 ES Module）。
+     lib-three.min.js 为 Three.js 本地库（3D 图形/猫头鹰），其余见 README-WORKBUDDY.md -->
+<script src="./assets/js/lib-three.min.js"></script>
+<script src="./assets/js/01-core.js"></script>
+<script src="./assets/js/02-voice.js"></script>
+<script src="./assets/js/03-svg-catalog.js"></script>
+<script src="./assets/js/04-home-framework.js"></script>
+<script src="./assets/js/05-game-couten.js"></script>
+<script src="./assets/js/06-logic-tools.js"></script>
+<script src="./assets/js/07-question-bank.js"></script>
+<script src="./assets/js/08-game-render.js"></script>
+<script src="./assets/js/owl-model-data.js"></script>
+<script src="./assets/js/09-pet-star.js"></script>
+<script src="./assets/js/10-tv-remote.js"></script>
+<script src="./assets/js/11-tv-dpad.js"></script>
+</body>
+</html>

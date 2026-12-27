@@ -1167,13 +1167,13 @@ h1, h2, p { margin: 0; }
 .chapter-head { flex: none; display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
 .chapter-head h2 { font-size: 36px; font-weight: 900; line-height: 1.1; }
 .chapter-head p { margin-top: 6px; font-size: 20px; font-weight: 600; color: rgba(255, 255, 255, 0.6); }
-.chapter-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.chapter-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 
 .chapter-card {
   position: relative;
   min-width: 0;
   min-height: 0;
-  padding: 28px 26px 26px;
+  padding: 26px 22px 24px;
   border-radius: 32px;
   border: 2px solid rgba(255, 255, 255, 0.16);
   display: flex;
@@ -1187,6 +1187,7 @@ h1, h2, p { margin: 0; }
 .chapter-card.ch-letters { background: linear-gradient(165deg, rgba(255, 216, 77, 0.26), rgba(255, 150, 60, 0.1) 60%, rgba(255, 255, 255, 0.04)); border-color: rgba(255, 216, 77, 0.45); }
 .chapter-card.ch-words { background: linear-gradient(165deg, rgba(50, 199, 160, 0.26), rgba(50, 199, 160, 0.06) 60%, rgba(255, 255, 255, 0.04)); border-color: rgba(90, 225, 190, 0.4); }
 .chapter-card.ch-stories { background: linear-gradient(165deg, rgba(140, 123, 255, 0.3), rgba(140, 123, 255, 0.08) 60%, rgba(255, 255, 255, 0.04)); border-color: rgba(170, 156, 255, 0.45); }
+.chapter-card.ch-math { background: linear-gradient(165deg, rgba(255, 122, 107, 0.3), rgba(255, 159, 67, 0.1) 60%, rgba(255, 255, 255, 0.04)); border-color: rgba(255, 170, 120, 0.5); }
 
 .ch-top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
 .ch-kicker { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); font-size: 19px; font-weight: 800; letter-spacing: 1px; }
@@ -1204,9 +1205,11 @@ h1, h2, p { margin: 0; }
 .ch-letters .ch-emoji { background: linear-gradient(145deg, #FFE27A, #FFB84D); }
 .ch-words .ch-emoji { background: linear-gradient(145deg, #7CF0C4, #2BB894); }
 .ch-stories .ch-emoji { background: linear-gradient(145deg, #B9AEFF, #7C6BFF); }
+.ch-math .ch-emoji { background: linear-gradient(145deg, #FFC38B, #FF7A6B); }
 .ch-letters .ch-kicker { color: #FFE391; }
 .ch-words .ch-kicker { color: #8FF2D2; }
 .ch-stories .ch-kicker { color: #C9C0FF; }
+.ch-math .ch-kicker { color: #FFD0B8; }
 .ch-name { margin-top: 18px; font-size: 48px; font-weight: 900; line-height: 1.1; }
 .ch-en { margin-top: 6px; font-size: 22px; font-weight: 700; color: rgba(255, 255, 255, 0.64); }
 .ch-desc { margin-top: 16px; font-size: 25px; font-weight: 600; line-height: 1.5; color: rgba(255, 255, 255, 0.84); }
@@ -1220,6 +1223,7 @@ h1, h2, p { margin: 0; }
 .ch-letters .ch-foot { color: #FFE391; }
 .ch-words .ch-foot { color: #8FF2D2; }
 .ch-stories .ch-foot { color: #C9C0FF; }
+.ch-math .ch-foot { color: #FFD0B8; }
 
 /* ---------- 字母表 A–Z ---------- */
 .letters-screen { padding-bottom: 44px; display: flex; flex-direction: column; }
@@ -1464,13 +1468,22 @@ h1, h2, p { margin: 0; }
 }
 .cheer-popper.l { left: 34px; }
 .cheer-popper.r { right: 34px; }
-.cheer-popper.r img { transform: scaleX(-1); }
+/* 右侧礼花筒水平镜像（v3.8.1）：礼花筒本身就是 <img class="cheer-popper r">，没有子元素，
+ * 且 transform 被动画占用，所以用单独的关键帧在每帧最外层加 scaleX(-1) 实现镜像，彩纸向内喷。 */
+.cheer-popper.r { animation-name: cheerPopR; }
 @keyframes cheerPop {
   0% { opacity: 0; transform: scale(0.3) rotate(-14deg); }
   22% { opacity: 1; transform: scale(1.14) rotate(8deg); }
   38% { transform: scale(1) rotate(0deg); }
   78% { opacity: 1; transform: scale(1) rotate(0deg); }
   100% { opacity: 0; transform: scale(0.86) rotate(0deg) translateY(26px); }
+}
+@keyframes cheerPopR {
+  0% { opacity: 0; transform: scaleX(-1) scale(0.3) rotate(-14deg); }
+  22% { opacity: 1; transform: scaleX(-1) scale(1.14) rotate(8deg); }
+  38% { transform: scaleX(-1) scale(1) rotate(0deg); }
+  78% { opacity: 1; transform: scaleX(-1) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scaleX(-1) scale(0.86) rotate(0deg) translateY(26px); }
 }
 .cheer-side { position: absolute; bottom: 0; width: 0; height: 0; }
 .cheer-side.l { left: 96px; }
