@@ -106,6 +106,8 @@ starbud-english-tv/
 ├── app.js                  由 app.src.js 经 esbuild 转译（目标 chrome66）生成，请勿手改
 ├── manifest.webmanifest    PWA 清单
 ├── sw.js                   离线 Service Worker（预缓存 + 同源缓存优先 + 小文件内存缓存 + math/ 目录离线回退，版本 v3.10.0-2026-12-27）
+├── backup.html             进度备份小工具（把本机 localStorage 显示成恢复码，不参与预缓存、不联网上传）
+├── restore.html            进度恢复小工具（restore.html#<恢复码> 写入 localStorage 后跳回首页；换浏览器 / 重装时用）
 ├── package.json            devDependencies：esbuild（仅重新生成 app.js 时需要）
 ├── precache.json           预缓存清单（1864 项：英语 1390 项［13 个基础文件 / 数据 / 图标 / 说明文件 + 2 个内嵌音标字体 woff2 + 955 条 mp3（108 条上游 + 26 条 f_letter + 369 条 f_word + 370 条 f_zh + 46 条 q_zh + 36 条 qa_ 答案英文）+ 320 个 SVG（263 个 Twemoji + 57 个自绘 x-*.svg）+ 100 张实物照片 WebP］+ 数学乐园 math/ 474 项［1 页面 + 13 脚本 + 2 样式 + 445 语音 mp3 + 1 视频 mp4 + 12 图片］）
 ├── math/                   内置「小九数学乐园」（v3.9.0 由 Muse 独立版 math-space.zip 迁入，纯静态离线可用）
