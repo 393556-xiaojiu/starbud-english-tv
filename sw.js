@@ -92,10 +92,19 @@
  *      与「下一题」都在右侧栏内、不压字幕、不出屏幕；
  *   3) 仅改 annotate.js / math/index.html / math/assets/js/04-home-framework.js / math/assets/css/tv-layout.css，
  *      资源数量不变，预缓存仍 1919 项。缓存名随版本升级。
+ * v3.11.10 常用单词两处修复（用户反馈：数字 one 第一次点不读、点别的再回来才读；只听了 1–10，选一选里却抽到 sixteen / 45 / thirty）：
+ *   1) 首次点不读：stopHard() 原来在打断上一段时 removeAttribute('src') + load() 清空播放器，紧接 playFile()
+ *      又设新 src + load() + play()，老旧电视 WebView 66 上换源竞态会让第一次 play() 偶发被打断 / 拒绝；
+ *      现 stopHard() 只 pause() 不清源，playFile() 失败自动 120ms 后重试一次（重新设源 load() + play()），
+ *      仍失败才回退到系统朗读，playWord() 末尾补 catch 兜底（去掉“正在读”、提示重听）；
+ *   2) 小测只考已听词：makeWQuiz() 原来从整类 50 词随机抽题与干扰项，不看已听记录；现新增 wQuizSeenWords()
+ *      过滤 seen，题池与 3 个选项都只来自已听词，至少听过 3 个词才能开测（不够时留在分类页并 toast 提示），
+ *      题数 = 已听词数（最多 10 题），满分仍按 10 星累计；
+ *   3) 仅改 app.src.js（重建 app.js）/ sw.js / package.json / scripts/e2e-tv.mjs，资源数量不变，预缓存仍 1919 项。缓存名随版本升级。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.9-2026-12-28';
+const SW_VERSION = 'v3.11.10-2026-12-28';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

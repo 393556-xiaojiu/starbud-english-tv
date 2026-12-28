@@ -31,6 +31,8 @@
     game: null,
     lastGameResult: null,
     wordPage: 0,
+    /* v3.11.10：跳回分类页后要提示的一句话（如听过的词不足 3 个不能开小测） */
+    pendingToast: "",
     autoplayLetterId: null,
     play: { mode: null, paraIndex: -1 },
     autoplayLessonId: null
@@ -255,8 +257,6 @@
     }
     try {
       player.pause();
-      player.removeAttribute("src");
-      player.load();
     } catch {
     }
     if ("speechSynthesis" in window) {
@@ -276,40 +276,70 @@
       if (!(clip == null ? void 0 : clip.file)) return resolve({ ok: false, cancelled: false });
       let settled = false;
       let raf = 0;
+      let retryTimer = 0;
+      let attempts = 0;
       const finish = (ok) => {
         if (settled) return;
         settled = true;
         cancelAnimationFrame(raf);
+        clearTimeout(retryTimer);
         player.onended = null;
         player.onerror = null;
         if (activeCancel === cancel) activeCancel = null;
         resolve({ ok, cancelled: token !== audioToken });
       };
-      const cancel = (ok) => finish(ok);
+      const cancel = () => finish(false);
       activeCancel = cancel;
-      player.onended = () => finish(true);
-      player.onerror = () => finish(false);
-      try {
-        player.src = `audio/${clip.file}`;
-        player.currentTime = 0;
-        player.load();
-        const speed = Math.max(0.5, Math.min(2, Number(rate) || 1));
-        player.defaultPlaybackRate = speed;
-        player.playbackRate = speed;
-        if ("preservesPitch" in player) player.preservesPitch = true;
-        else if ("webkitPreservesPitch" in player) player.webkitPreservesPitch = true;
-      } catch {
-        finish(false);
-        return;
-      }
       const loop = () => {
         if (settled) return;
         if (onTime) onTime(player.currentTime);
         raf = requestAnimationFrame(loop);
       };
-      Promise.resolve(player.play()).then(() => {
-        raf = requestAnimationFrame(loop);
-      }).catch(() => finish(false));
+      const start = () => {
+        if (settled || token !== audioToken) return;
+        attempts += 1;
+        const retry = () => {
+          if (settled || token !== audioToken) return;
+          if (attempts < 2) {
+            clearTimeout(retryTimer);
+            retryTimer = setTimeout(start, 120);
+          } else {
+            finish(false);
+          }
+        };
+        try {
+          player.onended = () => finish(true);
+          player.onerror = retry;
+          const speed = Math.max(0.5, Math.min(2, Number(rate) || 1));
+          player.defaultPlaybackRate = speed;
+          player.playbackRate = speed;
+          if ("preservesPitch" in player) player.preservesPitch = true;
+          else if ("webkitPreservesPitch" in player) player.webkitPreservesPitch = true;
+          player.src = `audio/${clip.file}`;
+          try {
+            player.currentTime = 0;
+          } catch {
+          }
+          try {
+            player.load();
+          } catch {
+          }
+          let playResult;
+          try {
+            playResult = player.play();
+          } catch (err) {
+            playResult = Promise.reject(err);
+          }
+          Promise.resolve(playResult).then(() => {
+            if (settled || token !== audioToken) return;
+            cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(loop);
+          }).catch(retry);
+        } catch (err) {
+          retry();
+        }
+      };
+      start();
     });
   }
   function speakText(text, token, lang = "en-US", rate = 1) {
@@ -1432,6 +1462,14 @@
       if (wasNew && rec.seen.length === cat.words.length && state.route.name === "wordcat" && state.route.id === catId) {
         showToast(`🎉 ${cat.zh}单词都听完啦！按右方向键去“听一听 · 选图片”练一练`);
       }
+    }).catch(() => {
+      if (token !== audioToken) return;
+      if (target == null ? void 0 : target.isConnected) {
+        target.classList.remove("is-playing");
+        const stateEl = target.querySelector(".word-state");
+        if (stateEl) stateEl.textContent = "🔊 再按一次重听";
+      }
+      showToast("电视浏览器暂时无法播放声音，请检查音量");
     });
   }
   const WORDS_PER_PAGE = 10;
@@ -1526,11 +1564,16 @@
           <div class="word-grid">${cards}</div>
         </main>
         <footer class="lesson-actions">
-          <div class="lesson-tip">每页 10 个词，<b>◀ ▶</b> 可翻页；按 <b>OK</b> 先读中文再读两遍英文，听完去练一练</div>
+          <div class="lesson-tip">每页 10 个词，<b>◀ ▶</b> 可翻页；按 <b>OK</b> 先读中文再读两遍英文；小测只考听过的词</div>
           <button class="btn btn-accent focusable" data-action="start-wordquiz" data-id="${cat.id}">🧩 听一听 · 选图片 →</button>
         </footer>
       </div>`;
     focusBySelector("[data-autofocus]");
+    if (state.pendingToast) {
+      const notice = state.pendingToast;
+      state.pendingToast = "";
+      showToast(notice);
+    }
   }
   function shuffleList(list) {
     const arr = [...list];
@@ -1540,12 +1583,21 @@
     }
     return arr;
   }
+  const WQUIZ_MIN_SEEN = 3;
+  function wQuizSeenWords(catId) {
+    const cat = findCat(catId);
+    if (!cat) return [];
+    const seenSet = new Set(getWordRecord(catId, cat.words.length).seen);
+    return cat.words.filter((word) => seenSet.has(word.id));
+  }
   function makeWQuiz(catId) {
     const cat = findCat(catId);
     if (!cat) return null;
-    const pool = cat.words.length <= QUIZ_SIZE ? [...cat.words] : shuffleList(cat.words).slice(0, QUIZ_SIZE);
+    const seenWords = wQuizSeenWords(catId);
+    if (seenWords.length < WQUIZ_MIN_SEEN) return null;
+    const pool = seenWords.length <= QUIZ_SIZE ? [...seenWords] : shuffleList(seenWords).slice(0, QUIZ_SIZE);
     const questions = pool.map((word) => {
-      const distractors = shuffleList(cat.words.filter((item) => item.id !== word.id)).slice(0, 2);
+      const distractors = shuffleList(seenWords.filter((item) => item.id !== word.id)).slice(0, 2);
       return { word, options: shuffleList([word, ...distractors]) };
     });
     return { catId, index: 0, questions, answers: [], feedback: null };
@@ -1650,14 +1702,15 @@
     const quiz = state.wquiz;
     const cat = findCat(quiz == null ? void 0 : quiz.catId);
     if (!cat || !quiz) return;
-    const total = quiz.questions.length;
+    const qCount = quiz.questions.length;
+    const starMax = quizTotal(cat);
     const correct = quiz.answers.filter((a) => a.correct).length;
-    const rec = getWordRecord(cat.id, total);
-    const prevBest = Math.min(total, rec.bestStars);
-    const bestStars = Math.max(prevBest, correct);
-    state.found.words[cat.id] = { seen: rec.seen, bestStars, attempts: rec.attempts + 1, total };
+    const rec = getWordRecord(cat.id, cat.words.length);
+    const prevBest = Math.min(starMax, rec.bestStars);
+    const bestStars = Math.max(prevBest, Math.min(starMax, correct));
+    state.found.words[cat.id] = { seen: rec.seen, bestStars, attempts: rec.attempts + 1, total: starMax };
     saveProgress();
-    state.lastWResult = { catId: cat.id, correct, total, stars: correct, bestStars, isNewBest: correct > prevBest };
+    state.lastWResult = { catId: cat.id, correct, total: qCount, stars: Math.min(starMax, correct), bestStars, isNewBest: correct > prevBest };
     sfx("complete");
     location.hash = `#/wordresult/${cat.id}`;
   }
@@ -1685,9 +1738,10 @@
     state.wquiz = null;
     state.route = { name: "wordresult", id: catId };
     const f = state.data.foundations;
-    const total = quizTotal(cat);
-    const saved = getWordRecord(catId, total);
-    const result = state.lastWResult && state.lastWResult.catId === catId ? state.lastWResult : { catId, correct: Math.min(total, saved.bestStars), total, stars: Math.min(total, saved.bestStars), bestStars: saved.bestStars, isNewBest: false };
+    const maxStars = quizTotal(cat);
+    const saved = getWordRecord(catId, maxStars);
+    const result = state.lastWResult && state.lastWResult.catId === catId ? state.lastWResult : { catId, correct: Math.min(maxStars, saved.bestStars), total: maxStars, stars: Math.min(maxStars, saved.bestStars), bestStars: saved.bestStars, isNewBest: false };
+    const total = Math.max(1, Math.min(maxStars, Number(result.total) || maxStars));
     const ci = f.categories.findIndex((item) => item.id === catId);
     const nextCat = f.categories[ci + 1] || null;
     const starsHtml = Array.from({ length: total }, (_, i) => `<span class="result-star ${i < result.stars ? "on" : ""}">★</span>`).join("");
@@ -2351,7 +2405,8 @@
       }
       state.wquiz = makeWQuiz(id);
       if (!state.wquiz) {
-        location.replace("#/words");
+        state.pendingToast = "先点单词听一听（至少 3 个），再来「听一听 · 选图片」吧";
+        location.replace(`#/wordcat/${id}`);
         return;
       }
       renderWordQuiz({ autoplay: true });
@@ -2743,6 +2798,10 @@
       case "start-wordquiz": {
         const id = button.dataset.id;
         if (!findCat(id)) return;
+        if (wQuizSeenWords(id).length < WQUIZ_MIN_SEEN) {
+          showToast("先点单词听一听（至少 3 个），再来「听一听 · 选图片」吧");
+          break;
+        }
         location.hash = `#/wordquiz/${id}`;
         break;
       }

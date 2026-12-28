@@ -34,6 +34,8 @@
     game: null,
     lastGameResult: null,
     wordPage: 0,
+    /* v3.11.10：跳回分类页后要提示的一句话（如听过的词不足 3 个不能开小测） */
+    pendingToast: '',
     autoplayLetterId: null,
     play: { mode: null, paraIndex: -1 },
     autoplayLessonId: null,
@@ -265,10 +267,12 @@
       activeCancel = null;
       cancel(false);
     }
+    /* v3.11.10：只暂停，不再 removeAttribute('src') + load()。
+       旧电视 WebView（Chrome 66）在空 src 上 load() 之后紧接着设置新 src + load() + play() 存在竞态：
+       进入分类页后第一次点单词时 play() 偶发被前一次 load 打断 / 拒绝，表现为“第一次点不读，
+       点别的词再回来才读”。保留媒体元素已加载的状态（只 pause）后，下次换源播放一次成功。 */
     try {
       player.pause();
-      player.removeAttribute('src');
-      player.load();
     } catch { /* ignore */ }
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
@@ -286,41 +290,67 @@
       if (!clip?.file) return resolve({ ok: false, cancelled: false });
       let settled = false;
       let raf = 0;
+      let retryTimer = 0;
+      let attempts = 0;
       const finish = ok => {
         if (settled) return;
         settled = true;
         cancelAnimationFrame(raf);
+        clearTimeout(retryTimer);
         player.onended = null;
         player.onerror = null;
         if (activeCancel === cancel) activeCancel = null;
         resolve({ ok, cancelled: token !== audioToken });
       };
-      const cancel = ok => finish(ok);
+      const cancel = () => finish(false);
       activeCancel = cancel;
-      player.onended = () => finish(true);
-      player.onerror = () => finish(false);
-      try {
-        player.src = `audio/${clip.file}`;
-        player.currentTime = 0;
-        player.load();
-        /* v3.8.0：按需放慢语速（句子故事 0.8 倍），保持原音调不发尖 */
-        const speed = Math.max(0.5, Math.min(2, Number(rate) || 1));
-        player.defaultPlaybackRate = speed;
-        player.playbackRate = speed;
-        if ('preservesPitch' in player) player.preservesPitch = true;
-        else if ('webkitPreservesPitch' in player) player.webkitPreservesPitch = true;
-      } catch {
-        finish(false);
-        return;
-      }
       const loop = () => {
         if (settled) return;
         if (onTime) onTime(player.currentTime);
         raf = requestAnimationFrame(loop);
       };
-      Promise.resolve(player.play())
-        .then(() => { raf = requestAnimationFrame(loop); })
-        .catch(() => finish(false));
+      /* v3.11.10：旧电视 WebView 首次换源播放偶发 play() 被中断 / 拒绝（AbortError / NotAllowedError）：
+         失败后等 120ms 重新设置音源再试一次，仍失败才交给 say() 回退系统朗读 */
+      const start = () => {
+        if (settled || token !== audioToken) return;
+        attempts += 1;
+        const retry = () => {
+          if (settled || token !== audioToken) return;
+          if (attempts < 2) {
+            clearTimeout(retryTimer);
+            retryTimer = setTimeout(start, 120);
+          } else {
+            finish(false);
+          }
+        };
+        try {
+          player.onended = () => finish(true);
+          player.onerror = retry;
+          /* v3.8.0：按需放慢语速（句子故事 0.8 倍），保持原音调不发尖 */
+          const speed = Math.max(0.5, Math.min(2, Number(rate) || 1));
+          player.defaultPlaybackRate = speed;
+          player.playbackRate = speed;
+          if ('preservesPitch' in player) player.preservesPitch = true;
+          else if ('webkitPreservesPitch' in player) player.webkitPreservesPitch = true;
+          player.src = `audio/${clip.file}`;
+          try { player.currentTime = 0; } catch { /* ignore */ }
+          try { player.load(); } catch { /* ignore */ }
+          let playResult;
+          try {
+            playResult = player.play();
+          } catch (err) {
+            playResult = Promise.reject(err);
+          }
+          Promise.resolve(playResult).then(() => {
+            if (settled || token !== audioToken) return;
+            cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(loop);
+          }).catch(retry);
+        } catch (err) {
+          retry();
+        }
+      };
+      start();
     });
   }
 
@@ -1470,6 +1500,15 @@
       if (wasNew && rec.seen.length === cat.words.length && state.route.name === 'wordcat' && state.route.id === catId) {
         showToast(`🎉 ${cat.zh}单词都听完啦！按右方向键去“听一听 · 选图片”练一练`);
       }
+    }).catch(() => {
+      /* v3.11.10：播放链路异常兜底，别让卡片一直停在“正在读” */
+      if (token !== audioToken) return;
+      if (target?.isConnected) {
+        target.classList.remove('is-playing');
+        const stateEl = target.querySelector('.word-state');
+        if (stateEl) stateEl.textContent = '🔊 再按一次重听';
+      }
+      showToast('电视浏览器暂时无法播放声音，请检查音量');
     });
   }
 
@@ -1569,11 +1608,16 @@
           <div class="word-grid">${cards}</div>
         </main>
         <footer class="lesson-actions">
-          <div class="lesson-tip">每页 10 个词，<b>◀ ▶</b> 可翻页；按 <b>OK</b> 先读中文再读两遍英文，听完去练一练</div>
+          <div class="lesson-tip">每页 10 个词，<b>◀ ▶</b> 可翻页；按 <b>OK</b> 先读中文再读两遍英文；小测只考听过的词</div>
           <button class="btn btn-accent focusable" data-action="start-wordquiz" data-id="${cat.id}">🧩 听一听 · 选图片 →</button>
         </footer>
       </div>`;
     focusBySelector('[data-autofocus]');
+    if (state.pendingToast) {
+      const notice = state.pendingToast;
+      state.pendingToast = '';
+      showToast(notice);
+    }
   }
 
   /* ---------------- 第 2 站：听一听 · 选图片（单词小测） ---------------- */
@@ -1586,13 +1630,27 @@
     return arr;
   }
 
+  /* v3.11.10：小测只考已经听过的词（原来从整类 50 词随机抽题 + 干扰项也取整类，
+     才听完 1–10 也会抽到 sixteen / forty-five / thirty 这种没学过的词）；
+     至少听过 3 个词才能出三选一（每题 3 个选项都来自已听词，不拿没学过的词凑数） */
+  const WQUIZ_MIN_SEEN = 3;
+
+  function wQuizSeenWords(catId) {
+    const cat = findCat(catId);
+    if (!cat) return [];
+    const seenSet = new Set(getWordRecord(catId, cat.words.length).seen);
+    return cat.words.filter(word => seenSet.has(word.id));
+  }
+
   function makeWQuiz(catId) {
     const cat = findCat(catId);
     if (!cat) return null;
-    /* 词多时每轮随机抽 10 题，避免一次测 50 题太久；干扰项仍从本类全部词里随机挑 */
-    const pool = cat.words.length <= QUIZ_SIZE ? [...cat.words] : shuffleList(cat.words).slice(0, QUIZ_SIZE);
+    const seenWords = wQuizSeenWords(catId);
+    if (seenWords.length < WQUIZ_MIN_SEEN) return null;
+    /* 听过的词超过 10 个时每轮随机抽 10 题，避免一次测 50 题太久；干扰项只从已听词里挑 */
+    const pool = seenWords.length <= QUIZ_SIZE ? [...seenWords] : shuffleList(seenWords).slice(0, QUIZ_SIZE);
     const questions = pool.map(word => {
-      const distractors = shuffleList(cat.words.filter(item => item.id !== word.id)).slice(0, 2);
+      const distractors = shuffleList(seenWords.filter(item => item.id !== word.id)).slice(0, 2);
       return { word, options: shuffleList([word, ...distractors]) };
     });
     return { catId, index: 0, questions, answers: [], feedback: null };
@@ -1707,14 +1765,17 @@
     const quiz = state.wquiz;
     const cat = findCat(quiz?.catId);
     if (!cat || !quiz) return;
-    const total = quiz.questions.length;
+    /* v3.11.10：小测题数 = 已听词数（最多 10 题），满分星数仍按 quizTotal(cat)（10 星）累计，
+       听更多词后小测题数跟着变多，攒满 10 星 */
+    const qCount = quiz.questions.length;
+    const starMax = quizTotal(cat);
     const correct = quiz.answers.filter(a => a.correct).length;
-    const rec = getWordRecord(cat.id, total);
-    const prevBest = Math.min(total, rec.bestStars);
-    const bestStars = Math.max(prevBest, correct);
-    state.found.words[cat.id] = { seen: rec.seen, bestStars, attempts: rec.attempts + 1, total };
+    const rec = getWordRecord(cat.id, cat.words.length);
+    const prevBest = Math.min(starMax, rec.bestStars);
+    const bestStars = Math.max(prevBest, Math.min(starMax, correct));
+    state.found.words[cat.id] = { seen: rec.seen, bestStars, attempts: rec.attempts + 1, total: starMax };
     saveProgress();
-    state.lastWResult = { catId: cat.id, correct, total, stars: correct, bestStars, isNewBest: correct > prevBest };
+    state.lastWResult = { catId: cat.id, correct, total: qCount, stars: Math.min(starMax, correct), bestStars, isNewBest: correct > prevBest };
     sfx('complete');
     location.hash = `#/wordresult/${cat.id}`;
   }
@@ -1739,11 +1800,13 @@
     state.route = { name: 'wordresult', id: catId };
 
     const f = state.data.foundations;
-    const total = quizTotal(cat);
-    const saved = getWordRecord(catId, total);
+    const maxStars = quizTotal(cat);
+    const saved = getWordRecord(catId, maxStars);
     const result = state.lastWResult && state.lastWResult.catId === catId
       ? state.lastWResult
-      : { catId, correct: Math.min(total, saved.bestStars), total, stars: Math.min(total, saved.bestStars), bestStars: saved.bestStars, isNewBest: false };
+      : { catId, correct: Math.min(maxStars, saved.bestStars), total: maxStars, stars: Math.min(maxStars, saved.bestStars), bestStars: saved.bestStars, isNewBest: false };
+    /* 刚做完的一轮按实际题数展示星数（如只听了 3 个词就是 3 / 3 题），重开成绩页按存档最好成绩（x / 10） */
+    const total = Math.max(1, Math.min(maxStars, Number(result.total) || maxStars));
     const ci = f.categories.findIndex(item => item.id === catId);
     const nextCat = f.categories[ci + 1] || null;
 
@@ -2395,8 +2458,13 @@
     }
     if (name === 'wordquiz') {
       if (!findCat(id)) { location.replace('#/words'); return; }
+      /* v3.11.10：只考听过的词；听过的不足 3 个出不了三选一，回分类页提示先去听单词 */
       state.wquiz = makeWQuiz(id);
-      if (!state.wquiz) { location.replace('#/words'); return; }
+      if (!state.wquiz) {
+        state.pendingToast = '先点单词听一听（至少 3 个），再来「听一听 · 选图片」吧';
+        location.replace(`#/wordcat/${id}`);
+        return;
+      }
       renderWordQuiz({ autoplay: true });
       return;
     }
@@ -2769,6 +2837,11 @@
       case 'start-wordquiz': {
         const id = button.dataset.id;
         if (!findCat(id)) return;
+        /* v3.11.10：小测只考听过的词，听过的不足 3 个时先回单词卡听几个词 */
+        if (wQuizSeenWords(id).length < WQUIZ_MIN_SEEN) {
+          showToast('先点单词听一听（至少 3 个），再来「听一听 · 选图片」吧');
+          break;
+        }
         location.hash = `#/wordquiz/${id}`;
         break;
       }
