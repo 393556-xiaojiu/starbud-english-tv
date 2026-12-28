@@ -72,10 +72,19 @@
  *   答题前只显示小青蛙和它站着的数字，不再画橙色跳跃虚线弧，也不在落点放“?”虚线框；
  *   小朋友自己一格一格数着拖，答对后才画出从起点到落点的虚线弧并把数字牌移到落点。
  *   仅改数学 08-game-render.js 与 base.css，资源数量不变，预缓存仍 1918 项。
+ * v3.11.8 课堂标注（家长讲解题目用红笔圈画）：
+ *   1) 新增 annotate.js：右下角竖排「标注 / 退出标注」「清除」工具条 + 全屏透明画布（红笔白边，
+ *      支持鼠标 / 触摸书写），页面滚动时笔迹跟随内容；换题 / 换页 / 回首页自动清空（英语 scene
+ *      重渲染 16 处 + 数学 renderQuestion / hideAllViews / finishGame / coutenRound 均已接入）；
+ *   2) 鼠标映射：前进侧键（button 4 或 KEYCODE_FORWARD 125）开关标注；滚轮中键单击 / 右键单击
+ *      （需在 TV Bro 关闭「鼠标右键返回」）或点「清除」擦掉；Esc 退出标注（不删笔迹）；
+ *   3) TV Bro 把鼠标后退侧键直接当系统 Back（松手即开关顶部状态栏），无法区分单击 / 双击，
+ *      网页也收不到该键，因此后退侧键保持原样弹状态栏，不用于标注 / 清除；
+ *   4) 预缓存新增 ./annotate.js，1918 → 1919 项（英语 1400 + 数学 519）。缓存名随版本升级。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.7-2026-12-28';
+const SW_VERSION = 'v3.11.8-2026-12-28';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

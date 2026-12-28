@@ -616,6 +616,7 @@ function updateGameCatMini(){
 /* ---- 页面切换 ---- */
 function hideAllViews(){
   pauseCatVideo();
+  if (window.Annot) window.Annot.autoClear();
   $("homeView").style.display="none";
   $("gameView").style.display="none";
   $("catView").style.display="none";

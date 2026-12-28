@@ -122,6 +122,7 @@ function renderDots(total, current){
 }
 function finishGame(extraText){
   petOnFinish();
+  if (window.Annot) window.Annot.autoClear();
   var g=gameById(session.id);
   var gotSticker = !!save.stickers[session.id];
   var correctTotal = save.correct[session.id]||0;

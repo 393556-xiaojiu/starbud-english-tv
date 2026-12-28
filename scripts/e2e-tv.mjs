@@ -1089,10 +1089,10 @@ const photoLoad = await page.evaluate(async (files) => {
 check('v3.11.3 水果 50 + 身体 50 词全部为透明底实物照片：「水果」「身体」两类 foundations.json 的 emoji 键均为 p:fruit-<slug> / p:body-<slug>（50 + 50），emoji-map.js 里全部指向 p-*.png（已无任何 p-*.webp 引用），旧 x:fruit-* / x:body-* 键已清除', photoKeys.length === 100 && photoKeyBad.length === 0 && photoFiles.length === 100 && allOldGone && oldWebpLeft.length === 0 && photoFiles.every(f => /^p-(fruit|body)-[a-z]+\.png$/.test(f)), JSON.stringify({ keys: photoKeys.length, files: photoFiles.length, bad: photoKeyBad.slice(0, 5), allOldGone, oldWebpLeft: oldWebpLeft.slice(0, 5) }));
 check('v3.11.3 透明 PNG 资源：100 张 p-*.png 均可访问、content-type=image/png、PNG 签名合法、每张 320×320、全部为带 tRNS 的调色板透明图（去掉了白底）、单张 ≥ 2 KB 且合计 ≤ 3 MB', photoLoad.count === 100 && photoLoad.bad.length === 0 && photoLoad.withTrns === 100 && photoLoad.bytes > 1500000 && photoLoad.bytes <= 3000000 && photoLoad.dimsSample['p-fruit-loquat.png'] === '320x320' && photoLoad.dimsSample['p-body-eyebrow.png'] === '320x320' && photoLoad.dimsSample['p-fruit-watermelon.png'] === '320x320', JSON.stringify({ count: photoLoad.count, bad: photoLoad.bad.slice(0, 5), bytes: photoLoad.bytes, withTrns: photoLoad.withTrns, sample: photoLoad.dimsSample, meta: photoLoad.metaSample }));
 
-/* ---------- Service Worker 离线缓存（v3.11.7：1918 项 = 1399 项英语资源 + 519 项数学乐园 math/：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片） ---------- */
+/* ---------- Service Worker 离线缓存（v3.11.8：1919 项 = 1400 项英语资源 + 519 项数学乐园 math/：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片） ---------- */
 const swSource = await (await fetch(BASE + 'sw.js')).text();
 const swCode = swSource.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-check("v3.11.7 Service Worker：缓存名升级为 v3.11.7（旧缓存自动清理；数轴小青蛙答题前不再显示答案弧线，资源仍 1918 项），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.7-2026-12-28'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
+check("v3.11.8 Service Worker：缓存名升级为 v3.11.8（旧缓存自动清理；新增课堂标注脚本 annotate.js，资源 1919 项），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.8-2026-12-28'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -1168,6 +1168,7 @@ const swInfo = await page.evaluate(async (base) => {
     hasZhBeige: urls.some(u => u.endsWith('/f_zh_beige.mp3')),
     hasWordCyan: urls.some(u => u.endsWith('/f_word_cyan.mp3')),
     hasZhCyan: urls.some(u => u.endsWith('/f_zh_cyan.mp3')),
+    hasAnnotate: urls.some(u => u.endsWith('/annotate.js')),
     hasFontRegular: urls.some(u => u.endsWith('fonts/ipa-regular.woff2')),
     hasFontBold: urls.some(u => u.endsWith('fonts/ipa-bold.woff2')),
     fonts: urls.filter(u => u.includes('/fonts/')).map(u => u.replace(/^.*\/fonts\//, '')),
@@ -1176,7 +1177,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('v3.11.7 离线缓存仍为全部 1918 项（英语 1399 项：13 页面/数据 + 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片，含新增 00-pinyin.js 与 v489.mp3），仅保留 v3.11.7 缓存', swInfo.count === 1918 && swInfo.expected === 1918 && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.7-2026-12-28' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
+check('v3.11.8 离线缓存为全部 1919 项（英语 1400 项：14 页面/数据/脚本（新增课堂标注 annotate.js）+ 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片），仅保留 v3.11.8 缓存', swInfo.count === 1919 && swInfo.expected === 1919 && swInfo.hasAnnotate === true && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.8-2026-12-28' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, hasAnnotate: swInfo.hasAnnotate, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
 /* ---------- v3.8.0：故事答对英文朗读（36 条答案语音）+ 听读慢速 + 答对喝彩 ---------- */
 const ansAnswers = [...new Set(lessons.flatMap(l => l.quiz.filter(q => q.type === 'image_choice').map(q => q.answer)))];
 const ansLoad = await page.evaluate(async (list) => {
@@ -1492,12 +1493,109 @@ const m317 = await page.evaluate(async () => {
   };
   return { before, mid, after };
 });
+/* ---------- v3.11.8 课堂标注（数学页运行时） ---------- */
+const mA0 = await page.evaluate(() => {
+  const has = !!(window.Annot && document.getElementById('annotCanvas') && document.getElementById('annotBar') && document.getElementById('annotToggle') && document.getElementById('annotClear'));
+  if (Annot.isOn()) Annot.disable();
+  Annot.clear();
+  document.body.dispatchEvent(new MouseEvent('mousedown', { button: 4, bubbles: true, cancelable: true }));
+  return { has: has, on: Annot.isOn(), pe: document.getElementById('annotCanvas').style.pointerEvents, btn: document.getElementById('annotToggle').textContent, toast: document.getElementById('annotToast').textContent };
+});
+await page.mouse.move(560, 420);
+await page.mouse.down();
+await page.mouse.move(760, 500, { steps: 10 });
+await page.mouse.move(920, 430, { steps: 10 });
+await page.mouse.up();
+const beforeAnnotClickTitle = await page.evaluate(() => document.getElementById('promptText').textContent);
+const mA1 = await page.evaluate(() => {
+  const c = document.getElementById('annotCanvas'); const ctx = c.getContext('2d');
+  const sx = Math.min(600, c.width - 1), sy = Math.min(400, c.height - 1);
+  const w = Math.min(360, c.width - sx), h = Math.min(160, c.height - sy);
+  const d = ctx.getImageData(sx, sy, w, h).data; let red = 0, white = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i] > 200 && d[i + 1] < 90 && d[i + 2] < 90 && d[i + 3] > 180) red++;
+    if (d[i] > 220 && d[i + 1] > 220 && d[i + 2] > 220 && d[i + 3] > 120) white++;
+  }
+  return { on: Annot.isOn(), n: Annot.strokeCount(), red: red, white: white, btn: document.getElementById('annotToggle').textContent, pe: c.style.pointerEvents };
+});
+// 标注模式下点击页面：画布拦住点击（只多一笔，题目没被下面按钮点走）
+await page.mouse.click(960, 760);
+const mA2 = await page.evaluate((t) => ({ n: Annot.strokeCount(), samePrompt: document.getElementById('promptText').textContent === t }), beforeAnnotClickTitle);
+await page.waitForTimeout(320);
+await page.evaluate(() => { document.body.dispatchEvent(new MouseEvent('mousedown', { button: 4, bubbles: true, cancelable: true })); });
+const mA3 = await page.evaluate(() => ({ on: Annot.isOn(), pe: document.getElementById('annotCanvas').style.pointerEvents, n: Annot.strokeCount(), btn: document.getElementById('annotToggle').textContent }));
+await page.mouse.click(400, 300, { button: 'middle' });
+const mA4 = await page.evaluate(() => ({ n: Annot.strokeCount(), toast: document.getElementById('annotToast').textContent }));
+await page.locator('#annotToggle').click();
+await page.mouse.move(500, 430); await page.mouse.down(); await page.mouse.move(680, 500, { steps: 8 }); await page.mouse.up();
+const mA5a = await page.evaluate(() => Annot.strokeCount());
+await page.locator('#annotClear').click();
+const mA5 = await page.evaluate(() => ({ n: Annot.strokeCount(), on: Annot.isOn() }));
+await page.mouse.move(500, 430); await page.mouse.down(); await page.mouse.move(680, 500, { steps: 8 }); await page.mouse.up();
+const mA6a = await page.evaluate(() => Annot.strokeCount());
+await page.mouse.click(400, 300, { button: 'right' });
+const mA6 = await page.evaluate(() => Annot.strokeCount());
+await page.mouse.move(500, 430); await page.mouse.down(); await page.mouse.move(680, 500, { steps: 8 }); await page.mouse.up();
+const mA7a = await page.evaluate(() => { const n = Annot.strokeCount(); document.getElementById('annotToast').textContent = ''; renderQuestion(); return n; });
+const mA7 = await page.evaluate(() => ({ n: Annot.strokeCount(), toast: document.getElementById('annotToast').textContent, on: Annot.isOn() }));
+await page.keyboard.press('Escape');
+const mA8 = await page.evaluate(() => ({ on: Annot.isOn(), pe: document.getElementById('annotCanvas').style.pointerEvents, n: Annot.strokeCount() }));
+check('v3.11.8 数学页课堂标注：前进侧键开标注（画布开始接管鼠标）→ 左键拖动落笔（红笔 26 号以上像素 + 白边）→ 标注中不误触底下题目界面 → 再按侧键退出（笔画保留）→ 中键单击清除 → 工具条开/退出标注并在标注中仍可点「清除」→ 右键单击清除 → 切题 renderQuestion 自动清空且不弹提示 → Esc 退出标注', mA0.has && mA0.on && mA0.pe === 'auto' && mA0.btn === '退出标注' && mA0.toast.indexOf('标注模式') >= 0 && mA1.on && mA1.n === 1 && mA1.red >= 80 && mA1.white >= 40 && mA1.btn === '退出标注' && mA2.n === 2 && mA2.samePrompt && mA3.on === false && mA3.pe === 'none' && mA3.btn === '标注' && mA3.n >= 1 && mA4.n === 0 && mA4.toast === '已清除标注' && mA5a === 1 && mA5.n === 0 && mA5.on === true && mA6a === 1 && mA6 === 0 && mA7a === 1 && mA7.n === 0 && mA7.toast === '' && mA7.on === true && mA8.on === false && mA8.pe === 'none' && mA8.n === 0, JSON.stringify({ mA0, mA1, mA2, mA3, mA4, mA5a, mA5, mA6a, mA6, mA7a, mA7, mA8 }));
+const annotSrc = await page.evaluate(async () => {
+  const txt = async u => (await fetch(u)).text();
+  return {
+    js: await txt('/annotate.js'), idx: await txt('/index.html'), midx: await txt('/math/index.html'), app: await txt('/app.js'),
+    pet: await txt('/math/assets/js/09-pet-star.js'), home: await txt('/math/assets/js/04-home-framework.js'),
+    render: await txt('/math/assets/js/08-game-render.js'), couten: await txt('/math/assets/js/05-game-couten.js')
+  };
+});
+const annotChecks = {
+  jsOk: annotSrc.js.includes('window.Annot = {') && annotSrc.js.includes("canvas.id = 'annotCanvas'") && annotSrc.js.includes("bar.id = 'annotBar'") && annotSrc.js.includes("toggleBtn = makeBtn('annotToggle'") && annotSrc.js.includes("clearBtn = makeBtn('annotClear'") && annotSrc.js.includes('function autoClear()') && annotSrc.js.includes('b === 4') && annotSrc.js.includes('b === 1') && annotSrc.js.includes("'contextmenu'") && annotSrc.js.includes('kc === 125') && annotSrc.js.includes("key === 'Escape'") && annotSrc.js.includes("toast(enabled ? '标注模式：按住左键拖动书写'") && annotSrc.js.includes('version: '),
+  idxOk: annotSrc.idx.includes('<script src="annotate.js"></script>\n    <script src="app.js" defer></script>'),
+  midxOk: annotSrc.midx.includes('<script src="../annotate.js"></script>') && annotSrc.midx.includes('11-tv-dpad.js'),
+  appHooks: (annotSrc.app.match(/window\.Annot\.autoClear\(\)/g) || []).length,
+  mathHooks: annotSrc.pet.includes('function hideAllViews(){\n  pauseCatVideo();\n  if (window.Annot) window.Annot.autoClear();') && annotSrc.home.includes('function finishGame(extraText){\n  petOnFinish();\n  if (window.Annot) window.Annot.autoClear();'),
+  renderHook: annotSrc.render.includes('function renderQuestion(){\n  hideFeedback();\n  if (window.Annot) window.Annot.autoClear();'),
+  coutenHook: annotSrc.couten.includes('function coutenRound(){\n  hideFeedback();\n  if (window.Annot) window.Annot.autoClear();'),
+};
+check('v3.11.8 标注脚本与接入点：annotate.js 含 Annot 接口 / 画布 + 工具条 / 自动清空 / 前进侧键(button 4)与滚轮中键(button 1) / 右键 contextmenu / KEYCODE_FORWARD(125) / Esc 退出；index.html 与 math/index.html 均引入；英语 16 处整屏渲染前、数学 renderQuestion / hideAllViews / finishGame / coutenRound 均调 autoClear', annotChecks.jsOk && annotChecks.idxOk && annotChecks.midxOk && annotChecks.appHooks >= 14 && annotChecks.appHooks <= 18 && annotChecks.mathHooks && annotChecks.renderHook && annotChecks.coutenHook, JSON.stringify(Object.assign({ jsLen: annotSrc.js.length }, annotChecks)));
 await page.locator('#tvExit').click();
 await page.waitForLoadState('load');
 await page.waitForSelector('.lobby-screen', { timeout: 9000 }).catch(() => {});
 await sleep(400);
 const mathBack = await page.evaluate(() => ({ path: location.pathname, lobby: Boolean(document.querySelector('.lobby-screen')), cards: document.querySelectorAll('.chapter-card').length }));
 check('数学乐园“英语乐园 →”按钮返回小九英语启蒙首页大厅（4 张章节卡）', !/math/.test(mathBack.path) && mathBack.lobby && mathBack.cards === 4, JSON.stringify(mathBack));
+/* ---------- v3.11.8 课堂标注（英语页运行时） ---------- */
+const eA0 = await page.evaluate(() => ({ has: !!(window.Annot && document.getElementById('annotCanvas') && document.getElementById('annotBar')), script: !!document.querySelector('script[src="annotate.js"]'), on: Annot.isOn() }));
+await page.locator('#annotToggle').click();
+await page.mouse.move(760, 420);
+await page.mouse.down();
+await page.mouse.move(900, 520, { steps: 10 });
+await page.mouse.up();
+const eA1 = await page.evaluate(() => {
+  const c = document.getElementById('annotCanvas'); const ctx = c.getContext('2d');
+  const sx = Math.min(740, c.width - 1), sy = Math.min(400, c.height - 1);
+  const w = Math.min(220, c.width - sx), h = Math.min(160, c.height - sy);
+  const d = ctx.getImageData(sx, sy, w, h).data; let red = 0;
+  for (let i = 0; i < d.length; i += 4) { if (d[i] > 200 && d[i + 1] < 90 && d[i + 2] < 90 && d[i + 3] > 180) red++; }
+  return { on: Annot.isOn(), n: Annot.strokeCount(), red: red, pe: c.style.pointerEvents, btn: document.getElementById('annotToggle').textContent };
+});
+await page.keyboard.press('Escape');
+const eA2 = await page.evaluate(() => ({ on: Annot.isOn(), n: Annot.strokeCount(), pe: document.getElementById('annotCanvas').style.pointerEvents, hash: location.hash }));
+await page.mouse.click(300, 300, { button: 'middle' });
+const eA3 = await page.evaluate(() => ({ n: Annot.strokeCount() }));
+await page.locator('#annotToggle').click();
+await page.mouse.move(760, 420); await page.mouse.down(); await page.mouse.move(900, 520, { steps: 8 }); await page.mouse.up();
+const eA4a = await page.evaluate(() => Annot.strokeCount());
+await page.evaluate(() => { location.hash = '#/letters'; });
+await page.waitForSelector('.letters-screen', { timeout: 5000 });
+await sleep(300);
+const eA4 = await page.evaluate(() => ({ n: Annot.strokeCount(), on: Annot.isOn(), screen: !!document.querySelector('.letters-screen') }));
+await page.evaluate(() => { location.hash = '#/home'; });
+await page.waitForSelector('.lobby-screen', { timeout: 5000 });
+await sleep(250);
+await page.evaluate(() => { if (Annot.isOn()) Annot.disable(); });
+check('v3.11.8 英语页课堂标注：index.html 引入 annotate.js，工具条开标注 → 左键拖动画出红笔（≥ 40 个红色像素），Esc 先退出标注（不删笔画，也不触发返回），中键单击清除，换页（路由渲染 scene 前 autoClear）自动清空旧笔画', eA0.has && eA0.script && eA0.on === false && eA1.on && eA1.n === 1 && eA1.red >= 40 && eA1.btn === '退出标注' && eA2.on === false && eA2.n === 1 && eA2.hash !== '#/letters' && eA3.n === 0 && eA4a === 1 && eA4.n === 0 && eA4.screen, JSON.stringify({ eA0, eA1, eA2, eA3, eA4a, eA4 }));
 const mathAudio = await page.evaluate(async () => { const r = await fetch('math/assets/voice/v001.mp3'); const b = await r.arrayBuffer(); const h = new Uint8Array(b.slice(0, 3)); return { ok: r.ok, type: r.headers.get('content-type'), bytes: b.byteLength, mp3: String.fromCharCode(...h) === 'ID3' || (h[0] === 0xFF && (h[1] & 0xE0) === 0xE0) }; });
 check('数学乐园本地语音可访问：math/assets/voice/v001.mp3（audio/mpeg、MP3 帧头合法、≥ 4 KB）', mathAudio.ok && mathAudio.type === 'audio/mpeg' && mathAudio.mp3 && mathAudio.bytes > 4000, JSON.stringify(mathAudio));
 const mathSrc = { idx: await (await fetch(BASE + 'math/index.html')).text(), remote: await (await fetch(BASE + 'math/assets/js/10-tv-remote.js')).text(), voice: await (await fetch(BASE + 'math/assets/js/02-voice.js')).text(), dpad: await (await fetch(BASE + 'math/assets/js/11-tv-dpad.js')).text(), tvCss: await (await fetch(BASE + 'math/assets/css/tv-layout.css')).text(), baseCss: await (await fetch(BASE + 'math/assets/css/base.css')).text(), couten: await (await fetch(BASE + 'math/assets/js/05-game-couten.js')).text(), pinyin: await (await fetch(BASE + 'math/assets/js/00-pinyin.js')).text(), qb: await (await fetch(BASE + 'math/assets/js/07-question-bank.js')).text(), render: await (await fetch(BASE + 'math/assets/js/08-game-render.js')).text() };

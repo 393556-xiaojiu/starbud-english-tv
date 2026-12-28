@@ -57,6 +57,7 @@ assets/
 - 立体图形（图形小侦探）：`07-question-bank.js` 的 `SHAPE_DEFS` 9 种 —— cube 正方体 / cuboid 长方体 / cylinder 圆柱 / sphere 球 / cone 圆锥 / prism3 三棱柱 / pyramid4 四棱锥 / prism6 六棱柱 / frustum 圆台，各带 name/round/roll/hint；`08-game-render.js` 的 `drawSolid` 用 `prismFaces / pyramidFaces / frustumFaces` 投影，`setup3D(canvas, draw, yaw, pitch, {spin:0.008})` 空闲自动慢慢转，按住拖动可自己转（松手后 36 帧再恢复自转）。
 - 答对反馈：每题带 `result`（显示）与 `resultSpeak`（朗读），`markCorrect` 只显示/朗读「夸奖 + result」；长解释 `explain/explainSpeak` 仅在答错（第 2 次起追加）时出现。
 - 数轴小青蛙（v3.11.7）：答题前只显示小青蛙和起点数字牌（`#posBadge`），不画跳跃虚线弧、不放「?」目标框；`setupFrogDrag` 的判定逻辑不变，答对后 `markCorrect` 给 `.numberline` 加 `.solved`，CSS 才把 `.nl-arc` 从 `opacity:0` 淡入到 1，并把数字牌移到落点答案。
+- 课堂标注（v3.11.8）：标注层本体在上层目录 `../annotate.js`（`math/index.html` 末尾 `<script src="../annotate.js">` 引入；单独把 math 目录拷出去双击时该脚本 404，标注功能不可用但其余不受影响）。数学页在 4 个切题 / 切页入口调 `if (window.Annot) window.Annot.autoClear();`：`08-game-render.js` 的 `renderQuestion()`、`09-pet-star.js` 的 `hideAllViews()`、`04-home-framework.js` 的 `finishGame()`、`05-game-couten.js` 的 `coutenRound()`——换题时自动擦掉红笔笔迹（标注开启状态保留）。改这些函数时请保留该行。
 
 ### 加一个新关卡
 1. `03-svg-catalog.js` 的 `GAMES` 数组加一项：`{id, name, unit, desc, color, bg, icon}`，逻辑类加 `zone:"logic"`（首页自动出卡片，4 列网格自动排）。

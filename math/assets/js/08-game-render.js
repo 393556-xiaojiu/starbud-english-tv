@@ -424,6 +424,7 @@ function setup3D(canvas, drawFn, initYaw, initPitch, opts){
 /* ================= 其他游戏：渲染与答题 ================= */
 function renderQuestion(){
   hideFeedback();
+  if (window.Annot) window.Annot.autoClear();
   var qs = session.questions, q = qs[session.round];
   session.wrongThis = false; session.wrongN = 0;
   renderDots(qs.length, session.round);

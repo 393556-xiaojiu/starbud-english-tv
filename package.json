@@ -1,6 +1,6 @@
 {
   "name": "starbud-english-tv",
-  "version": "3.11.7",
+  "version": "3.11.8",
   "description": "小九英语启蒙（原星芽英语 TV）—— 零基础儿童电视端英语启蒙应用，内置小九数学乐园（原生 JS 零依赖）",
   "main": "app.js",
   "scripts": {

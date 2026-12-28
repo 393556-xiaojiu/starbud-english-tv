@@ -513,6 +513,7 @@
         </button>`;
     }).join('');
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen home-screen">
         <header class="brandbar">
@@ -598,6 +599,7 @@
         <span class="para-zh">${esc(paragraph.translation)}</span>
       </button>`).join('');
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen lesson-screen">
         <header class="topbar">
@@ -864,6 +866,7 @@
   function renderQuiz(opts = {}) {
     if (!state.quiz || !state.lesson) return;
     state.route = { name: 'quiz', id: state.quiz.lessonId };
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = quizScreenHtml(state.lesson, state.quiz, opts);
     const question = state.lesson.quiz[state.quiz.index];
     if (state.quiz.feedback) {
@@ -1037,6 +1040,7 @@
     }).join('');
 
     const heading = result.correct === 0 ? '完成啦，再听一遍会更棒！' : '太棒了，闯关成功！';
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen result-screen">
         <div class="confetti" aria-hidden="true">${confetti}</div>
@@ -1136,6 +1140,7 @@
         <span class="ch-foot">${esc(ch.foot)}</span>
       </button>`).join('');
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen lobby-screen">
         <header class="brandbar">
@@ -1219,6 +1224,7 @@
         </button>`;
     }).join('');
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen letters-screen">
         <header class="topbar">
@@ -1309,6 +1315,7 @@
       : 'data-action="goto-words"';
     const nextLabel = next ? `下一个字母 ${next.upper}${next.lower} →` : '学完啦 · 去学单词 →';
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen letter-screen">
         <header class="topbar">
@@ -1394,6 +1401,7 @@
         </button>`;
     }).join('');
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen words-screen">
         <header class="topbar">
@@ -1542,6 +1550,7 @@
     const cards = view.words.map(word => wordCardHtml(cat, word, seenSet.has(word.id), word.id === firstUnseen.id)).join('');
     const qTotal = quizTotal(cat);
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen wordcat-screen">
         <header class="topbar">
@@ -1650,6 +1659,7 @@
         </div>`
       : `<div class="quiz-tip">听英文，用 <b>← →</b> 选出对应的图片，按 <b>OK</b> 确认</div>`;
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen quiz-screen">
         <header class="topbar">
@@ -1755,6 +1765,7 @@
         ? '完成啦，再听一遍会更棒！'
         : '太棒了，闯关成功！';
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen result-screen">
         <div class="confetti" aria-hidden="true">${confetti}</div>
@@ -2111,6 +2122,7 @@
         </button>`;
     }).join('');
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen games-screen">
         <header class="topbar">
@@ -2164,6 +2176,7 @@
         </button>`;
     }).join('');
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen games-screen pick-screen">
         <header class="topbar">
@@ -2253,6 +2266,7 @@
         </div>`;
     }
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen games-screen game-screen ${g.kind === 'mole' ? 'mole-screen' : 'cannon-screen'}">
         <header class="topbar">
@@ -2318,6 +2332,7 @@
     const otherKind = res.kind === 'mole' ? 'cannon' : 'mole';
     const otherDef = GAME_DEFS[otherKind];
 
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen result-screen">
         <div class="confetti" aria-hidden="true">${confetti}</div>
@@ -2859,6 +2874,7 @@
       };
       handleRoute();
     } catch (error) {
+      if (window.Annot) window.Annot.autoClear();
       scene.innerHTML = `
         <div class="boot-screen error">
           <div class="boot-orb" aria-hidden="true"><img src="icons/icon-192.png" alt="" draggable="false" /></div>

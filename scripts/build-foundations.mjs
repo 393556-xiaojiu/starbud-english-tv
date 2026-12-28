@@ -615,7 +615,7 @@ fs.writeFileSync(path.join(DATA_DIR, 'foundations.json'), JSON.stringify(foundat
 
 /* 重建 precache.json：基础文件 + lessons.json + foundations.json + audio 目录全部音频 */
 const BASE_FILES = [
-  './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
+  './', './index.html', './styles.css', './app.js', './annotate.js', './manifest.webmanifest',
   './data/lessons.json', './data/foundations.json', './data/emoji-map.js', './data/quiz-zh.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './audio/README.md',
   // v3.6.1：音标内嵌字体（Noto Sans 子集，两个 woff2 合计约 14 KB），不依赖电视系统字体是否含 IPA 字形

@@ -484,6 +484,7 @@
           <span class="lc-status">${esc(status)}</span>
         </button>`;
     }).join("");
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen home-screen">
         <header class="brandbar">
@@ -569,6 +570,7 @@
         <span class="para-en" lang="en">${paragraphInner(paragraph)}</span>
         <span class="para-zh">${esc(paragraph.translation)}</span>
       </button>`).join("");
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen lesson-screen">
         <header class="topbar">
@@ -821,6 +823,7 @@
   function renderQuiz(opts = {}) {
     if (!state.quiz || !state.lesson) return;
     state.route = { name: "quiz", id: state.quiz.lessonId };
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = quizScreenHtml(state.lesson, state.quiz, opts);
     const question = state.lesson.quiz[state.quiz.index];
     if (state.quiz.feedback) {
@@ -989,6 +992,7 @@
       return `<i style="left:${left}%;background:${color};width:${size}px;height:${size * (i % 2 ? 1 : 2)}px;animation-delay:${delay}s;animation-duration:${duration}s"></i>`;
     }).join("");
     const heading = result.correct === 0 ? "完成啦，再听一遍会更棒！" : "太棒了，闯关成功！";
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen result-screen">
         <div class="confetti" aria-hidden="true">${confetti}</div>
@@ -1102,6 +1106,7 @@
         </span>
         <span class="ch-foot">${esc(ch.foot)}</span>
       </button>`).join("");
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen lobby-screen">
         <header class="brandbar">
@@ -1188,6 +1193,7 @@
           <span class="lt-word"><span aria-hidden="true">${letter.emoji}</span> ${esc(letter.word)}</span>
         </button>`;
     }).join("");
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen letters-screen">
         <header class="topbar">
@@ -1284,6 +1290,7 @@
     }).join("");
     const nextAction = next ? `data-action="open-letter" data-id="${next.id}"` : 'data-action="goto-words"';
     const nextLabel = next ? `下一个字母 ${next.upper}${next.lower} →` : "学完啦 · 去学单词 →";
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen letter-screen">
         <header class="topbar">
@@ -1361,6 +1368,7 @@
           <span class="cc-foot">${rec.bestStars > 0 ? `⭐ 小测最好 ${Math.min(rec.bestStars, quizTotal(cat))} / ${quizTotal(cat)}` : "去听单词 →"}</span>
         </button>`;
     }).join("");
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen words-screen">
         <header class="topbar">
@@ -1499,6 +1507,7 @@
     const view = wordPageView(cat, startPage);
     const cards = view.words.map((word) => wordCardHtml(cat, word, seenSet.has(word.id), word.id === firstUnseen.id)).join("");
     const qTotal = quizTotal(cat);
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen wordcat-screen">
         <header class="topbar">
@@ -1596,6 +1605,7 @@
           </div>
           <button class="btn next-btn focusable" data-action="wq-next" data-autofocus>${isLast ? "看看成绩 →" : "下一题 →"}</button>
         </div>` : `<div class="quiz-tip">听英文，用 <b>← →</b> 选出对应的图片，按 <b>OK</b> 确认</div>`;
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen quiz-screen">
         <header class="topbar">
@@ -1691,6 +1701,7 @@
       return `<i style="left:${left}%;background:${color};width:${size}px;height:${size * (i % 2 ? 1 : 2)}px;animation-delay:${delay}s;animation-duration:${duration}s"></i>`;
     }).join("");
     const heading = result.correct === total ? "全对！听力小达人！" : result.correct === 0 ? "完成啦，再听一遍会更棒！" : "太棒了，闯关成功！";
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen result-screen">
         <div class="confetti" aria-hidden="true">${confetti}</div>
@@ -2058,6 +2069,7 @@
           <span class="gcard-foot">${rec.played ? "再玩一局 →" : "开始玩 →"}</span>
         </button>`;
     }).join("");
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen games-screen">
         <header class="topbar">
@@ -2106,6 +2118,7 @@
           <span class="gcat-progress">已听 ${seen} / ${cat.words.length}</span>
         </button>`;
     }).join("");
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen games-screen pick-screen">
         <header class="topbar">
@@ -2197,6 +2210,7 @@
           </div>
         </div>`;
     }
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen games-screen game-screen ${g.kind === "mole" ? "mole-screen" : "cannon-screen"}">
         <header class="topbar">
@@ -2257,6 +2271,7 @@
     const rec = getGameRecord(res.kind);
     const otherKind = res.kind === "mole" ? "cannon" : "mole";
     const otherDef = GAME_DEFS[otherKind];
+    if (window.Annot) window.Annot.autoClear();
     scene.innerHTML = `
       <div class="screen result-screen">
         <div class="confetti" aria-hidden="true">${confetti}</div>
@@ -2831,6 +2846,7 @@
       };
       handleRoute();
     } catch (error) {
+      if (window.Annot) window.Annot.autoClear();
       scene.innerHTML = `
         <div class="boot-screen error">
           <div class="boot-orb" aria-hidden="true"><img src="icons/icon-192.png" alt="" draggable="false" /></div>

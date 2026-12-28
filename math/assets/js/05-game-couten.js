@@ -47,6 +47,7 @@ function startCouten(){
 }
 function coutenRound(){
   hideFeedback();
+  if (window.Annot) window.Annot.autoClear();
   $("stagePills").innerHTML = '<span class="pill now">拖一拖 · 凑成十</span>';
   renderDots(session.rounds.length, session.round);
   var r = session.rounds[session.round];
