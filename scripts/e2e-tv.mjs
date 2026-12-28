@@ -1089,10 +1089,10 @@ const photoLoad = await page.evaluate(async (files) => {
 check('v3.11.3 水果 50 + 身体 50 词全部为透明底实物照片：「水果」「身体」两类 foundations.json 的 emoji 键均为 p:fruit-<slug> / p:body-<slug>（50 + 50），emoji-map.js 里全部指向 p-*.png（已无任何 p-*.webp 引用），旧 x:fruit-* / x:body-* 键已清除', photoKeys.length === 100 && photoKeyBad.length === 0 && photoFiles.length === 100 && allOldGone && oldWebpLeft.length === 0 && photoFiles.every(f => /^p-(fruit|body)-[a-z]+\.png$/.test(f)), JSON.stringify({ keys: photoKeys.length, files: photoFiles.length, bad: photoKeyBad.slice(0, 5), allOldGone, oldWebpLeft: oldWebpLeft.slice(0, 5) }));
 check('v3.11.3 透明 PNG 资源：100 张 p-*.png 均可访问、content-type=image/png、PNG 签名合法、每张 320×320、全部为带 tRNS 的调色板透明图（去掉了白底）、单张 ≥ 2 KB 且合计 ≤ 3 MB', photoLoad.count === 100 && photoLoad.bad.length === 0 && photoLoad.withTrns === 100 && photoLoad.bytes > 1500000 && photoLoad.bytes <= 3000000 && photoLoad.dimsSample['p-fruit-loquat.png'] === '320x320' && photoLoad.dimsSample['p-body-eyebrow.png'] === '320x320' && photoLoad.dimsSample['p-fruit-watermelon.png'] === '320x320', JSON.stringify({ count: photoLoad.count, bad: photoLoad.bad.slice(0, 5), bytes: photoLoad.bytes, withTrns: photoLoad.withTrns, sample: photoLoad.dimsSample, meta: photoLoad.metaSample }));
 
-/* ---------- Service Worker 离线缓存（v3.11.8：1919 项 = 1400 项英语资源 + 519 项数学乐园 math/：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片） ---------- */
+/* ---------- Service Worker 离线缓存（v3.11.9：1919 项 = 1400 项英语资源 + 519 项数学乐园 math/：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片） ---------- */
 const swSource = await (await fetch(BASE + 'sw.js')).text();
 const swCode = swSource.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-check("v3.11.8 Service Worker：缓存名升级为 v3.11.8（旧缓存自动清理；新增课堂标注脚本 annotate.js，资源 1919 项），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.8-2026-12-28'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
+check("v3.11.9 Service Worker：缓存名升级为 v3.11.9-2026-12-28（旧缓存自动清理；仍预缓存课堂标注脚本 annotate.js 等 1919 项），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.9-2026-12-28'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -1177,7 +1177,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('v3.11.8 离线缓存为全部 1919 项（英语 1400 项：14 页面/数据/脚本（新增课堂标注 annotate.js）+ 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片），仅保留 v3.11.8 缓存', swInfo.count === 1919 && swInfo.expected === 1919 && swInfo.hasAnnotate === true && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.8-2026-12-28' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, hasAnnotate: swInfo.hasAnnotate, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
+check('v3.11.9 离线缓存为全部 1919 项（英语 1400 项：14 页面/数据/脚本（含课堂标注 annotate.js）+ 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片），仅保留 v3.11.9 缓存', swInfo.count === 1919 && swInfo.expected === 1919 && swInfo.hasAnnotate === true && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.9-2026-12-28' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, hasAnnotate: swInfo.hasAnnotate, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
 /* ---------- v3.8.0：故事答对英文朗读（36 条答案语音）+ 听读慢速 + 答对喝彩 ---------- */
 const ansAnswers = [...new Set(lessons.flatMap(l => l.quiz.filter(q => q.type === 'image_choice').map(q => q.answer)))];
 const ansLoad = await page.evaluate(async (list) => {
@@ -1546,7 +1546,8 @@ const annotSrc = await page.evaluate(async () => {
   return {
     js: await txt('/annotate.js'), idx: await txt('/index.html'), midx: await txt('/math/index.html'), app: await txt('/app.js'),
     pet: await txt('/math/assets/js/09-pet-star.js'), home: await txt('/math/assets/js/04-home-framework.js'),
-    render: await txt('/math/assets/js/08-game-render.js'), couten: await txt('/math/assets/js/05-game-couten.js')
+    render: await txt('/math/assets/js/08-game-render.js'), couten: await txt('/math/assets/js/05-game-couten.js'),
+    layout: await txt('/math/assets/css/tv-layout.css')
   };
 });
 const annotChecks = {
@@ -1559,6 +1560,74 @@ const annotChecks = {
   coutenHook: annotSrc.couten.includes('function coutenRound(){\n  hideFeedback();\n  if (window.Annot) window.Annot.autoClear();'),
 };
 check('v3.11.8 标注脚本与接入点：annotate.js 含 Annot 接口 / 画布 + 工具条 / 自动清空 / 前进侧键(button 4)与滚轮中键(button 1) / 右键 contextmenu / KEYCODE_FORWARD(125) / Esc 退出；index.html 与 math/index.html 均引入；英语 16 处整屏渲染前、数学 renderQuestion / hideAllViews / finishGame / coutenRound 均调 autoClear', annotChecks.jsOk && annotChecks.idxOk && annotChecks.midxOk && annotChecks.appHooks >= 14 && annotChecks.appHooks <= 18 && annotChecks.mathHooks && annotChecks.renderHook && annotChecks.coutenHook, JSON.stringify(Object.assign({ jsLen: annotSrc.js.length }, annotChecks)));
+/* ---------- v3.11.9 数学页一屏完整 + 答题反馈 / 下一题在右侧栏 ---------- */
+const v319Src = {
+  cssOk: annotSrc.layout.includes('.tv-game-side .feedback{') && annotSrc.layout.includes('.tv-game-side .next-btn{') && annotSrc.layout.includes('.tv-game-side .next-btn.show{display:block}') && annotSrc.layout.includes('.tv-game-side.fb-on .tv-tip{display:none}') && annotSrc.layout.includes('.couten-row .side-balls{gap:0;max-width:460px}'),
+  jsOk: annotSrc.js.includes("canvas.style.display = 'none'") && annotSrc.js.includes('new ResizeObserver') && annotSrc.js.includes('function scheduleMeasure(') && annotSrc.js.includes("version: '3.11.9'"),
+  homeOk: annotSrc.home.includes('var side=$("tvGameSide"); if(side) side.classList.add("fb-on");') && annotSrc.home.includes('var side=$("tvGameSide"); if(side) side.classList.remove("fb-on");'),
+  htmlOk: /<aside class="tv-game-side" id="tvGameSide">[\s\S]*?id="feedback"[\s\S]*?id="nextBtn"[\s\S]*?<\/aside>/.test(annotSrc.midx) && annotSrc.midx.indexOf('id="tvGameSide"') < annotSrc.midx.indexOf('id="feedback"') && annotSrc.midx.indexOf('id="feedback"') < annotSrc.midx.indexOf('id="nextBtn"'),
+};
+const v319 = await page.evaluate(async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const doc = document.documentElement;
+  const R = el => { if (!el) return null; const r = el.getBoundingClientRect(); return { t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right) }; };
+  const shown = el => { if (!el) return false; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
+  const ids = ['balance', 'count', 'compare', 'split', 'shapes', 'cubes', 'frog', 'pattern', 'classify', 'queue', 'logicPattern', 'couten'];
+  const games = {};
+  const side = document.getElementById('tvGameSide');
+  const fb = document.getElementById('feedback');
+  const nxt = document.getElementById('nextBtn');
+  const tip = document.querySelector('#tvGameSide .tv-tip');
+  for (const id of ids) {
+    if (!gameById(id)) continue;
+    openGame(id);
+    await sleep(300);
+    const pc = document.querySelector('.prompt-card');
+    const cv = document.getElementById('annotCanvas');
+    games[id] = {
+      sh: doc.scrollHeight, ih: window.innerHeight,
+      cardB: pc ? Math.round(pc.getBoundingClientRect().bottom) : null,
+      sideB: side ? Math.round(side.getBoundingClientRect().bottom) : null,
+      canvH: cv ? Math.round(cv.getBoundingClientRect().height) : null,
+    };
+  }
+  // 天平代换：答错 → 答对 → 下一题
+  openGame('balance');
+  await sleep(300);
+  const q = session.questions[session.round];
+  const opts = [...document.querySelectorAll('#stageArea .opt')];
+  const wrongBtn = opts.find(b => String(b.getAttribute('data-val')) !== String(q.answer));
+  const rightBtn = opts.find(b => String(b.getAttribute('data-val')) === String(q.answer));
+  wrongBtn.click();
+  await sleep(800);
+  const sub = document.getElementById('tvSubtitle');
+  const wrong = {
+    text: fb.textContent.trim(), cls: fb.className, inSide: side.contains(fb), sideOn: side.classList.contains('fb-on'),
+    fb: R(fb), nextShown: shown(nxt), tipShown: shown(tip), sub: shown(sub) ? R(sub) : null,
+    subText: sub ? sub.textContent : '', sh: doc.scrollHeight,
+  };
+  rightBtn.click();
+  await sleep(800);
+  const right = {
+    text: fb.textContent.trim(), cls: fb.className, inSide: side.contains(fb),
+    fb: R(fb), nextText: nxt.textContent.trim(), nextInSide: side.contains(nxt), nextShown: shown(nxt), next: R(nxt),
+    tipShown: shown(tip), side: R(side), sub: shown(sub) ? R(sub) : null,
+    subText: sub ? sub.textContent : '', sh: doc.scrollHeight,
+  };
+  nxt.click();
+  await sleep(300);
+  const next = {
+    round: session.round, text: fb.textContent.trim(), nextShown: shown(nxt), sideOn: side.classList.contains('fb-on'),
+    tipShown: shown(tip), sh: doc.scrollHeight,
+  };
+  return { games, wrong, right, next };
+});
+const v319g = v319.games;
+const v319ids = Object.keys(v319g);
+check('v3.11.9 数学乐园 12 个游戏一屏完整不滚动：首页（内容 1400px）切进游戏页后标注画布自动缩回 1080px（不再撑高文档）；天平代换 / 点数 / 比大小 / 分与合 / 图形 / 搭积木 / 数轴 / 找规律 / 分类 / 排队 / 图形推理 / 凑十法（最多 9 个待拖圆也只折 2 行）的 scrollHeight 均为 1080、.prompt-card 与右侧栏底边均 ≤ 1080', v319ids.length === 12 && v319ids.every(k => v319g[k].sh === 1080 && v319g[k].ih === 1080 && v319g[k].canvH === 1080 && v319g[k].cardB <= 1080 && v319g[k].sideB <= 1080), JSON.stringify(v319g));
+check('v3.11.9 数学答错反馈在右侧栏：天平等式题点错选项 → 「没关系，再想一想。」出现在 #tvGameSide 内（不占选项下方），右侧栏出现 .fb-on 自动隐藏「小提示」，「下一题」不出现，反馈底边在底部字幕条顶边（≈995）之上、scrollHeight 仍 1080', v319.wrong.inSide && v319.wrong.sideOn && !v319.wrong.tipShown && !v319.wrong.nextShown && /^没关系，再想一想。/.test(v319.wrong.text) && v319.wrong.fb.b < (v319.wrong.sub ? v319.wrong.sub.t : 1080) && v319.wrong.fb.b < 995 && v319.wrong.sh === 1080, JSON.stringify(v319.wrong));
+check('v3.11.9 数学答对夸奖语 +「下一题」在右侧栏且在 1080 一屏内：点对选项 → 反馈含夸奖（真棒！/ 太厉害了！/ 答对啦，你真聪明！/ 好样的！/ 就是这样，继续加油！）+ 结果，在 #tvGameSide 内且底边 < 底部字幕条顶边；「下一题 ›」显示在右侧栏内、底边 < 字幕条顶边且 ≤ 1080；「小提示」隐藏；点「下一题」后反馈清空、按钮隐藏、小提示恢复、scrollHeight 仍 1080', v319.right.inSide && /^(真棒！|太厉害了！|答对啦，你真聪明！|好样的！|就是这样，继续加油！)\s*等于/.test(v319.right.text) && v319.right.cls.indexOf('good') >= 0 && v319.right.fb.b < (v319.right.sub ? v319.right.sub.t : 1080) && v319.right.fb.b < 995 && v319.right.nextInSide && v319.right.nextShown && v319.right.nextText === '下一题 ›' && v319.right.next.b < (v319.right.sub ? v319.right.sub.t : 1080) && v319.right.next.b < 995 && v319.right.next.b <= 1080 && !v319.right.tipShown && v319.right.sh === 1080 && v319.next.round === 1 && v319.next.text === '' && !v319.next.nextShown && !v319.next.sideOn && v319.next.tipShown && v319.next.sh === 1080, JSON.stringify({ wrong: v319.wrong, right: v319.right, next: v319.next }).slice(0, 1200));
+check('v3.11.9 源码检查：tv-layout.css 含 .tv-game-side .feedback / .next-btn / .next-btn.show{display:block} / .fb-on .tv-tip{display:none} / 凑十法 .side-balls{gap:0;max-width:460px}；annotate.js 量画布前先 display:none、有 scheduleMeasure + ResizeObserver 重测、version 3.11.9；04-home-framework.js 的 hideFeedback/showFeedback 维护 #tvGameSide 的 fb-on 类；math/index.html 的 #feedback、#nextBtn 已移进 #tvGameSide', v319Src.cssOk && v319Src.jsOk && v319Src.homeOk && v319Src.htmlOk, JSON.stringify(v319Src));
 await page.locator('#tvExit').click();
 await page.waitForLoadState('load');
 await page.waitForSelector('.lobby-screen', { timeout: 9000 }).catch(() => {});

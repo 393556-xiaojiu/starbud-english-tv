@@ -88,6 +88,11 @@ button{min-height:96px;font-size:30px}
 .tv-game-side .game-cat-mini .exp-bar{height:14px;margin-top:8px}
 .tv-tip{margin-top:20px;background:rgba(255,226,122,.1);border:2px dashed rgba(255,226,122,.45);border-radius:22px;
   padding:16px 20px;font-size:26px;line-height:1.6;color:#FFE9B0;font-weight:800}
+/* v3.11.9 答题反馈 + 「下一题」放在右侧栏（原在选项下方：会被底部字幕条压住，还把按钮挤出屏幕要滚动） */
+.tv-game-side .feedback{margin-top:18px;max-width:none;font-size:30px;line-height:1.45;padding:16px 14px;border-radius:22px;text-align:center}
+.tv-game-side .next-btn{display:none;width:100%;min-width:0;min-height:96px;margin:16px 0 0;font-size:34px;padding:10px 12px;border-radius:22px}
+.tv-game-side .next-btn.show{display:block}
+.tv-game-side.fb-on .tv-tip{display:none}
 
 /* 舞台组件尺寸 */
 .sky{max-width:940px;height:352px;border-radius:26px}
@@ -102,6 +107,10 @@ button{min-height:96px;font-size:30px}
 .tenframe{grid-gap:8px;padding:12px;border-radius:24px}
 .couten-row .cell{width:74px;height:74px;border-radius:16px}
 .couten-row .side-ball{width:80px;height:80px;min-height:0;margin:4px}
+/* v3.11.9：凑十法待拖圆最多 9 个，原来 .side-balls max-width:280 会折成 3 行把题目撑到 1092px（要滚动）；
+   放宽到 460px（80px 的圆 5 个一行，最多 2 行 176px < 十格框 188px），并去掉 flex gap（圆自带 4px margin，
+   间距够用；新内核里 gap 会让 5 个一行放不下又折成 3 行），所有题目一屏放下不滚动 */
+.couten-row .side-balls{gap:0;max-width:460px}
 .side-ball .emoji-ball{font-size:56px}
 .side-ball .tag{font-size:24px;min-width:38px;height:38px;top:-12px;right:-8px}
 .plus-sign{font-size:56px;margin:0 8px}
@@ -360,12 +369,15 @@ button{min-height:96px;font-size:30px}
   .tv-game-side .game-cat-mini .mini-avatar{width:72px;height:72px;margin-right:8px}
   .tv-game-side .game-cat-mini .mini-label{font-size:16px}
   .tv-tip{margin-top:10px;padding:10px 12px;font-size:16px;border-radius:14px}
+  .tv-game-side .feedback{margin-top:10px;font-size:20px;padding:10px 8px;border-radius:14px}
+  .tv-game-side .next-btn{font-size:23px;min-height:64px;margin-top:10px;border-radius:16px}
   .sky{max-width:640px;height:280px}
   .equation{font-size:52px}
   .couten-task{font-size:19px}
   .tenframe{padding:8px;grid-gap:5px}
   .couten-row .cell{width:50px;height:50px;border-radius:11px}
   .couten-row .side-ball{width:54px;height:54px;margin:2px}
+  .couten-row .side-balls{max-width:320px}
   .side-ball .emoji-ball{font-size:38px}
   .plus-sign{font-size:38px}
   .drag-hint{font-size:19px;max-width:680px}

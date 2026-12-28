@@ -81,10 +81,21 @@
  *   3) TV Bro 把鼠标后退侧键直接当系统 Back（松手即开关顶部状态栏），无法区分单击 / 双击，
  *      网页也收不到该键，因此后退侧键保持原样弹状态栏，不用于标注 / 清除；
  *   4) 预缓存新增 ./annotate.js，1918 → 1919 项（英语 1400 + 数学 519）。缓存名随版本升级。
+ * v3.11.9 数学页一屏完整 + 答题反馈换位置（用户反馈：题目要滚动才能看全，答对后的夸奖语被底部字幕条压住）：
+ *   1) 根因一：annotate.js 画布在数学首页（内容高 1400px）时按 scrollHeight 设了画布尺寸，
+ *      切进游戏页后画布没跟着缩小，absolute 画布仍把文档撑到 1400px，导致每个游戏都多出 300 多像素
+ *      空白滚动条。现量尺寸前先把画布临时 display:none，并新增 ResizeObserver 监听 .wrap，
+ *      首页 / 游戏页切换、内容变高变矮时自动重测画布（缩回 1080px），12 个游戏均一屏放下不滚动；
+ *   2) 根因二：答对 / 答错反馈与「下一题」原来排在选项下方，反馈恰好落在底部黑色字幕条（#tvSubtitle）
+ *      后面被遮住，「下一题」还被挤出 1080 视口。现把 #feedback、#nextBtn 移进右侧栏 #tvGameSide，
+ *      反馈出现时用 .fb-on 隐藏「小提示」腾位置，夸奖语（真棒！/ 太厉害了！/ 答对啦，你真聪明！…）
+ *      与「下一题」都在右侧栏内、不压字幕、不出屏幕；
+ *   3) 仅改 annotate.js / math/index.html / math/assets/js/04-home-framework.js / math/assets/css/tv-layout.css，
+ *      资源数量不变，预缓存仍 1919 项。缓存名随版本升级。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.8-2026-12-28';
+const SW_VERSION = 'v3.11.9-2026-12-28';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

@@ -60,9 +60,11 @@ function setPrompt(text, speakText){
 function hideFeedback(){
   $("feedback").className="feedback"; $("feedback").innerHTML="";
   $("nextBtn").className="next-btn";
+  var side=$("tvGameSide"); if(side) side.classList.remove("fb-on");
 }
 function showFeedback(html, kind){
   var f=$("feedback"); f.innerHTML=html; f.className="feedback show "+kind;
+  var side=$("tvGameSide"); if(side) side.classList.add("fb-on");
 }
 function showNext(label, fn){
   var b=$("nextBtn"); b.textContent=label; b.className="next-btn show";

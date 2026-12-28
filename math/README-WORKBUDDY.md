@@ -58,6 +58,8 @@ assets/
 - 答对反馈：每题带 `result`（显示）与 `resultSpeak`（朗读），`markCorrect` 只显示/朗读「夸奖 + result」；长解释 `explain/explainSpeak` 仅在答错（第 2 次起追加）时出现。
 - 数轴小青蛙（v3.11.7）：答题前只显示小青蛙和起点数字牌（`#posBadge`），不画跳跃虚线弧、不放「?」目标框；`setupFrogDrag` 的判定逻辑不变，答对后 `markCorrect` 给 `.numberline` 加 `.solved`，CSS 才把 `.nl-arc` 从 `opacity:0` 淡入到 1，并把数字牌移到落点答案。
 - 课堂标注（v3.11.8）：标注层本体在上层目录 `../annotate.js`（`math/index.html` 末尾 `<script src="../annotate.js">` 引入；单独把 math 目录拷出去双击时该脚本 404，标注功能不可用但其余不受影响）。数学页在 4 个切题 / 切页入口调 `if (window.Annot) window.Annot.autoClear();`：`08-game-render.js` 的 `renderQuestion()`、`09-pet-star.js` 的 `hideAllViews()`、`04-home-framework.js` 的 `finishGame()`、`05-game-couten.js` 的 `coutenRound()`——换题时自动擦掉红笔笔迹（标注开启状态保留）。改这些函数时请保留该行。
+- 答题反馈与「下一题」（v3.11.9）：`#feedback`、`#nextBtn` 现在在右侧栏 `<aside class="tv-game-side" id="tvGameSide">` 内（`index.html`），**不要再挪回 `.prompt-card` 选项下方**——那里会被底部固定字幕条 `#tvSubtitle` 压住、把按钮挤出 1080 视口。`04-home-framework.js` 的 `showFeedback()` 给 `#tvGameSide` 加 `.fb-on`（`tv-layout.css` 用它隐藏 `.tv-tip` 小提示腾位置），`hideFeedback()` 移除；窄栏样式在 `tv-layout.css` 的 `.tv-game-side .feedback` / `.tv-game-side .next-btn`（含 1500px 媒体查询收紧）。凑十法在 `tv-layout.css` 给 `.couten-row .side-balls{gap:0;max-width:460px}`，保证 9 个待拖圆最多 5+4 两行，不把页面撑到 1092px。
+- 标注画布高度（v3.11.9）：`../annotate.js` 在数学首页（内容高 1400px）时设过 1400px 画布，进游戏页后会自动重测回 1080px（`measure()` 先临时 `display:none` 再量 `scrollHeight`，并用 `ResizeObserver` 监听 `.wrap`、`scheduleMeasure(80)` 防抖）。改页面结构时不要给 `body` / `.wrap` 设固定高度，内容高度变化会自动触发重测。
 
 ### 加一个新关卡
 1. `03-svg-catalog.js` 的 `GAMES` 数组加一项：`{id, name, unit, desc, color, bg, icon}`，逻辑类加 `zone:"logic"`（首页自动出卡片，4 列网格自动排）。

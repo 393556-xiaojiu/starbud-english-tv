@@ -1,4 +1,4 @@
-/* 小九课堂标注（v3.11.8）—— 家长用鼠标在题目上画讲解线的小工具（纯前端、零依赖、Chromium 66 兼容）
+/* 小九课堂标注（v3.11.8 新增，v3.11.9 修画布撑高文档）—— 家长用鼠标在题目上画讲解线的小工具（纯前端、零依赖、Chromium 66 兼容）
  *
  * 做什么：
  *   - 页面上盖一层透明画布，开启「标注」后按住鼠标左键拖动即可画红色讲解线（带白边，深浅背景都看得清）；
@@ -175,8 +175,14 @@
       u = Math.min(vp.w / 960, vp.h / 540);
       if (!(u > 0.5)) { u = 0.5; }
       if (u > 3) { u = 3; }
+      /* v3.11.9：量之前先把画布临时 display:none，否则上一次设的大画布会把文档撑高、越量越大
+         （数学首页 1400px 高时设了画布，切进游戏页后画布仍 1400px，一屏放得下的游戏页也白白多出
+         300 多像素的空白滚动条）；顺便由 ResizeObserver 在页面内容变高 / 变矮时自动重测。 */
+      var wasDisplay = canvas.style.display;
+      canvas.style.display = 'none';
       pageW = Math.max(docEl.scrollWidth || 0, vp.w);
       pageH = Math.max(docEl.scrollHeight || 0, vp.h);
+      canvas.style.display = wasDisplay || '';
       var dpr = window.devicePixelRatio || 1;
       scale = Math.max(1, Math.min(dpr, 1920 / Math.max(vp.w, 1)));
       canvas.style.width = pageW + 'px';
@@ -429,16 +435,26 @@
       clearNow(true);
     });
 
-    /* ---------------- 窗口变化 ---------------- */
+    /* ---------------- 窗口 / 内容尺寸变化 ---------------- */
     var resizeTimer = null;
-    window.addEventListener('resize', function () {
+    function scheduleMeasure(delay) {
       if (drawing) { endStroke(); }
       if (resizeTimer) { clearTimeout(resizeTimer); }
       resizeTimer = setTimeout(function () {
         resizeTimer = null;
         measure();
-      }, 120);
-    }, false);
+      }, delay || 120);
+    }
+    window.addEventListener('resize', function () { scheduleMeasure(120); }, false);
+    /* v3.11.9：数学乐园首页 / 游戏页切换时页面高度会变（1400 ↔ 1080），监听到内容区变高变矮就重测画布 */
+    if (window.ResizeObserver) {
+      try {
+        var layoutEl = document.querySelector('.wrap') || document.getElementById('stage') || document.body;
+        if (layoutEl) {
+          new ResizeObserver(function () { scheduleMeasure(80); }).observe(layoutEl);
+        }
+      } catch (e) {}
+    }
     window.addEventListener('scroll', function () {
       // 画布是文档坐标，滚动时无需重绘；这里只处理极端情况下页面宽度变化
     }, false);
@@ -447,7 +463,7 @@
 
     /* ---------------- 对外接口（页面切题时调用 autoClear） ---------------- */
     window.Annot = {
-      version: '3.11.8',
+      version: '3.11.9',
       toggle: function () { setEnabled(!enabled, true); },
       enable: function () { setEnabled(true, true); },
       disable: function () { setEnabled(false, true); },
