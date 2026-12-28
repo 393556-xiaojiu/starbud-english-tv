@@ -1680,6 +1680,10 @@
     const total = quiz.questions.length;
     const fb = quiz.feedback;
     const isLast = quiz.index === total - 1;
+    /* v3.11.11：数字类小测答题前选项不显示中文——题面是英文单词 one，选项再写「一」等于把答案
+       直接摆在屏幕上（认字的孩子把 one 对到「一」就能选对，不用听发音）；选完（对 / 错）后照常
+       显示中文释义，其他分类（图 + 中文 加深印象）保持 v3.10.0 原样 */
+    const showOptZh = quiz.catId !== 'numbers' || Boolean(fb);
 
     const dots = quiz.questions.map((_, i) => {
       const answered = quiz.answers[i];
@@ -1701,7 +1705,7 @@
         <button class="opt-card wq-opt focusable ${cls}" data-action="wq-answer" data-id="${opt.id}" data-option-index="${i}" ${fb ? 'disabled' : ''} aria-label="图 ${i + 1}">
           ${badge}
           <span class="wq-emoji" aria-hidden="true">${bigEmoji(opt.emoji)}</span>
-          <span class="wq-word">${esc(opt.zh)}</span>
+          <span class="wq-word">${showOptZh ? esc(opt.zh) : ''}</span>
         </button>`;
     }).join('');
 

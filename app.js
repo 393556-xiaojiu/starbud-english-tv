@@ -1624,6 +1624,7 @@
     const total = quiz.questions.length;
     const fb = quiz.feedback;
     const isLast = quiz.index === total - 1;
+    const showOptZh = quiz.catId !== "numbers" || Boolean(fb);
     const dots = quiz.questions.map((_, i) => {
       const answered = quiz.answers[i];
       const cls = i === quiz.index ? "active" : (answered == null ? void 0 : answered.correct) ? "ok" : answered ? "bad" : "";
@@ -1645,7 +1646,7 @@
         <button class="opt-card wq-opt focusable ${cls}" data-action="wq-answer" data-id="${opt.id}" data-option-index="${i}" ${fb ? "disabled" : ""} aria-label="图 ${i + 1}">
           ${badge}
           <span class="wq-emoji" aria-hidden="true">${bigEmoji(opt.emoji)}</span>
-          <span class="wq-word">${esc(opt.zh)}</span>
+          <span class="wq-word">${showOptZh ? esc(opt.zh) : ""}</span>
         </button>`;
     }).join("");
     const footer = fb ? `

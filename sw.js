@@ -101,10 +101,15 @@
  *      过滤 seen，题池与 3 个选项都只来自已听词，至少听过 3 个词才能开测（不够时留在分类页并 toast 提示），
  *      题数 = 已听词数（最多 10 题），满分仍按 10 星累计；
  *   3) 仅改 app.src.js（重建 app.js）/ sw.js / package.json / scripts/e2e-tv.mjs，资源数量不变，预缓存仍 1919 项。缓存名随版本升级。
+ * v3.11.11 数字类「听一听 · 选图片」答题前选项不再显示中文（用户反馈：题面是英文 one，选项底下却写着「一」，孩子可以对号入座照抄，不用听发音）：
+ *   renderWordQuiz() 新增 showOptZh：数字类（numbers）答题前 3 个选项只留数字牌图、不写中文（「一 / 二 / 三…」），
+ *   选完（对 / 错）后再照常显示中文释义；其他 7 类（动物 / 水果 / 颜色 / 人物 / 身体 / 交通 / 食物）仍按 v3.10.0
+ *   答题前就显示选项中文（图 + 中文加深印象，且这些中文对零基础孩子不等于答案）。仅改 app.src.js（重建 app.js）/
+ *   sw.js / package.json / scripts/e2e-tv.mjs，资源数量不变，预缓存仍 1919 项。缓存名随版本升级。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.10-2026-12-28';
+const SW_VERSION = 'v3.11.11-2026-12-29';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

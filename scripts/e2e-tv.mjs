@@ -1,8 +1,8 @@
 // 星芽英语 TV v3.3 端到端验证脚本（Playwright + 系统 Chrome，模拟电视遥控器按键）
 // v3.3 重点：词库扩容 —— 8 类共 365 词（颜色 15 个常用色：动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物各 50 词 + 颜色 15 词；v3.11.4 颜色由 12 色扩到 15 色）；
-//         分类页 5 列 × 2 行每页 10 卡 + 翻页（按钮与行尾/行首方向键自动翻页）；小测只考听过的词（v3.11.10 起：至少听过 3 个才能开测，题目与 3 个选项都只来自已听词，题数 = 已听词数、最多 10 题）；
+//         分类页 5 列 × 2 行每页 10 卡 + 翻页（按钮与行尾/行首方向键自动翻页）；小测只考听过的词（v3.11.10 起：至少听过 3 个才能开测，题目与 3 个选项都只来自已听词，题数 = 已听词数、最多 10 题）；数字类小测答题前选项不显示中文（v3.11.11 起：只留数字牌图，选完对 / 错后才显示中文释义，其他 7 类仍按 v3.10.0 答题前就显示选项中文）；
 //         系统表情没有的词（数字 11–50、部分水果 / 人物 / 身体部位）改用自绘本地 SVG（x:xxx → icons/emoji/x-*.svg）。
-// 覆盖：三站首页、26 字母章节、365 词 + 动画 + 翻页 + 只考已听词的小测 + 自定义图标、旧版句子故事回归、存档兼容/容错、SW 离线、1280×720。
+// 覆盖：三站首页、26 字母章节、365 词 + 动画 + 翻页 + 只考已听词的小测（v3.11.11 数字类答题前不露中文）+ 自定义图标、旧版句子故事回归、存档兼容/容错、SW 离线、1280×720。
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1092,10 +1092,10 @@ const photoLoad = await page.evaluate(async (files) => {
 check('v3.11.3 水果 50 + 身体 50 词全部为透明底实物照片：「水果」「身体」两类 foundations.json 的 emoji 键均为 p:fruit-<slug> / p:body-<slug>（50 + 50），emoji-map.js 里全部指向 p-*.png（已无任何 p-*.webp 引用），旧 x:fruit-* / x:body-* 键已清除', photoKeys.length === 100 && photoKeyBad.length === 0 && photoFiles.length === 100 && allOldGone && oldWebpLeft.length === 0 && photoFiles.every(f => /^p-(fruit|body)-[a-z]+\.png$/.test(f)), JSON.stringify({ keys: photoKeys.length, files: photoFiles.length, bad: photoKeyBad.slice(0, 5), allOldGone, oldWebpLeft: oldWebpLeft.slice(0, 5) }));
 check('v3.11.3 透明 PNG 资源：100 张 p-*.png 均可访问、content-type=image/png、PNG 签名合法、每张 320×320、全部为带 tRNS 的调色板透明图（去掉了白底）、单张 ≥ 2 KB 且合计 ≤ 3 MB', photoLoad.count === 100 && photoLoad.bad.length === 0 && photoLoad.withTrns === 100 && photoLoad.bytes > 1500000 && photoLoad.bytes <= 3000000 && photoLoad.dimsSample['p-fruit-loquat.png'] === '320x320' && photoLoad.dimsSample['p-body-eyebrow.png'] === '320x320' && photoLoad.dimsSample['p-fruit-watermelon.png'] === '320x320', JSON.stringify({ count: photoLoad.count, bad: photoLoad.bad.slice(0, 5), bytes: photoLoad.bytes, withTrns: photoLoad.withTrns, sample: photoLoad.dimsSample, meta: photoLoad.metaSample }));
 
-/* ---------- Service Worker 离线缓存（v3.11.10：1919 项 = 1400 项英语资源 + 519 项数学乐园 math/：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片） ---------- */
+/* ---------- Service Worker 离线缓存（v3.11.11：1919 项 = 1400 项英语资源 + 519 项数学乐园 math/：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片） ---------- */
 const swSource = await (await fetch(BASE + 'sw.js')).text();
 const swCode = swSource.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-check("v3.11.10 Service Worker：缓存名升级为 v3.11.10-2026-12-28（旧缓存自动清理；仍预缓存课堂标注脚本 annotate.js 等 1919 项），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.10-2026-12-28'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
+check("v3.11.11 Service Worker：缓存名升级为 v3.11.11-2026-12-29（旧缓存自动清理；仍预缓存课堂标注脚本 annotate.js 等 1919 项），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.11-2026-12-29'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -1180,7 +1180,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('v3.11.10 离线缓存为全部 1919 项（英语 1400 项：14 页面/数据/脚本（含课堂标注 annotate.js）+ 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片），仅保留 v3.11.10 缓存', swInfo.count === 1919 && swInfo.expected === 1919 && swInfo.hasAnnotate === true && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.10-2026-12-28' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, hasAnnotate: swInfo.hasAnnotate, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
+check('v3.11.11 离线缓存为全部 1919 项（英语 1400 项：14 页面/数据/脚本（含课堂标注 annotate.js）+ 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片），仅保留 v3.11.11 缓存', swInfo.count === 1919 && swInfo.expected === 1919 && swInfo.hasAnnotate === true && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.11-2026-12-29' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, hasAnnotate: swInfo.hasAnnotate, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
 /* ---------- v3.8.0：故事答对英文朗读（36 条答案语音）+ 听读慢速 + 答对喝彩 ---------- */
 const ansAnswers = [...new Set(lessons.flatMap(l => l.quiz.filter(q => q.type === 'image_choice').map(q => q.answer)))];
 const ansLoad = await page.evaluate(async (list) => {
@@ -2625,6 +2625,7 @@ const numbersCat = found.categories.find(c => c.id === 'numbers');
 const numFirst10 = numbersCat.words.slice(0, 10).map(w => w.id);
 const numFirst20 = numbersCat.words.slice(0, 20).map(w => w.id);
 const numByEn = new Map(numbersCat.words.map(w => [w.en, w]));
+const numById = new Map(numbersCat.words.map(w => [w.id, w]));
 const NUM_TOAST = '先点单词听一听（至少 3 个），再来「听一听 · 选图片」吧';
 
 await p3110.goto(BASE + '#/wordcat/numbers', { waitUntil: 'load' });
@@ -2675,14 +2676,31 @@ async function answerNumbersQuiz3110(allowedIds, total) {
     await p3110.waitForFunction(arg => document.querySelector('.qp-count')?.textContent.includes(`第 ${arg.i + 1} / ${arg.n} 题`), { i: qi, n: total }, { timeout: 5000 });
     await p3110.waitForSelector('.wq-opt', { timeout: 3000 });
     await sleep(100);
-    const st = await p3110.evaluate(() => ({ en: document.querySelector('.quiz-q .qq-en')?.textContent, ids: Array.from(document.querySelectorAll('.wq-opt')).map(b => b.dataset.id), dots: document.querySelectorAll('.qp-dot').length }));
+    // v3.11.11：答题前数字类 3 个选项只显示数字牌图、不显示中文（.wq-word 为空串）
+    const st = await p3110.evaluate(() => ({
+      en: document.querySelector('.quiz-q .qq-en')?.textContent,
+      ids: Array.from(document.querySelectorAll('.wq-opt')).map(b => b.dataset.id),
+      preZh: Array.from(document.querySelectorAll('.wq-opt .wq-word')).map(e => e.textContent),
+      preEmoji: document.querySelectorAll('.wq-opt .wq-emoji').length,
+      dots: document.querySelectorAll('.qp-dot').length,
+    }));
     const w = numByEn.get(st.en);
-    const ok = Boolean(w) && allowedIds.includes(w.id) && st.dots === total && st.ids.length === 3 && new Set(st.ids).size === 3 && st.ids.includes(w.id) && st.ids.every(id => allowedIds.includes(id));
-    if (!ok) bad.push({ qi, ...st, w: w?.id });
+    const preNoZh = st.preZh.length === 3 && st.preZh.every(t => t === '') && st.preEmoji === 3;
+    const ok = Boolean(w) && allowedIds.includes(w.id) && st.dots === total && st.ids.length === 3 && new Set(st.ids).size === 3 && st.ids.includes(w.id) && st.ids.every(id => allowedIds.includes(id)) && preNoZh;
+    if (!ok) bad.push({ qi, ...st, w: w?.id, preNoZh });
     log.push(st.en);
     await p3110.locator(`.wq-opt[data-id="${w.id}"]`).focus();
     await p3110.keyboard.press('Enter');
     await p3110.waitForSelector('.feedback.ok', { timeout: 3000 });
+    await sleep(80);
+    // v3.11.11：选完后（答对）3 个选项照常显示各自中文释义，反馈条含正确词的中文与英文
+    const post = await p3110.evaluate(() => ({
+      ids: Array.from(document.querySelectorAll('.wq-opt')).map(b => b.dataset.id),
+      zh: Array.from(document.querySelectorAll('.wq-opt .wq-word')).map(e => e.textContent),
+      fb: document.querySelector('.feedback')?.innerText.replace(/\s+/g, ' ').trim() || '',
+    }));
+    const postOk = post.zh.length === 3 && post.zh.every((t, i) => t && t === (numById.get(post.ids[i])?.zh || '')) && post.fb.includes(w.zh) && post.fb.includes(w.en);
+    if (!postOk) bad.push({ qi, post: true, post, w: w.id });
     await p3110.keyboard.press('Enter');
   }
   await p3110.waitForSelector('.result-screen', { timeout: 5000 });
@@ -2697,9 +2715,10 @@ await p3110.evaluate(() => { location.hash = '#/wordquiz/numbers'; });
 await p3110.waitForSelector('.quiz-screen', { timeout: 4000 });
 await p3110.waitForSelector('.wq-opt', { timeout: 4000 });
 await sleep(300);
-const nq0 = await p3110.evaluate(() => ({ hash: location.hash, dots: document.querySelectorAll('.qp-dot').length, count: document.querySelector('.qp-count')?.textContent, en: document.querySelector('.quiz-q .qq-en')?.textContent, ids: Array.from(document.querySelectorAll('.wq-opt')).map(b => b.dataset.id) }));
+const nq0 = await p3110.evaluate(() => ({ hash: location.hash, dots: document.querySelectorAll('.qp-dot').length, count: document.querySelector('.qp-count')?.textContent, en: document.querySelector('.quiz-q .qq-en')?.textContent, ids: Array.from(document.querySelectorAll('.wq-opt')).map(b => b.dataset.id), preZh: Array.from(document.querySelectorAll('.wq-opt .wq-word')).map(e => e.textContent), preEmoji: document.querySelectorAll('.wq-opt .wq-emoji').length, preWordH: Array.from(document.querySelectorAll('.wq-opt .wq-word')).map(e => Math.round(e.getBoundingClientRect().height)) }));
 const nqA = await answerNumbersQuiz3110(numFirst10, 10);
 check('v3.11.10 只听了数字 1–10（one…ten）时进小测：正常 10 题、10 个进度点、“第 1 / 10 题”，第 1 题与 3 个选项都只在 one…ten 里（不出现 eleven…fifty）', nq0.hash === '#/wordquiz/numbers' && nq0.dots === 10 && nq0.count.includes('第 1 / 10 题') && numFirst10.includes(numByEn.get(nq0.en)?.id) && nq0.ids.length === 3 && new Set(nq0.ids).size === 3 && nq0.ids.every(id => numFirst10.includes(id)), JSON.stringify(nq0));
+check('v3.11.11 数字类小测答题前 3 个选项只显示数字牌图、不显示中文（.wq-word 文本为空串，仍占位不塌版），题面英文照常显示；选完后 3 个选项都显示各自中文释义、反馈条含正确词中文', nq0.preEmoji === 3 && nq0.preZh.length === 3 && nq0.preZh.every(t => t === '') && nq0.preWordH.every(h => h >= 50) && Boolean(nq0.en) && nqA.bad.length === 0, JSON.stringify({ preEmoji: nq0.preEmoji, preZh: nq0.preZh, preWordH: nq0.preWordH, bad: nqA.bad.slice(0, 2) }));
 check('v3.11.10 数字 1–10 小测 10 题正好考 one…ten 各一次、每题 3 个选项也都在已听 10 词内；全对 → 成绩页「全对！听力小达人！」答对 10 / 10、10 颗星、新纪录', nqA.bad.length === 0 && nqA.log.length === 10 && new Set(nqA.log).size === 10 && nqA.log.every(en => numFirst10.includes(numByEn.get(en)?.id)) && nqA.log.slice().sort().join(',') === numFirst10.slice().sort().join(',') && nqA.res.hash === '#/wordresult/numbers' && nqA.res.title === '全对！听力小达人！' && nqA.res.score.includes('答对 10 / 10') && nqA.res.score.includes('新纪录') && nqA.res.starsOn === 10 && nqA.res.starsAll === 10, JSON.stringify({ words: nqA.log, bad: nqA.bad.slice(0, 3), res: nqA.res }));
 check('v3.11.10 数字 1–10 小测成绩写入存档（numbers: bestStars=10 / attempts=1 / total=10 / seen 为 one…ten）', await p3110.evaluate(k => { const n = JSON.parse(localStorage.getItem(k) || '{}')?.foundations?.words?.numbers; return n?.bestStars === 10 && n?.attempts === 1 && n?.total === 10 && n?.seen?.length === 10 && ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'].every(id => n?.seen?.includes(id)); }, KEY));
 // 刷新后直接打开成绩页（没有本轮成绩，只能按存档最好成绩渲染）：答对 10 / 10、10 颗星
@@ -2715,9 +2734,9 @@ await p3110.evaluate(() => { location.hash = '#/wordquiz/numbers'; });
 await p3110.waitForSelector('.quiz-screen', { timeout: 4000 });
 await p3110.waitForSelector('.wq-opt', { timeout: 4000 });
 await sleep(300);
-const nq20First = await p3110.evaluate(() => ({ dots: document.querySelectorAll('.qp-dot').length, count: document.querySelector('.qp-count')?.textContent, en: document.querySelector('.quiz-q .qq-en')?.textContent, ids: Array.from(document.querySelectorAll('.wq-opt')).map(b => b.dataset.id) }));
+const nq20First = await p3110.evaluate(() => ({ dots: document.querySelectorAll('.qp-dot').length, count: document.querySelector('.qp-count')?.textContent, en: document.querySelector('.quiz-q .qq-en')?.textContent, ids: Array.from(document.querySelectorAll('.wq-opt')).map(b => b.dataset.id), preZh: Array.from(document.querySelectorAll('.wq-opt .wq-word')).map(e => e.textContent) }));
 const nqB = await answerNumbersQuiz3110(numFirst20, 10);
-check('v3.11.10 已听数字 1–20（one…twenty）：小测只从已听 20 词随机抽 10 题（不重复），每题题目与 3 个选项都在已听 20 词内（不出 twenty-one…fifty）', nq20First.dots === 10 && nq20First.count.includes('第 1 / 10 题') && numFirst20.includes(numByEn.get(nq20First.en)?.id) && nq20First.ids.length === 3 && new Set(nq20First.ids).size === 3 && nq20First.ids.every(id => numFirst20.includes(id)) && nqB.bad.length === 0 && nqB.log.length === 10 && new Set(nqB.log).size === 10 && nqB.log.every(en => numFirst20.includes(numByEn.get(en)?.id)) && nqB.res.score.includes('答对 10 / 10'), JSON.stringify({ first: nq20First, words: nqB.log, bad: nqB.bad.slice(0, 3) }));
+check('v3.11.10 已听数字 1–20（one…twenty）：小测只从已听 20 词随机抽 10 题（不重复），每题题目与 3 个选项都在已听 20 词内（不出 twenty-one…fifty）', nq20First.dots === 10 && nq20First.count.includes('第 1 / 10 题') && numFirst20.includes(numByEn.get(nq20First.en)?.id) && nq20First.ids.length === 3 && new Set(nq20First.ids).size === 3 && nq20First.ids.every(id => numFirst20.includes(id)) && nq20First.preZh.length === 3 && nq20First.preZh.every(t => t === '') && nqB.bad.length === 0 && nqB.log.length === 10 && new Set(nqB.log).size === 10 && nqB.log.every(en => numFirst20.includes(numByEn.get(en)?.id)) && nqB.res.score.includes('答对 10 / 10'), JSON.stringify({ first: nq20First, words: nqB.log, bad: nqB.bad.slice(0, 3) }));
 
 // 已听不足 3 个：不能开小测，留在分类页并提示；直接访问小测地址也被退回分类页
 await resetNumbersStore3110(['one']);
@@ -2747,7 +2766,8 @@ const playFn3110 = (app3110Code.match(/function playFile\([\s\S]*?\n  \}/) || ['
 const makeWq3110 = (app3110Code.match(/function makeWQuiz\([\s\S]*?\n  \}/) || [''])[0];
 const playWordFn3110 = (app3110Code.match(/function playWord\([\s\S]*?\n  \}/) || [''])[0];
 check("v3.11.10 源码检查：stopHard() 只 player.pause()，不再 removeAttribute('src') + load()；playFile() 失败后 120ms 重试一次（attempts < 2 / retryTimer）；playWord() 末尾有 .catch 兜底；makeWQuiz() 用 wQuizSeenWords() + WQUIZ_MIN_SEEN = 3 只从已听词出题与选项", stopFn3110.length > 0 && !stopFn3110.includes("removeAttribute('src')") && !stopFn3110.includes('load()') && stopFn3110.includes('player.pause()') && playFn3110.includes('retryTimer') && playFn3110.includes('attempts < 2') && playFn3110.includes('setTimeout(start, 120)') && playWordFn3110.includes('.catch(') && src3110.appSrc.includes('const WQUIZ_MIN_SEEN = 3;') && src3110.appSrc.includes('function wQuizSeenWords(') && makeWq3110.includes('wQuizSeenWords(') && makeWq3110.includes('seenWords') && src3110.appSrc.includes('pendingToast'), JSON.stringify({ stopOk: stopFn3110.length > 0 && !stopFn3110.includes("removeAttribute('src')"), retry: playFn3110.includes('retryTimer'), playWordCatch: playWordFn3110.includes('.catch('), wq: makeWq3110.length > 0 }));
-check('v3.11.10 构建产物与版本：app.js（chrome66）含 retryTimer / WQUIZ_MIN_SEEN / wQuizSeenWords / pendingToast 且无残留可选链 ?.；sw.js 为 v3.11.10-2026-12-28；package.json 3.11.10；本段小测流程无脚本错误、无外部请求', src3110.appJs.includes('retryTimer') && src3110.appJs.includes('WQUIZ_MIN_SEEN') && src3110.appJs.includes('wQuizSeenWords') && src3110.appJs.includes('pendingToast') && !src3110.appJs.includes('?.') && src3110.sw.includes("SW_VERSION = 'v3.11.10-2026-12-28'") && src3110.pkg.includes('"version": "3.11.10"') && t3110.logs.errors.length === 0 && t3110.logs.external.length === 0, JSON.stringify({ retry: src3110.appJs.includes('retryTimer'), wqMin: src3110.appJs.includes('WQUIZ_MIN_SEEN'), optChain: src3110.appJs.includes('?.'), err: t3110.logs.errors.slice(0, 4), ext: t3110.logs.external.slice(0, 3) }));
+check('v3.11.11 源码检查：renderWordQuiz() 用 showOptZh = quiz.catId !== \'numbers\' || Boolean(fb) 控制选项中文，数字类答题前 .wq-word 渲染为空、选完（对 / 错）后才渲染中文释义；其他分类不受影响', src3110.appSrc.includes("const showOptZh = quiz.catId !== 'numbers' || Boolean(fb);") && src3110.appSrc.includes("<span class=\"wq-word\">${showOptZh ? esc(opt.zh) : ''}</span>") && src3110.appSrc.includes('图 + 中文 加深印象）保持 v3.10.0 原样'), JSON.stringify({ showOptZh: src3110.appSrc.includes('const showOptZh'), tpl: src3110.appSrc.includes('showOptZh ? esc(opt.zh)') }));
+check('v3.11.11 构建产物与版本：app.js（chrome66）含 retryTimer / WQUIZ_MIN_SEEN / wQuizSeenWords / pendingToast / showOptZh 且无残留可选链 ?.；sw.js 为 v3.11.11-2026-12-29；package.json 3.11.11；本段小测流程无脚本错误、无外部请求', src3110.appJs.includes('retryTimer') && src3110.appJs.includes('WQUIZ_MIN_SEEN') && src3110.appJs.includes('wQuizSeenWords') && src3110.appJs.includes('pendingToast') && src3110.appJs.includes('showOptZh') && !src3110.appJs.includes('?.') && src3110.sw.includes("SW_VERSION = 'v3.11.11-2026-12-29'") && src3110.pkg.includes('"version": "3.11.11"') && t3110.logs.errors.length === 0 && t3110.logs.external.length === 0, JSON.stringify({ retry: src3110.appJs.includes('retryTimer'), wqMin: src3110.appJs.includes('WQUIZ_MIN_SEEN'), optChain: src3110.appJs.includes('?.'), err: t3110.logs.errors.slice(0, 4), ext: t3110.logs.external.slice(0, 3) }));
 await t3110.context.close();
 
 await browser.close();
