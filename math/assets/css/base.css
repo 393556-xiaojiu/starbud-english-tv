@@ -164,10 +164,9 @@
   .nl-label{position:absolute;top:22px;transform:translateX(-50%);font-size:14px;font-weight:800;color:#6b82a0}
   .nl-badge{position:absolute;top:-44px;transform:translateX(-50%);background:#3d8bfd;color:#fff;font-weight:900;
     font-size:20px;border-radius:12px;padding:3px 12px;white-space:nowrap;z-index:2}
-  .nl-badge.target{background:#fff;color:#e08a00;border:3px dashed #ffb703}
   .frog{position:absolute;top:-104px;width:52px;height:52px;transform:translateX(-50%);transition:left .9s cubic-bezier(.3,1.4,.5,1);z-index:3}
   .frog svg{width:100%;height:100%}
-  .nl-arc{position:absolute;top:-66px;height:52px;border:4px dashed #ff9f43;border-bottom:0;border-radius:99px 99px 0 0;pointer-events:none}
+  .nl-arc{position:absolute;top:-66px;height:52px;border:4px dashed #ff9f43;border-bottom:0;border-radius:99px 99px 0 0;pointer-events:none;opacity:0;transition:opacity .3s}
   #coutenStep{width:100%;max-width:640px}
 
   /* 找规律 */
@@ -862,8 +861,8 @@
   .nl-tick{background:rgba(255,255,255,.35)}
   .nl-label{color:rgba(255,255,255,.68)}
   .nl-badge{background:linear-gradient(135deg,#7C6BFF,#5B4BD6);color:#fff}
-  .nl-badge.target{background:rgba(255,255,255,.08);color:#FFD84D;border:2px dashed #FFD84D}
   .nl-arc{border-color:#FFB84D}
+  .numberline.solved .nl-arc{opacity:1}
   .pattern-cell{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);border-radius:18px}
   .pattern-cell.unknown{border:2px dashed #FFD84D;background:rgba(255,226,122,.08);color:#FFD84D}
   .rotate-btn{background:rgba(124,107,255,.26);color:#ECE8FF;border:2px solid rgba(154,138,255,.5);box-shadow:none}

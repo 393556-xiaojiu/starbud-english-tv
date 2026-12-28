@@ -56,6 +56,7 @@ assets/
 - 题面/选项自动加拼音：`setPrompt()` 与图形选项 label 走 `rubifyText(text)`；`00-pinyin.js` 的 `PINYIN_MAP` 覆盖题库常用汉字（多音字 个 gè、长 cháng、数 shǔ、重 chóng、只 zhī 已手工覆盖），词组特例在 `PINYIN_PHRASES`（一样重、重复、数一数）。新增汉字要补进 PINYIN_MAP，否则该字不显示拼音。
 - 立体图形（图形小侦探）：`07-question-bank.js` 的 `SHAPE_DEFS` 9 种 —— cube 正方体 / cuboid 长方体 / cylinder 圆柱 / sphere 球 / cone 圆锥 / prism3 三棱柱 / pyramid4 四棱锥 / prism6 六棱柱 / frustum 圆台，各带 name/round/roll/hint；`08-game-render.js` 的 `drawSolid` 用 `prismFaces / pyramidFaces / frustumFaces` 投影，`setup3D(canvas, draw, yaw, pitch, {spin:0.008})` 空闲自动慢慢转，按住拖动可自己转（松手后 36 帧再恢复自转）。
 - 答对反馈：每题带 `result`（显示）与 `resultSpeak`（朗读），`markCorrect` 只显示/朗读「夸奖 + result」；长解释 `explain/explainSpeak` 仅在答错（第 2 次起追加）时出现。
+- 数轴小青蛙（v3.11.7）：答题前只显示小青蛙和起点数字牌（`#posBadge`），不画跳跃虚线弧、不放「?」目标框；`setupFrogDrag` 的判定逻辑不变，答对后 `markCorrect` 给 `.numberline` 加 `.solved`，CSS 才把 `.nl-arc` 从 `opacity:0` 淡入到 1，并把数字牌移到落点答案。
 
 ### 加一个新关卡
 1. `03-svg-catalog.js` 的 `GAMES` 数组加一项：`{id, name, unit, desc, color, bg, icon}`，逻辑类加 `zone:"logic"`（首页自动出卡片，4 列网格自动排）。

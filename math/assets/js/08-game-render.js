@@ -517,11 +517,11 @@ function renderQuestion(){
     }
     var startPct = q.start/20*100, endPct = q.answer/20*100;
     var arcLeft = Math.min(startPct,endPct), arcWidth = Math.abs(endPct-startPct);
+    /* v3.11.7：答题前不画跳跃虚线、不放目标虚线框（原来把落点直接暴露给小朋友），答对后才显示弧线 */
     body = '<div class="numberline"><div class="nl-inner" id="nlInner">'
-      + '<div class="nl-arc" style="left:'+arcLeft+'%;width:'+arcWidth+'%"></div>'
+      + '<div class="nl-arc" id="nlArc" style="left:'+arcLeft+'%;width:'+arcWidth+'%"></div>'
       + '<button class="frog" id="frog" style="left:'+startPct+'%" aria-label="小青蛙，按住沿数轴拖动">'+frogSVG()+'</button>'
-      + '<div class="nl-badge" style="left:'+startPct+'%">'+q.start+'</div>'
-      + '<div class="nl-badge target" id="targetBadge" style="left:'+endPct+'%">?</div>'
+      + '<div class="nl-badge" id="posBadge" style="left:'+startPct+'%">'+q.start+'</div>'
       + '<div class="nl-track">'+ticks+labels+'</div></div></div>'
       + '<div class="drag-hint" id="frogHint">按住小青蛙向'+(q.dir==="left"?"左":"右")+'拖 '+q.jump+' 格，落到哪个数就松手</div>';
     showOpts = false;
@@ -696,9 +696,10 @@ function setupSplitDrag(q){
     });
   });
 }
-/* 数轴小青蛙：按住沿数轴拖，松手吸附格子，落点即判定 */
+/* 数轴小青蛙：按住沿数轴拖，松手吸附格子，落点即判定。
+   v3.11.7：答题前只显示小青蛙和当前位置数字；跳跃弧线要等答对后（markCorrect 加 .numberline.solved）才显示 */
 function setupFrogDrag(q){
-  var frog = $("frog"), badge = $("targetBadge"), inner = $("nlInner");
+  var frog = $("frog"), badge = $("posBadge"), inner = $("nlInner");
   var current = q.start, solved = false;
   function tickFromClientX(x){
     var r = inner.getBoundingClientRect();
@@ -716,7 +717,6 @@ function setupFrogDrag(q){
     if(t === q.answer){
       solved = true;
       showTick(t);
-      badge.classList.remove("target");
       markCorrect(q);
     }else{
       session.wrongThis = true;
@@ -726,8 +726,6 @@ function setupFrogDrag(q){
       frog.style.transition = "left .5s ease";
       badge.style.transition = "left .5s ease";
       showTick(q.start);
-      badge.textContent = "?";
-      badge.style.left = (q.answer/20*100)+"%";
       setTimeout(function(){
         frog.style.transition = "";
         badge.style.transition = "";
@@ -858,8 +856,10 @@ function markCorrect(q){
   if(q.kind === "frog"){
     var frog = $("frog");
     if(frog) frog.style.left = (q.answer/20*100)+"%";
-    var badge = $("targetBadge");
-    if(badge){ badge.textContent = q.answer; badge.classList.remove("target"); badge.style.left = (q.answer/20*100)+"%"; }
+    var fBadge = $("posBadge");
+    if(fBadge){ fBadge.textContent = q.answer; fBadge.style.left = (q.answer/20*100)+"%"; }
+    var nl = document.querySelector("#stageArea .numberline");
+    if(nl) nl.classList.add("solved");
   }
   var last = session.round >= session.questions.length - 1;
   showNext(last ? "完成闯关 ›" : "下一题 ›", function(){

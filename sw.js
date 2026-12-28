@@ -68,10 +68,14 @@
  *   空近 1 秒；现解码后裁掉首尾静音（留 15ms / 50ms 余量并 5ms 淡出），整句所有段一次排到 WebAudio
  *   时间线（段长 + gap），停顿调为 词间 60ms / 算式词两侧 120ms / 逗号 240ms / 句号 360ms。
  *   仅改数学 02-voice.js，资源数量不变，预缓存仍 1918 项。
+ * v3.11.7 数轴小青蛙去掉答题前答案提示（用户反馈“这个虚线都出来了，哪里还需要考虑跳到哪里”）：
+ *   答题前只显示小青蛙和它站着的数字，不再画橙色跳跃虚线弧，也不在落点放“?”虚线框；
+ *   小朋友自己一格一格数着拖，答对后才画出从起点到落点的虚线弧并把数字牌移到落点。
+ *   仅改数学 08-game-render.js 与 base.css，资源数量不变，预缓存仍 1918 项。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.6-2026-12-28';
+const SW_VERSION = 'v3.11.7-2026-12-28';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 
