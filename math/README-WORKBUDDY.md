@@ -16,7 +16,7 @@ assets/
     lib-three.min.js        Three.js 本地库（3D 图形/猫头鹰），勿改
     01-core.js              基础工具 + 本机存档（localStorage）
     00-pinyin.js            汉字拼音表 + rubifyText()：题面/图形选项的汉字包成 span.py[data-py]（显示拼音、不改 textContent）
-    02-voice.js             语音：489 条 mp3 映射 VOICE_MAP/VOICE_SEGMENTS、分词拼接朗读（段间按词性/标点留停顿）
+    02-voice.js             语音：489 条 mp3 映射 VOICE_MAP/VOICE_SEGMENTS、解码裁首尾静音、分词拼接朗读（整段一次排程 + 按词性/标点留停顿）
     03-svg-catalog.js       SVG 图形 + 12 个游戏目录 GAMES（加关卡先在这里登记）
     04-home-framework.js    首页渲染 + 通用游戏框架（计分/贴纸/结算）
     05-game-couten.js       凑十法闯关（拖圆凑十）
@@ -69,7 +69,8 @@ assets/
 - 语音：新 mp3 放 `assets/voice/`（24kHz 64kbps 单声道 mp3，无 ID3 头也可），在 `02-voice.js` 的 `VOICE_MAP`（整句）或 `VOICE_SEGMENTS`（数字/短语片段）里登记「台词原文 → 文件名」。
   - 现有 489 条全部由 edge-tts `zh-CN-XiaoyiNeural`（rate=+5%, pitch=+10Hz）重新合成，比旧音色更活泼；
   - 分段假设 `VOICE_MAP` 300 条 + `VOICE_SEGMENTS` 189 条；数字 0–20、100 在 SEGMENTS 里单字/单念；
-  - 停顿规则在 `02-voice.js`：`VOICE_GAP_BASE=110`、`VOICE_GAP_OP=170`（数字与「加/减/等于/大于/小于/和/分成…」两侧）、`voicePauseFor`（逗号顿号 280ms、句号问号感叹号 420ms、空白 40ms）；`tokenizeVoice` 返回 `[{src, gap}]`，`chainVoice` 按 gap 用 setTimeout 接下一段。
+  - 录音首尾静音（v3.11.6）：新童声每条自带约 0.16s 头静音 + 0.85s 尾静音，`trimVoiceBuffer` 在解码后按「5ms 帧 RMS > 峰值 3%」找到语音起止，头留 `VOICE_TRIM_HEAD=0.015`、尾留 `VOICE_TRIM_TAIL=0.05`，两端 5ms 淡出；换新录音时如果首尾静音不同也不用改参数。
+  - 停顿规则在 `02-voice.js`：`VOICE_GAP_BASE=60`（词间）、`VOICE_GAP_OP=120`（数字与「加/减/等于/大于/小于/和/分成…」两侧）、相邻数字 90ms、`voicePauseFor`（逗号顿号分号冒号 240ms、句号问号感叹号 360ms）；`tokenizeVoice` 返回 `[{src, gap}]`，`chainVoice` 把所有段一次按「段长 + gap」排到 WebAudio 时间线（不再 onended 逐段接力），`speakParts` 的多段按 `VOICE_GAP_BASE` 留白。裁剪余量本身约 65ms，所以实际词间空白 ≈ 125ms、算符两侧 ≈ 185ms。
 - 猫头鹰模型：把新 GLB 转 base64 替换 `assets/js/owl-model-data.js` 里的字符串（命令：`base64 -w0 owl.glb`）。
 
 ### 改宠物 / 打卡规则

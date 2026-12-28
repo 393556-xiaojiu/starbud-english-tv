@@ -1,5 +1,7 @@
 /* ============================================================
    02-voice.js —— 语音：489 条本地 mp3 映射（整句 300 + 片段 189）、分词拼接朗读（带停顿）、提示音
+   v3.11.6：童声录音每条自带约 0.16s 首静音 + 0.85s 尾静音，解码后先裁掉首尾静音再拼接，
+   所有段一次排到 WebAudio 时间线（段长 + gap），停顿才由 gap 精确控制、不再一顿一顿。
    普通 script、全局作用域，按 index.html 里顺序加载，勿调序。
    Chromium 66 红线见 README-WORKBUDDY.md。
    ============================================================ */
@@ -15,13 +17,15 @@ var VOICE_PREFIXES = ["真棒！", "太厉害了！", "答对啦，你真聪明�
    “必须由用户手势触发播放”策略会拒绝第二段（NotAllowedError），所以只念出一个数字就停；
    且首次触摸时 preload 对全部 445 条录音批量 load()，会打断正在播放的那一段。
    现在：在手势里同步解锁 AudioContext，录音取回并解码后按顺序排程播放。 */
-var voiceCtx = null, voiceNode = null, voiceQueue = [], voiceGen = 0;
+var voiceCtx = null, voiceNode = null, voiceNodes = [], voiceQueue = [], voiceGen = 0;
 var voiceBufCache = {}, voiceRawCache = {}, voiceFetching = {};
 var voiceAudio = null, voiceAudioCache = {};
 var voicePreloaded = false, lastSpeakParts = null;
 /* v3.9.0：1.15 语速对六岁孩子偏快，改为正常语速 1.0（保持音调） */
 var VOICE_RATE = 1.0;
-var VOICE_GAP_BASE = 110, VOICE_GAP_OP = 170;
+/* v3.11.6：裁剪余量与停顿表（裁剪后段间空白 = 本段尾 50ms + 下段头 15ms + gap） */
+var VOICE_TRIM_HEAD = 0.015, VOICE_TRIM_TAIL = 0.05;
+var VOICE_GAP_BASE = 60, VOICE_GAP_OP = 120;
 function ensureVoiceCtx(){
   if(!voiceCtx){
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -53,6 +57,40 @@ function loadVoiceRaw(src, cb){
     xhr.send();
   }catch(e){ finish(null); }
 }
+/* v3.11.6：裁掉录音首尾静音（5ms 一帧估 RMS，阈值取峰值 3%；两端各留 15ms / 50ms 并 5ms 淡出防爆音）。
+   新童声录音每条首 0.16s + 尾 0.85s 静音，不裁会让每两个词之间空近 1 秒，听着就是一顿一顿。 */
+function trimVoiceBuffer(ctx, buf){
+  try{
+    var sr = buf.sampleRate, chN = buf.numberOfChannels, ch0 = buf.getChannelData(0);
+    var n = ch0.length, win = Math.round(sr * 0.005), i, k, s, v;
+    if(n <= win * 4) return buf;
+    var peak = 0;
+    for(i = 0; i < n; i += 4){ v = ch0[i] < 0 ? -ch0[i] : ch0[i]; if(v > peak) peak = v; }
+    if(peak < 0.01) return buf;
+    var thr = peak * 0.03, first = -1, last = -1;
+    for(i = 0; i + win <= n; i += win){
+      var sum = 0;
+      for(k = i; k < i + win; k += 2){ s = ch0[k]; sum += s * s; }
+      if(Math.sqrt(sum / (win / 2)) > thr){ if(first < 0) first = i; last = i + win; }
+    }
+    if(first < 0) return buf;
+    var start = Math.max(0, first - Math.round(VOICE_TRIM_HEAD * sr));
+    var end = Math.min(n, last + Math.round(VOICE_TRIM_TAIL * sr));
+    if(end - start >= n - Math.round(sr * 0.08)) return buf;
+    var out = ctx.createBuffer(chN, end - start, sr);
+    var fade = Math.min(Math.round(sr * 0.005), Math.floor((end - start) / 4));
+    for(var c = 0; c < chN; c++){
+      var srcCh = c === 0 ? ch0 : buf.getChannelData(c);
+      var dst = out.getChannelData(c);
+      dst.set(srcCh.subarray(start, end));
+      for(k = 0; k < fade; k++){
+        dst[k] *= k / fade;
+        dst[dst.length - 1 - k] *= k / fade;
+      }
+    }
+    return out;
+  }catch(e){ return buf; }
+}
 function getVoiceBuffer(src, gen, cb){
   if(voiceBufCache[src]){ cb(voiceBufCache[src]); return; }
   var ctx = ensureVoiceCtx();
@@ -64,6 +102,7 @@ function getVoiceBuffer(src, gen, cb){
     var settled = false;
     function done(buf){
       if(settled) return; settled = true;
+      if(buf){ try{ buf = trimVoiceBuffer(ctx, buf); }catch(e){} }
       if(buf){ voiceBufCache[src] = buf; cb(buf); } else cb(null);
     }
     try{
@@ -109,12 +148,13 @@ function getVoiceAudio(src){
 }
 function stopVoice(){
   voiceGen++; voiceQueue = [];
-  if(voiceNode){
-    var n = voiceNode; voiceNode = null;
-    try{ n.onended = null; }catch(e){}
-    try{ n.stop(0); }catch(e){}
-    try{ n.disconnect(); }catch(e){}
+  for(var i = 0; i < voiceNodes.length; i++){
+    var sn = voiceNodes[i];
+    try{ sn.onended = null; }catch(e){}
+    try{ sn.stop(0); }catch(e){}
+    try{ sn.disconnect(); }catch(e){}
   }
+  voiceNodes = []; voiceNode = null;
   if(voiceAudio){ try{ voiceAudio.onended = null; voiceAudio.pause(); voiceAudio.currentTime = 0; }catch(e){} voiceAudio = null; }
   try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
 }
@@ -134,31 +174,26 @@ function playLegacyQueue(list, gen){
   if("preservesPitch" in a) a.preservesPitch = true;
   try{ var p = a.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
 }
-function chainVoice(ctx, bufs, idx, gen){
+/* v3.11.6：一次把所有段按「段长 + gap」排在 WebAudio 时间线上，不再等 onended → setTimeout 逐段接力
+   （老电视事件循环延迟会让每段起点忽长忽短）；录音首尾静音已在解码时裁掉，停顿只由 gap 决定 */
+function chainVoice(ctx, bufs, gen){
   if(gen !== voiceGen || !soundOn) return;
-  if(idx >= bufs.length) return;
+  if(!bufs || !bufs.length) return;
   if(ctx.state === "suspended"){ try{ ctx.resume(); }catch(e){} }
-  var item = bufs[idx];
-  var node;
-  try{
-    node = ctx.createBufferSource();
-    node.buffer = item.buf;
-    node.playbackRate.value = VOICE_RATE;
-    node.connect(ctx.destination);
-    voiceNode = node;
-    node.onended = function(){
-      if(voiceNode === node) voiceNode = null;
-      try{ node.disconnect(); }catch(e){}
-      if(gen !== voiceGen) return;
-      /* v3.11.5：段与段之间按停顿表留白（数字与加减等号之间、标点处），不再黏成一团 */
-      var gap = item.gap || 0;
-      if(gap > 0) setTimeout(function(){ if(gen === voiceGen) chainVoice(ctx, bufs, idx + 1, gen); }, gap);
-      else chainVoice(ctx, bufs, idx + 1, gen);
-    };
-    node.start(0);
-  }catch(e){
-    if(voiceNode === node) voiceNode = null;
-    if(gen === voiceGen) chainVoice(ctx, bufs, idx + 1, gen);
+  var t = ctx.currentTime + 0.04;
+  for(var i = 0; i < bufs.length; i++){
+    var item = bufs[i];
+    if(!item || !item.buf) continue;
+    try{
+      var node = ctx.createBufferSource();
+      node.buffer = item.buf;
+      node.playbackRate.value = VOICE_RATE;
+      node.connect(ctx.destination);
+      node.start(t);
+      voiceNodes.push(node);
+      voiceNode = node;
+      t += (item.buf.duration / VOICE_RATE) + (item.gap || 0) / 1000;
+    }catch(e){}
   }
 }
 function playVoiceQueue(gen){
@@ -177,7 +212,7 @@ function playVoiceQueue(gen){
         if(pending === 0){
           var play = [];
           for(var k=0;k<bufs.length;k++) if(bufs[k]) play.push({ buf: bufs[k], gap: list[k].gap || 0 });
-          if(play.length) chainVoice(ctx, play, 0, gen);
+          if(play.length) chainVoice(ctx, play, gen);
         }
       });
     })(i);
@@ -210,14 +245,13 @@ function voiceSrcFor(key){
   if(/^\d+$/.test(key) && VOICE_SEGMENTS[key]) return VOICE_SEGMENTS[key];
   return VOICE_MAP[key] || VOICE_SEGMENTS[key];
 }
-/* v3.11.5：返回 [{src, gap}]，gap 是这一段播完后要留的停顿毫秒数。
-   规则：数字与「加/减/等于」等算式词两侧停顿加长（孩子听得清每一步）；
-   逗号顿号停 280ms，句号问号感叹号停 420ms；其余词间留 110ms。 */
+/* v3.11.6：返回 [{src, gap}]，gap 是这一段播完后要留的停顿毫秒数（录音已裁掉首尾静音）。
+   裁剪余量本身已带 ~65ms 空白，所以：算式词（加/减/等于…）两侧 gap 120ms、
+   相邻数字 90ms、其余词间 60ms；逗号顿号 240ms，句号问号感叹号 360ms。 */
 var VOICE_OPS = {"加":1,"减":1,"等于":1,"等于几":1,"大于":1,"小于":1,"和":1,"分成":1,"可以分成":1,"合起来是几":1};
 function voicePauseFor(ch){
-  if(ch==="，"||ch==="、"||ch==="；"||ch==="："||ch===",") return 280;
-  if(ch==="。"||ch==="！"||ch==="？"||ch==="!"||ch==="?") return 420;
-  if(ch===" "||ch==="\t"||ch==="\n") return 40;
+  if(ch==="，"||ch==="、"||ch==="；"||ch==="："||ch===",") return 240;
+  if(ch==="。"||ch==="！"||ch==="？"||ch==="!"||ch==="?") return 360;
   return 0;
 }
 function tokenizeVoice(text){
@@ -232,7 +266,7 @@ function tokenizeVoice(text){
       if(items.length){
         var g = VOICE_GAP_BASE;
         if(VOICE_OPS[prevTok] || VOICE_OPS[matched]) g = VOICE_GAP_OP;
-        else if(/^\d+$/.test(prevTok) && /^\d+$/.test(matched)) g = 150;
+        else if(/^\d+$/.test(prevTok) && /^\d+$/.test(matched)) g = 90;
         if(pending > g) g = pending;
         items[items.length-1].gap = g;
       }
@@ -241,7 +275,7 @@ function tokenizeVoice(text){
     } else {
       var pg = voicePauseFor(text[i]);
       if(pg > pending) pending = pg;
-      if(pg===0 && "·…—-「」『』()（）".indexOf(text[i])<0) return null;
+      if(pg===0 && " \t\n·…—-「」『』()（）".indexOf(text[i])<0) return null;
       i++;
     }
   }
