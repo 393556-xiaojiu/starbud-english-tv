@@ -136,10 +136,18 @@
  *   - 已有本地进度里 count / compare 的累计答对与贴纸记录保留在 localStorage 不再展示，不影响其他游戏；
  *   - 仅改 math/assets/js/03-svg-catalog.js、math/assets/css/tv-layout.css、math/index.html、app.src.js / app.js
  *     与 sw.js / package.json / scripts/e2e-tv.mjs / README.md / math/README-WORKBUDDY.md，无增删文件，预缓存仍 1919 项。
+ * v3.11.15 数学乐园「分与合」提示语防误读（用户反馈：总有「把左」两个字的语音有规律地冒出来）：
+ *   - 08-game-render.js 分与合「合起来」模式的操作提示由「把左边 A 个和右边 B 个圆片…」改为
+ *     「左边 A 个、右边 B 个圆片，一起拖进大篮子里合起来」——全应用运行时不再有任何以「把左」开头的可见文本
+ *     （应用内朗读全部走本地录音、不朗读该提示，排查未发现应用内定时发声源；疑似电视侧系统 / 读屏朗读页面文字）；
+ *   - #splitHint（分 / 合两种模式）加 aria-hidden="true"，把这条纯操作提示移出无障碍树，读屏 / 系统 TTS 不再朗读
+ *     （可见文字与遥控焦点行为不变）；
+ *   - 仅改 math/assets/js/08-game-render.js 与 sw.js / package.json / scripts/e2e-tv.mjs，无增删文件，预缓存仍 1919 项。
+ *     缓存名随版本升级。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.14-2026-12-29';
+const SW_VERSION = 'v3.11.15-2026-12-29';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

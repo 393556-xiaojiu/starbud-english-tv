@@ -470,7 +470,7 @@ function renderQuestion(){
     if(q.kind === "split"){
       for(i=0;i<q.total;i++) chips += '<button class="chip purple" data-chip aria-label="一个圆片，按住拖进篮子"></button>';
       body = diagram
-        + '<div class="drag-hint" id="splitHint">把 '+q.total+' 个圆片拖进两个篮子：左边篮子放 '+q.known+' 个，剩下的放右边</div>'
+        + '<div class="drag-hint" id="splitHint" aria-hidden="true">把 '+q.total+' 个圆片拖进两个篮子：左边篮子放 '+q.known+' 个，剩下的放右边</div>'
         + '<div class="chip-pile" id="chipPile">'+chips+'</div>'
         + '<div class="baskets">'
         + '<div class="basket" role="button" aria-label="左边篮子" data-basket="left" data-cap="'+q.known+'"><div class="basket-label">'+q.known+'</div><div class="basket-chips"></div></div>'
@@ -480,7 +480,7 @@ function renderQuestion(){
       for(i=0;i<q.a;i++) chips += '<button class="chip blue" data-chip aria-label="一个蓝色圆片，按住拖进篮子"></button>';
       for(i=0;i<q.b;i++) chips += '<button class="chip pink" data-chip aria-label="一个粉色圆片，按住拖进篮子"></button>';
       body = diagram
-        + '<div class="drag-hint" id="splitHint">把左边 '+q.a+' 个和右边 '+q.b+' 个圆片，都拖进大篮子里合起来</div>'
+        + '<div class="drag-hint" id="splitHint" aria-hidden="true">左边 '+q.a+' 个、右边 '+q.b+' 个圆片，一起拖进大篮子里合起来</div>'
         + '<div class="chip-pile" id="chipPile">'+chips+'</div>'
         + '<div class="baskets"><div class="basket wide" role="button" aria-label="大篮子" data-basket="all" data-cap="'+q.answer+'">'
         + '<div class="basket-label">合起来是几？</div><div class="basket-chips"></div></div></div>';
