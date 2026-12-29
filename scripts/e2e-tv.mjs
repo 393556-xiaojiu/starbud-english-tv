@@ -2,7 +2,7 @@
 // v3.3 重点：词库扩容 —— 8 类共 365 词（颜色 15 个常用色：动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物各 50 词 + 颜色 15 词；v3.11.4 颜色由 12 色扩到 15 色）；
 //         分类页 5 列 × 2 行每页 10 卡 + 翻页（按钮与行尾/行首方向键自动翻页）；小测只考听过的词（v3.11.10 起：至少听过 3 个才能开测，题目与 3 个选项都只来自已听词，题数 = 已听词数、最多 10 题）；数字类小测答题前选项不显示中文（v3.11.11 起：只留数字牌图，选完对 / 错后才显示中文释义，其他 7 类仍按 v3.10.0 答题前就显示选项中文）；
 //         系统表情没有的词（数字 11–50、部分水果 / 人物 / 身体部位）改用自绘本地 SVG（x:xxx → icons/emoji/x-*.svg）。
-// 覆盖：三站首页、26 字母章节、365 词 + 动画 + 翻页 + 只考已听词的小测（v3.11.11 数字类答题前不露中文）+ 自定义图标、旧版句子故事回归、存档兼容/容错、SW 离线、1280×720、数学乐园全页一屏与底栏字幕不遮挡（v3.11.12）。
+// 覆盖：三站首页、26 字母章节、365 词 + 动画 + 翻页 + 只考已听词的小测（v3.11.11 数字类答题前不露中文）+ 自定义图标、旧版句子故事回归、存档兼容/容错、SW 离线、1280×720、数学乐园全页一屏与底栏字幕不遮挡（v3.11.12）、数学乐园首页（游戏地图）一屏（v3.11.13）。
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1095,7 +1095,7 @@ check('v3.11.3 透明 PNG 资源：100 张 p-*.png 均可访问、content-type=i
 /* ---------- Service Worker 离线缓存（v3.11.12：1919 项 = 1400 项英语资源 + 519 项数学乐园 math/：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片） ---------- */
 const swSource = await (await fetch(BASE + 'sw.js')).text();
 const swCode = swSource.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-check("v3.11.12 Service Worker：缓存名升级为 v3.11.12-2026-12-29（旧缓存自动清理；仍预缓存课堂标注脚本 annotate.js 等 1919 项），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.12-2026-12-29'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
+check("v3.11.13 Service Worker：缓存名升级为 v3.11.13-2026-12-29（旧缓存自动清理；仍预缓存课堂标注脚本 annotate.js 等 1919 项），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.13-2026-12-29'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -1180,7 +1180,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('v3.11.12 离线缓存为全部 1919 项（英语 1400 项：14 页面/数据/脚本（含课堂标注 annotate.js）+ 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片），仅保留 v3.11.12 缓存', swInfo.count === 1919 && swInfo.expected === 1919 && swInfo.hasAnnotate === true && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.12-2026-12-29' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, hasAnnotate: swInfo.hasAnnotate, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
+check('v3.11.13 离线缓存为全部 1919 项（英语 1400 项：14 页面/数据/脚本（含课堂标注 annotate.js）+ 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片），仅保留 v3.11.13 缓存', swInfo.count === 1919 && swInfo.expected === 1919 && swInfo.hasAnnotate === true && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.13-2026-12-29' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, hasAnnotate: swInfo.hasAnnotate, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
 /* ---------- v3.8.0：故事答对英文朗读（36 条答案语音）+ 听读慢速 + 答对喝彩 ---------- */
 const ansAnswers = [...new Set(lessons.flatMap(l => l.quiz.filter(q => q.type === 'image_choice').map(q => q.answer)))];
 const ansLoad = await page.evaluate(async (list) => {
@@ -2767,7 +2767,7 @@ const makeWq3110 = (app3110Code.match(/function makeWQuiz\([\s\S]*?\n  \}/) || [
 const playWordFn3110 = (app3110Code.match(/function playWord\([\s\S]*?\n  \}/) || [''])[0];
 check("v3.11.10 源码检查：stopHard() 只 player.pause()，不再 removeAttribute('src') + load()；playFile() 失败后 120ms 重试一次（attempts < 2 / retryTimer）；playWord() 末尾有 .catch 兜底；makeWQuiz() 用 wQuizSeenWords() + WQUIZ_MIN_SEEN = 3 只从已听词出题与选项", stopFn3110.length > 0 && !stopFn3110.includes("removeAttribute('src')") && !stopFn3110.includes('load()') && stopFn3110.includes('player.pause()') && playFn3110.includes('retryTimer') && playFn3110.includes('attempts < 2') && playFn3110.includes('setTimeout(start, 120)') && playWordFn3110.includes('.catch(') && src3110.appSrc.includes('const WQUIZ_MIN_SEEN = 3;') && src3110.appSrc.includes('function wQuizSeenWords(') && makeWq3110.includes('wQuizSeenWords(') && makeWq3110.includes('seenWords') && src3110.appSrc.includes('pendingToast'), JSON.stringify({ stopOk: stopFn3110.length > 0 && !stopFn3110.includes("removeAttribute('src')"), retry: playFn3110.includes('retryTimer'), playWordCatch: playWordFn3110.includes('.catch('), wq: makeWq3110.length > 0 }));
 check('v3.11.11 源码检查：renderWordQuiz() 用 showOptZh = quiz.catId !== \'numbers\' || Boolean(fb) 控制选项中文，数字类答题前 .wq-word 渲染为空、选完（对 / 错）后才渲染中文释义；其他分类不受影响', src3110.appSrc.includes("const showOptZh = quiz.catId !== 'numbers' || Boolean(fb);") && src3110.appSrc.includes("<span class=\"wq-word\">${showOptZh ? esc(opt.zh) : ''}</span>") && src3110.appSrc.includes('图 + 中文 加深印象）保持 v3.10.0 原样'), JSON.stringify({ showOptZh: src3110.appSrc.includes('const showOptZh'), tpl: src3110.appSrc.includes('showOptZh ? esc(opt.zh)') }));
-check('v3.11.12 构建产物与版本：app.js（chrome66）含 retryTimer / WQUIZ_MIN_SEEN / wQuizSeenWords / pendingToast / showOptZh 且无残留可选链 ?.；sw.js 为 v3.11.12-2026-12-29；package.json 3.11.12；本段小测流程无脚本错误、无外部请求', src3110.appJs.includes('retryTimer') && src3110.appJs.includes('WQUIZ_MIN_SEEN') && src3110.appJs.includes('wQuizSeenWords') && src3110.appJs.includes('pendingToast') && src3110.appJs.includes('showOptZh') && !src3110.appJs.includes('?.') && src3110.sw.includes("SW_VERSION = 'v3.11.12-2026-12-29'") && src3110.pkg.includes('"version": "3.11.12"') && t3110.logs.errors.length === 0 && t3110.logs.external.length === 0, JSON.stringify({ retry: src3110.appJs.includes('retryTimer'), wqMin: src3110.appJs.includes('WQUIZ_MIN_SEEN'), optChain: src3110.appJs.includes('?.'), err: t3110.logs.errors.slice(0, 4), ext: t3110.logs.external.slice(0, 3) }));
+check('v3.11.13 构建产物与版本：app.js（chrome66）含 retryTimer / WQUIZ_MIN_SEEN / wQuizSeenWords / pendingToast / showOptZh 且无残留可选链 ?.；sw.js 为 v3.11.13-2026-12-29；package.json 3.11.13；本段小测流程无脚本错误、无外部请求', src3110.appJs.includes('retryTimer') && src3110.appJs.includes('WQUIZ_MIN_SEEN') && src3110.appJs.includes('wQuizSeenWords') && src3110.appJs.includes('pendingToast') && src3110.appJs.includes('showOptZh') && !src3110.appJs.includes('?.') && src3110.sw.includes("SW_VERSION = 'v3.11.13-2026-12-29'") && src3110.pkg.includes('"version": "3.11.13"') && t3110.logs.errors.length === 0 && t3110.logs.external.length === 0, JSON.stringify({ retry: src3110.appJs.includes('retryTimer'), wqMin: src3110.appJs.includes('WQUIZ_MIN_SEEN'), optChain: src3110.appJs.includes('?.'), err: t3110.logs.errors.slice(0, 4), ext: t3110.logs.external.slice(0, 3) }));
 await t3110.context.close();
 
 /* ---------- v3.11.12 数学乐园一屏放下（模拟电视 TVBro 顶栏占高后的可用视口 1920×937）+ 底部字幕条贴底不再遮挡 ---------- */
@@ -2790,7 +2790,7 @@ const v3112Src = {
   splitOk: src3112.tv.includes('.stage-area.split-done .chip-pile{display:none}') && src3112.render.includes('$("stageArea").classList.add("split-done");') && src3112.render.includes('$("stageArea").classList.remove("split-done");') && src3112.pet.includes('if ($("stageArea")) $("stageArea").classList.remove("split-done");'),
   xingOk: src3112.base.includes('.xing-fig{position:relative;width:100%;height:100%;flex:none;transform-origin:50% 100%}'),
   catOk: v3112CatSide > 0 && v3112CatEnd > v3112CatSide && v3112G > v3112CatSide && v3112G < v3112CatEnd && v3112W > v3112CatSide && v3112W < v3112CatEnd && v3112G < v3112W,
-  verOk: src3112.sw.includes("SW_VERSION = 'v3.11.12-2026-12-29'") && src3112.pkg.includes('"version": "3.11.12"'),
+  verOk: src3112.sw.includes("SW_VERSION = 'v3.11.13-2026-12-29'") && src3112.pkg.includes('"version": "3.11.13"'),
 };
 check('v3.11.12 源码检查：底部字幕条贴底小字号（bottom:6px / 30px，1366 档 22px+bottom:4px）；.wrap 上移收紧；分与合 .split-done 收起圆片堆（render 添加 / render 重题 + pet 切页各清理一次）；base.css .xing-fig 补 width:100%；math/index.html 的成长路线 + 换装衣橱都在 .tv-cat-side 内（且在 </main> 前）；矮屏 @media(max-height:820px) 档；sw/package 版本 v3.11.12', Object.values(v3112Src).every(Boolean), JSON.stringify(v3112Src));
 
@@ -2897,6 +2897,85 @@ const r720m = p720m.r;
 const g720m = Object.entries(r720m.games);
 check('v3.11.12 1280×720 小窗口（矮屏 @media(max-height:820px) 收紧档）：12 个游戏 scrollHeight 均 = 720 且卡片 / 右栏不与字幕条重叠；分与合完成态 / 凑十法凑满十 / 凑十法答对 / 星星人小屋 / 每日打卡 / 结算页全部一屏（结算页不再撑到 787），没有任何元素被底栏字幕压住', r720m.vw === 1280 && r720m.vh === 720 && g720m.length === 12 && g720m.every(([, g]) => g.sh <= 720 && g.shMax <= 720 && g.cardMax < r720m.sub.rect.t && g.sideMax < r720m.sub.rect.t && g.ov.length === 0) && st3112ok(r720m.states, r720m.sub, 720, { ov: true, max: true }) && r720m.states.split.done === true && r720m.states.split.pileDisp === 'none', JSON.stringify({ sub: r720m.sub.rect, maxCard: Math.max(...g720m.map(([, g]) => g.cardMax)), bad: g720m.filter(([, g]) => g.shMax > 720 || g.cardMax >= r720m.sub.rect.t || g.sideMax >= r720m.sub.rect.t || g.ov.length).map(([k, g]) => k + ':' + g.shMax + '/' + g.cardMax + '/' + g.ov.join(',')), states: Object.fromEntries(Object.entries(r720m.states).map(([k, s]) => [k, { sh: s.sh, card: s.card && s.card.b, layout: s.layout && s.layout.b, ov: s.ov }])) }));
 check('v3.11.12 两个数学页视口（1920×937 / 1280×720）全程无页面脚本错误、无外部请求', p937.logs.errors.length === 0 && p720m.logs.errors.length === 0 && p937.logs.external.length === 0 && p720m.logs.external.length === 0, JSON.stringify({ e937: p937.logs.errors.slice(0, 3), e720: p720m.logs.errors.slice(0, 3), x937: p937.logs.external.slice(0, 2), x720: p720m.logs.external.slice(0, 2) }));
+
+/* ---------- v3.11.13 数学乐园首页（游戏地图）压到一屏：937 视口不再 1362 高、1280×720 不再 896 高 ---------- */
+const src3113 = {
+  tv: await (await fetch(BASE + 'math/assets/css/tv-layout.css')).text(),
+  idx: await (await fetch(BASE + 'math/index.html')).text(),
+  sw: await (await fetch(BASE + 'sw.js')).text(),
+  pkg: await (await fetch(BASE + 'package.json')).text(),
+};
+const v3113LayoutEnd = src3113.idx.indexOf('<!-- /tv-home-layout -->');
+const v3113NoteAt = src3113.idx.indexOf('<div class="parent-note">');
+const v3113HomeEnd = src3113.idx.indexOf('</main>', v3113NoteAt);
+const v3113MainEnd = src3113.idx.indexOf('<!-- /tv-home-main -->');
+const v3113Src = {
+  gridOk: src3113.tv.includes('.tv-home-main .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:12px}') && src3113.tv.includes('.tv-home-main .section-title{margin:0 4px 2px}') && src3113.tv.includes('.tv-home-main .section-title h2{font-size:26px}'),
+  cardOk: src3113.tv.includes('.card{min-height:0;padding:8px 12px 7px;border-radius:22px;display:grid;grid-template-columns:50px 1fr;grid-column-gap:10px;align-content:start}') && src3113.tv.includes('.card .desc{grid-column:1 / span 2;grid-row:3;font-size:17px;line-height:1.28;margin-top:3px}') && src3113.tv.includes('.card .progress-row{grid-column:1 / span 2;grid-row:4;font-size:15px;line-height:1.2;margin-top:3px}'),
+  stickerOk: src3113.tv.includes('.stickers{display:grid;grid-template-columns:repeat(12,1fr);grid-gap:8px}') && src3113.tv.includes('.sticker svg{display:block;width:30px;height:30px;margin:0 auto}') && src3113.tv.includes('.sticker .sname{font-size:14.5px;margin-top:2px;line-height:1.2}'),
+  noteOk: src3113.tv.includes('.parent-note{margin-top:8px;padding:7px 20px;font-size:16px;line-height:1.42;border-radius:18px}') && src3113.tv.includes('.parent-note{margin-top:6px;padding:5px 12px;font-size:12.5px;line-height:1.38}') && src3113.tv.includes('@media(max-width:1500px) and (max-height:820px){') && v3113LayoutEnd > 0 && v3113NoteAt > v3113LayoutEnd && v3113HomeEnd > v3113NoteAt && v3113MainEnd > 0 && v3113MainEnd < v3113LayoutEnd,
+  verOk: src3113.sw.includes("SW_VERSION = 'v3.11.13-2026-12-29'") && src3113.pkg.includes('"version": "3.11.13"'),
+};
+check('v3.11.13 源码检查：首页卡片收紧（.card padding 8/12/7、图标 50、说明 17px/1.28、进度 15px/1.2）；贴纸 12 列一行 + svg display:block；陪玩小提示 16px 整宽（矮屏 12.5px）+ 矮屏组合档 @media(max-width:1500px) and (max-height:820px)；math/index.html 的 .parent-note 移出两栏（在 /tv-home-layout 之后、</main> 之前，仍在 #homeView 内）；sw/package 版本 v3.11.13', Object.values(v3113Src).every(Boolean), JSON.stringify(v3113Src));
+
+async function probe3113(vw, vh) {
+  const env = await newPage({ width: vw, height: vh });
+  const p = env.page;
+  await p.goto(BASE + 'math/index.html', { waitUntil: 'load' });
+  await sleep(900);
+  const r = await p.evaluate(async () => {
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const R = el => { if (!el) return null; const x = el.getBoundingClientRect(); return { t: Math.round(x.top), b: Math.round(x.bottom), l: Math.round(x.left), r: Math.round(x.right), h: Math.round(x.height), w: Math.round(x.width) }; };
+    const q = s => document.querySelector(s);
+    const all = s => Array.from(document.querySelectorAll(s));
+    const LONG = '把左边 3 个和右边 9 个圆片都拖进大篮子里合起来，然后再数一数一共有几个，选一选。';
+    const measure = () => {
+      const sub = q('#tvSubtitle'); const sr = sub.getBoundingClientRect();
+      const cards = all('.tv-home-main .card');
+      const stickers = all('#stickerBook .sticker');
+      const note = q('.parent-note'); const nr = R(note);
+      const els = all('.tv-home-main .card, #stickerBook .sticker, .parent-note, .task-btn, .cat-home, .cat-check-btn, .star-pill, .tv-home-main .section-title');
+      const ov = els.filter(e => { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return false; const x = e.getBoundingClientRect(); return x.width > 0 && x.height > 0 && x.bottom > sr.top + 1 && x.top < sr.bottom; }).map(e => String(e.className || e.id).slice(0, 32));
+      const hidden = all('.tv-home-main .card h3, .tv-home-main .card .unit, .tv-home-main .card .desc, .tv-home-main .card .progress-row, #stickerBook .sname').filter(e => e.scrollWidth > e.clientWidth + 1).map(e => String(e.className));
+      const tops = stickers.map(s => Math.round(s.getBoundingClientRect().top));
+      return {
+        sh: document.documentElement.scrollHeight, sw: document.documentElement.scrollWidth,
+        gameCards: all('#gameGrid .card').length, logicCards: all('#logicGrid .card').length, stickers: stickers.length,
+        cardMax: cards.length ? Math.round(Math.max.apply(null, cards.map(c => c.getBoundingClientRect().bottom))) : 0,
+        cardMin: cards.length ? Math.round(Math.min.apply(null, cards.map(c => c.getBoundingClientRect().top))) : 0,
+        cardH: cards.length ? Math.round(cards[0].getBoundingClientRect().height) : 0,
+        stickerRows: tops.length ? new Set(tops).size : 0,
+        stickerBottom: stickers.length ? Math.round(Math.max.apply(null, stickers.map(s => s.getBoundingClientRect().bottom))) : 0,
+        side: R(q('.tv-home-side')), main: R(q('.tv-home-main')), note: nr, sub: { t: Math.round(sr.top), b: Math.round(sr.bottom), disp: getComputedStyle(sub).display },
+        nav: R(q('#tvNav')), task: R(q('#taskBtn')), cat: R(q('#catHomeCard')),
+        titles: all('.tv-home-main .section-title').length,
+        ov, hidden: hidden,
+        focusables: all('#homeView button, #homeView [tabindex]').length,
+        noteInHome: !!(q('#homeView') && note && q('#homeView').contains(note)),
+        noteAfterLayout: !!(q('.tv-home-layout') && note && note.getBoundingClientRect().top >= q('.tv-home-layout').getBoundingClientRect().bottom - 1),
+      };
+    };
+    const out = { vw: window.innerWidth, vh: window.innerHeight };
+    speak(LONG); await sleep(450);
+    out.home = measure();
+    // 进游戏再返回首页（showHome）同样一屏
+    openGame('count'); await sleep(300);
+    showHome(); await sleep(350);
+    speak(LONG); await sleep(350);
+    out.back = measure();
+    return out;
+  });
+  env.context.close();
+  return { r, logs: env.logs };
+}
+const homeOk = (m, vw, vh) => m.sh <= vh && m.sw <= vw && m.gameCards === 8 && m.logicCards === 4 && m.stickers === 12 && m.titles === 3 && m.cardMax < m.sub.t && m.stickerBottom < m.sub.t && !!(m.note && m.note.b < m.sub.t) && !!(m.side && m.side.b < m.sub.t) && !!(m.main && m.main.b < m.sub.t) && m.ov.length === 0 && m.hidden.length === 0 && m.sub.disp !== 'none' && m.focusables >= 15 && m.noteInHome && m.noteAfterLayout && m.stickerRows === 1 && m.cardMin >= m.nav.b - 1;
+const p937h = await probe3113(1920, 937);
+const h937 = p937h.r.home, hb937 = p937h.r.back;
+check('v3.11.13 数学乐园首页（游戏地图）在 1920×937 一屏放下（原文档高 1362）：8 张游戏卡 + 4 张逻辑卡 + 12 张贴纸（单行一行）+ 陪玩小提示 + 左侧小任务 / 星星人卡片全部在屏内，scrollHeight ≤ 937，所有卡片 / 贴纸 / 陪玩小提示底边都在两行长字幕顶边（838）之上且零重叠，无文字截断，从游戏返回首页（showHome）同样一屏', p937h.r.vw === 1920 && p937h.r.vh === 937 && homeOk(h937, 1920, 937) && homeOk(hb937, 1920, 937), JSON.stringify({ sub: h937.sub, sh: h937.sh, cardH: h937.cardH, cardMax: h937.cardMax, stickerBottom: h937.stickerBottom, note: h937.note, side: h937.side && h937.side.b, main: h937.main && h937.main.b, stickerRows: h937.stickerRows, focus: h937.focusables, ov: h937.ov, hidden: h937.hidden, back: { sh: hb937.sh, note: hb937.note && hb937.note.b, cardMax: hb937.cardMax } }));
+const p720h = await probe3113(1280, 720);
+const h720 = p720h.r.home, hb720 = p720h.r.back;
+check('v3.11.13 1280×720 小窗口首页一屏放下（原文档高 896）：卡片高 114、贴纸 12 列一行高 45、陪玩小提示 12.5px 4 行，scrollHeight ≤ 720，所有区块底边都在两行长字幕顶边（647）之上且零重叠，无文字截断，返回首页同样一屏', p720h.r.vw === 1280 && p720h.r.vh === 720 && homeOk(h720, 1280, 720) && homeOk(hb720, 1280, 720), JSON.stringify({ sub: h720.sub, sh: h720.sh, cardH: h720.cardH, cardMax: h720.cardMax, stickerBottom: h720.stickerBottom, note: h720.note, side: h720.side && h720.side.b, main: h720.main && h720.main.b, stickerRows: h720.stickerRows, focus: h720.focusables, ov: h720.ov, hidden: h720.hidden, back: { sh: hb720.sh, note: hb720.note && hb720.note.b } }));
+check('v3.11.13 两个首页视口（1920×937 / 1280×720）全程无页面脚本错误、无外部请求', p937h.logs.errors.length === 0 && p720h.logs.errors.length === 0 && p937h.logs.external.length === 0 && p720h.logs.external.length === 0, JSON.stringify({ e937: p937h.logs.errors.slice(0, 3), e720: p720h.logs.errors.slice(0, 3), x937: p937h.logs.external.slice(0, 2), x720: p720h.logs.external.slice(0, 2) }));
 
 await browser.close();
 const failed = results.filter(r => !r.ok);

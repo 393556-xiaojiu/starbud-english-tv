@@ -117,10 +117,22 @@
  *   - 顺带修复星星人图片宽度塌成 0（base.css .xing-fig 补 width:100%），成长路线 / 衣橱 / 迷你头像恢复显示；
  *   - 仅改 math/ 下 tv-layout.css / base.css / 08-game-render.js / 09-pet-star.js / index.html 与 sw.js / package.json /
  *     scripts/e2e-tv.mjs，无新增 / 删除文件，预缓存仍 1919 项。缓存名随版本升级。
+ * v3.11.13 数学乐园首页一屏放下（用户反馈：「先把超一屏这个给优化掉」——v3.11.12 后首页游戏地图在 937 视口仍 1362 高、
+ *   1280×720 下 896 高，遥控滚不到屏外）：
+ *   - 首页左右两栏整体收紧：左栏标题 / 小任务 / 星星人卡片字号与间距缩一档；右栏 3 个分区标题更紧凑、8+4 张游戏卡
+ *     改成更矮的 5 行 grid（图标 50、标题 24、说明 17px 两行、进度 15px、进度条 6px），单卡高从 209 → 144；
+ *   - 12 张贴纸从 6 列 2 行改成 12 列 1 行（高 218 → 60）；「陪玩小提示」从右栏底部移出，放到两栏下方整宽一条
+ *     （math/index.html），高度约 194 → 84；
+ *   - 新增 @media(max-width:1500px) 首页收紧与 @media(max-width:1500px) and (max-height:820px) 矮屏再收紧一档
+ *     （1280×720 / 1366×768：卡片高 114、贴纸 45、陪玩小提示 12.5px 4 行）；
+ *   - 实测：1920×937 scrollHeight = 937（原 1362），内容底边 802 < 两行长字幕顶 838；1280×720 = 720（原 896），底边 619 < 647；
+ *     1366×768 / 1920×1000 / 1920×1080 / 1440×900 同样一屏、无重叠、无文字截断；
+ *   - 仅改 math/index.html、math/assets/css/tv-layout.css 与 sw.js / package.json / scripts/e2e-tv.mjs / README.md，
+ *     无新增 / 删除文件，预缓存仍 1919 项。缓存名随版本升级。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.12-2026-12-29';
+const SW_VERSION = 'v3.11.13-2026-12-29';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 
