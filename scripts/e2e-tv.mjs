@@ -2,7 +2,7 @@
 // v3.3 重点：词库扩容 —— 8 类共 365 词（颜色 15 个常用色：动物 / 水果 / 数字 / 人物 / 身体 / 交通 / 食物各 50 词 + 颜色 15 词；v3.11.4 颜色由 12 色扩到 15 色）；
 //         分类页 5 列 × 2 行每页 10 卡 + 翻页（按钮与行尾/行首方向键自动翻页）；小测只考听过的词（v3.11.10 起：至少听过 3 个才能开测，题目与 3 个选项都只来自已听词，题数 = 已听词数、最多 10 题）；数字类小测答题前选项不显示中文（v3.11.11 起：只留数字牌图，选完对 / 错后才显示中文释义，其他 7 类仍按 v3.10.0 答题前就显示选项中文）；
 //         系统表情没有的词（数字 11–50、部分水果 / 人物 / 身体部位）改用自绘本地 SVG（x:xxx → icons/emoji/x-*.svg）。
-// 覆盖：三站首页、26 字母章节、365 词 + 动画 + 翻页 + 只考已听词的小测（v3.11.11 数字类答题前不露中文）+ 自定义图标、旧版句子故事回归、存档兼容/容错、SW 离线、1280×720。
+// 覆盖：三站首页、26 字母章节、365 词 + 动画 + 翻页 + 只考已听词的小测（v3.11.11 数字类答题前不露中文）+ 自定义图标、旧版句子故事回归、存档兼容/容错、SW 离线、1280×720、数学乐园全页一屏与底栏字幕不遮挡（v3.11.12）。
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1092,10 +1092,10 @@ const photoLoad = await page.evaluate(async (files) => {
 check('v3.11.3 水果 50 + 身体 50 词全部为透明底实物照片：「水果」「身体」两类 foundations.json 的 emoji 键均为 p:fruit-<slug> / p:body-<slug>（50 + 50），emoji-map.js 里全部指向 p-*.png（已无任何 p-*.webp 引用），旧 x:fruit-* / x:body-* 键已清除', photoKeys.length === 100 && photoKeyBad.length === 0 && photoFiles.length === 100 && allOldGone && oldWebpLeft.length === 0 && photoFiles.every(f => /^p-(fruit|body)-[a-z]+\.png$/.test(f)), JSON.stringify({ keys: photoKeys.length, files: photoFiles.length, bad: photoKeyBad.slice(0, 5), allOldGone, oldWebpLeft: oldWebpLeft.slice(0, 5) }));
 check('v3.11.3 透明 PNG 资源：100 张 p-*.png 均可访问、content-type=image/png、PNG 签名合法、每张 320×320、全部为带 tRNS 的调色板透明图（去掉了白底）、单张 ≥ 2 KB 且合计 ≤ 3 MB', photoLoad.count === 100 && photoLoad.bad.length === 0 && photoLoad.withTrns === 100 && photoLoad.bytes > 1500000 && photoLoad.bytes <= 3000000 && photoLoad.dimsSample['p-fruit-loquat.png'] === '320x320' && photoLoad.dimsSample['p-body-eyebrow.png'] === '320x320' && photoLoad.dimsSample['p-fruit-watermelon.png'] === '320x320', JSON.stringify({ count: photoLoad.count, bad: photoLoad.bad.slice(0, 5), bytes: photoLoad.bytes, withTrns: photoLoad.withTrns, sample: photoLoad.dimsSample, meta: photoLoad.metaSample }));
 
-/* ---------- Service Worker 离线缓存（v3.11.11：1919 项 = 1400 项英语资源 + 519 项数学乐园 math/：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片） ---------- */
+/* ---------- Service Worker 离线缓存（v3.11.12：1919 项 = 1400 项英语资源 + 519 项数学乐园 math/：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片） ---------- */
 const swSource = await (await fetch(BASE + 'sw.js')).text();
 const swCode = swSource.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-check("v3.11.11 Service Worker：缓存名升级为 v3.11.11-2026-12-29（旧缓存自动清理；仍预缓存课堂标注脚本 annotate.js 等 1919 项），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.11-2026-12-29'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
+check("v3.11.12 Service Worker：缓存名升级为 v3.11.12-2026-12-29（旧缓存自动清理；仍预缓存课堂标注脚本 annotate.js 等 1919 项），保留 v3.5.1 性能优化（精确 URL 匹配不再用 ignoreSearch、小文件常驻 SW 内存 memCache + Response.clone、复用 cache 句柄），并保留 math/ 目录离线回退与 mp4 / 3D 大脚本不进内存缓存", swSource.includes("SW_VERSION = 'v3.11.12-2026-12-29'") && !swCode.includes('ignoreSearch') && swCode.includes('const memCache = new Map()') && swCode.includes('memCache.set(req.url') && swCode.includes('cached.clone()') && swCode.includes('const openCache =') && swCode.includes('math/index.html') && /\.\(mp3\|mp4\)/.test(swCode) && swCode.includes('owl-model-data') && swCode.includes('if (fresh && fresh.ok) return fresh'), JSON.stringify({ noIgnoreSearch: !swCode.includes('ignoreSearch'), hasMem: swCode.includes('const memCache = new Map()'), mathFallback: swCode.includes('math/index.html') }));
 const swControlled = await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 12000 }).then(() => true).catch(() => false);
 await sleep(800);
 const swInfo = await page.evaluate(async (base) => {
@@ -1180,7 +1180,7 @@ const swInfo = await page.evaluate(async (base) => {
 }, BASE);
 console.log('SW:', JSON.stringify(swInfo));
 check('Service Worker 已接管页面', swInfo.controlled === true && swControlled, JSON.stringify({ controlled: swInfo.controlled, swControlled }));
-check('v3.11.11 离线缓存为全部 1919 项（英语 1400 项：14 页面/数据/脚本（含课堂标注 annotate.js）+ 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片），仅保留 v3.11.11 缓存', swInfo.count === 1919 && swInfo.expected === 1919 && swInfo.hasAnnotate === true && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.11-2026-12-29' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, hasAnnotate: swInfo.hasAnnotate, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
+check('v3.11.12 离线缓存为全部 1919 项（英语 1400 项：14 页面/数据/脚本（含课堂标注 annotate.js）+ 2 字体 + 961 音频（含 36 条答案语音 qa_*.mp3）+ 323 表情 SVG + 100 张透明底 PNG 照片；数学乐园 math/ 519 项：1 页面 + 14 脚本 + 2 样式 + 489 语音 + 1 视频 + 12 图片），仅保留 v3.11.12 缓存', swInfo.count === 1919 && swInfo.expected === 1919 && swInfo.hasAnnotate === true && swInfo.oldPhotoWebp === 0 && swInfo.hasFontRegular === true && swInfo.hasFontBold === true && swInfo.fonts.join(',') === 'ipa-regular.woff2,ipa-bold.woff2' && swInfo.mp3 === 1450 && swInfo.m4a === 0 && swInfo.enMp3 === 398 && swInfo.zhMp3 === 373 && swInfo.qZhMp3 === 46 && swInfo.ansMp3 === 36 && swInfo.svgEmoji === 323 && swInfo.photoCount === 100 && swInfo.hasPhotoPear === true && swInfo.hasPhotoHead === true && swInfo.hasOldFruitBodySvg === false && swInfo.hasEmojiMap === true && swInfo.hasEmojiApple === true && swInfo.hasQuizZh === true && swInfo.hasQZhQ1 === true && swInfo.mathCount === 519 && swInfo.mathMp3 === 489 && swInfo.mathJs === 14 && swInfo.mathCss === 2 && swInfo.mathImg === 12 && swInfo.hasMathIndex === true && swInfo.hasMathDpad === true && swInfo.hasMathThree === true && swInfo.hasMathOwl === true && swInfo.hasMathVoice1 === true && swInfo.hasMathVoice445 === true && swInfo.hasMathVoice489 === true && swInfo.hasMathPinyin === true && swInfo.hasMathVideo === true && swInfo.hasMathCatBell === true && swInfo.keys.length === 1 && swInfo.keys[0] === 'starbud-en-tv-v3.11.12-2026-12-29' && swInfo.hasCustomColorSilver === true && swInfo.hasCustomColorBeige === true && swInfo.hasCustomColorCyan === true && swInfo.hasWordSilver === true && swInfo.hasZhSilver === true && swInfo.hasWordBeige === true && swInfo.hasZhBeige === true && swInfo.hasWordCyan === true && swInfo.hasZhCyan === true, JSON.stringify({ count: swInfo.count, expected: swInfo.expected, hasAnnotate: swInfo.hasAnnotate, mp3: swInfo.mp3, enMp3: swInfo.enMp3, zhMp3: swInfo.zhMp3, qZhMp3: swInfo.qZhMp3, ansMp3: swInfo.ansMp3, mathCount: swInfo.mathCount, mathMp3: swInfo.mathMp3, mathJs: swInfo.mathJs, mathImg: swInfo.mathImg, mathIdx: swInfo.hasMathIndex, dpad: swInfo.hasMathDpad, three: swInfo.hasMathThree, owl: swInfo.hasMathOwl, keys: swInfo.keys }));
 /* ---------- v3.8.0：故事答对英文朗读（36 条答案语音）+ 听读慢速 + 答对喝彩 ---------- */
 const ansAnswers = [...new Set(lessons.flatMap(l => l.quiz.filter(q => q.type === 'image_choice').map(q => q.answer)))];
 const ansLoad = await page.evaluate(async (list) => {
@@ -1565,7 +1565,7 @@ const annotChecks = {
 check('v3.11.8 标注脚本与接入点：annotate.js 含 Annot 接口 / 画布 + 工具条 / 自动清空 / 前进侧键(button 4)与滚轮中键(button 1) / 右键 contextmenu / KEYCODE_FORWARD(125) / Esc 退出；index.html 与 math/index.html 均引入；英语 16 处整屏渲染前、数学 renderQuestion / hideAllViews / finishGame / coutenRound 均调 autoClear', annotChecks.jsOk && annotChecks.idxOk && annotChecks.midxOk && annotChecks.appHooks >= 14 && annotChecks.appHooks <= 18 && annotChecks.mathHooks && annotChecks.renderHook && annotChecks.coutenHook, JSON.stringify(Object.assign({ jsLen: annotSrc.js.length }, annotChecks)));
 /* ---------- v3.11.9 数学页一屏完整 + 答题反馈 / 下一题在右侧栏 ---------- */
 const v319Src = {
-  cssOk: annotSrc.layout.includes('.tv-game-side .feedback{') && annotSrc.layout.includes('.tv-game-side .next-btn{') && annotSrc.layout.includes('.tv-game-side .next-btn.show{display:block}') && annotSrc.layout.includes('.tv-game-side.fb-on .tv-tip{display:none}') && annotSrc.layout.includes('.couten-row .side-balls{gap:0;max-width:460px}'),
+  cssOk: annotSrc.layout.includes('.tv-game-side .feedback{') && annotSrc.layout.includes('.tv-game-side .next-btn{') && annotSrc.layout.includes('.tv-game-side .next-btn.show{display:block}') && annotSrc.layout.includes('.tv-game-side.fb-on .tv-tip{display:none}') && annotSrc.layout.includes('.couten-row .side-balls{gap:0;max-width:430px}'),
   jsOk: annotSrc.js.includes("canvas.style.display = 'none'") && annotSrc.js.includes('new ResizeObserver') && annotSrc.js.includes('function scheduleMeasure(') && annotSrc.js.includes("version: '3.11.9'"),
   homeOk: annotSrc.home.includes('var side=$("tvGameSide"); if(side) side.classList.add("fb-on");') && annotSrc.home.includes('var side=$("tvGameSide"); if(side) side.classList.remove("fb-on");'),
   htmlOk: /<aside class="tv-game-side" id="tvGameSide">[\s\S]*?id="feedback"[\s\S]*?id="nextBtn"[\s\S]*?<\/aside>/.test(annotSrc.midx) && annotSrc.midx.indexOf('id="tvGameSide"') < annotSrc.midx.indexOf('id="feedback"') && annotSrc.midx.indexOf('id="feedback"') < annotSrc.midx.indexOf('id="nextBtn"'),
@@ -1630,7 +1630,7 @@ const v319ids = Object.keys(v319g);
 check('v3.11.9 数学乐园 12 个游戏一屏完整不滚动：首页（内容 1400px）切进游戏页后标注画布自动缩回 1080px（不再撑高文档）；天平代换 / 点数 / 比大小 / 分与合 / 图形 / 搭积木 / 数轴 / 找规律 / 分类 / 排队 / 图形推理 / 凑十法（最多 9 个待拖圆也只折 2 行）的 scrollHeight 均为 1080、.prompt-card 与右侧栏底边均 ≤ 1080', v319ids.length === 12 && v319ids.every(k => v319g[k].sh === 1080 && v319g[k].ih === 1080 && v319g[k].canvH === 1080 && v319g[k].cardB <= 1080 && v319g[k].sideB <= 1080), JSON.stringify(v319g));
 check('v3.11.9 数学答错反馈在右侧栏：天平等式题点错选项 → 「没关系，再想一想。」出现在 #tvGameSide 内（不占选项下方），右侧栏出现 .fb-on 自动隐藏「小提示」，「下一题」不出现，反馈底边在底部字幕条顶边（≈995）之上、scrollHeight 仍 1080', v319.wrong.inSide && v319.wrong.sideOn && !v319.wrong.tipShown && !v319.wrong.nextShown && /^没关系，再想一想。/.test(v319.wrong.text) && v319.wrong.fb.b < (v319.wrong.sub ? v319.wrong.sub.t : 1080) && v319.wrong.fb.b < 995 && v319.wrong.sh === 1080, JSON.stringify(v319.wrong));
 check('v3.11.9 数学答对夸奖语 +「下一题」在右侧栏且在 1080 一屏内：点对选项 → 反馈含夸奖（真棒！/ 太厉害了！/ 答对啦，你真聪明！/ 好样的！/ 就是这样，继续加油！）+ 结果，在 #tvGameSide 内且底边 < 底部字幕条顶边；「下一题 ›」显示在右侧栏内、底边 < 字幕条顶边且 ≤ 1080；「小提示」隐藏；点「下一题」后反馈清空、按钮隐藏、小提示恢复、scrollHeight 仍 1080', v319.right.inSide && /^(真棒！|太厉害了！|答对啦，你真聪明！|好样的！|就是这样，继续加油！)\s*等于/.test(v319.right.text) && v319.right.cls.indexOf('good') >= 0 && v319.right.fb.b < (v319.right.sub ? v319.right.sub.t : 1080) && v319.right.fb.b < 995 && v319.right.nextInSide && v319.right.nextShown && v319.right.nextText === '下一题 ›' && v319.right.next.b < (v319.right.sub ? v319.right.sub.t : 1080) && v319.right.next.b < 995 && v319.right.next.b <= 1080 && !v319.right.tipShown && v319.right.sh === 1080 && v319.next.round === 1 && v319.next.text === '' && !v319.next.nextShown && !v319.next.sideOn && v319.next.tipShown && v319.next.sh === 1080, JSON.stringify({ wrong: v319.wrong, right: v319.right, next: v319.next }).slice(0, 1200));
-check('v3.11.9 源码检查：tv-layout.css 含 .tv-game-side .feedback / .next-btn / .next-btn.show{display:block} / .fb-on .tv-tip{display:none} / 凑十法 .side-balls{gap:0;max-width:460px}；annotate.js 量画布前先 display:none、有 scheduleMeasure + ResizeObserver 重测、version 3.11.9；04-home-framework.js 的 hideFeedback/showFeedback 维护 #tvGameSide 的 fb-on 类；math/index.html 的 #feedback、#nextBtn 已移进 #tvGameSide', v319Src.cssOk && v319Src.jsOk && v319Src.homeOk && v319Src.htmlOk, JSON.stringify(v319Src));
+check('v3.11.9 源码检查：tv-layout.css 含 .tv-game-side .feedback / .next-btn / .next-btn.show{display:block} / .fb-on .tv-tip{display:none} / 凑十法 .side-balls{gap:0;max-width:430px}；annotate.js 量画布前先 display:none、有 scheduleMeasure + ResizeObserver 重测、version 3.11.9；04-home-framework.js 的 hideFeedback/showFeedback 维护 #tvGameSide 的 fb-on 类；math/index.html 的 #feedback、#nextBtn 已移进 #tvGameSide', v319Src.cssOk && v319Src.jsOk && v319Src.homeOk && v319Src.htmlOk, JSON.stringify(v319Src));
 await page.locator('#tvExit').click();
 await page.waitForLoadState('load');
 await page.waitForSelector('.lobby-screen', { timeout: 9000 }).catch(() => {});
@@ -1673,7 +1673,7 @@ check('数学乐园本地语音可访问：math/assets/voice/v001.mp3（audio/mp
 const mathSrc = { idx: await (await fetch(BASE + 'math/index.html')).text(), remote: await (await fetch(BASE + 'math/assets/js/10-tv-remote.js')).text(), voice: await (await fetch(BASE + 'math/assets/js/02-voice.js')).text(), dpad: await (await fetch(BASE + 'math/assets/js/11-tv-dpad.js')).text(), tvCss: await (await fetch(BASE + 'math/assets/css/tv-layout.css')).text(), baseCss: await (await fetch(BASE + 'math/assets/css/base.css')).text(), couten: await (await fetch(BASE + 'math/assets/js/05-game-couten.js')).text(), pinyin: await (await fetch(BASE + 'math/assets/js/00-pinyin.js')).text(), qb: await (await fetch(BASE + 'math/assets/js/07-question-bank.js')).text(), render: await (await fetch(BASE + 'math/assets/js/08-game-render.js')).text() };
 check('v3.9.0–v3.9.2 数学乐园修改要点：引入 11-tv-dpad.js、视口 width=1920（电视 960 CSS 像素视口下整页等比缩小）、去掉“星星人视频 v9”与微信字样、顶部新增“英语乐园 →”返回 ../index.html、语速 1.15→1.0、方向键脚本含 .tv-focus 与 pointerdown/pointerup 轻点', mathSrc.idx.includes('11-tv-dpad.js') && !mathSrc.idx.includes('星星人视频') && !mathSrc.idx.includes('微信') && mathSrc.remote.includes('tvExit') && mathSrc.remote.includes("../index.html") && mathSrc.voice.includes('var VOICE_RATE = 1.0;') && !mathSrc.voice.includes('var VOICE_RATE = 1.15;') && mathSrc.dpad.includes('tv-focus') && mathSrc.dpad.includes("pointerdown") && mathSrc.dpad.includes("pointerup") && mathSrc.dpad.includes('scrollBy') && mathSrc.idx.includes('name="viewport" content="width=1920"') && mathSrc.tvCss.includes('pointer-events:none') && mathSrc.couten.includes('scrollIntoView'), JSON.stringify({ dpad: mathSrc.dpad.length, rate10: mathSrc.voice.includes('var VOICE_RATE = 1.0;'), hasWechat: mathSrc.idx.includes('微信'), viewport: (mathSrc.idx.match(/<meta name="viewport"[^>]*>/) || [''])[0] }));
 check('v3.11.2 数学页朗读引擎升级为 Web Audio 逐段拼接（不再用 <audio>.load() 预热/队列，避免电视端只念一个数字就停），所有 :focus 描边与 .tv-focus 多层橙框均已去掉', mathSrc.voice.includes('createBufferSource') && mathSrc.voice.includes('decodeAudioData') && mathSrc.voice.includes('function chainVoice') && mathSrc.voice.includes('ensureVoiceCtx()') && !mathSrc.voice.includes('getVoiceAudio(srcs[i])') && !mathSrc.voice.includes('.load(); }catch') && mathSrc.dpad.includes('.tv-focus{outline:none !important;box-shadow:none !important;}') && !mathSrc.dpad.includes('#ff9f1c') && mathSrc.tvCss.includes(':focus{outline:none !important}') && !mathSrc.tvCss.includes('button:focus{outline:6px solid #ffb703') && !mathSrc.baseCss.includes('button:focus{outline:4px solid #ffb703') && !mathSrc.baseCss.includes('.canvas-stage:focus{outline:4px solid') && !mathSrc.baseCss.includes('.frog:focus{outline:4px solid') && !mathSrc.baseCss.includes('.cat-tap-layer:focus{outline:4px solid') && !mathSrc.baseCss.includes('outline:4px solid #ffb703;outline-offset:-4px'), JSON.stringify({ webAudio: mathSrc.voice.includes('createBufferSource'), decode: mathSrc.voice.includes('decodeAudioData'), chain: mathSrc.voice.includes('function chainVoice'), dpadPlain: mathSrc.dpad.includes('.tv-focus{outline:none !important;box-shadow:none !important;}'), tvFocusNone: mathSrc.tvCss.includes(':focus{outline:none !important}') }));
-check('v3.11.5 数学乐园换成深紫星空主题并重排：深紫渐变 + 星点层（fixed 伪元素）、黄字强调、快捷导航 absolute 不再压住药丸/圆点', mathSrc.baseCss.includes('radial-gradient(1100px 760px at 88% -12%') && mathSrc.baseCss.includes('linear-gradient(160deg,#120D30 0%,#1A1240 48%,#241653 100%)') && mathSrc.baseCss.includes('html{background:#120D30}') && mathSrc.tvCss.includes('#tvNav{position:absolute') && mathSrc.tvCss.includes('#tvSubtitle{position:fixed;left:50%;bottom:12px') && mathSrc.tvCss.includes('.py::before') && mathSrc.tvCss.includes('.opt-name'), JSON.stringify({ grad: mathSrc.baseCss.includes('#120D30'), navAbs: mathSrc.tvCss.includes('#tvNav{position:absolute') }));
+check('v3.11.5 数学乐园换成深紫星空主题并重排：深紫渐变 + 星点层（fixed 伪元素）、黄字强调、快捷导航 absolute 不再压住药丸/圆点', mathSrc.baseCss.includes('radial-gradient(1100px 760px at 88% -12%') && mathSrc.baseCss.includes('linear-gradient(160deg,#120D30 0%,#1A1240 48%,#241653 100%)') && mathSrc.baseCss.includes('html{background:#120D30}') && mathSrc.tvCss.includes('#tvNav{position:absolute') && mathSrc.tvCss.includes('#tvSubtitle{position:fixed;left:50%;bottom:6px') && mathSrc.tvCss.includes('.py::before') && mathSrc.tvCss.includes('.opt-name'), JSON.stringify({ grad: mathSrc.baseCss.includes('#120D30'), navAbs: mathSrc.tvCss.includes('#tvNav{position:absolute') }));
 check('v3.11.5 题面与图形选项加拼音：00-pinyin.js 提供 rubifyText/PINYIN_MAP，题面每个汉字包成 span.py[data-py]，textContent 仍是纯文字（含连续“等于几”）', mathSrc.idx.includes('00-pinyin.js') && m315.hasRubify && m315.couten.py >= 4 && /^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+$/.test(m315.couten.pyAttr) && m315.couten.prompt.includes('等于几') && mathSrc.pinyin.includes('function rubifyText') && mathSrc.pinyin.includes('PINYIN_MAP') && mathSrc.pinyin.includes('class=\"py\" data-py=') && mathSrc.pinyin.includes('class=\"pn\"'), JSON.stringify({ py: m315.couten.py, attr: m315.couten.pyAttr, prompt: m315.couten.prompt }));
 check('v3.11.5 凑十法题面不再显示“9 + 5 = 10 + 4 = ?”连等式：题面算式只有一个等号，拖满十后出现 1/2/3 三步分解卡片', m315.couten.eqMarks === 1 && /^\d+ \+ \d+ = \?$/.test(m315.couten.eq) && !m315.couten.hasStepsBefore && mathSrc.couten.includes('function stepsHTML') && mathSrc.couten.includes('couten-done') && mathSrc.couten.includes('couten-solved') && mathSrc.couten.includes('先凑成十') && mathSrc.couten.includes('拆开') && !mathSrc.couten.includes('decomp-main'), JSON.stringify({ eq: m315.couten.eq, marks: m315.couten.eqMarks, stepsBefore: m315.couten.hasStepsBefore }));
 check('v3.11.5/v3.11.6 语音逐词留停顿：tokenizeVoice 返回 {src,gap}，算式词两侧 120ms、词间 60ms、逗号 240ms、句号 360ms，且用 list[idx].src 取音频', mathSrc.voice.includes('VOICE_GAP_BASE = 60, VOICE_GAP_OP = 120') && mathSrc.voice.includes('function voicePauseFor') && mathSrc.voice.includes('VOICE_OPS') && mathSrc.voice.includes('getVoiceBuffer(list[idx].src') && mathSrc.voice.includes('items[items.length-1].gap = g') && m315.gapBase === 60 && m315.gapOp === 120 && m315.opsCount >= 8, JSON.stringify({ gapBase: m315.gapBase, gapOp: m315.gapOp, ops: m315.opsCount }));
@@ -2767,8 +2767,136 @@ const makeWq3110 = (app3110Code.match(/function makeWQuiz\([\s\S]*?\n  \}/) || [
 const playWordFn3110 = (app3110Code.match(/function playWord\([\s\S]*?\n  \}/) || [''])[0];
 check("v3.11.10 源码检查：stopHard() 只 player.pause()，不再 removeAttribute('src') + load()；playFile() 失败后 120ms 重试一次（attempts < 2 / retryTimer）；playWord() 末尾有 .catch 兜底；makeWQuiz() 用 wQuizSeenWords() + WQUIZ_MIN_SEEN = 3 只从已听词出题与选项", stopFn3110.length > 0 && !stopFn3110.includes("removeAttribute('src')") && !stopFn3110.includes('load()') && stopFn3110.includes('player.pause()') && playFn3110.includes('retryTimer') && playFn3110.includes('attempts < 2') && playFn3110.includes('setTimeout(start, 120)') && playWordFn3110.includes('.catch(') && src3110.appSrc.includes('const WQUIZ_MIN_SEEN = 3;') && src3110.appSrc.includes('function wQuizSeenWords(') && makeWq3110.includes('wQuizSeenWords(') && makeWq3110.includes('seenWords') && src3110.appSrc.includes('pendingToast'), JSON.stringify({ stopOk: stopFn3110.length > 0 && !stopFn3110.includes("removeAttribute('src')"), retry: playFn3110.includes('retryTimer'), playWordCatch: playWordFn3110.includes('.catch('), wq: makeWq3110.length > 0 }));
 check('v3.11.11 源码检查：renderWordQuiz() 用 showOptZh = quiz.catId !== \'numbers\' || Boolean(fb) 控制选项中文，数字类答题前 .wq-word 渲染为空、选完（对 / 错）后才渲染中文释义；其他分类不受影响', src3110.appSrc.includes("const showOptZh = quiz.catId !== 'numbers' || Boolean(fb);") && src3110.appSrc.includes("<span class=\"wq-word\">${showOptZh ? esc(opt.zh) : ''}</span>") && src3110.appSrc.includes('图 + 中文 加深印象）保持 v3.10.0 原样'), JSON.stringify({ showOptZh: src3110.appSrc.includes('const showOptZh'), tpl: src3110.appSrc.includes('showOptZh ? esc(opt.zh)') }));
-check('v3.11.11 构建产物与版本：app.js（chrome66）含 retryTimer / WQUIZ_MIN_SEEN / wQuizSeenWords / pendingToast / showOptZh 且无残留可选链 ?.；sw.js 为 v3.11.11-2026-12-29；package.json 3.11.11；本段小测流程无脚本错误、无外部请求', src3110.appJs.includes('retryTimer') && src3110.appJs.includes('WQUIZ_MIN_SEEN') && src3110.appJs.includes('wQuizSeenWords') && src3110.appJs.includes('pendingToast') && src3110.appJs.includes('showOptZh') && !src3110.appJs.includes('?.') && src3110.sw.includes("SW_VERSION = 'v3.11.11-2026-12-29'") && src3110.pkg.includes('"version": "3.11.11"') && t3110.logs.errors.length === 0 && t3110.logs.external.length === 0, JSON.stringify({ retry: src3110.appJs.includes('retryTimer'), wqMin: src3110.appJs.includes('WQUIZ_MIN_SEEN'), optChain: src3110.appJs.includes('?.'), err: t3110.logs.errors.slice(0, 4), ext: t3110.logs.external.slice(0, 3) }));
+check('v3.11.12 构建产物与版本：app.js（chrome66）含 retryTimer / WQUIZ_MIN_SEEN / wQuizSeenWords / pendingToast / showOptZh 且无残留可选链 ?.；sw.js 为 v3.11.12-2026-12-29；package.json 3.11.12；本段小测流程无脚本错误、无外部请求', src3110.appJs.includes('retryTimer') && src3110.appJs.includes('WQUIZ_MIN_SEEN') && src3110.appJs.includes('wQuizSeenWords') && src3110.appJs.includes('pendingToast') && src3110.appJs.includes('showOptZh') && !src3110.appJs.includes('?.') && src3110.sw.includes("SW_VERSION = 'v3.11.12-2026-12-29'") && src3110.pkg.includes('"version": "3.11.12"') && t3110.logs.errors.length === 0 && t3110.logs.external.length === 0, JSON.stringify({ retry: src3110.appJs.includes('retryTimer'), wqMin: src3110.appJs.includes('WQUIZ_MIN_SEEN'), optChain: src3110.appJs.includes('?.'), err: t3110.logs.errors.slice(0, 4), ext: t3110.logs.external.slice(0, 3) }));
 await t3110.context.close();
+
+/* ---------- v3.11.12 数学乐园一屏放下（模拟电视 TVBro 顶栏占高后的可用视口 1920×937）+ 底部字幕条贴底不再遮挡 ---------- */
+const src3112 = {
+  tv: await (await fetch(BASE + 'math/assets/css/tv-layout.css')).text(),
+  base: await (await fetch(BASE + 'math/assets/css/base.css')).text(),
+  idx: await (await fetch(BASE + 'math/index.html')).text(),
+  render: await (await fetch(BASE + 'math/assets/js/08-game-render.js')).text(),
+  pet: await (await fetch(BASE + 'math/assets/js/09-pet-star.js')).text(),
+  sw: await (await fetch(BASE + 'sw.js')).text(),
+  pkg: await (await fetch(BASE + 'package.json')).text(),
+};
+const v3112CatSide = src3112.idx.indexOf('<div class="tv-cat-side">');
+const v3112CatEnd = src3112.idx.indexOf('</main>', v3112CatSide);
+const v3112G = src3112.idx.indexOf('id="growthRoute"');
+const v3112W = src3112.idx.indexOf('id="wardrobe"');
+const v3112Src = {
+  subOk: src3112.tv.includes('#tvSubtitle{position:fixed;left:50%;bottom:6px') && src3112.tv.includes('max-width:1780px') && src3112.tv.includes('.tv-subtitle,#tvSubtitle{font-size:22px;line-height:1.25;padding:6px 20px;bottom:4px}'),
+  wrapOk: src3112.tv.includes('.wrap{width:1840px;max-width:96vw;margin:0 auto;padding:88px 36px 12px;box-sizing:border-box}') && src3112.tv.includes('.tv-cat-layout{display:grid;grid-template-columns:1fr 640px') && src3112.tv.includes('@media(max-width:1500px)') && src3112.tv.includes('@media(max-height:820px)'),
+  splitOk: src3112.tv.includes('.stage-area.split-done .chip-pile{display:none}') && src3112.render.includes('$("stageArea").classList.add("split-done");') && src3112.render.includes('$("stageArea").classList.remove("split-done");') && src3112.pet.includes('if ($("stageArea")) $("stageArea").classList.remove("split-done");'),
+  xingOk: src3112.base.includes('.xing-fig{position:relative;width:100%;height:100%;flex:none;transform-origin:50% 100%}'),
+  catOk: v3112CatSide > 0 && v3112CatEnd > v3112CatSide && v3112G > v3112CatSide && v3112G < v3112CatEnd && v3112W > v3112CatSide && v3112W < v3112CatEnd && v3112G < v3112W,
+  verOk: src3112.sw.includes("SW_VERSION = 'v3.11.12-2026-12-29'") && src3112.pkg.includes('"version": "3.11.12"'),
+};
+check('v3.11.12 源码检查：底部字幕条贴底小字号（bottom:6px / 30px，1366 档 22px+bottom:4px）；.wrap 上移收紧；分与合 .split-done 收起圆片堆（render 添加 / render 重题 + pet 切页各清理一次）；base.css .xing-fig 补 width:100%；math/index.html 的成长路线 + 换装衣橱都在 .tv-cat-side 内（且在 </main> 前）；矮屏 @media(max-height:820px) 档；sw/package 版本 v3.11.12', Object.values(v3112Src).every(Boolean), JSON.stringify(v3112Src));
+
+async function probe3112(vw, vh, rounds) {
+  const env = await newPage({ width: vw, height: vh });
+  const p = env.page;
+  await p.goto(BASE + 'math/index.html', { waitUntil: 'load' });
+  await sleep(900);
+  const r = await p.evaluate(async (rounds) => {
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const R = el => { if (!el) return null; const x = el.getBoundingClientRect(); return { t: Math.round(x.top), b: Math.round(x.bottom), l: Math.round(x.left), r: Math.round(x.right), h: Math.round(x.height), w: Math.round(x.width) }; };
+    const out = { vw: window.innerWidth, vh: window.innerHeight, games: {}, states: {}, sub: null };
+    const ids = ['count', 'compare', 'split', 'shapes', 'cubes', 'couten', 'balance', 'classify', 'queue', 'frog', 'pattern', 'logicPattern'];
+    const sub = document.getElementById('tvSubtitle');
+    speak('把左边 3 个和右边 9 个圆片都拖进大篮子里合起来，然后再数一数一共有几个，选一选。');
+    await sleep(450);
+    out.sub = { rect: R(sub), disp: getComputedStyle(sub).display, text: sub.textContent };
+    const sr = sub.getBoundingClientRect();
+    const hits = () => {
+      const els = Array.from(document.querySelectorAll('#gameView .prompt-card, #gameView .tv-game-side, #gameView .opt, #gameView button, #gameView .chip, #gameView .basket, #catView .tv-cat-side, #catView .cat-stage, #checkView .tv-check-layout'));
+      return els.filter(e => { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return false; const x = e.getBoundingClientRect(); return x.width > 0 && x.height > 0 && x.bottom > sr.top + 1 && x.top < sr.bottom && x.right > sr.left && x.left < sr.right; }).map(e => String(e.className || e.id).slice(0, 36));
+    };
+    for (const id of ids) {
+      let shMax = 0, cardMax = 0, sideMax = 0;
+      for (let k = 0; k < rounds; k++) {
+        openGame(id); await sleep(140);
+        const c = document.querySelector('.prompt-card'), sd = document.getElementById('tvGameSide');
+        shMax = Math.max(shMax, document.documentElement.scrollHeight);
+        if (c) cardMax = Math.max(cardMax, Math.round(c.getBoundingClientRect().bottom));
+        if (sd) sideMax = Math.max(sideMax, Math.round(sd.getBoundingClientRect().bottom));
+      }
+      openGame(id); await sleep(160);
+      out.games[id] = { sh: document.documentElement.scrollHeight, shMax, cardMax, sideMax, ov: hits() };
+    }
+    // 分与合：圆片全部拖完 → 自动收起圆片堆 + 出现选项，一屏内且不被字幕条压住
+    openGame('split'); await sleep(350);
+    for (const chip of Array.from(document.querySelectorAll('[data-chip]'))) {
+      const x = chip.getBoundingClientRect();
+      const ini = { bubbles: true, cancelable: true, clientX: x.left + x.width / 2, clientY: x.top + x.height / 2, pointerId: 7, pointerType: 'touch', isPrimary: true };
+      chip.dispatchEvent(new PointerEvent('pointerdown', ini));
+      chip.dispatchEvent(new PointerEvent('pointerup', ini));
+      await sleep(35);
+      const targets = Array.from(document.querySelectorAll('[data-basket]')).filter(b => +b.getAttribute('data-count') < +b.getAttribute('data-cap'));
+      (targets[0] || document.querySelector('[data-basket]')).click();
+      await sleep(50);
+    }
+    await sleep(250);
+    out.states.split = { sh: document.documentElement.scrollHeight, done: document.getElementById('stageArea').classList.contains('split-done'), pileDisp: getComputedStyle(document.getElementById('chipPile')).display, card: R(document.querySelector('.prompt-card')), opts: R(document.querySelector('#answerOptions .options')), optsDisp: getComputedStyle(document.getElementById('answerOptions')).display, ov: hits() };
+    speak('把左边 3 个和右边 9 个圆片都拖进大篮子里合起来，然后再数一数一共有几个，选一选。');
+    await sleep(300);
+    // 凑十法：星星拖满十格 → 分解卡片出现；再答对 → 反馈 + 下一题
+    openGame('couten'); await sleep(350);
+    for (let k = 0; k < 12; k++) {
+      if (!document.querySelector('#frameWrap .cell.empty')) break;
+      const ball = document.querySelector('[data-ball]:not(.gone)');
+      if (!ball) break;
+      const x = ball.getBoundingClientRect();
+      const ini = { bubbles: true, cancelable: true, clientX: x.left + x.width / 2, clientY: x.top + x.height / 2, pointerId: 9, pointerType: 'touch', isPrimary: true };
+      ball.dispatchEvent(new PointerEvent('pointerdown', ini));
+      ball.dispatchEvent(new PointerEvent('pointerup', ini));
+      await sleep(60);
+      document.querySelector('#frameWrap .cell.empty').click();
+      await sleep(100);
+    }
+    await sleep(250);
+    out.states.coutenDone = { sh: document.documentElement.scrollHeight, card: R(document.querySelector('.prompt-card')), opts: R(document.querySelector('#coutenOptions .options')), ov: hits() };
+    const rgt = Array.from(document.querySelectorAll('#coutenOptions .opt')).find(b => { const q = session.rounds[session.round]; return +b.getAttribute('data-val') === q.a + q.b; });
+    if (rgt) { rgt.click(); await sleep(450); }
+    out.states.coutenSolved = { sh: document.documentElement.scrollHeight, card: R(document.querySelector('.prompt-card')), fb: R(document.getElementById('feedback')), next: R(document.getElementById('nextBtn')), ov: hits() };
+    // 星星人小屋：右栏含成长路线 + 换装衣橱，星星人图片有真实宽度（不是塌成 0）
+    showCat(); await sleep(600);
+    const gcell = document.querySelector('.growth-cell');
+    const gfig = gcell ? gcell.querySelector('.xing-fig') : null;
+    const gimg = gcell ? gcell.querySelector('.xing-img') : null;
+    const ofig = document.querySelector('.outfit-card .xing-fig');
+    out.states.cat = { sh: document.documentElement.scrollHeight, layout: R(document.querySelector('.tv-cat-layout')), stage: R(document.querySelector('.cat-stage')), side: R(document.querySelector('.tv-cat-side')), growth: R(document.getElementById('growthRoute')), wardrobe: R(document.getElementById('wardrobe')), gFigW: gfig ? Math.round(gfig.getBoundingClientRect().width) : 0, gImgW: gimg ? Math.round(gimg.getBoundingClientRect().width) : 0, gImgNat: gimg ? gimg.naturalWidth : 0, oFigW: ofig ? Math.round(ofig.getBoundingClientRect().width) : 0, ov: hits() };
+    // 每日打卡
+    showCheck(); await sleep(400);
+    out.states.check = { sh: document.documentElement.scrollHeight, layout: R(document.querySelector('.tv-check-layout')), ov: hits() };
+    // 结算页
+    openGame('pattern'); await sleep(220);
+    finishGame('一次答对 5 / 5 题。'); await sleep(350);
+    out.states.finish = { sh: document.documentElement.scrollHeight, card: R(document.querySelector('.finish')), finishPet: R(document.querySelector('.finish-pet')), btns: R(document.querySelector('.finish-btns')), ov: hits() };
+    return out;
+  }, rounds);
+  env.context.close();
+  return { r, logs: env.logs };
+}
+const st3112ok = (st, sub, vh, chk) => ['split', 'coutenDone', 'coutenSolved', 'cat', 'check', 'finish'].every(k => {
+  const s = st[k];
+  if (!s || s.sh > vh || (chk.ov && s.ov.length)) return false;
+  if (chk.max && s.card && s.card.b >= sub.rect.t) return false;
+  if (chk.max && s.layout && s.layout.b >= sub.rect.t) return false;
+  if (chk.max && s.side && s.side.b >= sub.rect.t) return false;
+  return true;
+});
+const p937 = await probe3112(1920, 937, 4);
+const r937 = p937.r;
+const g937 = Object.entries(r937.games);
+check('v3.11.12 数学乐园 12 个游戏在 1920×937（模拟电视 TVBro 顶栏占高后的可用视口）全部一屏放下：每个游戏多次进入 scrollHeight 都 ≤ 937，.prompt-card 与右侧栏底边都在底部两行长字幕顶边（约 838）之上，且所有选项 / 按钮 / 圆片 / 篮子都不与字幕条重叠、不压住底栏', r937.vw === 1920 && r937.vh === 937 && g937.length === 12 && g937.every(([, g]) => g.sh <= 937 && g.shMax <= 937 && g.cardMax < r937.sub.rect.t && g.sideMax < r937.sub.rect.t && g.ov.length === 0) && r937.sub.disp !== 'none' && r937.sub.rect.b >= 925 && r937.sub.rect.b <= 937, JSON.stringify({ sub: r937.sub.rect, maxCard: Math.max(...g937.map(([, g]) => g.cardMax)), maxSide: Math.max(...g937.map(([, g]) => g.sideMax)), bad: g937.filter(([, g]) => g.shMax > 937 || g.cardMax >= r937.sub.rect.t || g.sideMax >= r937.sub.rect.t || g.ov.length).map(([k, g]) => k + ':' + g.shMax + '/' + g.cardMax + '/' + g.sideMax + '/' + g.ov.join(',')) }));
+check('v3.11.12 1920×937 关键状态全部一屏且不被字幕条压住：① 分与合圆片拖完 → #stageArea.split-done、#chipPile 隐藏、选项出现且底边 < 字幕顶边 ② 凑十法凑满十（分解卡片 + 选项）③ 凑十法答对（反馈 + 下一题在右栏）④ 星星人小屋（成长路线 + 换装衣橱进右栏，星星人图片宽 > 0 且 naturalWidth = 800）⑤ 每日打卡 ⑥ 结算页（四个按钮 + 宠物经验卡）', st3112ok(r937.states, r937.sub, 937, { ov: true, max: true }) && r937.states.split.done === true && r937.states.split.pileDisp === 'none' && r937.states.split.optsDisp !== 'none' && r937.states.split.opts && r937.states.split.opts.b < r937.sub.rect.t && r937.states.cat.gFigW >= 24 && r937.states.cat.gImgW >= 24 && r937.states.cat.gImgNat === 800 && r937.states.cat.oFigW >= 24 && r937.states.cat.growth && r937.states.cat.wardrobe && r937.states.cat.growth.b <= 937 && r937.states.cat.wardrobe.b <= 937 && r937.states.cat.side && r937.states.cat.side.b < r937.sub.rect.t, JSON.stringify(r937.states));
+const p720m = await probe3112(1280, 720, 2);
+const r720m = p720m.r;
+const g720m = Object.entries(r720m.games);
+check('v3.11.12 1280×720 小窗口（矮屏 @media(max-height:820px) 收紧档）：12 个游戏 scrollHeight 均 = 720 且卡片 / 右栏不与字幕条重叠；分与合完成态 / 凑十法凑满十 / 凑十法答对 / 星星人小屋 / 每日打卡 / 结算页全部一屏（结算页不再撑到 787），没有任何元素被底栏字幕压住', r720m.vw === 1280 && r720m.vh === 720 && g720m.length === 12 && g720m.every(([, g]) => g.sh <= 720 && g.shMax <= 720 && g.cardMax < r720m.sub.rect.t && g.sideMax < r720m.sub.rect.t && g.ov.length === 0) && st3112ok(r720m.states, r720m.sub, 720, { ov: true, max: true }) && r720m.states.split.done === true && r720m.states.split.pileDisp === 'none', JSON.stringify({ sub: r720m.sub.rect, maxCard: Math.max(...g720m.map(([, g]) => g.cardMax)), bad: g720m.filter(([, g]) => g.shMax > 720 || g.cardMax >= r720m.sub.rect.t || g.sideMax >= r720m.sub.rect.t || g.ov.length).map(([k, g]) => k + ':' + g.shMax + '/' + g.cardMax + '/' + g.ov.join(',')), states: Object.fromEntries(Object.entries(r720m.states).map(([k, s]) => [k, { sh: s.sh, card: s.card && s.card.b, layout: s.layout && s.layout.b, ov: s.ov }])) }));
+check('v3.11.12 两个数学页视口（1920×937 / 1280×720）全程无页面脚本错误、无外部请求', p937.logs.errors.length === 0 && p720m.logs.errors.length === 0 && p937.logs.external.length === 0 && p720m.logs.external.length === 0, JSON.stringify({ e937: p937.logs.errors.slice(0, 3), e720: p720m.logs.errors.slice(0, 3), x937: p937.logs.external.slice(0, 2), x720: p720m.logs.external.slice(0, 2) }));
 
 await browser.close();
 const failed = results.filter(r => !r.ok);

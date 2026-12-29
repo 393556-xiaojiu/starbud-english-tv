@@ -106,10 +106,21 @@
  *   选完（对 / 错）后再照常显示中文释义；其他 7 类（动物 / 水果 / 颜色 / 人物 / 身体 / 交通 / 食物）仍按 v3.10.0
  *   答题前就显示选项中文（图 + 中文加深印象，且这些中文对零基础孩子不等于答案）。仅改 app.src.js（重建 app.js）/
  *   sw.js / package.json / scripts/e2e-tv.mjs，资源数量不变，预缓存仍 1919 项。缓存名随版本升级。
+ * v3.11.12 数学乐园一屏放下 + 底部字幕条不再遮住选项（用户反馈：电视上分与合 / 图形 / 天平 / 宠物页要多页滚动，
+ *   遥控没有滚动预期；底部字幕条常盖住选项，希望整体往上挪、字幕条只占最底下一条）：
+ *   - 根因：电视浏览器（TVBro）顶栏 / 状态栏会占掉几十像素，实际可用视口约 1920×937（电脑是 1920×1080），
+ *     math/index.html 用 width=1920 的视口，11-tv-dpad.js 只认屏内元素、遥控滚不到屏外，所以每页必须真一屏；
+ *   - #tvSubtitle 改贴底小字号（bottom:6px / 30px，约 56px 高），全站内容整体上移收紧：12 个游戏页 / 宠物页 /
+ *     打卡页 / 结算页在 1920×937、1920×1000、1920×1080、1366×768、1280×720 下 scrollHeight 均 ≤ 视口；
+ *   - 宠物页「成长路线」「换装衣橱」从整页下方移进右栏（math/index.html），与左侧星星人一屏放下；
+ *   - 分与合拖完圆片后收起圆片堆（#stageArea.split-done）给选项腾空间；凑十法凑满十后再收紧；
+ *   - 顺带修复星星人图片宽度塌成 0（base.css .xing-fig 补 width:100%），成长路线 / 衣橱 / 迷你头像恢复显示；
+ *   - 仅改 math/ 下 tv-layout.css / base.css / 08-game-render.js / 09-pet-star.js / index.html 与 sw.js / package.json /
+ *     scripts/e2e-tv.mjs，无新增 / 删除文件，预缓存仍 1919 项。缓存名随版本升级。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.11-2026-12-29';
+const SW_VERSION = 'v3.11.12-2026-12-29';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

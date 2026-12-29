@@ -617,6 +617,7 @@ function updateGameCatMini(){
 function hideAllViews(){
   pauseCatVideo();
   if (window.Annot) window.Annot.autoClear();
+  if ($("stageArea")) $("stageArea").classList.remove("split-done");
   $("homeView").style.display="none";
   $("gameView").style.display="none";
   $("catView").style.display="none";

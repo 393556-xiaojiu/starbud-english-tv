@@ -483,7 +483,7 @@
   /* 星星人形象图：透明底原画完整展示，成长阶段靠体型大小+光泽区分 */
   .cat-photo{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;border-radius:20px;overflow:hidden;
     background:radial-gradient(circle at 50% 30%,#fffaf0 0%,#ffeef6 58%,#ffe0ec 100%)}
-  .xing-fig{position:relative;height:100%;flex:none;transform-origin:50% 100%}
+  .xing-fig{position:relative;width:100%;height:100%;flex:none;transform-origin:50% 100%}
   .xing-fig .xing-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;z-index:1}
   .stage-img-1 .xing-fig{transform:scale(.8)}
   .stage-img-2 .xing-fig{transform:scale(.88)}

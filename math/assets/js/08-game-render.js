@@ -425,6 +425,7 @@ function setup3D(canvas, drawFn, initYaw, initPitch, opts){
 function renderQuestion(){
   hideFeedback();
   if (window.Annot) window.Annot.autoClear();
+  $("stageArea").classList.remove("split-done");
   var qs = session.questions, q = qs[session.round];
   session.wrongThis = false; session.wrongN = 0;
   renderDots(qs.length, session.round);
@@ -652,6 +653,8 @@ function setupSplitDrag(q){
     soundTap();
     if(placed >= totalChips){
       done = true;
+      /* v3.11.12：圆片全部拖完 → 收起圆片堆，给下方出现的选项腾出一屏空间（电视视口较矮也不滚动） */
+      $("stageArea").classList.add("split-done");
       $("splitHint").textContent = q.kind === "split"
         ? "拖好啦！数一数右边篮子里有几个，选一选"
         : "都合起来啦！数一数篮子里一共有几个，选一选";
