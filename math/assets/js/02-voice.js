@@ -4,6 +4,7 @@
    所有段一次排到 WebAudio 时间线（段长 + gap），停顿才由 gap 精确控制、不再一顿一顿。
    v3.12.0：固定题库的整句录音（VOICE_WHOLE，见 02b-voice-whole.js，zh-CN-XiaoxiaoNeural 老师音色、语速 -5%）
    优先整句直出；查不到整句才回退下面的分词拼接 / 系统合成音。查表前先用 normalizeMathText 把数字转中文读法。
+   v3.12.1：解码后统一做峰值安全增益（VOICE_GAIN，约 +4 dB）解决电视上数学语音比英语偏小的问题。
    普通 script、全局作用域，按 index.html 里顺序加载，勿调序。
    Chromium 66 红线见 README-WORKBUDDY.md。
    ============================================================ */
@@ -28,6 +29,9 @@ var VOICE_RATE = 1.0;
 /* v3.11.6：裁剪余量与停顿表（裁剪后段间空白 = 本段尾 50ms + 下段头 15ms + gap） */
 var VOICE_TRIM_HEAD = 0.015, VOICE_TRIM_TAIL = 0.05;
 var VOICE_GAP_BASE = 60, VOICE_GAP_OP = 120;
+/* v3.12.1：数学语音整体偏小（电视上比英语那边低一截），解码后统一放大：每条最多 VOICE_GAIN 倍，
+   再按峰值封顶到 0.97（留 0.03 余量）防止破音；结果直接存进解码缓存，重复播放不会叠乘 */
+var VOICE_GAIN = 1.6;
 function ensureVoiceCtx(){
   if(!voiceCtx){
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -93,6 +97,28 @@ function trimVoiceBuffer(ctx, buf){
     return out;
   }catch(e){ return buf; }
 }
+function applyVoiceGain(ctx, buf){
+  if(VOICE_GAIN <= 1) return buf;
+  try{
+    var chN = buf.numberOfChannels, n = buf.length, c, i, ch;
+    if(!n) return buf;
+    var pk = 0;
+    for(c = 0; c < chN; c++){
+      ch = buf.getChannelData(c);
+      for(i = 0; i < n; i++){ var v = ch[i]; if(v < 0) v = -v; if(v > pk) pk = v; }
+    }
+    if(pk < 0.0001) return buf;
+    var g = VOICE_GAIN;
+    if(pk * g > 0.97) g = 0.97 / pk;
+    if(g <= 1.001) return buf;
+    var out = ctx.createBuffer(chN, n, buf.sampleRate);
+    for(c = 0; c < chN; c++){
+      var src = buf.getChannelData(c), dst = out.getChannelData(c);
+      for(i = 0; i < n; i++) dst[i] = src[i] * g;
+    }
+    return out;
+  }catch(e){ return buf; }
+}
 function getVoiceBuffer(src, gen, cb){
   if(voiceBufCache[src]){ cb(voiceBufCache[src]); return; }
   var ctx = ensureVoiceCtx();
@@ -105,6 +131,7 @@ function getVoiceBuffer(src, gen, cb){
     function done(buf){
       if(settled) return; settled = true;
       if(buf){ try{ buf = trimVoiceBuffer(ctx, buf); }catch(e){} }
+      if(buf){ try{ buf = applyVoiceGain(ctx, buf); }catch(e){} }
       if(buf){ voiceBufCache[src] = buf; cb(buf); } else cb(null);
     }
     try{

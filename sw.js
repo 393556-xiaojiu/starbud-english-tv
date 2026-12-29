@@ -175,10 +175,18 @@
  *     08-game-render.js markCorrect 用 speakParts([p, spRes]) 把夸奖句（5 条整句）与结果句两段连续播；
  *   - 旧 489 条片段语音与 VOICE_MAP / VOICE_SEGMENTS 保留（回退用；preloadVoices 仍只预取旧片段，整句按需加载）；
  *   - 预缓存由 1919 项增至 2704 项（数学 519 → 1304：新增 01b / 02b 两个脚本 + 783 条整句 mp3）；缓存名随版本升级。
+ * v3.12.1 语音两处修复（用户：「数字那边的语音声音很小；英文这边领读模式下中文跟英文的间隔太长」）：
+ *   - 英语单词领读（中文释义 → 英文 → 英文）：f_zh_* / f_word_* 原 mp3 自带约 0.2s 首静音 + 0.4~0.6s 尾静音，
+ *     加上 sayPair 里 260ms / 440ms 等待，实际停顿约 1.1s / 1.04s。新增 scripts/build-audio-trim.py 量出 745 条
+ *     首尾静音写进 app.src.js 的 AUDIO_TRIM 表（scripts/audio-trim.json），playFile() 播这些文件时从开始秒播到结束秒
+ *     即算播完；停顿只由代码等待决定，实际约 0.33s（中文→英文）/ 0.51s（英文→英文）；
+ *   - 数学乐园语音音量：02-voice.js 解码后统一做峰值安全增益 applyVoiceGain（VOICE_GAIN=1.6，约 +4 dB；每条按峰值
+ *     0.97 封顶防破音，结果存入解码缓存不叠乘），电视上整句 / 旧片段都明显更响；
+ *   - 无新增 / 删除预缓存文件，仍 2704 项；缓存名随版本升级。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.12.0-2026-12-29';
+const SW_VERSION = 'v3.12.1-2026-12-29';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

@@ -1,0 +1,2982 @@
+{
+"f_word_ambulance.mp3": [
+0.22,
+1.1
+],
+"f_word_anchor.mp3": [
+0.215,
+0.795
+],
+"f_word_ankle.mp3": [
+0.215,
+0.79
+],
+"f_word_ant.mp3": [
+0.215,
+0.655
+],
+"f_word_apple.mp3": [
+0.215,
+0.735
+],
+"f_word_apricot.mp3": [
+0.205,
+0.8
+],
+"f_word_arm.mp3": [
+0.215,
+0.765
+],
+"f_word_artist.mp3": [
+0.21,
+0.74
+],
+"f_word_astronaut.mp3": [
+0.215,
+0.855
+],
+"f_word_aunt.mp3": [
+0.215,
+0.655
+],
+"f_word_avocado.mp3": [
+0.215,
+1.01
+],
+"f_word_baby.mp3": [
+0.235,
+0.74
+],
+"f_word_back.mp3": [
+0.245,
+0.675
+],
+"f_word_bacon.mp3": [
+0.22,
+0.805
+],
+"f_word_bagel.mp3": [
+0.235,
+0.76
+],
+"f_word_baguette.mp3": [
+0.215,
+0.675
+],
+"f_word_ball.mp3": [
+0.23,
+0.655
+],
+"f_word_banana.mp3": [
+0.225,
+0.785
+],
+"f_word_barber.mp3": [
+0.24,
+0.765
+],
+"f_word_bear.mp3": [
+0.23,
+0.63
+],
+"f_word_beard.mp3": [
+0.24,
+0.63
+],
+"f_word_bee.mp3": [
+0.23,
+0.615
+],
+"f_word_beige.mp3": [
+0.235,
+0.7
+],
+"f_word_belly.mp3": [
+0.235,
+0.695
+],
+"f_word_bento.mp3": [
+0.225,
+0.815
+],
+"f_word_big-truck.mp3": [
+0.235,
+0.895
+],
+"f_word_bike.mp3": [
+0.235,
+0.685
+],
+"f_word_bird.mp3": [
+0.225,
+0.68
+],
+"f_word_black.mp3": [
+0.235,
+0.675
+],
+"f_word_blackberry.mp3": [
+0.235,
+0.995
+],
+"f_word_blood.mp3": [
+0.235,
+0.69
+],
+"f_word_blue.mp3": [
+0.235,
+0.665
+],
+"f_word_blueberry.mp3": [
+0.25,
+0.995
+],
+"f_word_boat.mp3": [
+0.215,
+0.56
+],
+"f_word_bone.mp3": [
+0.235,
+0.755
+],
+"f_word_brain.mp3": [
+0.24,
+0.755
+],
+"f_word_bread.mp3": [
+0.245,
+0.685
+],
+"f_word_bride.mp3": [
+0.24,
+0.735
+],
+"f_word_bridge.mp3": [
+0.245,
+0.725
+],
+"f_word_brother.mp3": [
+0.23,
+0.695
+],
+"f_word_brown.mp3": [
+0.25,
+0.77
+],
+"f_word_bubble-tea.mp3": [
+0.23,
+0.87
+],
+"f_word_builder.mp3": [
+0.23,
+0.695
+],
+"f_word_bus-stop.mp3": [
+0.225,
+0.805
+],
+"f_word_bus.mp3": [
+0.235,
+0.685
+],
+"f_word_butter.mp3": [
+0.235,
+0.64
+],
+"f_word_butterfly.mp3": [
+0.235,
+0.945
+],
+"f_word_cable-car.mp3": [
+0.27,
+1.015
+],
+"f_word_cake.mp3": [
+0.205,
+0.625
+],
+"f_word_camel.mp3": [
+0.215,
+0.76
+],
+"f_word_candy.mp3": [
+0.215,
+0.77
+],
+"f_word_canoe.mp3": [
+0.21,
+0.77
+],
+"f_word_cantaloupe.mp3": [
+0.215,
+0.825
+],
+"f_word_car.mp3": [
+0.205,
+0.625
+],
+"f_word_cat.mp3": [
+0.255,
+0.515
+],
+"f_word_cheek.mp3": [
+0.23,
+0.79
+],
+"f_word_cheese.mp3": [
+0.235,
+0.93
+],
+"f_word_cherry.mp3": [
+0.235,
+0.73
+],
+"f_word_chest.mp3": [
+0.225,
+0.715
+],
+"f_word_chestnut.mp3": [
+0.235,
+0.785
+],
+"f_word_chicken-leg.mp3": [
+0.235,
+0.915
+],
+"f_word_chicken.mp3": [
+0.225,
+0.78
+],
+"f_word_chin.mp3": [
+0.235,
+0.7
+],
+"f_word_chocolate.mp3": [
+0.255,
+0.75
+],
+"f_word_cleaner.mp3": [
+0.215,
+0.775
+],
+"f_word_clown.mp3": [
+0.225,
+0.735
+],
+"f_word_coach.mp3": [
+0.22,
+0.76
+],
+"f_word_coconut.mp3": [
+0.215,
+0.735
+],
+"f_word_coffee.mp3": [
+0.25,
+0.775
+],
+"f_word_cook.mp3": [
+0.21,
+0.66
+],
+"f_word_cookie.mp3": [
+0.21,
+0.725
+],
+"f_word_cousin.mp3": [
+0.215,
+0.775
+],
+"f_word_cow.mp3": [
+0.21,
+0.665
+],
+"f_word_crab.mp3": [
+0.24,
+0.635
+],
+"f_word_crocodile.mp3": [
+0.255,
+0.93
+],
+"f_word_croissant.mp3": [
+0.22,
+0.81
+],
+"f_word_cruise-ship.mp3": [
+0.245,
+0.85
+],
+"f_word_cupcake.mp3": [
+0.21,
+0.795
+],
+"f_word_curry.mp3": [
+0.23,
+0.695
+],
+"f_word_cyan.mp3": [
+0.27,
+0.865
+],
+"f_word_dad.mp3": [
+0.235,
+0.645
+],
+"f_word_dancer.mp3": [
+0.23,
+0.815
+],
+"f_word_date.mp3": [
+0.23,
+0.495
+],
+"f_word_daughter.mp3": [
+0.215,
+0.665
+],
+"f_word_deer.mp3": [
+0.225,
+0.685
+],
+"f_word_dentist.mp3": [
+0.215,
+0.82
+],
+"f_word_detective.mp3": [
+0.21,
+0.825
+],
+"f_word_doctor.mp3": [
+0.225,
+0.765
+],
+"f_word_dog.mp3": [
+0.23,
+0.755
+],
+"f_word_dolphin.mp3": [
+0.225,
+0.855
+],
+"f_word_donut.mp3": [
+0.225,
+0.65
+],
+"f_word_dragon-fruit.mp3": [
+0.23,
+1.105
+],
+"f_word_driver.mp3": [
+0.24,
+0.81
+],
+"f_word_duck.mp3": [
+0.225,
+0.665
+],
+"f_word_dumpling.mp3": [
+0.225,
+0.86
+],
+"f_word_durian.mp3": [
+0.225,
+0.78
+],
+"f_word_eagle.mp3": [
+0.205,
+0.67
+],
+"f_word_ear.mp3": [
+0.215,
+0.6
+],
+"f_word_egg.mp3": [
+0.225,
+0.615
+],
+"f_word_eight.mp3": [
+0.22,
+0.58
+],
+"f_word_eighteen.mp3": [
+0.205,
+0.9
+],
+"f_word_elbow.mp3": [
+0.225,
+0.76
+],
+"f_word_elephant.mp3": [
+0.205,
+0.845
+],
+"f_word_eleven.mp3": [
+0.21,
+0.88
+],
+"f_word_engineer.mp3": [
+0.225,
+0.91
+],
+"f_word_eye.mp3": [
+0.23,
+0.55
+],
+"f_word_eyebrow.mp3": [
+0.235,
+0.865
+],
+"f_word_eyelash.mp3": [
+0.225,
+0.87
+],
+"f_word_eyelid.mp3": [
+0.225,
+0.675
+],
+"f_word_face.mp3": [
+0.31,
+0.785
+],
+"f_word_fairy.mp3": [
+0.29,
+0.755
+],
+"f_word_family.mp3": [
+0.3,
+0.845
+],
+"f_word_farmer.mp3": [
+0.295,
+0.785
+],
+"f_word_fifteen.mp3": [
+0.275,
+0.97
+],
+"f_word_fifty.mp3": [
+0.3,
+0.81
+],
+"f_word_fig.mp3": [
+0.31,
+0.695
+],
+"f_word_finger.mp3": [
+0.275,
+0.765
+],
+"f_word_fire-engine.mp3": [
+0.3,
+1.135
+],
+"f_word_firefighter.mp3": [
+0.29,
+1.03
+],
+"f_word_fish.mp3": [
+0.28,
+0.815
+],
+"f_word_fist.mp3": [
+0.28,
+0.735
+],
+"f_word_five.mp3": [
+0.31,
+0.8
+],
+"f_word_foot.mp3": [
+0.275,
+0.62
+],
+"f_word_forehead.mp3": [
+0.27,
+0.7
+],
+"f_word_forty-eight.mp3": [
+0.28,
+0.775
+],
+"f_word_forty-five.mp3": [
+0.28,
+1.035
+],
+"f_word_forty-four.mp3": [
+0.28,
+0.97
+],
+"f_word_forty-nine.mp3": [
+0.28,
+1.05
+],
+"f_word_forty-one.mp3": [
+0.28,
+0.945
+],
+"f_word_forty-seven.mp3": [
+0.285,
+1.085
+],
+"f_word_forty-six.mp3": [
+0.28,
+1.09
+],
+"f_word_forty-three.mp3": [
+0.285,
+1.025
+],
+"f_word_forty-two.mp3": [
+0.28,
+1.015
+],
+"f_word_forty.mp3": [
+0.28,
+0.725
+],
+"f_word_four.mp3": [
+0.29,
+0.705
+],
+"f_word_fourteen.mp3": [
+0.28,
+0.975
+],
+"f_word_fox.mp3": [
+0.295,
+0.79
+],
+"f_word_french-fries.mp3": [
+0.3,
+1.175
+],
+"f_word_friend.mp3": [
+0.285,
+0.695
+],
+"f_word_frog.mp3": [
+0.305,
+0.765
+],
+"f_word_fuel-pump.mp3": [
+0.265,
+0.835
+],
+"f_word_giraffe.mp3": [
+0.215,
+0.65
+],
+"f_word_goat.mp3": [
+0.215,
+0.61
+],
+"f_word_gold.mp3": [
+0.205,
+0.705
+],
+"f_word_grandma.mp3": [
+0.255,
+0.845
+],
+"f_word_grandpa.mp3": [
+0.25,
+0.825
+],
+"f_word_grapefruit.mp3": [
+0.25,
+0.825
+],
+"f_word_grapes.mp3": [
+0.245,
+0.775
+],
+"f_word_gray.mp3": [
+0.245,
+0.735
+],
+"f_word_green-apple.mp3": [
+0.225,
+1.01
+],
+"f_word_green.mp3": [
+0.22,
+0.75
+],
+"f_word_guava.mp3": [
+0.215,
+0.77
+],
+"f_word_hair.mp3": [
+0.27,
+0.595
+],
+"f_word_hamburger.mp3": [
+0.295,
+0.97
+],
+"f_word_hamster.mp3": [
+0.3,
+0.88
+],
+"f_word_hand.mp3": [
+0.29,
+0.745
+],
+"f_word_hat.mp3": [
+0.27,
+0.54
+],
+"f_word_head.mp3": [
+0.255,
+0.605
+],
+"f_word_heart.mp3": [
+0.26,
+0.665
+],
+"f_word_hedgehog.mp3": [
+0.26,
+0.925
+],
+"f_word_heel.mp3": [
+0.295,
+0.675
+],
+"f_word_helicopter.mp3": [
+0.275,
+1.01
+],
+"f_word_high-speed-train.mp3": [
+0.27,
+1.37
+],
+"f_word_hip.mp3": [
+0.255,
+0.465
+],
+"f_word_honey.mp3": [
+0.305,
+0.725
+],
+"f_word_horse.mp3": [
+0.28,
+0.775
+],
+"f_word_hot-dog.mp3": [
+0.26,
+0.985
+],
+"f_word_ice-cream.mp3": [
+0.24,
+1.025
+],
+"f_word_jackfruit.mp3": [
+0.23,
+0.8
+],
+"f_word_jeep.mp3": [
+0.225,
+0.745
+],
+"f_word_joint.mp3": [
+0.22,
+0.745
+],
+"f_word_judge.mp3": [
+0.26,
+0.83
+],
+"f_word_juice.mp3": [
+0.235,
+0.83
+],
+"f_word_jujube.mp3": [
+0.22,
+0.805
+],
+"f_word_kangaroo.mp3": [
+0.21,
+0.925
+],
+"f_word_kite.mp3": [
+0.21,
+0.535
+],
+"f_word_kiwi.mp3": [
+0.245,
+0.775
+],
+"f_word_knee.mp3": [
+0.215,
+0.705
+],
+"f_word_koala.mp3": [
+0.21,
+0.815
+],
+"f_word_kumquat.mp3": [
+0.215,
+0.79
+],
+"f_word_ladybug.mp3": [
+0.21,
+0.97
+],
+"f_word_leg.mp3": [
+0.225,
+0.635
+],
+"f_word_lemon.mp3": [
+0.225,
+0.785
+],
+"f_word_lion.mp3": [
+0.225,
+0.835
+],
+"f_word_lip.mp3": [
+0.21,
+0.49
+],
+"f_word_lollipop.mp3": [
+0.205,
+0.905
+],
+"f_word_longan.mp3": [
+0.215,
+0.835
+],
+"f_word_loquat.mp3": [
+0.21,
+0.77
+],
+"f_word_lung.mp3": [
+0.22,
+0.705
+],
+"f_word_lychee.mp3": [
+0.225,
+0.85
+],
+"f_word_mail-carrier.mp3": [
+0.21,
+1.11
+],
+"f_word_mango.mp3": [
+0.215,
+0.865
+],
+"f_word_mangosteen.mp3": [
+0.215,
+1.005
+],
+"f_word_meat.mp3": [
+0.215,
+0.665
+],
+"f_word_mechanic.mp3": [
+0.215,
+0.915
+],
+"f_word_melon.mp3": [
+0.215,
+0.805
+],
+"f_word_mermaid.mp3": [
+0.215,
+0.795
+],
+"f_word_milk.mp3": [
+0.21,
+0.665
+],
+"f_word_mom.mp3": [
+0.21,
+0.81
+],
+"f_word_monkey.mp3": [
+0.21,
+0.78
+],
+"f_word_monorail.mp3": [
+0.215,
+0.92
+],
+"f_word_moped.mp3": [
+0.21,
+0.855
+],
+"f_word_motorboat.mp3": [
+0.205,
+0.83
+],
+"f_word_motorcycle.mp3": [
+0.21,
+1.16
+],
+"f_word_mountain-train.mp3": [
+0.21,
+1.165
+],
+"f_word_mouse.mp3": [
+0.21,
+0.87
+],
+"f_word_mouth.mp3": [
+0.21,
+0.7
+],
+"f_word_mulberry.mp3": [
+0.21,
+0.91
+],
+"f_word_muscle.mp3": [
+0.225,
+0.88
+],
+"f_word_nail.mp3": [
+0.215,
+0.725
+],
+"f_word_neck.mp3": [
+0.205,
+0.71
+],
+"f_word_nectarine.mp3": [
+0.215,
+0.945
+],
+"f_word_neighbor.mp3": [
+0.215,
+0.815
+],
+"f_word_nine.mp3": [
+0.215,
+0.805
+],
+"f_word_nineteen.mp3": [
+0.215,
+1.03
+],
+"f_word_noodles.mp3": [
+0.205,
+0.905
+],
+"f_word_nose.mp3": [
+0.225,
+0.92
+],
+"f_word_nurse.mp3": [
+0.21,
+0.775
+],
+"f_word_octopus.mp3": [
+0.21,
+0.96
+],
+"f_word_olive.mp3": [
+0.21,
+0.65
+],
+"f_word_one.mp3": [
+0.225,
+0.68
+],
+"f_word_orange.mp3": [
+0.23,
+0.84
+],
+"f_word_owl.mp3": [
+0.215,
+0.74
+],
+"f_word_palm.mp3": [
+0.26,
+0.855
+],
+"f_word_pancake.mp3": [
+0.215,
+0.91
+],
+"f_word_panda.mp3": [
+0.255,
+0.765
+],
+"f_word_papaya.mp3": [
+0.24,
+0.85
+],
+"f_word_parrot.mp3": [
+0.265,
+0.755
+],
+"f_word_passion-fruit.mp3": [
+0.265,
+1.0
+],
+"f_word_peach.mp3": [
+0.24,
+0.765
+],
+"f_word_peanut.mp3": [
+0.255,
+0.715
+],
+"f_word_pear.mp3": [
+0.25,
+0.595
+],
+"f_word_penguin.mp3": [
+0.245,
+0.835
+],
+"f_word_persimmon.mp3": [
+0.225,
+0.865
+],
+"f_word_pie.mp3": [
+0.27,
+0.68
+],
+"f_word_pig.mp3": [
+0.255,
+0.6
+],
+"f_word_pilot.mp3": [
+0.255,
+0.66
+],
+"f_word_pineapple.mp3": [
+0.25,
+0.93
+],
+"f_word_pink.mp3": [
+0.245,
+0.655
+],
+"f_word_pizza.mp3": [
+0.215,
+0.775
+],
+"f_word_plane.mp3": [
+0.28,
+0.755
+],
+"f_word_plum.mp3": [
+0.27,
+0.675
+],
+"f_word_police-car.mp3": [
+0.26,
+0.98
+],
+"f_word_police-officer.mp3": [
+0.265,
+1.225
+],
+"f_word_pomegranate.mp3": [
+0.26,
+0.94
+],
+"f_word_pomelo.mp3": [
+0.265,
+0.875
+],
+"f_word_popcorn.mp3": [
+0.245,
+0.86
+],
+"f_word_pretzel.mp3": [
+0.25,
+0.83
+],
+"f_word_prince.mp3": [
+0.235,
+0.765
+],
+"f_word_princess.mp3": [
+0.24,
+0.875
+],
+"f_word_pudding.mp3": [
+0.26,
+0.72
+],
+"f_word_purple.mp3": [
+0.245,
+0.775
+],
+"f_word_queen.mp3": [
+0.225,
+0.86
+],
+"f_word_rabbit.mp3": [
+0.215,
+0.72
+],
+"f_word_race-car.mp3": [
+0.205,
+0.975
+],
+"f_word_railway.mp3": [
+0.215,
+0.885
+],
+"f_word_raspberry.mp3": [
+0.2,
+0.98
+],
+"f_word_red.mp3": [
+0.225,
+0.7
+],
+"f_word_rib.mp3": [
+0.215,
+0.615
+],
+"f_word_rice-ball.mp3": [
+0.215,
+0.965
+],
+"f_word_rice.mp3": [
+0.21,
+0.765
+],
+"f_word_rickshaw.mp3": [
+0.205,
+0.785
+],
+"f_word_road.mp3": [
+0.225,
+0.725
+],
+"f_word_rocket.mp3": [
+0.225,
+0.74
+],
+"f_word_roller-skates.mp3": [
+0.2,
+1.175
+],
+"f_word_rooster.mp3": [
+0.215,
+0.88
+],
+"f_word_ropeway.mp3": [
+0.21,
+0.845
+],
+"f_word_rowboat.mp3": [
+0.205,
+0.81
+],
+"f_word_salad.mp3": [
+0.27,
+0.765
+],
+"f_word_salt.mp3": [
+0.27,
+0.6
+],
+"f_word_sandwich.mp3": [
+0.255,
+0.935
+],
+"f_word_santa.mp3": [
+0.235,
+0.815
+],
+"f_word_satellite.mp3": [
+0.27,
+0.86
+],
+"f_word_scientist.mp3": [
+0.28,
+1.01
+],
+"f_word_scooter.mp3": [
+0.23,
+0.83
+],
+"f_word_seven.mp3": [
+0.255,
+0.825
+],
+"f_word_seventeen.mp3": [
+0.24,
+1.11
+],
+"f_word_shark.mp3": [
+0.245,
+0.77
+],
+"f_word_sheep.mp3": [
+0.23,
+0.765
+],
+"f_word_ship.mp3": [
+0.24,
+0.58
+],
+"f_word_shoulder.mp3": [
+0.245,
+0.785
+],
+"f_word_shrimp.mp3": [
+0.225,
+0.63
+],
+"f_word_silver.mp3": [
+0.23,
+0.805
+],
+"f_word_singer.mp3": [
+0.27,
+0.73
+],
+"f_word_sister.mp3": [
+0.25,
+0.805
+],
+"f_word_six.mp3": [
+0.24,
+0.775
+],
+"f_word_sixteen.mp3": [
+0.235,
+1.0
+],
+"f_word_skateboard.mp3": [
+0.23,
+0.94
+],
+"f_word_skin.mp3": [
+0.265,
+0.8
+],
+"f_word_small-plane.mp3": [
+0.255,
+1.17
+],
+"f_word_snail.mp3": [
+0.25,
+0.785
+],
+"f_word_snake.mp3": [
+0.235,
+0.805
+],
+"f_word_soda.mp3": [
+0.25,
+0.805
+],
+"f_word_son.mp3": [
+0.255,
+0.785
+],
+"f_word_soup.mp3": [
+0.225,
+0.74
+],
+"f_word_speedboat.mp3": [
+0.245,
+0.91
+],
+"f_word_spider.mp3": [
+0.27,
+0.84
+],
+"f_word_spine.mp3": [
+0.25,
+0.945
+],
+"f_word_squirrel.mp3": [
+0.25,
+0.945
+],
+"f_word_starfruit.mp3": [
+0.27,
+0.945
+],
+"f_word_steak.mp3": [
+0.24,
+0.695
+],
+"f_word_steam-train.mp3": [
+0.25,
+1.225
+],
+"f_word_strawberry.mp3": [
+0.255,
+1.04
+],
+"f_word_student.mp3": [
+0.235,
+0.94
+],
+"f_word_subway.mp3": [
+0.295,
+0.885
+],
+"f_word_sun.mp3": [
+0.255,
+0.785
+],
+"f_word_superhero.mp3": [
+0.245,
+1.175
+],
+"f_word_sushi.mp3": [
+0.235,
+0.905
+],
+"f_word_taco.mp3": [
+0.275,
+0.865
+],
+"f_word_tangerine.mp3": [
+0.235,
+0.975
+],
+"f_word_taxi.mp3": [
+0.255,
+0.825
+],
+"f_word_tea.mp3": [
+0.225,
+0.625
+],
+"f_word_teacher.mp3": [
+0.215,
+0.76
+],
+"f_word_ten.mp3": [
+0.22,
+0.67
+],
+"f_word_thirteen.mp3": [
+0.24,
+0.92
+],
+"f_word_thirty-eight.mp3": [
+0.255,
+0.77
+],
+"f_word_thirty-five.mp3": [
+0.255,
+1.035
+],
+"f_word_thirty-four.mp3": [
+0.24,
+0.96
+],
+"f_word_thirty-nine.mp3": [
+0.255,
+1.035
+],
+"f_word_thirty-one.mp3": [
+0.24,
+0.95
+],
+"f_word_thirty-seven.mp3": [
+0.25,
+1.075
+],
+"f_word_thirty-six.mp3": [
+0.255,
+1.11
+],
+"f_word_thirty-three.mp3": [
+0.28,
+1.05
+],
+"f_word_thirty-two.mp3": [
+0.24,
+1.02
+],
+"f_word_thirty.mp3": [
+0.27,
+0.74
+],
+"f_word_three.mp3": [
+0.265,
+0.76
+],
+"f_word_throat.mp3": [
+0.29,
+0.7
+],
+"f_word_thumb.mp3": [
+0.28,
+0.75
+],
+"f_word_tiger.mp3": [
+0.27,
+0.79
+],
+"f_word_toe.mp3": [
+0.23,
+0.66
+],
+"f_word_tomato.mp3": [
+0.21,
+0.93
+],
+"f_word_tongue.mp3": [
+0.215,
+0.73
+],
+"f_word_tooth.mp3": [
+0.215,
+0.675
+],
+"f_word_tractor.mp3": [
+0.27,
+0.785
+],
+"f_word_traffic-light.mp3": [
+0.29,
+1.045
+],
+"f_word_train-station.mp3": [
+0.225,
+1.14
+],
+"f_word_train.mp3": [
+0.22,
+0.775
+],
+"f_word_tram.mp3": [
+0.22,
+0.745
+],
+"f_word_tree.mp3": [
+0.23,
+0.695
+],
+"f_word_truck.mp3": [
+0.215,
+0.675
+],
+"f_word_turtle.mp3": [
+0.215,
+0.72
+],
+"f_word_twelve.mp3": [
+0.215,
+0.7
+],
+"f_word_twenty-eight.mp3": [
+0.22,
+0.8
+],
+"f_word_twenty-five.mp3": [
+0.21,
+0.95
+],
+"f_word_twenty-four.mp3": [
+0.225,
+1.02
+],
+"f_word_twenty-nine.mp3": [
+0.215,
+1.09
+],
+"f_word_twenty-one.mp3": [
+0.215,
+0.975
+],
+"f_word_twenty-seven.mp3": [
+0.215,
+1.11
+],
+"f_word_twenty-six.mp3": [
+0.205,
+1.095
+],
+"f_word_twenty-three.mp3": [
+0.24,
+1.03
+],
+"f_word_twenty-two.mp3": [
+0.205,
+1.07
+],
+"f_word_twenty.mp3": [
+0.225,
+0.8
+],
+"f_word_two.mp3": [
+0.215,
+0.675
+],
+"f_word_ufo.mp3": [
+0.21,
+0.93
+],
+"f_word_umbrella.mp3": [
+0.21,
+0.93
+],
+"f_word_uncle.mp3": [
+0.215,
+0.745
+],
+"f_word_van.mp3": [
+0.225,
+0.76
+],
+"f_word_vet.mp3": [
+0.215,
+0.665
+],
+"f_word_waffle.mp3": [
+0.215,
+0.835
+],
+"f_word_waist.mp3": [
+0.21,
+0.735
+],
+"f_word_water.mp3": [
+0.215,
+0.705
+],
+"f_word_watermelon.mp3": [
+0.215,
+1.045
+],
+"f_word_wax-apple.mp3": [
+0.22,
+1.125
+],
+"f_word_whale.mp3": [
+0.22,
+0.725
+],
+"f_word_white.mp3": [
+0.215,
+0.685
+],
+"f_word_wizard.mp3": [
+0.215,
+0.72
+],
+"f_word_wolf.mp3": [
+0.215,
+0.575
+],
+"f_word_worker.mp3": [
+0.21,
+0.74
+],
+"f_word_wrist.mp3": [
+0.205,
+0.725
+],
+"f_word_yellow.mp3": [
+0.22,
+0.785
+],
+"f_word_yo-yo.mp3": [
+0.225,
+0.92
+],
+"f_word_zebra.mp3": [
+0.215,
+0.835
+],
+"f_zh_ambulance.mp3": [
+0.165,
+0.95
+],
+"f_zh_anchor.mp3": [
+0.165,
+0.755
+],
+"f_zh_ankle.mp3": [
+0.16,
+0.745
+],
+"f_zh_ant.mp3": [
+0.15,
+0.725
+],
+"f_zh_apple.mp3": [
+0.17,
+0.795
+],
+"f_zh_apricot.mp3": [
+0.17,
+0.77
+],
+"f_zh_arm.mp3": [
+0.18,
+0.84
+],
+"f_zh_artist.mp3": [
+0.21,
+0.75
+],
+"f_zh_astronaut.mp3": [
+0.155,
+0.895
+],
+"f_zh_aunt.mp3": [
+0.17,
+0.705
+],
+"f_zh_avocado.mp3": [
+0.145,
+0.965
+],
+"f_zh_baby.mp3": [
+0.17,
+0.66
+],
+"f_zh_back.mp3": [
+0.17,
+0.54
+],
+"f_zh_bacon.mp3": [
+0.165,
+0.735
+],
+"f_zh_bagel.mp3": [
+0.165,
+0.77
+],
+"f_zh_baguette.mp3": [
+0.225,
+0.755
+],
+"f_zh_ball.mp3": [
+0.155,
+0.56
+],
+"f_zh_banana.mp3": [
+0.18,
+0.79
+],
+"f_zh_barber.mp3": [
+0.155,
+0.95
+],
+"f_zh_bear.mp3": [
+0.17,
+0.62
+],
+"f_zh_beard.mp3": [
+0.21,
+0.775
+],
+"f_zh_bee.mp3": [
+0.15,
+0.74
+],
+"f_zh_beige.mp3": [
+0.14,
+0.755
+],
+"f_zh_belly.mp3": [
+0.165,
+0.7
+],
+"f_zh_bento.mp3": [
+0.16,
+0.705
+],
+"f_zh_big-truck.mp3": [
+0.165,
+0.95
+],
+"f_zh_bike.mp3": [
+0.16,
+0.965
+],
+"f_zh_bird.mp3": [
+0.19,
+0.815
+],
+"f_zh_black.mp3": [
+0.195,
+0.775
+],
+"f_zh_blackberry.mp3": [
+0.195,
+0.775
+],
+"f_zh_blood.mp3": [
+0.175,
+0.82
+],
+"f_zh_blue.mp3": [
+0.16,
+0.78
+],
+"f_zh_blueberry.mp3": [
+0.16,
+0.73
+],
+"f_zh_boat.mp3": [
+0.175,
+0.82
+],
+"f_zh_bone.mp3": [
+0.165,
+0.715
+],
+"f_zh_brain.mp3": [
+0.165,
+0.735
+],
+"f_zh_bread.mp3": [
+0.145,
+0.71
+],
+"f_zh_bride.mp3": [
+0.185,
+0.815
+],
+"f_zh_bridge.mp3": [
+0.165,
+0.795
+],
+"f_zh_brother.mp3": [
+0.165,
+0.685
+],
+"f_zh_brown.mp3": [
+0.17,
+0.775
+],
+"f_zh_bubble-tea.mp3": [
+0.16,
+1.18
+],
+"f_zh_builder.mp3": [
+0.165,
+1.06
+],
+"f_zh_bus-stop.mp3": [
+0.16,
+0.915
+],
+"f_zh_bus.mp3": [
+0.165,
+0.975
+],
+"f_zh_butter.mp3": [
+0.22,
+0.765
+],
+"f_zh_butterfly.mp3": [
+0.21,
+0.785
+],
+"f_zh_cable-car.mp3": [
+0.16,
+0.78
+],
+"f_zh_cake.mp3": [
+0.16,
+0.715
+],
+"f_zh_camel.mp3": [
+0.16,
+0.71
+],
+"f_zh_candy.mp3": [
+0.16,
+0.76
+],
+"f_zh_canoe.mp3": [
+0.165,
+0.91
+],
+"f_zh_cantaloupe.mp3": [
+0.185,
+0.9
+],
+"f_zh_car.mp3": [
+0.175,
+1.01
+],
+"f_zh_cat.mp3": [
+0.15,
+0.495
+],
+"f_zh_cheek.mp3": [
+0.155,
+0.75
+],
+"f_zh_cheese.mp3": [
+0.155,
+0.71
+],
+"f_zh_cherry.mp3": [
+0.17,
+0.795
+],
+"f_zh_chest.mp3": [
+0.175,
+0.6
+],
+"f_zh_chestnut.mp3": [
+0.16,
+0.73
+],
+"f_zh_chicken-leg.mp3": [
+0.155,
+0.785
+],
+"f_zh_chicken.mp3": [
+0.155,
+0.51
+],
+"f_zh_chin.mp3": [
+0.18,
+0.74
+],
+"f_zh_chocolate.mp3": [
+0.16,
+0.885
+],
+"f_zh_cleaner.mp3": [
+0.16,
+0.945
+],
+"f_zh_clown.mp3": [
+0.18,
+0.825
+],
+"f_zh_coach.mp3": [
+0.165,
+1.185
+],
+"f_zh_coconut.mp3": [
+0.175,
+0.71
+],
+"f_zh_coffee.mp3": [
+0.185,
+0.735
+],
+"f_zh_cook.mp3": [
+0.17,
+0.8
+],
+"f_zh_cookie.mp3": [
+0.145,
+0.795
+],
+"f_zh_cousin.mp3": [
+0.165,
+0.74
+],
+"f_zh_cow.mp3": [
+0.15,
+0.735
+],
+"f_zh_crab.mp3": [
+0.16,
+0.765
+],
+"f_zh_crocodile.mp3": [
+0.175,
+0.74
+],
+"f_zh_croissant.mp3": [
+0.145,
+0.885
+],
+"f_zh_cruise-ship.mp3": [
+0.17,
+0.74
+],
+"f_zh_cupcake.mp3": [
+0.175,
+1.1
+],
+"f_zh_curry.mp3": [
+0.16,
+0.73
+],
+"f_zh_cyan.mp3": [
+0.16,
+0.79
+],
+"f_zh_dad.mp3": [
+0.165,
+0.69
+],
+"f_zh_dancer.mp3": [
+0.16,
+0.87
+],
+"f_zh_date.mp3": [
+0.175,
+0.745
+],
+"f_zh_daughter.mp3": [
+0.14,
+0.595
+],
+"f_zh_deer.mp3": [
+0.16,
+0.49
+],
+"f_zh_dentist.mp3": [
+0.17,
+0.78
+],
+"f_zh_detective.mp3": [
+0.17,
+0.78
+],
+"f_zh_doctor.mp3": [
+0.165,
+0.715
+],
+"f_zh_dog.mp3": [
+0.165,
+0.485
+],
+"f_zh_dolphin.mp3": [
+0.18,
+0.77
+],
+"f_zh_donut.mp3": [
+0.16,
+0.99
+],
+"f_zh_dragon-fruit.mp3": [
+0.235,
+0.945
+],
+"f_zh_driver.mp3": [
+0.165,
+0.78
+],
+"f_zh_duck.mp3": [
+0.175,
+0.755
+],
+"f_zh_dumpling.mp3": [
+0.16,
+0.72
+],
+"f_zh_durian.mp3": [
+0.16,
+0.75
+],
+"f_zh_eagle.mp3": [
+0.16,
+0.705
+],
+"f_zh_ear.mp3": [
+0.165,
+0.7
+],
+"f_zh_egg.mp3": [
+0.165,
+0.71
+],
+"f_zh_eight.mp3": [
+0.165,
+0.525
+],
+"f_zh_eighteen.mp3": [
+0.18,
+0.76
+],
+"f_zh_elbow.mp3": [
+0.18,
+0.82
+],
+"f_zh_elephant.mp3": [
+0.165,
+0.75
+],
+"f_zh_eleven.mp3": [
+0.18,
+0.795
+],
+"f_zh_engineer.mp3": [
+0.16,
+0.975
+],
+"f_zh_eye.mp3": [
+0.16,
+0.75
+],
+"f_zh_eyebrow.mp3": [
+0.15,
+0.715
+],
+"f_zh_eyelash.mp3": [
+0.16,
+0.76
+],
+"f_zh_eyelid.mp3": [
+0.16,
+0.805
+],
+"f_zh_face.mp3": [
+0.155,
+0.545
+],
+"f_zh_fairy.mp3": [
+0.175,
+1.01
+],
+"f_zh_family.mp3": [
+0.165,
+0.73
+],
+"f_zh_farmer.mp3": [
+0.15,
+0.745
+],
+"f_zh_fifteen.mp3": [
+0.18,
+0.82
+],
+"f_zh_fifty.mp3": [
+0.155,
+0.77
+],
+"f_zh_fig.mp3": [
+0.165,
+0.95
+],
+"f_zh_finger.mp3": [
+0.18,
+0.85
+],
+"f_zh_fire-engine.mp3": [
+0.18,
+1.015
+],
+"f_zh_firefighter.mp3": [
+0.175,
+1.01
+],
+"f_zh_fish.mp3": [
+0.155,
+0.475
+],
+"f_zh_fist.mp3": [
+0.155,
+0.755
+],
+"f_zh_five.mp3": [
+0.155,
+0.515
+],
+"f_zh_foot.mp3": [
+0.16,
+0.52
+],
+"f_zh_forehead.mp3": [
+0.165,
+0.71
+],
+"f_zh_forty-eight.mp3": [
+0.175,
+0.91
+],
+"f_zh_forty-five.mp3": [
+0.18,
+0.975
+],
+"f_zh_forty-four.mp3": [
+0.17,
+0.99
+],
+"f_zh_forty-nine.mp3": [
+0.18,
+0.95
+],
+"f_zh_forty-one.mp3": [
+0.17,
+0.91
+],
+"f_zh_forty-seven.mp3": [
+0.17,
+0.975
+],
+"f_zh_forty-six.mp3": [
+0.18,
+0.92
+],
+"f_zh_forty-three.mp3": [
+0.17,
+0.955
+],
+"f_zh_forty-two.mp3": [
+0.175,
+0.91
+],
+"f_zh_forty.mp3": [
+0.17,
+0.845
+],
+"f_zh_four.mp3": [
+0.16,
+0.595
+],
+"f_zh_fourteen.mp3": [
+0.18,
+0.815
+],
+"f_zh_fox.mp3": [
+0.21,
+0.75
+],
+"f_zh_french-fries.mp3": [
+0.17,
+0.81
+],
+"f_zh_friend.mp3": [
+0.16,
+0.715
+],
+"f_zh_frog.mp3": [
+0.17,
+0.755
+],
+"f_zh_fuel-pump.mp3": [
+0.165,
+0.94
+],
+"f_zh_giraffe.mp3": [
+0.165,
+0.97
+],
+"f_zh_goat.mp3": [
+0.18,
+0.84
+],
+"f_zh_gold.mp3": [
+0.155,
+0.77
+],
+"f_zh_grandma.mp3": [
+0.155,
+0.705
+],
+"f_zh_grandpa.mp3": [
+0.165,
+0.725
+],
+"f_zh_grapefruit.mp3": [
+0.19,
+0.76
+],
+"f_zh_grapes.mp3": [
+0.185,
+0.725
+],
+"f_zh_gray.mp3": [
+0.195,
+0.76
+],
+"f_zh_green-apple.mp3": [
+0.16,
+0.985
+],
+"f_zh_green.mp3": [
+0.16,
+0.765
+],
+"f_zh_guava.mp3": [
+0.225,
+0.975
+],
+"f_zh_hair.mp3": [
+0.16,
+0.715
+],
+"f_zh_hamburger.mp3": [
+0.195,
+0.905
+],
+"f_zh_hamster.mp3": [
+0.16,
+0.825
+],
+"f_zh_hand.mp3": [
+0.18,
+0.605
+],
+"f_zh_hat.mp3": [
+0.155,
+0.715
+],
+"f_zh_head.mp3": [
+0.16,
+0.52
+],
+"f_zh_heart.mp3": [
+0.195,
+0.755
+],
+"f_zh_hedgehog.mp3": [
+0.16,
+0.72
+],
+"f_zh_heel.mp3": [
+0.16,
+0.89
+],
+"f_zh_helicopter.mp3": [
+0.17,
+0.95
+],
+"f_zh_high-speed-train.mp3": [
+0.165,
+0.795
+],
+"f_zh_hip.mp3": [
+0.18,
+0.54
+],
+"f_zh_honey.mp3": [
+0.255,
+0.765
+],
+"f_zh_horse.mp3": [
+0.15,
+0.485
+],
+"f_zh_hot-dog.mp3": [
+0.18,
+0.765
+],
+"f_zh_ice-cream.mp3": [
+0.16,
+1.005
+],
+"f_zh_jackfruit.mp3": [
+0.185,
+0.88
+],
+"f_zh_jeep.mp3": [
+0.17,
+0.915
+],
+"f_zh_joint.mp3": [
+0.165,
+0.77
+],
+"f_zh_judge.mp3": [
+0.225,
+0.74
+],
+"f_zh_juice.mp3": [
+0.165,
+0.765
+],
+"f_zh_jujube.mp3": [
+0.165,
+0.49
+],
+"f_zh_kangaroo.mp3": [
+0.17,
+0.8
+],
+"f_zh_kite.mp3": [
+0.245,
+0.73
+],
+"f_zh_kiwi.mp3": [
+0.14,
+0.885
+],
+"f_zh_knee.mp3": [
+0.185,
+0.77
+],
+"f_zh_koala.mp3": [
+0.185,
+0.69
+],
+"f_zh_kumquat.mp3": [
+0.155,
+0.775
+],
+"f_zh_ladybug.mp3": [
+0.175,
+0.815
+],
+"f_zh_leg.mp3": [
+0.16,
+0.575
+],
+"f_zh_lemon.mp3": [
+0.14,
+0.77
+],
+"f_zh_lion.mp3": [
+0.18,
+0.79
+],
+"f_zh_lip.mp3": [
+0.155,
+0.78
+],
+"f_zh_lollipop.mp3": [
+0.16,
+0.925
+],
+"f_zh_longan.mp3": [
+0.155,
+0.79
+],
+"f_zh_loquat.mp3": [
+0.17,
+0.765
+],
+"f_zh_lung.mp3": [
+0.28,
+0.565
+],
+"f_zh_lychee.mp3": [
+0.16,
+0.75
+],
+"f_zh_mail-carrier.mp3": [
+0.17,
+0.905
+],
+"f_zh_mango.mp3": [
+0.155,
+0.735
+],
+"f_zh_mangosteen.mp3": [
+0.18,
+0.865
+],
+"f_zh_meat.mp3": [
+0.175,
+0.525
+],
+"f_zh_mechanic.mp3": [
+0.18,
+0.935
+],
+"f_zh_melon.mp3": [
+0.16,
+0.78
+],
+"f_zh_mermaid.mp3": [
+0.145,
+0.89
+],
+"f_zh_milk.mp3": [
+0.145,
+0.755
+],
+"f_zh_mom.mp3": [
+0.155,
+0.695
+],
+"f_zh_monkey.mp3": [
+0.195,
+0.745
+],
+"f_zh_monorail.mp3": [
+0.165,
+1.15
+],
+"f_zh_moped.mp3": [
+0.165,
+0.925
+],
+"f_zh_motorboat.mp3": [
+0.155,
+0.805
+],
+"f_zh_motorcycle.mp3": [
+0.145,
+0.93
+],
+"f_zh_mountain-train.mp3": [
+0.165,
+1.215
+],
+"f_zh_mouse.mp3": [
+0.16,
+0.79
+],
+"f_zh_mouth.mp3": [
+0.17,
+0.695
+],
+"f_zh_mulberry.mp3": [
+0.18,
+0.815
+],
+"f_zh_muscle.mp3": [
+0.165,
+0.7
+],
+"f_zh_nail.mp3": [
+0.175,
+0.73
+],
+"f_zh_neck.mp3": [
+0.17,
+0.725
+],
+"f_zh_nectarine.mp3": [
+0.165,
+0.76
+],
+"f_zh_neighbor.mp3": [
+0.16,
+0.74
+],
+"f_zh_nine.mp3": [
+0.15,
+0.515
+],
+"f_zh_nineteen.mp3": [
+0.18,
+0.82
+],
+"f_zh_noodles.mp3": [
+0.15,
+0.765
+],
+"f_zh_nose.mp3": [
+0.165,
+0.725
+],
+"f_zh_nurse.mp3": [
+0.22,
+0.79
+],
+"f_zh_octopus.mp3": [
+0.165,
+0.755
+],
+"f_zh_olive.mp3": [
+0.165,
+0.74
+],
+"f_zh_one.mp3": [
+0.165,
+0.51
+],
+"f_zh_orange-color.mp3": [
+0.17,
+0.795
+],
+"f_zh_orange.mp3": [
+0.16,
+0.745
+],
+"f_zh_owl.mp3": [
+0.155,
+0.92
+],
+"f_zh_palm.mp3": [
+0.18,
+0.81
+],
+"f_zh_pancake.mp3": [
+0.18,
+0.83
+],
+"f_zh_panda.mp3": [
+0.175,
+0.77
+],
+"f_zh_papaya.mp3": [
+0.155,
+0.675
+],
+"f_zh_parrot.mp3": [
+0.17,
+0.75
+],
+"f_zh_passion-fruit.mp3": [
+0.165,
+0.985
+],
+"f_zh_peach.mp3": [
+0.165,
+0.75
+],
+"f_zh_peanut.mp3": [
+0.21,
+0.76
+],
+"f_zh_pear.mp3": [
+0.155,
+0.48
+],
+"f_zh_penguin.mp3": [
+0.145,
+0.72
+],
+"f_zh_persimmon.mp3": [
+0.18,
+0.78
+],
+"f_zh_pie.mp3": [
+0.165,
+0.545
+],
+"f_zh_pig.mp3": [
+0.17,
+0.53
+],
+"f_zh_pilot.mp3": [
+0.235,
+1.01
+],
+"f_zh_pineapple.mp3": [
+0.17,
+0.705
+],
+"f_zh_pink.mp3": [
+0.235,
+0.775
+],
+"f_zh_pizza.mp3": [
+0.18,
+0.74
+],
+"f_zh_plane.mp3": [
+0.25,
+0.78
+],
+"f_zh_plum.mp3": [
+0.155,
+0.71
+],
+"f_zh_police-car.mp3": [
+0.155,
+0.77
+],
+"f_zh_police-officer.mp3": [
+0.145,
+0.755
+],
+"f_zh_pomegranate.mp3": [
+0.175,
+0.79
+],
+"f_zh_pomelo.mp3": [
+0.19,
+0.74
+],
+"f_zh_popcorn.mp3": [
+0.17,
+0.9
+],
+"f_zh_pretzel.mp3": [
+0.165,
+1.01
+],
+"f_zh_prince.mp3": [
+0.165,
+0.785
+],
+"f_zh_princess.mp3": [
+0.16,
+0.765
+],
+"f_zh_pudding.mp3": [
+0.165,
+0.69
+],
+"f_zh_purple.mp3": [
+0.16,
+0.745
+],
+"f_zh_queen.mp3": [
+0.135,
+0.65
+],
+"f_zh_rabbit.mp3": [
+0.16,
+0.74
+],
+"f_zh_race-car.mp3": [
+0.18,
+0.845
+],
+"f_zh_railway.mp3": [
+0.16,
+0.8
+],
+"f_zh_raspberry.mp3": [
+0.18,
+0.8
+],
+"f_zh_red.mp3": [
+0.195,
+0.785
+],
+"f_zh_rib.mp3": [
+0.165,
+0.765
+],
+"f_zh_rice-ball.mp3": [
+0.225,
+0.81
+],
+"f_zh_rice.mp3": [
+0.145,
+0.725
+],
+"f_zh_rickshaw.mp3": [
+0.18,
+1.025
+],
+"f_zh_road.mp3": [
+0.16,
+0.675
+],
+"f_zh_rocket.mp3": [
+0.22,
+0.775
+],
+"f_zh_roller-skates.mp3": [
+0.16,
+0.99
+],
+"f_zh_rooster.mp3": [
+0.16,
+0.745
+],
+"f_zh_ropeway.mp3": [
+0.17,
+0.765
+],
+"f_zh_rowboat.mp3": [
+0.195,
+0.81
+],
+"f_zh_salad.mp3": [
+0.18,
+0.755
+],
+"f_zh_salt.mp3": [
+0.16,
+0.545
+],
+"f_zh_sandwich.mp3": [
+0.18,
+0.975
+],
+"f_zh_santa.mp3": [
+0.18,
+1.19
+],
+"f_zh_satellite.mp3": [
+0.165,
+0.75
+],
+"f_zh_scientist.mp3": [
+0.19,
+0.925
+],
+"f_zh_scooter.mp3": [
+0.195,
+0.955
+],
+"f_zh_seven.mp3": [
+0.15,
+0.57
+],
+"f_zh_seventeen.mp3": [
+0.18,
+0.825
+],
+"f_zh_shark.mp3": [
+0.18,
+0.825
+],
+"f_zh_sheep.mp3": [
+0.145,
+0.76
+],
+"f_zh_ship.mp3": [
+0.155,
+0.8
+],
+"f_zh_shoulder.mp3": [
+0.165,
+0.74
+],
+"f_zh_shrimp.mp3": [
+0.175,
+0.57
+],
+"f_zh_silver.mp3": [
+0.16,
+0.77
+],
+"f_zh_singer.mp3": [
+0.165,
+0.765
+],
+"f_zh_sister.mp3": [
+0.16,
+0.715
+],
+"f_zh_six.mp3": [
+0.16,
+0.525
+],
+"f_zh_sixteen.mp3": [
+0.18,
+0.815
+],
+"f_zh_skateboard.mp3": [
+0.21,
+0.765
+],
+"f_zh_skin.mp3": [
+0.17,
+0.8
+],
+"f_zh_small-plane.mp3": [
+0.175,
+0.97
+],
+"f_zh_snail.mp3": [
+0.165,
+0.725
+],
+"f_zh_snake.mp3": [
+0.175,
+0.625
+],
+"f_zh_soda.mp3": [
+0.16,
+0.81
+],
+"f_zh_son.mp3": [
+0.17,
+0.74
+],
+"f_zh_soup.mp3": [
+0.16,
+0.495
+],
+"f_zh_speedboat.mp3": [
+0.18,
+0.8
+],
+"f_zh_spider.mp3": [
+0.175,
+0.73
+],
+"f_zh_spine.mp3": [
+0.155,
+0.73
+],
+"f_zh_squirrel.mp3": [
+0.18,
+0.83
+],
+"f_zh_starfruit.mp3": [
+0.16,
+0.775
+],
+"f_zh_steak.mp3": [
+0.14,
+0.735
+],
+"f_zh_steam-train.mp3": [
+0.165,
+1.165
+],
+"f_zh_strawberry.mp3": [
+0.15,
+0.71
+],
+"f_zh_student.mp3": [
+0.175,
+0.785
+],
+"f_zh_subway.mp3": [
+0.165,
+0.795
+],
+"f_zh_sun.mp3": [
+0.16,
+0.755
+],
+"f_zh_superhero.mp3": [
+0.165,
+1.135
+],
+"f_zh_sushi.mp3": [
+0.18,
+0.84
+],
+"f_zh_taco.mp3": [
+0.16,
+1.35
+],
+"f_zh_tangerine.mp3": [
+0.16,
+0.755
+],
+"f_zh_taxi.mp3": [
+0.17,
+0.925
+],
+"f_zh_tea.mp3": [
+0.165,
+0.545
+],
+"f_zh_teacher.mp3": [
+0.16,
+0.775
+],
+"f_zh_ten.mp3": [
+0.175,
+0.625
+],
+"f_zh_thirteen.mp3": [
+0.18,
+0.78
+],
+"f_zh_thirty-eight.mp3": [
+0.18,
+0.935
+],
+"f_zh_thirty-five.mp3": [
+0.175,
+0.98
+],
+"f_zh_thirty-four.mp3": [
+0.175,
+0.975
+],
+"f_zh_thirty-nine.mp3": [
+0.175,
+0.995
+],
+"f_zh_thirty-one.mp3": [
+0.18,
+0.935
+],
+"f_zh_thirty-seven.mp3": [
+0.18,
+0.975
+],
+"f_zh_thirty-six.mp3": [
+0.18,
+0.92
+],
+"f_zh_thirty-three.mp3": [
+0.175,
+0.965
+],
+"f_zh_thirty-two.mp3": [
+0.18,
+0.92
+],
+"f_zh_thirty.mp3": [
+0.18,
+0.875
+],
+"f_zh_three.mp3": [
+0.175,
+0.59
+],
+"f_zh_throat.mp3": [
+0.185,
+0.745
+],
+"f_zh_thumb.mp3": [
+0.145,
+0.75
+],
+"f_zh_tiger.mp3": [
+0.16,
+0.77
+],
+"f_zh_toe.mp3": [
+0.16,
+0.78
+],
+"f_zh_tomato.mp3": [
+0.18,
+1.015
+],
+"f_zh_tongue.mp3": [
+0.18,
+0.82
+],
+"f_zh_tooth.mp3": [
+0.165,
+0.82
+],
+"f_zh_tractor.mp3": [
+0.16,
+0.935
+],
+"f_zh_traffic-light.mp3": [
+0.195,
+0.875
+],
+"f_zh_train-station.mp3": [
+0.225,
+0.945
+],
+"f_zh_train.mp3": [
+0.21,
+0.79
+],
+"f_zh_tram.mp3": [
+0.18,
+1.21
+],
+"f_zh_tree.mp3": [
+0.165,
+0.775
+],
+"f_zh_truck.mp3": [
+0.165,
+0.785
+],
+"f_zh_turtle.mp3": [
+0.16,
+0.67
+],
+"f_zh_twelve.mp3": [
+0.18,
+0.745
+],
+"f_zh_twenty-eight.mp3": [
+0.17,
+0.84
+],
+"f_zh_twenty-five.mp3": [
+0.165,
+0.89
+],
+"f_zh_twenty-four.mp3": [
+0.17,
+0.9
+],
+"f_zh_twenty-nine.mp3": [
+0.17,
+0.935
+],
+"f_zh_twenty-one.mp3": [
+0.17,
+0.86
+],
+"f_zh_twenty-seven.mp3": [
+0.175,
+0.915
+],
+"f_zh_twenty-six.mp3": [
+0.17,
+0.91
+],
+"f_zh_twenty-three.mp3": [
+0.17,
+0.885
+],
+"f_zh_twenty-two.mp3": [
+0.175,
+0.835
+],
+"f_zh_twenty.mp3": [
+0.17,
+0.79
+],
+"f_zh_two.mp3": [
+0.175,
+0.54
+],
+"f_zh_ufo.mp3": [
+0.255,
+0.815
+],
+"f_zh_umbrella.mp3": [
+0.16,
+0.755
+],
+"f_zh_uncle.mp3": [
+0.18,
+0.795
+],
+"f_zh_van.mp3": [
+0.18,
+1.03
+],
+"f_zh_vet.mp3": [
+0.18,
+0.81
+],
+"f_zh_waffle.mp3": [
+0.215,
+0.975
+],
+"f_zh_waist.mp3": [
+0.175,
+0.535
+],
+"f_zh_water.mp3": [
+0.18,
+0.61
+],
+"f_zh_watermelon.mp3": [
+0.175,
+0.75
+],
+"f_zh_wax-apple.mp3": [
+0.155,
+0.725
+],
+"f_zh_whale.mp3": [
+0.155,
+0.76
+],
+"f_zh_white.mp3": [
+0.165,
+0.78
+],
+"f_zh_wizard.mp3": [
+0.155,
+0.965
+],
+"f_zh_wolf.mp3": [
+0.155,
+0.49
+],
+"f_zh_worker.mp3": [
+0.165,
+0.705
+],
+"f_zh_wrist.mp3": [
+0.175,
+0.77
+],
+"f_zh_yellow.mp3": [
+0.215,
+0.775
+],
+"f_zh_yo-yo.mp3": [
+0.16,
+0.97
+],
+"f_zh_zebra.mp3": [
+0.17,
+0.705
+]
+}

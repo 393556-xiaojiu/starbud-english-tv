@@ -17,7 +17,7 @@ assets/
     01-core.js              基础工具 + 本机存档（localStorage）
     01b-math-text.js        数字读法规范化 normalizeMathText()：10→十、2个→两个、18→十八…（整句查表与合成共用）
     00-pinyin.js            汉字拼音表 + rubifyText()：题面/图形选项的汉字包成 span.py[data-py]（显示拼音、不改 textContent）
-    02-voice.js             语音：整句优先（VOICE_WHOLE，v3.12.0）→ 回退 489 条片段映射 VOICE_MAP/VOICE_SEGMENTS 分词拼接；解码裁首尾静音、整段一次排程 + 按词性/标点留停顿
+    02-voice.js             语音：整句优先（VOICE_WHOLE，v3.12.0）→ 回退 489 条片段映射 VOICE_MAP/VOICE_SEGMENTS 分词拼接；解码裁首尾静音、解码后统一峰值安全增益（v3.12.1：`VOICE_GAIN=1.6` 约 +4 dB、按峰值 0.97 封顶、缓存不叠乘）、整段一次排程 + 按词性/标点留停顿
     02b-voice-whole.js      整句语音映射表 VOICE_WHOLE（自动生成，勿手改）：783 条规范化文本 → ./assets/voice/whole/w<哈希>.mp3
     03-svg-catalog.js       SVG 图形 + 10 个游戏目录 GAMES（加关卡先在这里登记；v3.11.14 移除 点数小星星 / 比大小擂台）
     04-home-framework.js    首页渲染 + 通用游戏框架（计分/贴纸/结算）
@@ -64,6 +64,7 @@ assets/
   4. `node scripts/math-voice/make-audition.mjs` —— 生成随机 20 句试听页到 `audit/xiaoxiao-whole-audition-v3.12.html`；
   5. `node scripts/build-math-precache.mjs` —— 重建 `precache.json`（新增 / 删除的整句 mp3 自动同步进预缓存）。
 - 朗读流程：`speak(text)` / `speakParts(parts)` 先用 `normalizeMathText` 规范化再查 `VOICE_WHOLE` 整句（命中即一条录音直出、无分词间隙），查不到才回退旧分词拼接；再查不到回退系统合成音。夸奖句 5 条也是整句录音，答对时 `markCorrect` 用 `speakParts([夸奖, 结果])` 两段连续播。
+- **音量增益（v3.12.1）**：电视上数学语音曾偏小，`02-voice.js` 的 `getVoiceBuffer` 在 `trimVoiceBuffer` 之后调用 `applyVoiceGain(ctx, buf)`——`var VOICE_GAIN = 1.6`（约 +4 dB），每条按峰值 `pk * g > 0.97` 封顶防破音（`g <= 1.001` 原样返回），结果存进 `voiceBufCache` 不会重复叠乘；整句、旧片段、回退片段都生效。调音量只改这一处常量即可。
 - 题面/选项自动加拼音：`setPrompt()` 与图形选项 label 走 `rubifyText(text)`；`00-pinyin.js` 的 `PINYIN_MAP` 覆盖题库常用汉字（多音字 个 gè、长 cháng、数 shǔ、重 chóng、只 zhī 已手工覆盖），词组特例在 `PINYIN_PHRASES`（一样重、重复、数一数）。新增汉字要补进 PINYIN_MAP，否则该字不显示拼音。
 - 立体图形（图形小侦探）：`07-question-bank.js` 的 `SHAPE_DEFS` 9 种 —— cube 正方体 / cuboid 长方体 / cylinder 圆柱 / sphere 球 / cone 圆锥 / prism3 三棱柱 / pyramid4 四棱锥 / prism6 六棱柱 / frustum 圆台，各带 name/round/roll/hint；`08-game-render.js` 的 `drawSolid` 用 `prismFaces / pyramidFaces / frustumFaces` 投影，`setup3D(canvas, draw, yaw, pitch, {spin:0.008})` 空闲自动慢慢转，按住拖动可自己转（松手后 36 帧再恢复自转）。
 - 答对反馈：每题带 `result`（显示）与 `resultSpeak`（朗读），`markCorrect` 只显示/朗读「夸奖 + result」；长解释 `explain/explainSpeak` 仅在答错（第 2 次起追加）时出现。
@@ -117,7 +118,7 @@ assets/
 zip -r math-space.zip index.html manifest.json README-WORKBUDDY.md assets
 ```
 
-整个 ZIP 视语音而定：v3.11.14 前约 9.5 MB；v3.12.0 加入 783 条整句语音后 math/ 目录合计约 28.4 MB（489 旧片段 8.1 MB + 783 整句 18.2 MB + 脚本 / 图形 / 视频等），整包不再保证 ≤30MB。
+整个 ZIP 视语音而定：v3.11.14 前约 9.5 MB；v3.12.0 加入 783 条整句语音后（v3.12.1 只改 `02-voice.js` 播放增益，体积不变） math/ 目录合计约 28.4 MB（489 旧片段 8.1 MB + 783 整句 18.2 MB + 脚本 / 图形 / 视频等），整包不再保证 ≤30MB。
 
 ## 关卡一览
 
