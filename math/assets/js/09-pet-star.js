@@ -932,7 +932,7 @@ $("ballBtn").addEventListener("click", playBall);
 $("doCheckBtn").addEventListener("click", doCheckin);
 $("celebrateBtn").addEventListener("click", closeCelebrate);
 
-window.XiaoJiuTest={buildQuestions:buildQuestions,buildCoutenRounds:buildCoutenRounds,tokenizeVoice:tokenizeVoice,voiceCounts:[Object.keys(VOICE_MAP).length,Object.keys(VOICE_SEGMENTS).length],voiceMap:VOICE_MAP,voiceSegments:VOICE_SEGMENTS,pet:{progress:petProgress,addExp:addExp,doCheckin:doCheckin,showCat:showCat,showCheck:showCheck,catSVG:catSVG,save:function(){return save;},persist:persist,renderCat:renderCat,renderCheck:renderCheck,toggleOutfit:toggleOutfit,feedCat:feedCat,petCat:petCat,playBall:playBall,showCatAction:showCatAction,waveCat:waveCat,ensureCatVideo:ensureCatVideo,cat3d:Cat3D,xingPet:XingPet,owl3d:Owl3D}};
+window.XiaoJiuTest={buildQuestions:buildQuestions,buildCoutenRounds:buildCoutenRounds,mathBankFor:mathBankFor,bankDraw:bankDraw,wholeVoiceSrc:wholeVoiceSrc,voiceUnitsFor:voiceUnitsFor,voiceWholeCount:(typeof VOICE_WHOLE==="undefined"?0:Object.keys(VOICE_WHOLE).length),tokenizeVoice:tokenizeVoice,voiceCounts:[Object.keys(VOICE_MAP).length,Object.keys(VOICE_SEGMENTS).length],voiceMap:VOICE_MAP,voiceSegments:VOICE_SEGMENTS,pet:{progress:petProgress,addExp:addExp,doCheckin:doCheckin,showCat:showCat,showCheck:showCheck,catSVG:catSVG,save:function(){return save;},persist:persist,renderCat:renderCat,renderCheck:renderCheck,toggleOutfit:toggleOutfit,feedCat:feedCat,petCat:petCat,playBall:playBall,showCatAction:showCatAction,waveCat:waveCat,ensureCatVideo:ensureCatVideo,cat3d:Cat3D,xingPet:XingPet,owl3d:Owl3D}};
 pauseCatVideo();
 renderHome();
 Owl3D.ensure();

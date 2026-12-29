@@ -1,5 +1,6 @@
 /* ============================================================
-   07-question-bank.js —— 程序化出题：其余 11 个游戏的题库生成器（改题改这里）
+   07-question-bank.js —— 程序化出题（10 个游戏）+ 固定题库（v3.12.0：每个游戏 ≥50 道不重复题，
+   用固定种子的伪随机数生成，按原「题位」分池；每局每个题位随机抽 1 题，整句语音 100% 预生成）
    普通 script、全局作用域，按 index.html 里顺序加载，勿调序。
    Chromium 66 红线见 README-WORKBUDDY.md。
    ============================================================ */
@@ -699,5 +700,64 @@ function buildQuestions(id){
     });
   }
   return [];
+}
+
+/* ================= v3.12.0 固定题库 =================
+   原来每局现随机出题，可能的 speak 文本无穷多（12 个游戏穷举 6.6 万句 / 约 1.3 GB 录音，塞不进电视离线包）。
+   现在每个游戏先用固定种子（math-bank-v1|游戏id）跑原有生成器，收集 ≥50 道不重复的题（按 q.key 去重）：
+     - 一个「题位」= 原来一局里的第 i 题（buildQuestions 里的 i，决定难度档位 / 题型，如图形第 7、8 题是
+       「哪个能滚动 / 哪个有圆圆的面」，天平 6 题依次是 plus / double / half / doublePlus / plus / doublePlus）；
+     - 同一题位的题放进同一池 pools[i]，每局每池随机抽 1 题 → 每局题量、难度顺序、题型搭配与原来完全一致；
+     - 网页与离线脚本 scripts/math-voice/enumerate.mjs 用同一函数、同一常量重建题库，
+       所以在 Node 里枚举出的朗读文本 = 网页实际会念的文本（整句语音覆盖率 100%）。
+   改 buildQuestions / buildCoutenRounds 的出题内容后，要重跑 scripts/math-voice 的枚举 + 合成 + e2e 覆盖率检查。 */
+var MATH_BANK_VER = "math-bank-v1", MATH_BANK_MIN = 50, MATH_BANK_GUARD = 200;
+var MATH_BANK_CACHE = {};
+function mathBankSeed(str){
+  var h = 2166136261;
+  for(var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mathBankRng(a){
+  a = a >>> 0;
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function mathBankFor(id){
+  if(MATH_BANK_CACHE[id]) return MATH_BANK_CACHE[id];
+  var saved = Math.random;
+  Math.random = mathBankRng(mathBankSeed(MATH_BANK_VER + "|" + id));
+  var seen = {}, pools = [], nKeys = 0, papers = 0;
+  try{
+    while(nKeys < MATH_BANK_MIN && papers < MATH_BANK_GUARD){
+      papers++;
+      var qs = (id === "couten") ? buildCoutenRounds() : buildQuestions(id);
+      for(var i = 0; i < qs.length; i++){
+        var q = qs[i];
+        if(!q.key || seen[q.key]) continue;
+        seen[q.key] = true; nKeys++;
+        if(!pools[i]) pools[i] = [];
+        pools[i].push(q);
+      }
+    }
+  } finally {
+    Math.random = saved;
+  }
+  var bank = { id: id, pools: pools, keys: nKeys, papers: papers };
+  MATH_BANK_CACHE[id] = bank;
+  return bank;
+}
+/* 每局抽题：每个题位从自己的池子里随机抽 1 题（抽题用真正的 Math.random，每局都不一样） */
+function bankDraw(id){
+  var bank = mathBankFor(id), out = [];
+  for(var i = 0; i < bank.pools.length; i++){
+    var pool = bank.pools[i];
+    out.push(pool[Math.floor(Math.random() * pool.length)]);
+  }
+  return out;
 }
 

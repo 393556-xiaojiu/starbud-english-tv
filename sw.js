@@ -161,10 +161,24 @@
  *   - app.src.js（app.js 同步重建）与 math/assets/js/10-tv-remote.js：Service Worker 的 controllerchange 事件里，
  *     若「本来已有旧 SW 在管、随后被新 SW 接管」则自动刷新一次（首次安装不刷新、8 秒内只刷一次防循环），
  *     电视端不用手动强刷也能切到新版本；无增删文件，预缓存仍 1919 项。缓存名随版本升级。
+ * v3.12.0 数学乐园语音改「固定题库 + 整句预生成」（用户：“数学语音不要再调拼接参数了，改整句预生成”）：
+ *   - 固定题库（不改出题内容）：07-question-bank.js 末尾新增 mathBankFor(id) / bankDraw(id)——
+ *     每个游戏用固定种子（math-bank-v1|<id>，FNV-1a + mulberry32）替换 Math.random 反复跑原生成器，
+ *     按 q.key 去重凑够 ≥50 道不同题，并按「题位」分池（同一题位的难度 / 题型 / 题量不变）；每局每个题位随机抽 1 题；
+ *     openGame 改用 bankDraw(id)（04-home-framework.js），凑十法 startCouten 改用 bankDraw("couten")（05-game-couten.js）；
+ *   - 数字读法规范化：新增 01b-math-text.js 的 normalizeMathText()（10→十、2个→两个、18→十八…），查表与合成前统一生效；
+ *   - 整句预生成：scripts/math-voice/enumerate.mjs 用与网页同一份题库 / 朗读规则枚举全部朗读文本（10 游戏 + 5 条夸奖 +
+ *     17 条固定台词），normalizeMathText 后去重共 783 条 / 11715 字，scripts/math-voice/synth.py 用 edge-tts
+ *     （zh-CN-XiaoxiaoNeural 女声老师版、语速 -5%、24kHz 48kbps 单声道）生成到 math/assets/voice/whole/w<哈希>.mp3（783 个），
+ *     映射表 02b-voice-whole.js（VOICE_WHOLE 783 条）；验收脚本 scripts/math-voice/verify.mjs；
+ *   - 朗读：02-voice.js 的 speak() / speakParts() 先查 VOICE_WHOLE 整句（单条直出、无分词间隙），查不到才回退旧分词拼接 / 系统 TTS；
+ *     08-game-render.js markCorrect 用 speakParts([p, spRes]) 把夸奖句（5 条整句）与结果句两段连续播；
+ *   - 旧 489 条片段语音与 VOICE_MAP / VOICE_SEGMENTS 保留（回退用；preloadVoices 仍只预取旧片段，整句按需加载）；
+ *   - 预缓存由 1919 项增至 2704 项（数学 519 → 1304：新增 01b / 02b 两个脚本 + 783 条整句 mp3）；缓存名随版本升级。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.17-2026-12-29';
+const SW_VERSION = 'v3.12.0-2026-12-29';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

@@ -1,0 +1,9596 @@
+{
+ "version": "math-voice-v1",
+ "voice": "zh-CN-XiaoxiaoNeural",
+ "rate": "-5%",
+ "bankVersion": "math-bank-v1",
+ "count": 783,
+ "chars": 11715,
+ "games": [
+  {
+   "id": "couten",
+   "keys": 50,
+   "papers": 11,
+   "slots": [
+    8,
+    8,
+    8,
+    7,
+    11,
+    8
+   ],
+   "questions": 50,
+   "texts": 83
+  },
+  {
+   "id": "split",
+   "keys": 50,
+   "papers": 7,
+   "slots": [
+    6,
+    6,
+    7,
+    6,
+    6,
+    7,
+    7,
+    5
+   ],
+   "questions": 50,
+   "texts": 150
+  },
+  {
+   "id": "shapes",
+   "keys": 55,
+   "papers": 7,
+   "slots": [
+    7,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "questions": 55,
+   "texts": 18
+  },
+  {
+   "id": "cubes",
+   "keys": 54,
+   "papers": 7,
+   "slots": [
+    7,
+    7,
+    7,
+    6,
+    6,
+    7,
+    7,
+    7
+   ],
+   "questions": 54,
+   "texts": 11
+  },
+  {
+   "id": "frog",
+   "keys": 53,
+   "papers": 7,
+   "slots": [
+    7,
+    5,
+    7,
+    7,
+    6,
+    7,
+    7,
+    7
+   ],
+   "questions": 53,
+   "texts": 159
+  },
+  {
+   "id": "pattern",
+   "keys": 56,
+   "papers": 7,
+   "slots": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "questions": 56,
+   "texts": 22
+  },
+  {
+   "id": "classify",
+   "keys": 54,
+   "papers": 9,
+   "slots": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "questions": 54,
+   "texts": 39
+  },
+  {
+   "id": "queue",
+   "keys": 51,
+   "papers": 15,
+   "slots": [
+    8,
+    3,
+    14,
+    8,
+    4,
+    14
+   ],
+   "questions": 51,
+   "texts": 107
+  },
+  {
+   "id": "balance",
+   "keys": 53,
+   "papers": 11,
+   "slots": [
+    10,
+    8,
+    11,
+    7,
+    9,
+    8
+   ],
+   "questions": 53,
+   "texts": 121
+  },
+  {
+   "id": "logicPattern",
+   "keys": 54,
+   "papers": 12,
+   "slots": [
+    10,
+    12,
+    4,
+    12,
+    12,
+    4
+   ],
+   "questions": 54,
+   "texts": 79
+  }
+ ],
+ "entries": [
+  {
+   "id": "waeb181c9",
+   "key": "一个桃子和三个梨一样重，一个桃子加一个梨，等于几个梨",
+   "file": "assets/voice/whole/waeb181c9.mp3",
+   "chars": 26,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个桃子和3个梨一样重，1个桃子加1个梨，等于几个梨"
+   ]
+  },
+  {
+   "id": "wce5c12a4",
+   "key": "一个桃子和两个梨一样重，半个桃子等于几个梨",
+   "file": "assets/voice/whole/wce5c12a4.mp3",
+   "chars": 21,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个桃子和2个梨一样重，半个桃子等于几个梨"
+   ]
+  },
+  {
+   "id": "wf7e58b40",
+   "key": "一个梨和三个橘子一样重，一个梨加一个梨加三个橘子，等于几个橘子",
+   "file": "assets/voice/whole/wf7e58b40.mp3",
+   "chars": 31,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个梨和3个橘子一样重，1个梨加1个梨加3个橘子，等于几个橘子"
+   ]
+  },
+  {
+   "id": "wbeeb355b",
+   "key": "一个梨和三个橘子一样重，两个梨等于几个橘子",
+   "file": "assets/voice/whole/wbeeb355b.mp3",
+   "chars": 21,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个梨和3个橘子一样重，2个梨等于几个橘子"
+   ]
+  },
+  {
+   "id": "w6de8a496",
+   "key": "一个梨和两个橘子一样重，半个梨等于几个橘子",
+   "file": "assets/voice/whole/w6de8a496.mp3",
+   "chars": 21,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个梨和2个橘子一样重，半个梨等于几个橘子"
+   ]
+  },
+  {
+   "id": "wc1f0a5ef",
+   "key": "一个梨和四个橘子一样重，一个梨加两个橘子，等于几个橘子",
+   "file": "assets/voice/whole/wc1f0a5ef.mp3",
+   "chars": 27,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个梨和4个橘子一样重，1个梨加2个橘子，等于几个橘子"
+   ]
+  },
+  {
+   "id": "w416df2e1",
+   "key": "一个苹果和三个橘子一样重，一个苹果加一个橘子，等于几个橘子",
+   "file": "assets/voice/whole/w416df2e1.mp3",
+   "chars": 29,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个苹果和3个橘子一样重，1个苹果加1个橘子，等于几个橘子"
+   ]
+  },
+  {
+   "id": "wbc734779",
+   "key": "一个苹果和三个橘子一样重，一个苹果加一个苹果加三个橘子，等于几个橘子",
+   "file": "assets/voice/whole/wbc734779.mp3",
+   "chars": 34,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个苹果和3个橘子一样重，1个苹果加1个苹果加3个橘子，等于几个橘子"
+   ]
+  },
+  {
+   "id": "w9f64bc9a",
+   "key": "一个苹果和三个橘子一样重，一个苹果加一个苹果加两个橘子，等于几个橘子",
+   "file": "assets/voice/whole/w9f64bc9a.mp3",
+   "chars": 34,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个苹果和3个橘子一样重，1个苹果加1个苹果加2个橘子，等于几个橘子"
+   ]
+  },
+  {
+   "id": "wf338eae3",
+   "key": "一个苹果和三个橘子一样重，两个苹果等于几个橘子",
+   "file": "assets/voice/whole/wf338eae3.mp3",
+   "chars": 23,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个苹果和3个橘子一样重，2个苹果等于几个橘子"
+   ]
+  },
+  {
+   "id": "wc44eaf70",
+   "key": "一个苹果和两个橘子一样重，一个苹果加两个橘子，等于几个橘子",
+   "file": "assets/voice/whole/wc44eaf70.mp3",
+   "chars": 29,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个苹果和2个橘子一样重，1个苹果加2个橘子，等于几个橘子"
+   ]
+  },
+  {
+   "id": "w4f8f2f8e",
+   "key": "一个西瓜和三个苹果一样重，一个西瓜加一个西瓜加三个苹果，等于几个苹果",
+   "file": "assets/voice/whole/w4f8f2f8e.mp3",
+   "chars": 34,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个西瓜和3个苹果一样重，1个西瓜加1个西瓜加3个苹果，等于几个苹果"
+   ]
+  },
+  {
+   "id": "wc5c1598f",
+   "key": "一个西瓜和三个苹果一样重，两个西瓜等于几个苹果",
+   "file": "assets/voice/whole/wc5c1598f.mp3",
+   "chars": 23,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个西瓜和3个苹果一样重，2个西瓜等于几个苹果"
+   ]
+  },
+  {
+   "id": "wda142e8f",
+   "key": "一个西瓜和两个苹果一样重，一个西瓜加一个苹果，等于几个苹果",
+   "file": "assets/voice/whole/wda142e8f.mp3",
+   "chars": 29,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个西瓜和2个苹果一样重，1个西瓜加1个苹果，等于几个苹果"
+   ]
+  },
+  {
+   "id": "w8833b30b",
+   "key": "一个西瓜和两个苹果一样重，一个西瓜加两个苹果，等于几个苹果",
+   "file": "assets/voice/whole/w8833b30b.mp3",
+   "chars": 29,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1个西瓜和2个苹果一样重，1个西瓜加2个苹果，等于几个苹果"
+   ]
+  },
+  {
+   "id": "w9b3db08a",
+   "key": "一共有七个。",
+   "file": "assets/voice/whole/w9b3db08a.mp3",
+   "chars": 6,
+   "sources": [
+    "cubes"
+   ],
+   "raws": [
+    "一共有7个。"
+   ]
+  },
+  {
+   "id": "we03ddc00",
+   "key": "一共有七个人。",
+   "file": "assets/voice/whole/we03ddc00.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "一共有7个人。"
+   ]
+  },
+  {
+   "id": "wcf80259a",
+   "key": "一共有三个人。",
+   "file": "assets/voice/whole/wcf80259a.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "一共有3个人。"
+   ]
+  },
+  {
+   "id": "w2b533070",
+   "key": "一共有九个。",
+   "file": "assets/voice/whole/w2b533070.mp3",
+   "chars": 6,
+   "sources": [
+    "cubes"
+   ],
+   "raws": [
+    "一共有9个。"
+   ]
+  },
+  {
+   "id": "w13b0e2ce",
+   "key": "一共有九个人。",
+   "file": "assets/voice/whole/w13b0e2ce.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "一共有9个人。"
+   ]
+  },
+  {
+   "id": "w58b1cf7f",
+   "key": "一共有五个。",
+   "file": "assets/voice/whole/w58b1cf7f.mp3",
+   "chars": 6,
+   "sources": [
+    "cubes"
+   ],
+   "raws": [
+    "一共有5个。"
+   ]
+  },
+  {
+   "id": "w5bc39fff",
+   "key": "一共有五个人。",
+   "file": "assets/voice/whole/w5bc39fff.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "一共有5个人。"
+   ]
+  },
+  {
+   "id": "w47e423e2",
+   "key": "一共有八个。",
+   "file": "assets/voice/whole/w47e423e2.mp3",
+   "chars": 6,
+   "sources": [
+    "cubes"
+   ],
+   "raws": [
+    "一共有8个。"
+   ]
+  },
+  {
+   "id": "w96471cf8",
+   "key": "一共有八个人。",
+   "file": "assets/voice/whole/w96471cf8.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "一共有8个人。"
+   ]
+  },
+  {
+   "id": "w66917980",
+   "key": "一共有六个。",
+   "file": "assets/voice/whole/w66917980.mp3",
+   "chars": 6,
+   "sources": [
+    "cubes"
+   ],
+   "raws": [
+    "一共有6个。"
+   ]
+  },
+  {
+   "id": "w318df81e",
+   "key": "一共有六个人。",
+   "file": "assets/voice/whole/w318df81e.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "一共有6个人。"
+   ]
+  },
+  {
+   "id": "w34d1b55c",
+   "key": "一共有十一个。",
+   "file": "assets/voice/whole/w34d1b55c.mp3",
+   "chars": 7,
+   "sources": [
+    "cubes"
+   ],
+   "raws": [
+    "一共有11个。"
+   ]
+  },
+  {
+   "id": "wfedb0b4c",
+   "key": "一共有十个。",
+   "file": "assets/voice/whole/wfedb0b4c.mp3",
+   "chars": 6,
+   "sources": [
+    "cubes"
+   ],
+   "raws": [
+    "一共有10个。"
+   ]
+  },
+  {
+   "id": "wed045942",
+   "key": "一共有十个人。",
+   "file": "assets/voice/whole/wed045942.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "一共有10个人。"
+   ]
+  },
+  {
+   "id": "wc54622b0",
+   "key": "一共有十二个。",
+   "file": "assets/voice/whole/wc54622b0.mp3",
+   "chars": 7,
+   "sources": [
+    "cubes"
+   ],
+   "raws": [
+    "一共有12个。"
+   ]
+  },
+  {
+   "id": "wabe29452",
+   "key": "一共有四个。",
+   "file": "assets/voice/whole/wabe29452.mp3",
+   "chars": 6,
+   "sources": [
+    "cubes"
+   ],
+   "raws": [
+    "一共有4个。"
+   ]
+  },
+  {
+   "id": "w89648828",
+   "key": "一共有四个人。",
+   "file": "assets/voice/whole/w89648828.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "一共有4个人。"
+   ]
+  },
+  {
+   "id": "wba6b7b1e",
+   "key": "一加三等于四。",
+   "file": "assets/voice/whole/wba6b7b1e.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "1加3等于4。"
+   ]
+  },
+  {
+   "id": "w8f1f131b",
+   "key": "一加四等于五。",
+   "file": "assets/voice/whole/w8f1f131b.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "1加4等于5。"
+   ]
+  },
+  {
+   "id": "wb1b8a85e",
+   "key": "一只小熊和三只小兔一样重，一只小熊加一只小熊加三只小兔，等于几个小兔",
+   "file": "assets/voice/whole/wb1b8a85e.mp3",
+   "chars": 34,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小熊和3只小兔一样重，1只小熊加1只小熊加3只小兔，等于几个小兔"
+   ]
+  },
+  {
+   "id": "w3b1f4faf",
+   "key": "一只小熊和四只小兔一样重，一只小熊加一只小熊加两只小兔，等于几个小兔",
+   "file": "assets/voice/whole/w3b1f4faf.mp3",
+   "chars": 34,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小熊和4只小兔一样重，1只小熊加1只小熊加2只小兔，等于几个小兔"
+   ]
+  },
+  {
+   "id": "w4877b7f6",
+   "key": "一只小熊和四只小兔一样重，一只小熊加两只小兔，等于几个小兔",
+   "file": "assets/voice/whole/w4877b7f6.mp3",
+   "chars": 29,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小熊和4只小兔一样重，1只小熊加2只小兔，等于几个小兔"
+   ]
+  },
+  {
+   "id": "w018dadd6",
+   "key": "一只小狗和三只小猫一样重，一只小狗加一只小狗加三只小猫，等于几个小猫",
+   "file": "assets/voice/whole/w018dadd6.mp3",
+   "chars": 34,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小狗和3只小猫一样重，1只小狗加1只小狗加3只小猫，等于几个小猫"
+   ]
+  },
+  {
+   "id": "we6d1e15d",
+   "key": "一只小狗和三只小猫一样重，一只小狗加一只小狗加两只小猫，等于几个小猫",
+   "file": "assets/voice/whole/we6d1e15d.mp3",
+   "chars": 34,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小狗和3只小猫一样重，1只小狗加1只小狗加2只小猫，等于几个小猫"
+   ]
+  },
+  {
+   "id": "w564e57f2",
+   "key": "一只小狗和两只小猫一样重，半个小狗等于几个小猫",
+   "file": "assets/voice/whole/w564e57f2.mp3",
+   "chars": 23,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小狗和2只小猫一样重，半个小狗等于几个小猫"
+   ]
+  },
+  {
+   "id": "we4307ea4",
+   "key": "一只小狗和四只小猫一样重，一只小狗加一只小狗加三只小猫，等于几个小猫",
+   "file": "assets/voice/whole/we4307ea4.mp3",
+   "chars": 34,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小狗和4只小猫一样重，1只小狗加1只小狗加3只小猫，等于几个小猫"
+   ]
+  },
+  {
+   "id": "wfab72995",
+   "key": "一只小猫和三只小兔一样重，一只小猫加三只小兔，等于几个小兔",
+   "file": "assets/voice/whole/wfab72995.mp3",
+   "chars": 29,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小猫和3只小兔一样重，1只小猫加3只小兔，等于几个小兔"
+   ]
+  },
+  {
+   "id": "wbaea392c",
+   "key": "一只小猫和两只小兔一样重，两只小猫等于几个小兔",
+   "file": "assets/voice/whole/wbaea392c.mp3",
+   "chars": 23,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小猫和2只小兔一样重，2只小猫等于几个小兔"
+   ]
+  },
+  {
+   "id": "wc2b69467",
+   "key": "一只小猫和四只小兔一样重，一只小猫加三只小兔，等于几个小兔",
+   "file": "assets/voice/whole/wc2b69467.mp3",
+   "chars": 29,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小猫和4只小兔一样重，1只小猫加3只小兔，等于几个小兔"
+   ]
+  },
+  {
+   "id": "w620586a0",
+   "key": "一只小猫和四只小兔一样重，一只小猫加两只小兔，等于几个小兔",
+   "file": "assets/voice/whole/w620586a0.mp3",
+   "chars": 29,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小猫和4只小兔一样重，1只小猫加2只小兔，等于几个小兔"
+   ]
+  },
+  {
+   "id": "w377700d1",
+   "key": "一只小猫和四只小兔一样重，半个小猫等于几个小兔",
+   "file": "assets/voice/whole/w377700d1.mp3",
+   "chars": 23,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1只小猫和4只小兔一样重，半个小猫等于几个小兔"
+   ]
+  },
+  {
+   "id": "w3fc6e6f8",
+   "key": "一块橡皮和三支铅笔一样重，一块橡皮加一块橡皮加两支铅笔，等于几个铅笔",
+   "file": "assets/voice/whole/w3fc6e6f8.mp3",
+   "chars": 34,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1块橡皮和3支铅笔一样重，1块橡皮加1块橡皮加2支铅笔，等于几个铅笔"
+   ]
+  },
+  {
+   "id": "w7b0b1e4e",
+   "key": "一块橡皮和三支铅笔一样重，一块橡皮加一支铅笔，等于几个铅笔",
+   "file": "assets/voice/whole/w7b0b1e4e.mp3",
+   "chars": 29,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1块橡皮和3支铅笔一样重，1块橡皮加1支铅笔，等于几个铅笔"
+   ]
+  },
+  {
+   "id": "w3cba7e12",
+   "key": "一块橡皮和三支铅笔一样重，一块橡皮加两支铅笔，等于几个铅笔",
+   "file": "assets/voice/whole/w3cba7e12.mp3",
+   "chars": 29,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1块橡皮和3支铅笔一样重，1块橡皮加2支铅笔，等于几个铅笔"
+   ]
+  },
+  {
+   "id": "wd0e4f26d",
+   "key": "一块橡皮和四支铅笔一样重，半个橡皮等于几个铅笔",
+   "file": "assets/voice/whole/wd0e4f26d.mp3",
+   "chars": 23,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "1块橡皮和4支铅笔一样重，半个橡皮等于几个铅笔"
+   ]
+  },
+  {
+   "id": "w066160b2",
+   "key": "七",
+   "file": "assets/voice/whole/w066160b2.mp3",
+   "chars": 1,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "7"
+   ]
+  },
+  {
+   "id": "w3498244f",
+   "key": "七个人，排在最前面，排在最后面，中间有几个人",
+   "file": "assets/voice/whole/w3498244f.mp3",
+   "chars": 22,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "7个人，排在最前面，排在最后面，中间有几个人"
+   ]
+  },
+  {
+   "id": "w3f658890",
+   "key": "七加一等于八。",
+   "file": "assets/voice/whole/w3f658890.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "7加1等于8。"
+   ]
+  },
+  {
+   "id": "w4f85e9bc",
+   "key": "七加七等于几",
+   "file": "assets/voice/whole/w4f85e9bc.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "7加7等于几"
+   ]
+  },
+  {
+   "id": "w217a4b3a",
+   "key": "七加七等于十四。",
+   "file": "assets/voice/whole/w217a4b3a.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "7加7等于14。"
+   ]
+  },
+  {
+   "id": "w6114fe72",
+   "key": "七加二等于九。",
+   "file": "assets/voice/whole/w6114fe72.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "7加2等于9。"
+   ]
+  },
+  {
+   "id": "weee855cb",
+   "key": "七加五等于几",
+   "file": "assets/voice/whole/weee855cb.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "7加5等于几"
+   ]
+  },
+  {
+   "id": "w6c14421a",
+   "key": "七加五等于十二。",
+   "file": "assets/voice/whole/w6c14421a.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "7加5等于12。"
+   ]
+  },
+  {
+   "id": "wa44b1f84",
+   "key": "七加八等于几",
+   "file": "assets/voice/whole/wa44b1f84.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "7加8等于几"
+   ]
+  },
+  {
+   "id": "w20a63101",
+   "key": "七加八等于十五。",
+   "file": "assets/voice/whole/w20a63101.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "7加8等于15。"
+   ]
+  },
+  {
+   "id": "w4a659106",
+   "key": "七加六等于几",
+   "file": "assets/voice/whole/w4a659106.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "7加6等于几"
+   ]
+  },
+  {
+   "id": "w42096956",
+   "key": "七加六等于十三。",
+   "file": "assets/voice/whole/w42096956.mp3",
+   "chars": 8,
+   "sources": [
+    "couten",
+    "split"
+   ],
+   "raws": [
+    "7加6等于13。"
+   ]
+  },
+  {
+   "id": "wd80e6814",
+   "key": "七加四等于几",
+   "file": "assets/voice/whole/wd80e6814.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "7加4等于几"
+   ]
+  },
+  {
+   "id": "w3197cd85",
+   "key": "七加四等于十一。",
+   "file": "assets/voice/whole/w3197cd85.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "7加4等于11。"
+   ]
+  },
+  {
+   "id": "wa4699d78",
+   "key": "七可以分成四和三。",
+   "file": "assets/voice/whole/wa4699d78.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "7可以分成4和3。"
+   ]
+  },
+  {
+   "id": "w7ff2c705",
+   "key": "七可以分成四和几",
+   "file": "assets/voice/whole/w7ff2c705.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "7可以分成4和几"
+   ]
+  },
+  {
+   "id": "w0814b16d",
+   "key": "七和二合起来是几",
+   "file": "assets/voice/whole/w0814b16d.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "7和2合起来是几"
+   ]
+  },
+  {
+   "id": "w253efa40",
+   "key": "七和六合起来是几",
+   "file": "assets/voice/whole/w253efa40.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "7和6合起来是几"
+   ]
+  },
+  {
+   "id": "w221c82b5",
+   "key": "三加七等于十。",
+   "file": "assets/voice/whole/w221c82b5.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "3加7等于10。"
+   ]
+  },
+  {
+   "id": "w4383ddcd",
+   "key": "三加九等于十二。",
+   "file": "assets/voice/whole/w4383ddcd.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "3加9等于12。"
+   ]
+  },
+  {
+   "id": "w4e054e49",
+   "key": "三加二等于五。",
+   "file": "assets/voice/whole/w4e054e49.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "3加2等于5。"
+   ]
+  },
+  {
+   "id": "w48d7024f",
+   "key": "三加八等于十一。",
+   "file": "assets/voice/whole/w48d7024f.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "3加8等于11。"
+   ]
+  },
+  {
+   "id": "w1df9c9bf",
+   "key": "三加六等于九。",
+   "file": "assets/voice/whole/w1df9c9bf.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "3加6等于9。"
+   ]
+  },
+  {
+   "id": "w76e09bef",
+   "key": "三加四等于七。",
+   "file": "assets/voice/whole/w76e09bef.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "3加4等于7。"
+   ]
+  },
+  {
+   "id": "w29c6f4ac",
+   "key": "三和七合起来是几",
+   "file": "assets/voice/whole/w29c6f4ac.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "3和7合起来是几"
+   ]
+  },
+  {
+   "id": "w20c99646",
+   "key": "三和九合起来是几",
+   "file": "assets/voice/whole/w20c99646.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "3和9合起来是几"
+   ]
+  },
+  {
+   "id": "w78b45b4b",
+   "key": "三和二合起来是几",
+   "file": "assets/voice/whole/w78b45b4b.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "3和2合起来是几"
+   ]
+  },
+  {
+   "id": "w3b723994",
+   "key": "三和四合起来是几",
+   "file": "assets/voice/whole/w3b723994.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "3和4合起来是几"
+   ]
+  },
+  {
+   "id": "wead1b95a",
+   "key": "三角形三条边，正方形四条边，五边形有几条边",
+   "file": "assets/voice/whole/wead1b95a.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "三角形3条边，正方形4条边，五边形有几条边"
+   ]
+  },
+  {
+   "id": "wbacc290f",
+   "key": "三角形三条边，正方形有几条边，五边形五条边",
+   "file": "assets/voice/whole/wbacc290f.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "三角形3条边，正方形有几条边，五边形5条边"
+   ]
+  },
+  {
+   "id": "wee9e1dc2",
+   "key": "三角形有三条边。",
+   "file": "assets/voice/whole/wee9e1dc2.mp3",
+   "chars": 8,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "三角形有3条边。"
+   ]
+  },
+  {
+   "id": "w137f6a0b",
+   "key": "三角形有几条边，正方形四条边，五边形五条边",
+   "file": "assets/voice/whole/w137f6a0b.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "三角形有几条边，正方形4条边，五边形5条边"
+   ]
+  },
+  {
+   "id": "w925867da",
+   "key": "下一个向右游。",
+   "file": "assets/voice/whole/w925867da.mp3",
+   "chars": 7,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "下一个向右游。"
+   ]
+  },
+  {
+   "id": "w0b35d339",
+   "key": "下一个向左游。",
+   "file": "assets/voice/whole/w0b35d339.mp3",
+   "chars": 7,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "下一个向左游。"
+   ]
+  },
+  {
+   "id": "wd5f84cb4",
+   "key": "下一个是太阳。",
+   "file": "assets/voice/whole/wd5f84cb4.mp3",
+   "chars": 7,
+   "sources": [
+    "logicPattern",
+    "pattern"
+   ],
+   "raws": [
+    "下一个是太阳。"
+   ]
+  },
+  {
+   "id": "w3553c601",
+   "key": "下一个是小花。",
+   "file": "assets/voice/whole/w3553c601.mp3",
+   "chars": 7,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是小花。"
+   ]
+  },
+  {
+   "id": "w43f1f1f8",
+   "key": "下一个是小鱼。",
+   "file": "assets/voice/whole/w43f1f1f8.mp3",
+   "chars": 7,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是小鱼。"
+   ]
+  },
+  {
+   "id": "w93ebd9ff",
+   "key": "下一个是星星。",
+   "file": "assets/voice/whole/w93ebd9ff.mp3",
+   "chars": 7,
+   "sources": [
+    "logicPattern",
+    "pattern"
+   ],
+   "raws": [
+    "下一个是星星。"
+   ]
+  },
+  {
+   "id": "w3da1aa3f",
+   "key": "下一个是月亮。",
+   "file": "assets/voice/whole/w3da1aa3f.mp3",
+   "chars": 7,
+   "sources": [
+    "logicPattern",
+    "pattern"
+   ],
+   "raws": [
+    "下一个是月亮。"
+   ]
+  },
+  {
+   "id": "w7a530369",
+   "key": "下一个是爱心。",
+   "file": "assets/voice/whole/w7a530369.mp3",
+   "chars": 7,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是爱心。"
+   ]
+  },
+  {
+   "id": "w6069bb26",
+   "key": "下一个是粉爱心。",
+   "file": "assets/voice/whole/w6069bb26.mp3",
+   "chars": 8,
+   "sources": [
+    "logicPattern",
+    "pattern"
+   ],
+   "raws": [
+    "下一个是粉爱心。"
+   ]
+  },
+  {
+   "id": "w7ac978c4",
+   "key": "下一个是紫方块。",
+   "file": "assets/voice/whole/w7ac978c4.mp3",
+   "chars": 8,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是紫方块。"
+   ]
+  },
+  {
+   "id": "w27ba1b95",
+   "key": "下一个是红圆。",
+   "file": "assets/voice/whole/w27ba1b95.mp3",
+   "chars": 7,
+   "sources": [
+    "logicPattern",
+    "pattern"
+   ],
+   "raws": [
+    "下一个是红圆。"
+   ]
+  },
+  {
+   "id": "w56034d01",
+   "key": "下一个是红爱心。",
+   "file": "assets/voice/whole/w56034d01.mp3",
+   "chars": 8,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是红爱心。"
+   ]
+  },
+  {
+   "id": "wc215d641",
+   "key": "下一个是绿三角。",
+   "file": "assets/voice/whole/wc215d641.mp3",
+   "chars": 8,
+   "sources": [
+    "logicPattern",
+    "pattern"
+   ],
+   "raws": [
+    "下一个是绿三角。"
+   ]
+  },
+  {
+   "id": "w44280c7e",
+   "key": "下一个是绿星星。",
+   "file": "assets/voice/whole/w44280c7e.mp3",
+   "chars": 8,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是绿星星。"
+   ]
+  },
+  {
+   "id": "w6a532bb2",
+   "key": "下一个是苹果。",
+   "file": "assets/voice/whole/w6a532bb2.mp3",
+   "chars": 7,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是苹果。"
+   ]
+  },
+  {
+   "id": "wb88676a2",
+   "key": "下一个是葡萄。",
+   "file": "assets/voice/whole/wb88676a2.mp3",
+   "chars": 7,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是葡萄。"
+   ]
+  },
+  {
+   "id": "wd9e27244",
+   "key": "下一个是蓝圆。",
+   "file": "assets/voice/whole/wd9e27244.mp3",
+   "chars": 7,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是蓝圆。"
+   ]
+  },
+  {
+   "id": "w580ec247",
+   "key": "下一个是蓝方。",
+   "file": "assets/voice/whole/w580ec247.mp3",
+   "chars": 7,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "下一个是蓝方。"
+   ]
+  },
+  {
+   "id": "w5952fb0e",
+   "key": "下一个是蓝方块。",
+   "file": "assets/voice/whole/w5952fb0e.mp3",
+   "chars": 8,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是蓝方块。"
+   ]
+  },
+  {
+   "id": "w8192f7cf",
+   "key": "下一个是足球。",
+   "file": "assets/voice/whole/w8192f7cf.mp3",
+   "chars": 7,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是足球。"
+   ]
+  },
+  {
+   "id": "wea58111b",
+   "key": "下一个是香蕉。",
+   "file": "assets/voice/whole/wea58111b.mp3",
+   "chars": 7,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是香蕉。"
+   ]
+  },
+  {
+   "id": "w7731a40e",
+   "key": "下一个是黄三角。",
+   "file": "assets/voice/whole/w7731a40e.mp3",
+   "chars": 8,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "下一个是黄三角。"
+   ]
+  },
+  {
+   "id": "w747b56c5",
+   "key": "下一个是黄星星。",
+   "file": "assets/voice/whole/w747b56c5.mp3",
+   "chars": 8,
+   "sources": [
+    "logicPattern",
+    "pattern"
+   ],
+   "raws": [
+    "下一个是黄星星。"
+   ]
+  },
+  {
+   "id": "wb1dbfb7e",
+   "key": "中间有七个人。",
+   "file": "assets/voice/whole/wb1dbfb7e.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "中间有7个人。"
+   ]
+  },
+  {
+   "id": "we60b9234",
+   "key": "中间有三个人。",
+   "file": "assets/voice/whole/we60b9234.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "中间有3个人。"
+   ]
+  },
+  {
+   "id": "w8fb8ac81",
+   "key": "中间有两个人。",
+   "file": "assets/voice/whole/w8fb8ac81.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "中间有2个人。"
+   ]
+  },
+  {
+   "id": "w408c70f1",
+   "key": "中间有五个人。",
+   "file": "assets/voice/whole/w408c70f1.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "中间有5个人。"
+   ]
+  },
+  {
+   "id": "w86d4f3e6",
+   "key": "中间有八个人。",
+   "file": "assets/voice/whole/w86d4f3e6.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "中间有8个人。"
+   ]
+  },
+  {
+   "id": "w796e0220",
+   "key": "中间有六个人。",
+   "file": "assets/voice/whole/w796e0220.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "中间有6个人。"
+   ]
+  },
+  {
+   "id": "w5bc18296",
+   "key": "中间有四个人。",
+   "file": "assets/voice/whole/w5bc18296.mp3",
+   "chars": 7,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "中间有4个人。"
+   ]
+  },
+  {
+   "id": "wd8611848",
+   "key": "九",
+   "file": "assets/voice/whole/wd8611848.mp3",
+   "chars": 1,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9"
+   ]
+  },
+  {
+   "id": "w265a4f75",
+   "key": "九个人，排在最前面，排在最后面，中间有几个人",
+   "file": "assets/voice/whole/w265a4f75.mp3",
+   "chars": 22,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "9个人，排在最前面，排在最后面，中间有几个人"
+   ]
+  },
+  {
+   "id": "wb4fd6cf9",
+   "key": "九减二等于七。",
+   "file": "assets/voice/whole/wb4fd6cf9.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "9减2等于7。"
+   ]
+  },
+  {
+   "id": "w38164f28",
+   "key": "九减二等于几",
+   "file": "assets/voice/whole/w38164f28.mp3",
+   "chars": 6,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "9减2等于几"
+   ]
+  },
+  {
+   "id": "wce9e0b06",
+   "key": "九加七等于几",
+   "file": "assets/voice/whole/wce9e0b06.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加7等于几"
+   ]
+  },
+  {
+   "id": "w43a2111a",
+   "key": "九加七等于十六。",
+   "file": "assets/voice/whole/w43a2111a.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加7等于16。"
+   ]
+  },
+  {
+   "id": "w0c8e2030",
+   "key": "九加三等于几",
+   "file": "assets/voice/whole/w0c8e2030.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加3等于几"
+   ]
+  },
+  {
+   "id": "we1d9616d",
+   "key": "九加三等于十二。",
+   "file": "assets/voice/whole/we1d9616d.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加3等于12。"
+   ]
+  },
+  {
+   "id": "wb8e5cd4c",
+   "key": "九加九等于几",
+   "file": "assets/voice/whole/wb8e5cd4c.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加9等于几"
+   ]
+  },
+  {
+   "id": "wf5e5fb1a",
+   "key": "九加九等于十八。",
+   "file": "assets/voice/whole/wf5e5fb1a.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加9等于18。"
+   ]
+  },
+  {
+   "id": "w8197f689",
+   "key": "九加二等于几",
+   "file": "assets/voice/whole/w8197f689.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加2等于几"
+   ]
+  },
+  {
+   "id": "w8e028ae0",
+   "key": "九加二等于十一。",
+   "file": "assets/voice/whole/w8e028ae0.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加2等于11。"
+   ]
+  },
+  {
+   "id": "wc2546401",
+   "key": "九加五等于几",
+   "file": "assets/voice/whole/wc2546401.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加5等于几"
+   ]
+  },
+  {
+   "id": "wa3dd4af7",
+   "key": "九加五等于十四。",
+   "file": "assets/voice/whole/wa3dd4af7.mp3",
+   "chars": 8,
+   "sources": [
+    "couten",
+    "split"
+   ],
+   "raws": [
+    "9加5等于14。"
+   ]
+  },
+  {
+   "id": "w372ba53e",
+   "key": "九加八等于几",
+   "file": "assets/voice/whole/w372ba53e.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加8等于几"
+   ]
+  },
+  {
+   "id": "w331bfcdc",
+   "key": "九加八等于十七。",
+   "file": "assets/voice/whole/w331bfcdc.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加8等于17。"
+   ]
+  },
+  {
+   "id": "w7624c7bc",
+   "key": "九加六等于几",
+   "file": "assets/voice/whole/w7624c7bc.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加6等于几"
+   ]
+  },
+  {
+   "id": "wa0330fd9",
+   "key": "九加六等于十五。",
+   "file": "assets/voice/whole/wa0330fd9.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加6等于15。"
+   ]
+  },
+  {
+   "id": "w60b4178e",
+   "key": "九加四等于几",
+   "file": "assets/voice/whole/w60b4178e.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "9加4等于几"
+   ]
+  },
+  {
+   "id": "w53d621ae",
+   "key": "九加四等于十三。",
+   "file": "assets/voice/whole/w53d621ae.mp3",
+   "chars": 8,
+   "sources": [
+    "couten",
+    "split"
+   ],
+   "raws": [
+    "9加4等于13。"
+   ]
+  },
+  {
+   "id": "we4f45147",
+   "key": "九可以分成七和二。",
+   "file": "assets/voice/whole/we4f45147.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "9可以分成7和2。"
+   ]
+  },
+  {
+   "id": "w63c2d82b",
+   "key": "九可以分成七和几",
+   "file": "assets/voice/whole/w63c2d82b.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "9可以分成7和几"
+   ]
+  },
+  {
+   "id": "w1379b583",
+   "key": "九可以分成八和一。",
+   "file": "assets/voice/whole/w1379b583.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "9可以分成8和1。"
+   ]
+  },
+  {
+   "id": "w39adee73",
+   "key": "九可以分成八和几",
+   "file": "assets/voice/whole/w39adee73.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "9可以分成8和几"
+   ]
+  },
+  {
+   "id": "w6cce0298",
+   "key": "九可以分成六和三。",
+   "file": "assets/voice/whole/w6cce0298.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "9可以分成6和3。"
+   ]
+  },
+  {
+   "id": "w7f314ca5",
+   "key": "九可以分成六和几",
+   "file": "assets/voice/whole/w7f314ca5.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "9可以分成6和几"
+   ]
+  },
+  {
+   "id": "wf3165087",
+   "key": "九可以分成四和五。",
+   "file": "assets/voice/whole/wf3165087.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "9可以分成4和5。"
+   ]
+  },
+  {
+   "id": "w4d2fac03",
+   "key": "九可以分成四和几",
+   "file": "assets/voice/whole/w4d2fac03.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "9可以分成4和几"
+   ]
+  },
+  {
+   "id": "w3aca11f7",
+   "key": "九和五合起来是几",
+   "file": "assets/voice/whole/w3aca11f7.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "9和5合起来是几"
+   ]
+  },
+  {
+   "id": "w5a425520",
+   "key": "九和四合起来是几",
+   "file": "assets/voice/whole/w5a425520.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "9和4合起来是几"
+   ]
+  },
+  {
+   "id": "wbbbb911b",
+   "key": "二加一等于三。",
+   "file": "assets/voice/whole/wbbbb911b.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "2加1等于3。"
+   ]
+  },
+  {
+   "id": "w46633391",
+   "key": "二加三等于五。",
+   "file": "assets/voice/whole/w46633391.mp3",
+   "chars": 7,
+   "sources": [
+    "frog",
+    "split"
+   ],
+   "raws": [
+    "2加3等于5。"
+   ]
+  },
+  {
+   "id": "w0f0f0245",
+   "key": "二加五等于七。",
+   "file": "assets/voice/whole/w0f0f0245.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "2加5等于7。"
+   ]
+  },
+  {
+   "id": "wfb85a8a6",
+   "key": "二加六等于八。",
+   "file": "assets/voice/whole/wfb85a8a6.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "2加6等于8。"
+   ]
+  },
+  {
+   "id": "wa07dd2e1",
+   "key": "二加十一等于十三。",
+   "file": "assets/voice/whole/wa07dd2e1.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "2加11等于13。"
+   ]
+  },
+  {
+   "id": "wab7b2627",
+   "key": "二加十二等于十四。",
+   "file": "assets/voice/whole/wab7b2627.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "2加12等于14。"
+   ]
+  },
+  {
+   "id": "wed6021b0",
+   "key": "二加十等于十二。",
+   "file": "assets/voice/whole/wed6021b0.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "2加10等于12。"
+   ]
+  },
+  {
+   "id": "w6f551c62",
+   "key": "二十减二等于几",
+   "file": "assets/voice/whole/w6f551c62.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "20减2等于几"
+   ]
+  },
+  {
+   "id": "w8aa3b8c8",
+   "key": "二十减二等于十八。",
+   "file": "assets/voice/whole/w8aa3b8c8.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "20减2等于18。"
+   ]
+  },
+  {
+   "id": "w6aa49223",
+   "key": "二和三合起来是几",
+   "file": "assets/voice/whole/w6aa49223.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "2和3合起来是几"
+   ]
+  },
+  {
+   "id": "wda236a47",
+   "key": "二和六合起来是几",
+   "file": "assets/voice/whole/wda236a47.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "2和6合起来是几"
+   ]
+  },
+  {
+   "id": "w6e76a5e3",
+   "key": "二和十一合起来是几",
+   "file": "assets/voice/whole/w6e76a5e3.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "2和11合起来是几"
+   ]
+  },
+  {
+   "id": "we8a1323f",
+   "key": "二和十二合起来是几",
+   "file": "assets/voice/whole/we8a1323f.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "2和12合起来是几"
+   ]
+  },
+  {
+   "id": "w8e2da25b",
+   "key": "二和十合起来是几",
+   "file": "assets/voice/whole/w8e2da25b.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "2和10合起来是几"
+   ]
+  },
+  {
+   "id": "we33edbcc",
+   "key": "五个人，排在最前面，排在最后面，中间有几个人",
+   "file": "assets/voice/whole/we33edbcc.mp3",
+   "chars": 22,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "5个人，排在最前面，排在最后面，中间有几个人"
+   ]
+  },
+  {
+   "id": "w2f313c47",
+   "key": "五加一等于六。",
+   "file": "assets/voice/whole/w2f313c47.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "5加1等于6。"
+   ]
+  },
+  {
+   "id": "wf7ac72a2",
+   "key": "五加七等于十二。",
+   "file": "assets/voice/whole/wf7ac72a2.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5加7等于12。"
+   ]
+  },
+  {
+   "id": "w33f0928a",
+   "key": "五加三等于八。",
+   "file": "assets/voice/whole/w33f0928a.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5加3等于8。"
+   ]
+  },
+  {
+   "id": "w136a08f5",
+   "key": "五加二等于七。",
+   "file": "assets/voice/whole/w136a08f5.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5加2等于7。"
+   ]
+  },
+  {
+   "id": "wadc58143",
+   "key": "五加八等于十三。",
+   "file": "assets/voice/whole/wadc58143.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5加8等于13。"
+   ]
+  },
+  {
+   "id": "w81aa524a",
+   "key": "五加十五等于二十。",
+   "file": "assets/voice/whole/w81aa524a.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5加15等于20。"
+   ]
+  },
+  {
+   "id": "w5e0cea9a",
+   "key": "五加四等于九。",
+   "file": "assets/voice/whole/w5e0cea9a.mp3",
+   "chars": 7,
+   "sources": [
+    "frog",
+    "split"
+   ],
+   "raws": [
+    "5加4等于9。"
+   ]
+  },
+  {
+   "id": "w33239595",
+   "key": "五和七合起来是几",
+   "file": "assets/voice/whole/w33239595.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5和7合起来是几"
+   ]
+  },
+  {
+   "id": "w3b2f99eb",
+   "key": "五和三合起来是几",
+   "file": "assets/voice/whole/w3b2f99eb.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5和3合起来是几"
+   ]
+  },
+  {
+   "id": "w3a62d4aa",
+   "key": "五和二合起来是几",
+   "file": "assets/voice/whole/w3a62d4aa.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5和2合起来是几"
+   ]
+  },
+  {
+   "id": "wd874a84d",
+   "key": "五和八合起来是几",
+   "file": "assets/voice/whole/wd874a84d.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5和8合起来是几"
+   ]
+  },
+  {
+   "id": "w2bc7ae1f",
+   "key": "五和十五合起来是几",
+   "file": "assets/voice/whole/w2bc7ae1f.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5和15合起来是几"
+   ]
+  },
+  {
+   "id": "w41851ffd",
+   "key": "五和四合起来是几",
+   "file": "assets/voice/whole/w41851ffd.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "5和4合起来是几"
+   ]
+  },
+  {
+   "id": "w717a6693",
+   "key": "五边形有五条边。",
+   "file": "assets/voice/whole/w717a6693.mp3",
+   "chars": 8,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "五边形有5条边。"
+   ]
+  },
+  {
+   "id": "w1a348305",
+   "key": "你好呀，今天也要加油哦！",
+   "file": "assets/voice/whole/w1a348305.mp3",
+   "chars": 12,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "你好呀，今天也要加油哦！"
+   ]
+  },
+  {
+   "id": "wbbf82315",
+   "key": "你是我最好的朋友！",
+   "file": "assets/voice/whole/wbbf82315.mp3",
+   "chars": 9,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "你是我最好的朋友！"
+   ]
+  },
+  {
+   "id": "w0f948f81",
+   "key": "全部分对啦！",
+   "file": "assets/voice/whole/w0f948f81.mp3",
+   "chars": 6,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "全部分对啦！"
+   ]
+  },
+  {
+   "id": "wee5635ea",
+   "key": "八",
+   "file": "assets/voice/whole/wee5635ea.mp3",
+   "chars": 1,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8"
+   ]
+  },
+  {
+   "id": "w560db487",
+   "key": "八个人，排在最前面，排在最后面，中间有几个人",
+   "file": "assets/voice/whole/w560db487.mp3",
+   "chars": 22,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "8个人，排在最前面，排在最后面，中间有几个人"
+   ]
+  },
+  {
+   "id": "wbb43e15e",
+   "key": "八加一等于九。",
+   "file": "assets/voice/whole/wbb43e15e.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "8加1等于9。"
+   ]
+  },
+  {
+   "id": "w8c3f00c4",
+   "key": "八加七等于几",
+   "file": "assets/voice/whole/w8c3f00c4.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加7等于几"
+   ]
+  },
+  {
+   "id": "w567b7c41",
+   "key": "八加七等于十五。",
+   "file": "assets/voice/whole/w567b7c41.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加7等于15。"
+   ]
+  },
+  {
+   "id": "w83f67d8a",
+   "key": "八加三等于几",
+   "file": "assets/voice/whole/w83f67d8a.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加3等于几"
+   ]
+  },
+  {
+   "id": "w6bfc6d9f",
+   "key": "八加三等于十一。",
+   "file": "assets/voice/whole/w6bfc6d9f.mp3",
+   "chars": 8,
+   "sources": [
+    "couten",
+    "frog"
+   ],
+   "raws": [
+    "8加3等于11。"
+   ]
+  },
+  {
+   "id": "w885715ce",
+   "key": "八加九等于几",
+   "file": "assets/voice/whole/w885715ce.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加9等于几"
+   ]
+  },
+  {
+   "id": "we135a92c",
+   "key": "八加九等于十七。",
+   "file": "assets/voice/whole/we135a92c.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加9等于17。"
+   ]
+  },
+  {
+   "id": "wb480773e",
+   "key": "八加二等于十。",
+   "file": "assets/voice/whole/wb480773e.mp3",
+   "chars": 7,
+   "sources": [
+    "frog",
+    "split"
+   ],
+   "raws": [
+    "8加2等于10。"
+   ]
+  },
+  {
+   "id": "w7f7b5013",
+   "key": "八加五等于几",
+   "file": "assets/voice/whole/w7f7b5013.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加5等于几"
+   ]
+  },
+  {
+   "id": "wf22918eb",
+   "key": "八加五等于十三。",
+   "file": "assets/voice/whole/wf22918eb.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加5等于13。"
+   ]
+  },
+  {
+   "id": "wedb0eb7c",
+   "key": "八加八等于几",
+   "file": "assets/voice/whole/wedb0eb7c.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加8等于几"
+   ]
+  },
+  {
+   "id": "w01054d2c",
+   "key": "八加八等于十六。",
+   "file": "assets/voice/whole/w01054d2c.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加8等于16。"
+   ]
+  },
+  {
+   "id": "w5b91fafe",
+   "key": "八加六等于几",
+   "file": "assets/voice/whole/w5b91fafe.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加6等于几"
+   ]
+  },
+  {
+   "id": "w82318794",
+   "key": "八加六等于十四。",
+   "file": "assets/voice/whole/w82318794.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加6等于14。"
+   ]
+  },
+  {
+   "id": "wcc1e5e8c",
+   "key": "八加四等于几",
+   "file": "assets/voice/whole/wcc1e5e8c.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "8加4等于几"
+   ]
+  },
+  {
+   "id": "w81543c51",
+   "key": "八加四等于十二。",
+   "file": "assets/voice/whole/w81543c51.mp3",
+   "chars": 8,
+   "sources": [
+    "couten",
+    "frog",
+    "split"
+   ],
+   "raws": [
+    "8加4等于12。"
+   ]
+  },
+  {
+   "id": "we415e18d",
+   "key": "八可以分成一和七。",
+   "file": "assets/voice/whole/we415e18d.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "8可以分成1和7。"
+   ]
+  },
+  {
+   "id": "we92d63c4",
+   "key": "八可以分成一和几",
+   "file": "assets/voice/whole/we92d63c4.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "8可以分成1和几"
+   ]
+  },
+  {
+   "id": "w4233d337",
+   "key": "八可以分成六和二。",
+   "file": "assets/voice/whole/w4233d337.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "8可以分成6和2。"
+   ]
+  },
+  {
+   "id": "wd620313b",
+   "key": "八可以分成六和几",
+   "file": "assets/voice/whole/wd620313b.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "8可以分成6和几"
+   ]
+  },
+  {
+   "id": "w3e2b3815",
+   "key": "八和二合起来是几",
+   "file": "assets/voice/whole/w3e2b3815.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "8和2合起来是几"
+   ]
+  },
+  {
+   "id": "w1ebfb2e2",
+   "key": "八和四合起来是几",
+   "file": "assets/voice/whole/w1ebfb2e2.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "8和4合起来是几"
+   ]
+  },
+  {
+   "id": "wa24949e5",
+   "key": "六个人，排在最前面，排在最后面，中间有几个人",
+   "file": "assets/voice/whole/wa24949e5.mp3",
+   "chars": 22,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "6个人，排在最前面，排在最后面，中间有几个人"
+   ]
+  },
+  {
+   "id": "w2ff6fa3a",
+   "key": "六加一等于七。",
+   "file": "assets/voice/whole/w2ff6fa3a.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "6加1等于7。"
+   ]
+  },
+  {
+   "id": "web908696",
+   "key": "六加七等于几",
+   "file": "assets/voice/whole/web908696.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "6加7等于几"
+   ]
+  },
+  {
+   "id": "w94f2b426",
+   "key": "六加七等于十三。",
+   "file": "assets/voice/whole/w94f2b426.mp3",
+   "chars": 8,
+   "sources": [
+    "couten",
+    "split"
+   ],
+   "raws": [
+    "6加7等于13。"
+   ]
+  },
+  {
+   "id": "w6b867e5f",
+   "key": "六加三等于九。",
+   "file": "assets/voice/whole/w6b867e5f.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "6加3等于9。"
+   ]
+  },
+  {
+   "id": "w397f58ce",
+   "key": "六加二等于八。",
+   "file": "assets/voice/whole/w397f58ce.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "6加2等于8。"
+   ]
+  },
+  {
+   "id": "w408ab231",
+   "key": "六加五等于几",
+   "file": "assets/voice/whole/w408ab231.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "6加5等于几"
+   ]
+  },
+  {
+   "id": "w598266c8",
+   "key": "六加五等于十一。",
+   "file": "assets/voice/whole/w598266c8.mp3",
+   "chars": 8,
+   "sources": [
+    "couten",
+    "frog"
+   ],
+   "raws": [
+    "6加5等于11。"
+   ]
+  },
+  {
+   "id": "w08baa30e",
+   "key": "六加八等于几",
+   "file": "assets/voice/whole/w08baa30e.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "6加8等于几"
+   ]
+  },
+  {
+   "id": "w4d2f6a84",
+   "key": "六加八等于十四。",
+   "file": "assets/voice/whole/w4d2f6a84.mp3",
+   "chars": 8,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "6加8等于14。"
+   ]
+  },
+  {
+   "id": "wd4051f4c",
+   "key": "六加六等于几",
+   "file": "assets/voice/whole/wd4051f4c.mp3",
+   "chars": 6,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "6加6等于几"
+   ]
+  },
+  {
+   "id": "w4e004e11",
+   "key": "六加六等于十二。",
+   "file": "assets/voice/whole/w4e004e11.mp3",
+   "chars": 8,
+   "sources": [
+    "couten",
+    "frog"
+   ],
+   "raws": [
+    "6加6等于12。"
+   ]
+  },
+  {
+   "id": "w60fc7cd2",
+   "key": "六可以分成二和几",
+   "file": "assets/voice/whole/w60fc7cd2.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "6可以分成2和几"
+   ]
+  },
+  {
+   "id": "w2a2826bf",
+   "key": "六可以分成二和四。",
+   "file": "assets/voice/whole/w2a2826bf.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "6可以分成2和4。"
+   ]
+  },
+  {
+   "id": "w0654f528",
+   "key": "六和七合起来是几",
+   "file": "assets/voice/whole/w0654f528.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "6和7合起来是几"
+   ]
+  },
+  {
+   "id": "we44d8516",
+   "key": "六和三合起来是几",
+   "file": "assets/voice/whole/we44d8516.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "6和3合起来是几"
+   ]
+  },
+  {
+   "id": "w1b7dd0cf",
+   "key": "六和二合起来是几",
+   "file": "assets/voice/whole/w1b7dd0cf.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "6和2合起来是几"
+   ]
+  },
+  {
+   "id": "w663e18c3",
+   "key": "六边形有六条边。",
+   "file": "assets/voice/whole/w663e18c3.mp3",
+   "chars": 8,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "六边形有6条边。"
+   ]
+  },
+  {
+   "id": "wef374bf0",
+   "key": "凑成十，七分成一和六，十加六等于几",
+   "file": "assets/voice/whole/wef374bf0.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，7分成1和6，10加6等于几"
+   ]
+  },
+  {
+   "id": "w1e41dc05",
+   "key": "凑成十，七分成三和四，十加四等于几",
+   "file": "assets/voice/whole/w1e41dc05.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，7分成3和4，10加4等于几"
+   ]
+  },
+  {
+   "id": "w35cf77d4",
+   "key": "凑成十，七分成二和五，十加五等于几",
+   "file": "assets/voice/whole/w35cf77d4.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，7分成2和5，10加5等于几"
+   ]
+  },
+  {
+   "id": "w5f8d8d13",
+   "key": "凑成十，七分成四和三，十加三等于几",
+   "file": "assets/voice/whole/w5f8d8d13.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，7分成4和3，10加3等于几"
+   ]
+  },
+  {
+   "id": "w03ba8342",
+   "key": "凑成十，三分成一和二，十加二等于几",
+   "file": "assets/voice/whole/w03ba8342.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，3分成1和2，10加2等于几"
+   ]
+  },
+  {
+   "id": "wf7f876ae",
+   "key": "凑成十，三分成二和一，十加一等于几",
+   "file": "assets/voice/whole/wf7f876ae.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，3分成2和1，10加1等于几"
+   ]
+  },
+  {
+   "id": "w16a29d16",
+   "key": "凑成十，九分成一和八，十加八等于几",
+   "file": "assets/voice/whole/w16a29d16.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，9分成1和8，10加8等于几"
+   ]
+  },
+  {
+   "id": "w933dedda",
+   "key": "凑成十，九分成二和七，十加七等于几",
+   "file": "assets/voice/whole/w933dedda.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，9分成2和7，10加7等于几"
+   ]
+  },
+  {
+   "id": "wfebce23d",
+   "key": "凑成十，二分成一和一，十加一等于几",
+   "file": "assets/voice/whole/wfebce23d.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，2分成1和1，10加1等于几"
+   ]
+  },
+  {
+   "id": "w8ce3125d",
+   "key": "凑成十，五分成一和四，十加四等于几",
+   "file": "assets/voice/whole/w8ce3125d.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，5分成1和4，10加4等于几"
+   ]
+  },
+  {
+   "id": "w01003c58",
+   "key": "凑成十，五分成三和二，十加二等于几",
+   "file": "assets/voice/whole/w01003c58.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，5分成3和2，10加2等于几"
+   ]
+  },
+  {
+   "id": "wd8e5d6e9",
+   "key": "凑成十，五分成二和三，十加三等于几",
+   "file": "assets/voice/whole/wd8e5d6e9.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，5分成2和3，10加3等于几"
+   ]
+  },
+  {
+   "id": "wd61da946",
+   "key": "凑成十，五分成四和一，十加一等于几",
+   "file": "assets/voice/whole/wd61da946.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，5分成4和1，10加1等于几"
+   ]
+  },
+  {
+   "id": "w0822fd68",
+   "key": "凑成十，八分成一和七，十加七等于几",
+   "file": "assets/voice/whole/w0822fd68.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，8分成1和7，10加7等于几"
+   ]
+  },
+  {
+   "id": "w9a3d9de5",
+   "key": "凑成十，八分成三和五，十加五等于几",
+   "file": "assets/voice/whole/w9a3d9de5.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，8分成3和5，10加5等于几"
+   ]
+  },
+  {
+   "id": "w317e282c",
+   "key": "凑成十，八分成二和六，十加六等于几",
+   "file": "assets/voice/whole/w317e282c.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，8分成2和6，10加6等于几"
+   ]
+  },
+  {
+   "id": "w3611dc93",
+   "key": "凑成十，八分成四和四，十加四等于几",
+   "file": "assets/voice/whole/w3611dc93.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，8分成4和4，10加4等于几"
+   ]
+  },
+  {
+   "id": "wcc255bee",
+   "key": "凑成十，六分成一和五，十加五等于几",
+   "file": "assets/voice/whole/wcc255bee.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，6分成1和5，10加5等于几"
+   ]
+  },
+  {
+   "id": "w84d44763",
+   "key": "凑成十，六分成三和三，十加三等于几",
+   "file": "assets/voice/whole/w84d44763.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，6分成3和3，10加3等于几"
+   ]
+  },
+  {
+   "id": "wd14058ca",
+   "key": "凑成十，六分成二和四，十加四等于几",
+   "file": "assets/voice/whole/wd14058ca.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，6分成2和4，10加4等于几"
+   ]
+  },
+  {
+   "id": "w963c823d",
+   "key": "凑成十，六分成四和二，十加二等于几",
+   "file": "assets/voice/whole/w963c823d.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，6分成4和2，10加2等于几"
+   ]
+  },
+  {
+   "id": "wb73bb888",
+   "key": "凑成十，四分成一和三，十加三等于几",
+   "file": "assets/voice/whole/wb73bb888.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，4分成1和3，10加3等于几"
+   ]
+  },
+  {
+   "id": "w02917855",
+   "key": "凑成十，四分成三和一，十加一等于几",
+   "file": "assets/voice/whole/w02917855.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，4分成3和1，10加1等于几"
+   ]
+  },
+  {
+   "id": "w7e0fe65c",
+   "key": "凑成十，四分成二和二，十加二等于几",
+   "file": "assets/voice/whole/w7e0fe65c.mp3",
+   "chars": 17,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "凑成十，4分成2和2，10加2等于几"
+   ]
+  },
+  {
+   "id": "w3d2b94bc",
+   "key": "前面有一个人，后面有一个人，这一队一共有几个人",
+   "file": "assets/voice/whole/w3d2b94bc.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有1个人，后面有1个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "wd3280fe0",
+   "key": "前面有一个人，后面有两个人，这一队一共有几个人",
+   "file": "assets/voice/whole/wd3280fe0.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有1个人，后面有2个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "we4b15acd",
+   "key": "前面有三个人，后面有一个人，这一队一共有几个人",
+   "file": "assets/voice/whole/we4b15acd.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有3个人，后面有1个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "w24663636",
+   "key": "前面有三个人，后面有三个人，这一队一共有几个人",
+   "file": "assets/voice/whole/w24663636.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有3个人，后面有3个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "w0dacfef1",
+   "key": "前面有三个人，后面有两个人，这一队一共有几个人",
+   "file": "assets/voice/whole/w0dacfef1.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有3个人，后面有2个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "w4bd3da81",
+   "key": "前面有三个人，后面有五个人，这一队一共有几个人",
+   "file": "assets/voice/whole/w4bd3da81.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有3个人，后面有5个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "wce13f61a",
+   "key": "前面有三个人，后面有六个人，这一队一共有几个人",
+   "file": "assets/voice/whole/wce13f61a.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有3个人，后面有6个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "wb257e898",
+   "key": "前面有两个人，后面有一个人，这一队一共有几个人",
+   "file": "assets/voice/whole/wb257e898.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有2个人，后面有1个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "w9911b4f7",
+   "key": "前面有两个人，后面有三个人，这一队一共有几个人",
+   "file": "assets/voice/whole/w9911b4f7.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有2个人，后面有3个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "w63cdd0f4",
+   "key": "前面有两个人，后面有两个人，这一队一共有几个人",
+   "file": "assets/voice/whole/w63cdd0f4.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有2个人，后面有2个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "wd5da0fc3",
+   "key": "前面有两个人，后面有六个人，这一队一共有几个人",
+   "file": "assets/voice/whole/wd5da0fc3.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有2个人，后面有6个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "w73f4bee1",
+   "key": "前面有两个人，后面有四个人，这一队一共有几个人",
+   "file": "assets/voice/whole/w73f4bee1.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有2个人，后面有4个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "wed133da7",
+   "key": "前面有五个人，后面有三个人，这一队一共有几个人",
+   "file": "assets/voice/whole/wed133da7.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有5个人，后面有3个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "wb9bc79f1",
+   "key": "前面有五个人，后面有四个人，这一队一共有几个人",
+   "file": "assets/voice/whole/wb9bc79f1.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有5个人，后面有4个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "w20d3e6f4",
+   "key": "前面有四个人，后面有三个人，这一队一共有几个人",
+   "file": "assets/voice/whole/w20d3e6f4.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有4个人，后面有3个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "w68e60af7",
+   "key": "前面有四个人，后面有两个人，这一队一共有几个人",
+   "file": "assets/voice/whole/w68e60af7.mp3",
+   "chars": 23,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "前面有4个人，后面有2个人，这一队一共有几个人"
+   ]
+  },
+  {
+   "id": "wf795979d",
+   "key": "十一减六等于五。",
+   "file": "assets/voice/whole/wf795979d.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "11减6等于5。"
+   ]
+  },
+  {
+   "id": "w54928931",
+   "key": "十一减六等于几",
+   "file": "assets/voice/whole/w54928931.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "11减6等于几"
+   ]
+  },
+  {
+   "id": "w49260131",
+   "key": "十一加二等于十三。",
+   "file": "assets/voice/whole/w49260131.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "11加2等于13。"
+   ]
+  },
+  {
+   "id": "w92d6617d",
+   "key": "十一加五等于十六。",
+   "file": "assets/voice/whole/w92d6617d.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "11加5等于16。"
+   ]
+  },
+  {
+   "id": "w194dbb36",
+   "key": "十一加六等于十七。",
+   "file": "assets/voice/whole/w194dbb36.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "11加6等于17。"
+   ]
+  },
+  {
+   "id": "wea6ede0b",
+   "key": "十一加四等于十五。",
+   "file": "assets/voice/whole/wea6ede0b.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "11加4等于15。"
+   ]
+  },
+  {
+   "id": "w93ad569d",
+   "key": "十一可以分成五和六。",
+   "file": "assets/voice/whole/w93ad569d.mp3",
+   "chars": 10,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "11可以分成5和6。"
+   ]
+  },
+  {
+   "id": "w30a03716",
+   "key": "十一可以分成五和几",
+   "file": "assets/voice/whole/w30a03716.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "11可以分成5和几"
+   ]
+  },
+  {
+   "id": "wff8000bc",
+   "key": "十七减七等于几",
+   "file": "assets/voice/whole/wff8000bc.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "17减7等于几"
+   ]
+  },
+  {
+   "id": "wdaa3b9d7",
+   "key": "十七减七等于十。",
+   "file": "assets/voice/whole/wdaa3b9d7.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "17减7等于10。"
+   ]
+  },
+  {
+   "id": "w519b99d8",
+   "key": "十三减三等于几",
+   "file": "assets/voice/whole/w519b99d8.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "13减3等于几"
+   ]
+  },
+  {
+   "id": "w37e360eb",
+   "key": "十三减三等于十。",
+   "file": "assets/voice/whole/w37e360eb.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "13减3等于10。"
+   ]
+  },
+  {
+   "id": "w8dacd074",
+   "key": "十三减九等于几",
+   "file": "assets/voice/whole/w8dacd074.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "13减9等于几"
+   ]
+  },
+  {
+   "id": "w923df505",
+   "key": "十三减九等于四。",
+   "file": "assets/voice/whole/w923df505.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "13减9等于4。"
+   ]
+  },
+  {
+   "id": "w0b6b60ed",
+   "key": "十三减六等于七。",
+   "file": "assets/voice/whole/w0b6b60ed.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "13减6等于7。"
+   ]
+  },
+  {
+   "id": "w2e5ec4a4",
+   "key": "十三减六等于几",
+   "file": "assets/voice/whole/w2e5ec4a4.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "13减6等于几"
+   ]
+  },
+  {
+   "id": "wb3a31309",
+   "key": "十三加三等于十六。",
+   "file": "assets/voice/whole/wb3a31309.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "13加3等于16。"
+   ]
+  },
+  {
+   "id": "wb7011585",
+   "key": "十三加二等于十五。",
+   "file": "assets/voice/whole/wb7011585.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "13加2等于15。"
+   ]
+  },
+  {
+   "id": "we5667525",
+   "key": "十三加四等于十七。",
+   "file": "assets/voice/whole/we5667525.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "13加4等于17。"
+   ]
+  },
+  {
+   "id": "w20c2c491",
+   "key": "十三可以分成七和六。",
+   "file": "assets/voice/whole/w20c2c491.mp3",
+   "chars": 10,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "13可以分成7和6。"
+   ]
+  },
+  {
+   "id": "wea7eff9a",
+   "key": "十三可以分成七和几",
+   "file": "assets/voice/whole/wea7eff9a.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "13可以分成7和几"
+   ]
+  },
+  {
+   "id": "w73a9fabc",
+   "key": "十三可以分成五和八。",
+   "file": "assets/voice/whole/w73a9fabc.mp3",
+   "chars": 10,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "13可以分成5和8。"
+   ]
+  },
+  {
+   "id": "w6c13d15b",
+   "key": "十三可以分成五和几",
+   "file": "assets/voice/whole/w6c13d15b.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "13可以分成5和几"
+   ]
+  },
+  {
+   "id": "w57417fec",
+   "key": "十三可以分成八和五。",
+   "file": "assets/voice/whole/w57417fec.mp3",
+   "chars": 10,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "13可以分成8和5。"
+   ]
+  },
+  {
+   "id": "wfe973602",
+   "key": "十三可以分成八和几",
+   "file": "assets/voice/whole/wfe973602.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "13可以分成8和几"
+   ]
+  },
+  {
+   "id": "webefd4a9",
+   "key": "十个人，排在最前面，排在最后面，中间有几个人",
+   "file": "assets/voice/whole/webefd4a9.mp3",
+   "chars": 22,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "10个人，排在最前面，排在最后面，中间有几个人"
+   ]
+  },
+  {
+   "id": "wcf337a78",
+   "key": "十二减三等于九。",
+   "file": "assets/voice/whole/wcf337a78.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "12减3等于9。"
+   ]
+  },
+  {
+   "id": "wff030fa9",
+   "key": "十二减三等于几",
+   "file": "assets/voice/whole/wff030fa9.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "12减3等于几"
+   ]
+  },
+  {
+   "id": "w8fbf28d0",
+   "key": "十二减二等于几",
+   "file": "assets/voice/whole/w8fbf28d0.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "12减2等于几"
+   ]
+  },
+  {
+   "id": "w81713713",
+   "key": "十二减二等于十。",
+   "file": "assets/voice/whole/w81713713.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "12减2等于10。"
+   ]
+  },
+  {
+   "id": "wcf685f62",
+   "key": "十二加七等于十九。",
+   "file": "assets/voice/whole/wcf685f62.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "12加7等于19。"
+   ]
+  },
+  {
+   "id": "w6300d177",
+   "key": "十二加五等于十七。",
+   "file": "assets/voice/whole/w6300d177.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "12加5等于17。"
+   ]
+  },
+  {
+   "id": "w73de65b9",
+   "key": "十二加八等于二十。",
+   "file": "assets/voice/whole/w73de65b9.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "12加8等于20。"
+   ]
+  },
+  {
+   "id": "wf3bda2b7",
+   "key": "十二可以分成七和五。",
+   "file": "assets/voice/whole/wf3bda2b7.mp3",
+   "chars": 10,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "12可以分成7和5。"
+   ]
+  },
+  {
+   "id": "wc9a235f3",
+   "key": "十二可以分成七和几",
+   "file": "assets/voice/whole/wc9a235f3.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "12可以分成7和几"
+   ]
+  },
+  {
+   "id": "w6c0fb461",
+   "key": "十五减三等于几",
+   "file": "assets/voice/whole/w6c0fb461.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "15减3等于几"
+   ]
+  },
+  {
+   "id": "w36b6170c",
+   "key": "十五减三等于十二。",
+   "file": "assets/voice/whole/w36b6170c.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "15减3等于12。"
+   ]
+  },
+  {
+   "id": "wd60581ff",
+   "key": "十五减四等于几",
+   "file": "assets/voice/whole/wd60581ff.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "15减4等于几"
+   ]
+  },
+  {
+   "id": "wf2efef92",
+   "key": "十五减四等于十一。",
+   "file": "assets/voice/whole/wf2efef92.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "15减4等于11。"
+   ]
+  },
+  {
+   "id": "w69689462",
+   "key": "十五加四等于十九。",
+   "file": "assets/voice/whole/w69689462.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "15加4等于19。"
+   ]
+  },
+  {
+   "id": "w50dcc6c4",
+   "key": "十五可以分成九和六。",
+   "file": "assets/voice/whole/w50dcc6c4.mp3",
+   "chars": 10,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "15可以分成9和6。"
+   ]
+  },
+  {
+   "id": "wcae91d75",
+   "key": "十五可以分成九和几",
+   "file": "assets/voice/whole/wcae91d75.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "15可以分成9和几"
+   ]
+  },
+  {
+   "id": "w2aa9ada4",
+   "key": "十八减七等于几",
+   "file": "assets/voice/whole/w2aa9ada4.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "18减7等于几"
+   ]
+  },
+  {
+   "id": "w807db595",
+   "key": "十八减七等于十一。",
+   "file": "assets/voice/whole/w807db595.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "18减7等于11。"
+   ]
+  },
+  {
+   "id": "wbc135e1c",
+   "key": "十八减八等于几",
+   "file": "assets/voice/whole/wbc135e1c.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "18减8等于几"
+   ]
+  },
+  {
+   "id": "w8bb2b9b7",
+   "key": "十八减八等于十。",
+   "file": "assets/voice/whole/w8bb2b9b7.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "18减8等于10。"
+   ]
+  },
+  {
+   "id": "wd78ed68e",
+   "key": "十八可以分成三和几",
+   "file": "assets/voice/whole/wd78ed68e.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "18可以分成3和几"
+   ]
+  },
+  {
+   "id": "wf8f3fe37",
+   "key": "十八可以分成三和十五。",
+   "file": "assets/voice/whole/wf8f3fe37.mp3",
+   "chars": 11,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "18可以分成3和15。"
+   ]
+  },
+  {
+   "id": "wb293969b",
+   "key": "十八可以分成十和八。",
+   "file": "assets/voice/whole/wb293969b.mp3",
+   "chars": 10,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "18可以分成10和8。"
+   ]
+  },
+  {
+   "id": "wa9d09756",
+   "key": "十八可以分成十和几",
+   "file": "assets/voice/whole/wa9d09756.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "18可以分成10和几"
+   ]
+  },
+  {
+   "id": "w0a0c3427",
+   "key": "十六可以分成二和几",
+   "file": "assets/voice/whole/w0a0c3427.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "16可以分成2和几"
+   ]
+  },
+  {
+   "id": "w789cdbed",
+   "key": "十六可以分成二和十四。",
+   "file": "assets/voice/whole/w789cdbed.mp3",
+   "chars": 11,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "16可以分成2和14。"
+   ]
+  },
+  {
+   "id": "wda1d62b0",
+   "key": "十加一等于十一。",
+   "file": "assets/voice/whole/wda1d62b0.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "10加1等于11。"
+   ]
+  },
+  {
+   "id": "w9e6a24a0",
+   "key": "十加六等于十六。",
+   "file": "assets/voice/whole/w9e6a24a0.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "10加6等于16。"
+   ]
+  },
+  {
+   "id": "wfd54995b",
+   "key": "十加十等于二十。",
+   "file": "assets/voice/whole/wfd54995b.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "10加10等于20。"
+   ]
+  },
+  {
+   "id": "w13cd2e88",
+   "key": "十加四等于十四。",
+   "file": "assets/voice/whole/w13cd2e88.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "10加4等于14。"
+   ]
+  },
+  {
+   "id": "w5617a091",
+   "key": "十可以分成一和九。",
+   "file": "assets/voice/whole/w5617a091.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "10可以分成1和9。"
+   ]
+  },
+  {
+   "id": "w9f6d710a",
+   "key": "十可以分成一和几",
+   "file": "assets/voice/whole/w9f6d710a.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "10可以分成1和几"
+   ]
+  },
+  {
+   "id": "wcc718b5a",
+   "key": "十可以分成七和三。",
+   "file": "assets/voice/whole/wcc718b5a.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "10可以分成7和3。"
+   ]
+  },
+  {
+   "id": "w67b48347",
+   "key": "十可以分成七和几",
+   "file": "assets/voice/whole/w67b48347.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "10可以分成7和几"
+   ]
+  },
+  {
+   "id": "wfb1395ee",
+   "key": "十可以分成四和六。",
+   "file": "assets/voice/whole/wfb1395ee.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "10可以分成4和6。"
+   ]
+  },
+  {
+   "id": "w58b600df",
+   "key": "十可以分成四和几",
+   "file": "assets/voice/whole/w58b600df.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "10可以分成4和几"
+   ]
+  },
+  {
+   "id": "w20740aba",
+   "key": "十和十合起来是几",
+   "file": "assets/voice/whole/w20740aba.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "10和10合起来是几"
+   ]
+  },
+  {
+   "id": "wad616833",
+   "key": "十四减六等于八。",
+   "file": "assets/voice/whole/wad616833.mp3",
+   "chars": 8,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "14减6等于8。"
+   ]
+  },
+  {
+   "id": "w70bc6a8e",
+   "key": "十四减六等于几",
+   "file": "assets/voice/whole/w70bc6a8e.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "14减6等于几"
+   ]
+  },
+  {
+   "id": "w898ddd03",
+   "key": "十四加一等于十五。",
+   "file": "assets/voice/whole/w898ddd03.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "14加1等于15。"
+   ]
+  },
+  {
+   "id": "wb9f853b5",
+   "key": "十四加三等于十七。",
+   "file": "assets/voice/whole/wb9f853b5.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "14加3等于17。"
+   ]
+  },
+  {
+   "id": "wca91e948",
+   "key": "十四加六等于二十。",
+   "file": "assets/voice/whole/wca91e948.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "14加6等于20。"
+   ]
+  },
+  {
+   "id": "wca09ac7f",
+   "key": "十四加四等于十八。",
+   "file": "assets/voice/whole/wca09ac7f.mp3",
+   "chars": 9,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "14加4等于18。"
+   ]
+  },
+  {
+   "id": "we15ecfd4",
+   "key": "十四可以分成九和五。",
+   "file": "assets/voice/whole/we15ecfd4.mp3",
+   "chars": 10,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "14可以分成9和5。"
+   ]
+  },
+  {
+   "id": "we0e660ba",
+   "key": "十四可以分成九和几",
+   "file": "assets/voice/whole/we0e660ba.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "14可以分成9和几"
+   ]
+  },
+  {
+   "id": "w16336a9f",
+   "key": "十四可以分成八和六。",
+   "file": "assets/voice/whole/w16336a9f.mp3",
+   "chars": 10,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "14可以分成8和6。"
+   ]
+  },
+  {
+   "id": "w70571c50",
+   "key": "十四可以分成八和几",
+   "file": "assets/voice/whole/w70571c50.mp3",
+   "chars": 9,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "14可以分成8和几"
+   ]
+  },
+  {
+   "id": "w87d02d4d",
+   "key": "十四可以分成十一和三。",
+   "file": "assets/voice/whole/w87d02d4d.mp3",
+   "chars": 11,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "14可以分成11和3。"
+   ]
+  },
+  {
+   "id": "we9d37d12",
+   "key": "十四可以分成十一和几",
+   "file": "assets/voice/whole/we9d37d12.mp3",
+   "chars": 10,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "14可以分成11和几"
+   ]
+  },
+  {
+   "id": "wf08aaff4",
+   "key": "向右游、向右游、向左游、向右游、向右游、向左游，向哪边游",
+   "file": "assets/voice/whole/wf08aaff4.mp3",
+   "chars": 28,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "向右游、向右游、向左游、向右游、向右游、向左游，向哪边游"
+   ]
+  },
+  {
+   "id": "w778da6af",
+   "key": "向右游、向左游、向右游、向左游、向右游，向哪边游",
+   "file": "assets/voice/whole/w778da6af.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "向右游、向左游、向右游、向左游、向右游，向哪边游"
+   ]
+  },
+  {
+   "id": "w7bebe034",
+   "key": "向右游、向左游、向右游、向左游，向哪边游",
+   "file": "assets/voice/whole/w7bebe034.mp3",
+   "chars": 20,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "向右游、向左游、向右游、向左游，向哪边游"
+   ]
+  },
+  {
+   "id": "w6bcfe728",
+   "key": "向右游、向左游、向左游、向右游、向左游、向左游，向哪边游",
+   "file": "assets/voice/whole/w6bcfe728.mp3",
+   "chars": 28,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "向右游、向左游、向左游、向右游、向左游、向左游，向哪边游"
+   ]
+  },
+  {
+   "id": "w5e3c2334",
+   "key": "向左游、向右游、向右游、向左游、向右游、向右游，向哪边游",
+   "file": "assets/voice/whole/w5e3c2334.mp3",
+   "chars": 28,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "向左游、向右游、向右游、向左游、向右游、向右游，向哪边游"
+   ]
+  },
+  {
+   "id": "w7a560b20",
+   "key": "向左游、向右游、向左游、向右游、向左游，向哪边游",
+   "file": "assets/voice/whole/w7a560b20.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "向左游、向右游、向左游、向右游、向左游，向哪边游"
+   ]
+  },
+  {
+   "id": "wca92a774",
+   "key": "向左游、向右游、向左游、向右游，向哪边游",
+   "file": "assets/voice/whole/wca92a774.mp3",
+   "chars": 20,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "向左游、向右游、向左游、向右游，向哪边游"
+   ]
+  },
+  {
+   "id": "wa7a760e8",
+   "key": "向左游、向左游、向右游、向左游、向左游、向右游，向哪边游",
+   "file": "assets/voice/whole/wa7a760e8.mp3",
+   "chars": 28,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "向左游、向左游、向右游、向左游、向左游、向右游，向哪边游"
+   ]
+  },
+  {
+   "id": "we6c2b358",
+   "key": "和我一起加油吧！",
+   "file": "assets/voice/whole/we6c2b358.mp3",
+   "chars": 8,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "和我一起加油吧！"
+   ]
+  },
+  {
+   "id": "w686a06e9",
+   "key": "哇，我长大啦，变成大星星啦！",
+   "file": "assets/voice/whole/w686a06e9.mp3",
+   "chars": 14,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "哇，我长大啦，变成大星星啦！"
+   ]
+  },
+  {
+   "id": "w855a0eba",
+   "key": "哪个有圆圆的面",
+   "file": "assets/voice/whole/w855a0eba.mp3",
+   "chars": 7,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "哪个有圆圆的面"
+   ]
+  },
+  {
+   "id": "wacc1f54a",
+   "key": "哪个能滚动",
+   "file": "assets/voice/whole/wacc1f54a.mp3",
+   "chars": 5,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "哪个能滚动"
+   ]
+  },
+  {
+   "id": "waa53a817",
+   "key": "四个人，排在最前面，排在最后面，中间有几个人",
+   "file": "assets/voice/whole/waa53a817.mp3",
+   "chars": 22,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "4个人，排在最前面，排在最后面，中间有几个人"
+   ]
+  },
+  {
+   "id": "w552213a3",
+   "key": "四加一等于五。",
+   "file": "assets/voice/whole/w552213a3.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "4加1等于5。"
+   ]
+  },
+  {
+   "id": "we3c751df",
+   "key": "四加三等于七。",
+   "file": "assets/voice/whole/we3c751df.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "4加3等于7。"
+   ]
+  },
+  {
+   "id": "wff85c8d2",
+   "key": "四加五等于九。",
+   "file": "assets/voice/whole/wff85c8d2.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "4加5等于9。"
+   ]
+  },
+  {
+   "id": "wf736ccd9",
+   "key": "四加六等于十。",
+   "file": "assets/voice/whole/wf736ccd9.mp3",
+   "chars": 7,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "4加6等于10。"
+   ]
+  },
+  {
+   "id": "w43cfd51c",
+   "key": "四和三合起来是几",
+   "file": "assets/voice/whole/w43cfd51c.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "4和3合起来是几"
+   ]
+  },
+  {
+   "id": "wbe307698",
+   "key": "四和六合起来是几",
+   "file": "assets/voice/whole/wbe307698.mp3",
+   "chars": 8,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "4和6合起来是几"
+   ]
+  },
+  {
+   "id": "wd12faec6",
+   "key": "圆台有圆圆的面。",
+   "file": "assets/voice/whole/wd12faec6.mp3",
+   "chars": 8,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "圆台有圆圆的面。"
+   ]
+  },
+  {
+   "id": "w9964d32d",
+   "key": "圆柱有圆圆的面。",
+   "file": "assets/voice/whole/w9964d32d.mp3",
+   "chars": 8,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "圆柱有圆圆的面。"
+   ]
+  },
+  {
+   "id": "w3cf74415",
+   "key": "圆柱能滚动。",
+   "file": "assets/voice/whole/w3cf74415.mp3",
+   "chars": 6,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "圆柱能滚动。"
+   ]
+  },
+  {
+   "id": "wacb2cff1",
+   "key": "圆锥有圆圆的面。",
+   "file": "assets/voice/whole/wacb2cff1.mp3",
+   "chars": 8,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "圆锥有圆圆的面。"
+   ]
+  },
+  {
+   "id": "w5a5e9320",
+   "key": "太厉害了！",
+   "file": "assets/voice/whole/w5a5e9320.mp3",
+   "chars": 5,
+   "sources": [
+    "praise"
+   ],
+   "raws": [
+    "太厉害了！"
+   ]
+  },
+  {
+   "id": "w3732cab4",
+   "key": "太阳、太阳、星星、太阳、太阳、星星，下一个是什么",
+   "file": "assets/voice/whole/w3732cab4.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "太阳、太阳、星星、太阳、太阳、星星，下一个是什么"
+   ]
+  },
+  {
+   "id": "w062c9cdc",
+   "key": "太阳、太阳、月亮、太阳、太阳、月亮，下一个是什么",
+   "file": "assets/voice/whole/w062c9cdc.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "太阳、太阳、月亮、太阳、太阳、月亮，下一个是什么"
+   ]
+  },
+  {
+   "id": "w0133cbba",
+   "key": "太阳、星星、太阳、星星、太阳，下一个是什么",
+   "file": "assets/voice/whole/w0133cbba.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "太阳、星星、太阳、星星、太阳，下一个是什么"
+   ]
+  },
+  {
+   "id": "wc15228fa",
+   "key": "太阳、月亮、星星、太阳、月亮、星星，下一个是什么",
+   "file": "assets/voice/whole/wc15228fa.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "太阳、月亮、星星、太阳、月亮、星星，下一个是什么"
+   ]
+  },
+  {
+   "id": "w9d7918de",
+   "key": "好样的！",
+   "file": "assets/voice/whole/w9d7918de.mp3",
+   "chars": 4,
+   "sources": [
+    "praise"
+   ],
+   "raws": [
+    "好样的！"
+   ]
+  },
+  {
+   "id": "wc4220619",
+   "key": "小侦探，这个立体图形叫什么名字？",
+   "file": "assets/voice/whole/wc4220619.mp3",
+   "chars": 16,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "小侦探，这个立体图形叫什么名字？"
+   ]
+  },
+  {
+   "id": "wd24dc19a",
+   "key": "小兔最矮。",
+   "file": "assets/voice/whole/wd24dc19a.mp3",
+   "chars": 5,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小兔最矮。"
+   ]
+  },
+  {
+   "id": "w62207a0c",
+   "key": "小兔最高。",
+   "file": "assets/voice/whole/w62207a0c.mp3",
+   "chars": 5,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小兔最高。"
+   ]
+  },
+  {
+   "id": "w926539f3",
+   "key": "小兔比小熊高，小熊比小狗高，谁最高",
+   "file": "assets/voice/whole/w926539f3.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小兔比小熊高，小熊比小狗高，谁最高"
+   ]
+  },
+  {
+   "id": "w31cfe6c9",
+   "key": "小兔比小熊高，小熊比小猫高，谁最矮",
+   "file": "assets/voice/whole/w31cfe6c9.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小兔比小熊高，小熊比小猫高，谁最矮"
+   ]
+  },
+  {
+   "id": "w051bc75f",
+   "key": "小兔比小熊高，小熊比小猫高，谁最高",
+   "file": "assets/voice/whole/w051bc75f.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小兔比小熊高，小熊比小猫高，谁最高"
+   ]
+  },
+  {
+   "id": "wa4c3b771",
+   "key": "小兔比小熊高，小狗比小兔高，谁最矮",
+   "file": "assets/voice/whole/wa4c3b771.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小兔比小熊高，小狗比小兔高，谁最矮"
+   ]
+  },
+  {
+   "id": "wbc9128a0",
+   "key": "小兔比小狗高，小狗比小熊高，谁最矮",
+   "file": "assets/voice/whole/wbc9128a0.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小兔比小狗高，小狗比小熊高，谁最矮"
+   ]
+  },
+  {
+   "id": "w5ab7ecb5",
+   "key": "小兔比小猫高，小猫比小狗高，谁最矮",
+   "file": "assets/voice/whole/w5ab7ecb5.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小兔比小猫高，小猫比小狗高，谁最矮"
+   ]
+  },
+  {
+   "id": "wbabd4ae4",
+   "key": "小熊最矮。",
+   "file": "assets/voice/whole/wbabd4ae4.mp3",
+   "chars": 5,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小熊最矮。"
+   ]
+  },
+  {
+   "id": "w932a3752",
+   "key": "小熊最高。",
+   "file": "assets/voice/whole/w932a3752.mp3",
+   "chars": 5,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小熊最高。"
+   ]
+  },
+  {
+   "id": "w1319d833",
+   "key": "小熊比小兔高，小狗比小熊高，谁最矮",
+   "file": "assets/voice/whole/w1319d833.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小熊比小兔高，小狗比小熊高，谁最矮"
+   ]
+  },
+  {
+   "id": "w490f6626",
+   "key": "小熊比小猫高，小猫比小兔高，谁最高",
+   "file": "assets/voice/whole/w490f6626.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小熊比小猫高，小猫比小兔高，谁最高"
+   ]
+  },
+  {
+   "id": "w2c1ca735",
+   "key": "小熊比小猫高，小猫比小狗高，谁最高",
+   "file": "assets/voice/whole/w2c1ca735.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小熊比小猫高，小猫比小狗高，谁最高"
+   ]
+  },
+  {
+   "id": "wd4f49cfd",
+   "key": "小狗最矮。",
+   "file": "assets/voice/whole/wd4f49cfd.mp3",
+   "chars": 5,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小狗最矮。"
+   ]
+  },
+  {
+   "id": "w2b19e217",
+   "key": "小狗比小兔高，小猫比小狗高，谁最矮",
+   "file": "assets/voice/whole/w2b19e217.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小狗比小兔高，小猫比小狗高，谁最矮"
+   ]
+  },
+  {
+   "id": "wfcaa8891",
+   "key": "小猫最矮。",
+   "file": "assets/voice/whole/wfcaa8891.mp3",
+   "chars": 5,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小猫最矮。"
+   ]
+  },
+  {
+   "id": "w1b0ea067",
+   "key": "小猫最高。",
+   "file": "assets/voice/whole/w1b0ea067.mp3",
+   "chars": 5,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小猫最高。"
+   ]
+  },
+  {
+   "id": "w4b83addd",
+   "key": "小猫比小兔高，小兔比小熊高，谁最高",
+   "file": "assets/voice/whole/w4b83addd.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小猫比小兔高，小兔比小熊高，谁最高"
+   ]
+  },
+  {
+   "id": "we36089d4",
+   "key": "小猫比小兔高，小熊比小猫高，谁最矮",
+   "file": "assets/voice/whole/we36089d4.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小猫比小兔高，小熊比小猫高，谁最矮"
+   ]
+  },
+  {
+   "id": "w491b111b",
+   "key": "小猫比小狗高，小狗比小兔高，谁最高",
+   "file": "assets/voice/whole/w491b111b.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小猫比小狗高，小狗比小兔高，谁最高"
+   ]
+  },
+  {
+   "id": "w5a5968d9",
+   "key": "小猫比小狗高，小狗比小熊高，谁最高",
+   "file": "assets/voice/whole/w5a5968d9.mp3",
+   "chars": 17,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "小猫比小狗高，小狗比小熊高，谁最高"
+   ]
+  },
+  {
+   "id": "wcd899aa5",
+   "key": "小鱼干不够啦，做题就能赚到哦！",
+   "file": "assets/voice/whole/wcd899aa5.mp3",
+   "chars": 15,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "小鱼干不够啦，做题就能赚到哦！"
+   ]
+  },
+  {
+   "id": "w10ec6c68",
+   "key": "小鱼干真好吃，谢谢你！",
+   "file": "assets/voice/whole/w10ec6c68.mp3",
+   "chars": 11,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "小鱼干真好吃，谢谢你！"
+   ]
+  },
+  {
+   "id": "wf22b5c7b",
+   "key": "就是这样，继续加油！",
+   "file": "assets/voice/whole/wf22b5c7b.mp3",
+   "chars": 10,
+   "sources": [
+    "praise"
+   ],
+   "raws": [
+    "就是这样，继续加油！"
+   ]
+  },
+  {
+   "id": "w4377a8fb",
+   "key": "尺子和三个本子一样重，尺子加一个本子，等于几个本子",
+   "file": "assets/voice/whole/w4377a8fb.mp3",
+   "chars": 25,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "尺子和3个本子一样重，尺子加1个本子，等于几个本子"
+   ]
+  },
+  {
+   "id": "w7efd0f47",
+   "key": "尺子和三个本子一样重，尺子加两个本子，等于几个本子",
+   "file": "assets/voice/whole/w7efd0f47.mp3",
+   "chars": 25,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "尺子和3个本子一样重，尺子加2个本子，等于几个本子"
+   ]
+  },
+  {
+   "id": "w44639ace",
+   "key": "尺子和三个本子一样重，尺子加尺子加三个本子，等于几个本子",
+   "file": "assets/voice/whole/w44639ace.mp3",
+   "chars": 28,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "尺子和3个本子一样重，尺子加尺子加3个本子，等于几个本子"
+   ]
+  },
+  {
+   "id": "w042b2a05",
+   "key": "尺子和三个本子一样重，尺子加尺子加两个本子，等于几个本子",
+   "file": "assets/voice/whole/w042b2a05.mp3",
+   "chars": 28,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "尺子和3个本子一样重，尺子加尺子加2个本子，等于几个本子"
+   ]
+  },
+  {
+   "id": "w9a344698",
+   "key": "尺子和两个本子一样重，半个尺子等于几个本子",
+   "file": "assets/voice/whole/w9a344698.mp3",
+   "chars": 21,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "尺子和2个本子一样重，半个尺子等于几个本子"
+   ]
+  },
+  {
+   "id": "wdb5194de",
+   "key": "尺子和两个本子一样重，尺子加两个本子，等于几个本子",
+   "file": "assets/voice/whole/wdb5194de.mp3",
+   "chars": 25,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "尺子和2个本子一样重，尺子加2个本子，等于几个本子"
+   ]
+  },
+  {
+   "id": "wb12f8368",
+   "key": "尺子和两个本子一样重，尺子加尺子等于几个本子",
+   "file": "assets/voice/whole/wb12f8368.mp3",
+   "chars": 22,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "尺子和2个本子一样重，尺子加尺子等于几个本子"
+   ]
+  },
+  {
+   "id": "wd2c5a350",
+   "key": "尺子和四个本子一样重，尺子加尺子加三个本子，等于几个本子",
+   "file": "assets/voice/whole/wd2c5a350.mp3",
+   "chars": 28,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "尺子和4个本子一样重，尺子加尺子加3个本子，等于几个本子"
+   ]
+  },
+  {
+   "id": "wbb3d952f",
+   "key": "尺子和四个本子一样重，尺子加尺子加两个本子，等于几个本子",
+   "file": "assets/voice/whole/wbb3d952f.mp3",
+   "chars": 28,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "尺子和4个本子一样重，尺子加尺子加2个本子，等于几个本子"
+   ]
+  },
+  {
+   "id": "w0f922ac9",
+   "key": "我升级啦！谢谢你陪我长大！",
+   "file": "assets/voice/whole/w0f922ac9.mp3",
+   "chars": 13,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "我升级啦！谢谢你陪我长大！"
+   ]
+  },
+  {
+   "id": "w48e01f12",
+   "key": "打卡成功！今天也进步了一点点！",
+   "file": "assets/voice/whole/w48e01f12.mp3",
+   "chars": 15,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "打卡成功！今天也进步了一点点！"
+   ]
+  },
+  {
+   "id": "w843724d4",
+   "key": "找规律，下一个是什么",
+   "file": "assets/voice/whole/w843724d4.mp3",
+   "chars": 10,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "找规律，下一个是什么"
+   ]
+  },
+  {
+   "id": "wa5bafe6f",
+   "key": "把交通工具拖进左边的篮子，把动物拖进右边的篮子。",
+   "file": "assets/voice/whole/wa5bafe6f.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把交通工具拖进左边的篮子，把动物拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wf12064c4",
+   "key": "把会游的拖进左边的篮子，把会飞的拖进右边的篮子。",
+   "file": "assets/voice/whole/wf12064c4.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把会游的拖进左边的篮子，把会飞的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "we87cd93c",
+   "key": "把会飞的拖进左边的篮子，把会游的拖进右边的篮子。",
+   "file": "assets/voice/whole/we87cd93c.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把会飞的拖进左边的篮子，把会游的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wcbe8df4d",
+   "key": "把动物拖进左边的篮子，把交通工具拖进右边的篮子。",
+   "file": "assets/voice/whole/wcbe8df4d.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把动物拖进左边的篮子，把交通工具拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wfc2b6283",
+   "key": "把动物拖进左边的篮子，把水果拖进右边的篮子。",
+   "file": "assets/voice/whole/wfc2b6283.mp3",
+   "chars": 22,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把动物拖进左边的篮子，把水果拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "w92805bef",
+   "key": "把圆形的拖进左边的篮子，把方形的拖进右边的篮子。",
+   "file": "assets/voice/whole/w92805bef.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把圆形的拖进左边的篮子，把方形的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wc78d6f45",
+   "key": "把学习用品拖进左边的篮子，把玩具拖进右边的篮子。",
+   "file": "assets/voice/whole/wc78d6f45.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把学习用品拖进左边的篮子，把玩具拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wf7e1a44f",
+   "key": "把方形的拖进左边的篮子，把圆形的拖进右边的篮子。",
+   "file": "assets/voice/whole/wf7e1a44f.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把方形的拖进左边的篮子，把圆形的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "w72403a61",
+   "key": "把水果拖进左边的篮子，把动物拖进右边的篮子。",
+   "file": "assets/voice/whole/w72403a61.mp3",
+   "chars": 22,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把水果拖进左边的篮子，把动物拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "w4bd8dbf2",
+   "key": "把水果拖进左边的篮子，把蔬菜拖进右边的篮子。",
+   "file": "assets/voice/whole/w4bd8dbf2.mp3",
+   "chars": 22,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把水果拖进左边的篮子，把蔬菜拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wedb1f24f",
+   "key": "把玩具拖进左边的篮子，把学习用品拖进右边的篮子。",
+   "file": "assets/voice/whole/wedb1f24f.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把玩具拖进左边的篮子，把学习用品拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wf0af4857",
+   "key": "把红色的拖进左边的篮子，把蓝色的拖进右边的篮子。",
+   "file": "assets/voice/whole/wf0af4857.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把红色的拖进左边的篮子，把蓝色的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "w7c8e9f94",
+   "key": "把红色的拖进左边的篮子，把黄色的拖进右边的篮子。",
+   "file": "assets/voice/whole/w7c8e9f94.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把红色的拖进左边的篮子，把黄色的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wb1998c63",
+   "key": "把绿色的拖进左边的篮子，把黄色的拖进右边的篮子。",
+   "file": "assets/voice/whole/wb1998c63.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把绿色的拖进左边的篮子，把黄色的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wb639d4e7",
+   "key": "把蓝色的拖进左边的篮子，把红色的拖进右边的篮子。",
+   "file": "assets/voice/whole/wb639d4e7.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把蓝色的拖进左边的篮子，把红色的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "w0eb3c6d8",
+   "key": "把蓝色的拖进左边的篮子，把绿色的拖进右边的篮子。",
+   "file": "assets/voice/whole/w0eb3c6d8.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把蓝色的拖进左边的篮子，把绿色的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "w2d818bc2",
+   "key": "把蔬菜拖进左边的篮子，把水果拖进右边的篮子。",
+   "file": "assets/voice/whole/w2d818bc2.mp3",
+   "chars": 22,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把蔬菜拖进左边的篮子，把水果拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "w1d01c37c",
+   "key": "把黄色的拖进左边的篮子，把红色的拖进右边的篮子。",
+   "file": "assets/voice/whole/w1d01c37c.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把黄色的拖进左边的篮子，把红色的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wb87083a3",
+   "key": "把黄色的拖进左边的篮子，把绿色的拖进右边的篮子。",
+   "file": "assets/voice/whole/wb87083a3.mp3",
+   "chars": 24,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "把黄色的拖进左边的篮子，把绿色的拖进右边的篮子。"
+   ]
+  },
+  {
+   "id": "wcd6e1f9c",
+   "key": "摸摸头，今天也要开心哦！",
+   "file": "assets/voice/whole/wcd6e1f9c.mp3",
+   "chars": 12,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "摸摸头，今天也要开心哦！"
+   ]
+  },
+  {
+   "id": "w836fdbe1",
+   "key": "摸摸我，好舒服呀！",
+   "file": "assets/voice/whole/w836fdbe1.mp3",
+   "chars": 9,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "摸摸我，好舒服呀！"
+   ]
+  },
+  {
+   "id": "w8f2772b7",
+   "key": "数一数，一共有几个",
+   "file": "assets/voice/whole/w8f2772b7.mp3",
+   "chars": 9,
+   "sources": [
+    "cubes"
+   ],
+   "raws": [
+    "数一数，一共有几个"
+   ]
+  },
+  {
+   "id": "w054a7032",
+   "key": "新衣服解锁啦，快给我穿上看看！",
+   "file": "assets/voice/whole/w054a7032.mp3",
+   "chars": 15,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "新衣服解锁啦，快给我穿上看看！"
+   ]
+  },
+  {
+   "id": "wbedf8599",
+   "key": "星星、太阳、星星、太阳、星星，下一个是什么",
+   "file": "assets/voice/whole/wbedf8599.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "星星、太阳、星星、太阳、星星，下一个是什么"
+   ]
+  },
+  {
+   "id": "wf4ec7b1e",
+   "key": "星星、星星、太阳、星星、星星、太阳，下一个是什么",
+   "file": "assets/voice/whole/wf4ec7b1e.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "星星、星星、太阳、星星、星星、太阳，下一个是什么"
+   ]
+  },
+  {
+   "id": "w5223aa1c",
+   "key": "星星、星星、月亮、星星、星星、月亮，下一个是什么",
+   "file": "assets/voice/whole/w5223aa1c.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "星星、星星、月亮、星星、星星、月亮，下一个是什么"
+   ]
+  },
+  {
+   "id": "wad2b1ae2",
+   "key": "星星、月亮、太阳、星星、月亮、太阳，下一个是什么",
+   "file": "assets/voice/whole/wad2b1ae2.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "星星、月亮、太阳、星星、月亮、太阳，下一个是什么"
+   ]
+  },
+  {
+   "id": "wdceec844",
+   "key": "星星、月亮、月亮、星星、月亮、月亮，下一个是什么",
+   "file": "assets/voice/whole/wdceec844.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "星星、月亮、月亮、星星、月亮、月亮，下一个是什么"
+   ]
+  },
+  {
+   "id": "wba02e74c",
+   "key": "月亮、太阳、太阳、月亮、太阳、太阳，下一个是什么",
+   "file": "assets/voice/whole/wba02e74c.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "月亮、太阳、太阳、月亮、太阳、太阳，下一个是什么"
+   ]
+  },
+  {
+   "id": "w95608b74",
+   "key": "月亮、月亮、星星、月亮、月亮、星星，下一个是什么",
+   "file": "assets/voice/whole/w95608b74.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "月亮、月亮、星星、月亮、月亮、星星，下一个是什么"
+   ]
+  },
+  {
+   "id": "w6a3ab06d",
+   "key": "本子和两支铅笔一样重，本子加本子等于几个铅笔",
+   "file": "assets/voice/whole/w6a3ab06d.mp3",
+   "chars": 22,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "本子和2支铅笔一样重，本子加本子等于几个铅笔"
+   ]
+  },
+  {
+   "id": "w142cdb80",
+   "key": "本子和四支铅笔一样重，半个本子等于几个铅笔",
+   "file": "assets/voice/whole/w142cdb80.mp3",
+   "chars": 21,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "本子和4支铅笔一样重，半个本子等于几个铅笔"
+   ]
+  },
+  {
+   "id": "wf2f40060",
+   "key": "本子和四支铅笔一样重，本子加两支铅笔，等于几个铅笔",
+   "file": "assets/voice/whole/wf2f40060.mp3",
+   "chars": 25,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "本子和4支铅笔一样重，本子加2支铅笔，等于几个铅笔"
+   ]
+  },
+  {
+   "id": "w9db92068",
+   "key": "正方形四条边，五边形五条边，六边形有几条边",
+   "file": "assets/voice/whole/w9db92068.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "正方形4条边，五边形5条边，六边形有几条边"
+   ]
+  },
+  {
+   "id": "w3c66b611",
+   "key": "正方形四条边，五边形有几条边，六边形六条边",
+   "file": "assets/voice/whole/w3c66b611.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "正方形4条边，五边形有几条边，六边形6条边"
+   ]
+  },
+  {
+   "id": "wefb457ca",
+   "key": "正方形有几条边，五边形五条边，六边形六条边",
+   "file": "assets/voice/whole/wefb457ca.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "正方形有几条边，五边形5条边，六边形6条边"
+   ]
+  },
+  {
+   "id": "w47be507b",
+   "key": "正方形有四条边。",
+   "file": "assets/voice/whole/w47be507b.mp3",
+   "chars": 8,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "正方形有4条边。"
+   ]
+  },
+  {
+   "id": "we25ec068",
+   "key": "每天进步一点点！",
+   "file": "assets/voice/whole/we25ec068.mp3",
+   "chars": 8,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "每天进步一点点！"
+   ]
+  },
+  {
+   "id": "w28bde13b",
+   "key": "毛线球最好玩啦！",
+   "file": "assets/voice/whole/w28bde13b.mp3",
+   "chars": 8,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "毛线球最好玩啦！"
+   ]
+  },
+  {
+   "id": "wba8a83b6",
+   "key": "没关系，再想一想。先把小熊换成三只小兔",
+   "file": "assets/voice/whole/wba8a83b6.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把小熊换成3只小兔"
+   ]
+  },
+  {
+   "id": "we0ffab1c",
+   "key": "没关系，再想一想。先把小熊换成四只小兔",
+   "file": "assets/voice/whole/we0ffab1c.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把小熊换成4只小兔"
+   ]
+  },
+  {
+   "id": "wba5f4c90",
+   "key": "没关系，再想一想。先把小狗换成三只小猫",
+   "file": "assets/voice/whole/wba5f4c90.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把小狗换成3只小猫"
+   ]
+  },
+  {
+   "id": "w665bf8f6",
+   "key": "没关系，再想一想。先把小狗换成四只小猫",
+   "file": "assets/voice/whole/w665bf8f6.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把小狗换成4只小猫"
+   ]
+  },
+  {
+   "id": "w4cebce71",
+   "key": "没关系，再想一想。先把小猫换成三只小兔",
+   "file": "assets/voice/whole/w4cebce71.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把小猫换成3只小兔"
+   ]
+  },
+  {
+   "id": "w3229ab98",
+   "key": "没关系，再想一想。先把小猫换成两只小兔",
+   "file": "assets/voice/whole/w3229ab98.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把小猫换成2只小兔"
+   ]
+  },
+  {
+   "id": "weaae059b",
+   "key": "没关系，再想一想。先把小猫换成四只小兔",
+   "file": "assets/voice/whole/weaae059b.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把小猫换成4只小兔"
+   ]
+  },
+  {
+   "id": "wec748c2e",
+   "key": "没关系，再想一想。先把尺子换成三个本子",
+   "file": "assets/voice/whole/wec748c2e.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把尺子换成3个本子"
+   ]
+  },
+  {
+   "id": "w1d2fded7",
+   "key": "没关系，再想一想。先把尺子换成两个本子",
+   "file": "assets/voice/whole/w1d2fded7.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把尺子换成2个本子"
+   ]
+  },
+  {
+   "id": "wd33c26b4",
+   "key": "没关系，再想一想。先把尺子换成四个本子",
+   "file": "assets/voice/whole/wd33c26b4.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把尺子换成4个本子"
+   ]
+  },
+  {
+   "id": "w4dae3e87",
+   "key": "没关系，再想一想。先把本子换成两支铅笔",
+   "file": "assets/voice/whole/w4dae3e87.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把本子换成2支铅笔"
+   ]
+  },
+  {
+   "id": "wa23842a4",
+   "key": "没关系，再想一想。先把本子换成四支铅笔",
+   "file": "assets/voice/whole/wa23842a4.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把本子换成4支铅笔"
+   ]
+  },
+  {
+   "id": "w8993a50d",
+   "key": "没关系，再想一想。先把桃子换成三个梨",
+   "file": "assets/voice/whole/w8993a50d.mp3",
+   "chars": 18,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把桃子换成3个梨"
+   ]
+  },
+  {
+   "id": "w9916e06a",
+   "key": "没关系，再想一想。先把梨换成三个橘子",
+   "file": "assets/voice/whole/w9916e06a.mp3",
+   "chars": 18,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把梨换成3个橘子"
+   ]
+  },
+  {
+   "id": "wa31bcaf0",
+   "key": "没关系，再想一想。先把梨换成四个橘子",
+   "file": "assets/voice/whole/wa31bcaf0.mp3",
+   "chars": 18,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把梨换成4个橘子"
+   ]
+  },
+  {
+   "id": "wadaaa8a9",
+   "key": "没关系，再想一想。先把橡皮换成三支铅笔",
+   "file": "assets/voice/whole/wadaaa8a9.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把橡皮换成3支铅笔"
+   ]
+  },
+  {
+   "id": "wca644bf9",
+   "key": "没关系，再想一想。先把苹果换成三个橘子",
+   "file": "assets/voice/whole/wca644bf9.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把苹果换成3个橘子"
+   ]
+  },
+  {
+   "id": "w9d6a5eb8",
+   "key": "没关系，再想一想。先把苹果换成两个橘子",
+   "file": "assets/voice/whole/w9d6a5eb8.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把苹果换成2个橘子"
+   ]
+  },
+  {
+   "id": "wead1a312",
+   "key": "没关系，再想一想。先把西瓜换成三个苹果",
+   "file": "assets/voice/whole/wead1a312.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把西瓜换成3个苹果"
+   ]
+  },
+  {
+   "id": "w4db4229b",
+   "key": "没关系，再想一想。先把西瓜换成两个苹果",
+   "file": "assets/voice/whole/w4db4229b.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把西瓜换成2个苹果"
+   ]
+  },
+  {
+   "id": "w853ab9b9",
+   "key": "没关系，再想一想。先把香蕉换成三个桃子",
+   "file": "assets/voice/whole/w853ab9b9.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把香蕉换成3个桃子"
+   ]
+  },
+  {
+   "id": "w26a0719e",
+   "key": "没关系，再想一想。先把香蕉换成三个梨",
+   "file": "assets/voice/whole/w26a0719e.mp3",
+   "chars": 18,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把香蕉换成3个梨"
+   ]
+  },
+  {
+   "id": "w215d6cd0",
+   "key": "没关系，再想一想。先把香蕉换成两个桃子",
+   "file": "assets/voice/whole/w215d6cd0.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把香蕉换成2个桃子"
+   ]
+  },
+  {
+   "id": "w8e372b51",
+   "key": "没关系，再想一想。先把香蕉换成两个梨",
+   "file": "assets/voice/whole/w8e372b51.mp3",
+   "chars": 18,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把香蕉换成2个梨"
+   ]
+  },
+  {
+   "id": "wbee64e33",
+   "key": "没关系，再想一想。先把香蕉换成四个桃子",
+   "file": "assets/voice/whole/wbee64e33.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把香蕉换成4个桃子"
+   ]
+  },
+  {
+   "id": "w8d4baa40",
+   "key": "没关系，再想一想。先把香蕉换成四个梨",
+   "file": "assets/voice/whole/w8d4baa40.mp3",
+   "chars": 18,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "没关系，再想一想。先把香蕉换成4个梨"
+   ]
+  },
+  {
+   "id": "w113b4947",
+   "key": "没关系，再想一想。别忘了把自己也算上",
+   "file": "assets/voice/whole/w113b4947.mp3",
+   "chars": 18,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。别忘了把自己也算上"
+   ]
+  },
+  {
+   "id": "w00597fb2",
+   "key": "没关系，再想一想。去掉最前面和最后面",
+   "file": "assets/voice/whole/w00597fb2.mp3",
+   "chars": 18,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。去掉最前面和最后面"
+   ]
+  },
+  {
+   "id": "w9efc4832",
+   "key": "没关系，再想一想。向右游、向右游、向左游这样重复",
+   "file": "assets/voice/whole/w9efc4832.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。向右游、向右游、向左游这样重复"
+   ]
+  },
+  {
+   "id": "w46a171d7",
+   "key": "没关系，再想一想。向右游、向左游、向左游这样重复",
+   "file": "assets/voice/whole/w46a171d7.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。向右游、向左游、向左游这样重复"
+   ]
+  },
+  {
+   "id": "wae5c91fa",
+   "key": "没关系，再想一想。向右游、向左游轮流出现",
+   "file": "assets/voice/whole/wae5c91fa.mp3",
+   "chars": 20,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。向右游、向左游轮流出现"
+   ]
+  },
+  {
+   "id": "w3f02dbca",
+   "key": "没关系，再想一想。向左游、向右游、向右游这样重复",
+   "file": "assets/voice/whole/w3f02dbca.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。向左游、向右游、向右游这样重复"
+   ]
+  },
+  {
+   "id": "w0272433e",
+   "key": "没关系，再想一想。向左游、向右游轮流出现",
+   "file": "assets/voice/whole/w0272433e.mp3",
+   "chars": 20,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。向左游、向右游轮流出现"
+   ]
+  },
+  {
+   "id": "w65eb9de7",
+   "key": "没关系，再想一想。向左游、向左游、向右游这样重复",
+   "file": "assets/voice/whole/w65eb9de7.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。向左游、向左游、向右游这样重复"
+   ]
+  },
+  {
+   "id": "w2ac049e3",
+   "key": "没关系，再想一想。太阳、太阳、星星这样重复",
+   "file": "assets/voice/whole/w2ac049e3.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。太阳、太阳、星星这样重复"
+   ]
+  },
+  {
+   "id": "wbc781fdf",
+   "key": "没关系，再想一想。太阳、太阳、月亮这样重复",
+   "file": "assets/voice/whole/wbc781fdf.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。太阳、太阳、月亮这样重复"
+   ]
+  },
+  {
+   "id": "waee9e8da",
+   "key": "没关系，再想一想。太阳、星星轮流出现",
+   "file": "assets/voice/whole/waee9e8da.mp3",
+   "chars": 18,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。太阳、星星轮流出现"
+   ]
+  },
+  {
+   "id": "w23129654",
+   "key": "没关系，再想一想。太阳、月亮、星星这样重复",
+   "file": "assets/voice/whole/w23129654.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。太阳、月亮、星星这样重复"
+   ]
+  },
+  {
+   "id": "w4e93a843",
+   "key": "没关系，再想一想。想一想，一加三等于几",
+   "file": "assets/voice/whole/w4e93a843.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，1加3等于几"
+   ]
+  },
+  {
+   "id": "w350d52f5",
+   "key": "没关系，再想一想。想一想，一加四等于几",
+   "file": "assets/voice/whole/w350d52f5.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，1加4等于几"
+   ]
+  },
+  {
+   "id": "wceb01bdf",
+   "key": "没关系，再想一想。想一想，七减四等于几",
+   "file": "assets/voice/whole/wceb01bdf.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，7减4等于几"
+   ]
+  },
+  {
+   "id": "w4a229a05",
+   "key": "没关系，再想一想。想一想，七加一等于几",
+   "file": "assets/voice/whole/w4a229a05.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，7加1等于几"
+   ]
+  },
+  {
+   "id": "wc73b6a69",
+   "key": "没关系，再想一想。想一想，七加二等于几",
+   "file": "assets/voice/whole/wc73b6a69.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，7加2等于几"
+   ]
+  },
+  {
+   "id": "w2d62b55c",
+   "key": "没关系，再想一想。想一想，七加六等于几",
+   "file": "assets/voice/whole/w2d62b55c.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，7加6等于几"
+   ]
+  },
+  {
+   "id": "weee868a0",
+   "key": "没关系，再想一想。想一想，三加七等于几",
+   "file": "assets/voice/whole/weee868a0.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，3加7等于几"
+   ]
+  },
+  {
+   "id": "w254de7d2",
+   "key": "没关系，再想一想。想一想，三加九等于几",
+   "file": "assets/voice/whole/w254de7d2.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，3加9等于几"
+   ]
+  },
+  {
+   "id": "w3aafb68f",
+   "key": "没关系，再想一想。想一想，三加二等于几",
+   "file": "assets/voice/whole/w3aafb68f.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，3加2等于几"
+   ]
+  },
+  {
+   "id": "wb3742c28",
+   "key": "没关系，再想一想。想一想，三加八等于几",
+   "file": "assets/voice/whole/wb3742c28.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，3加8等于几"
+   ]
+  },
+  {
+   "id": "wf827af62",
+   "key": "没关系，再想一想。想一想，三加六等于几",
+   "file": "assets/voice/whole/wf827af62.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，3加6等于几"
+   ]
+  },
+  {
+   "id": "w3604b318",
+   "key": "没关系，再想一想。想一想，三加四等于几",
+   "file": "assets/voice/whole/w3604b318.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，3加4等于几"
+   ]
+  },
+  {
+   "id": "w37d3e039",
+   "key": "没关系，再想一想。想一想，九减七等于几",
+   "file": "assets/voice/whole/w37d3e039.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，9减7等于几"
+   ]
+  },
+  {
+   "id": "wd4106176",
+   "key": "没关系，再想一想。想一想，九减二等于几",
+   "file": "assets/voice/whole/wd4106176.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，9减2等于几"
+   ]
+  },
+  {
+   "id": "wd3ab70e1",
+   "key": "没关系，再想一想。想一想，九减八等于几",
+   "file": "assets/voice/whole/wd3ab70e1.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，9减8等于几"
+   ]
+  },
+  {
+   "id": "w1d8f90b3",
+   "key": "没关系，再想一想。想一想，九减六等于几",
+   "file": "assets/voice/whole/w1d8f90b3.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，9减6等于几"
+   ]
+  },
+  {
+   "id": "wc1fbbbd1",
+   "key": "没关系，再想一想。想一想，九减四等于几",
+   "file": "assets/voice/whole/wc1fbbbd1.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，9减4等于几"
+   ]
+  },
+  {
+   "id": "wfde5132b",
+   "key": "没关系，再想一想。想一想，九加五等于几",
+   "file": "assets/voice/whole/wfde5132b.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，9加5等于几"
+   ]
+  },
+  {
+   "id": "w91470274",
+   "key": "没关系，再想一想。想一想，九加四等于几",
+   "file": "assets/voice/whole/w91470274.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，9加4等于几"
+   ]
+  },
+  {
+   "id": "w61241842",
+   "key": "没关系，再想一想。想一想，二加一等于几",
+   "file": "assets/voice/whole/w61241842.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，2加1等于几"
+   ]
+  },
+  {
+   "id": "w11a630c7",
+   "key": "没关系，再想一想。想一想，二加三等于几",
+   "file": "assets/voice/whole/w11a630c7.mp3",
+   "chars": 19,
+   "sources": [
+    "frog",
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，2加3等于几"
+   ]
+  },
+  {
+   "id": "wf1789606",
+   "key": "没关系，再想一想。想一想，二加五等于几",
+   "file": "assets/voice/whole/wf1789606.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，2加5等于几"
+   ]
+  },
+  {
+   "id": "w687e70cb",
+   "key": "没关系，再想一想。想一想，二加六等于几",
+   "file": "assets/voice/whole/w687e70cb.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，2加6等于几"
+   ]
+  },
+  {
+   "id": "w17838cd3",
+   "key": "没关系，再想一想。想一想，二加十一等于几",
+   "file": "assets/voice/whole/w17838cd3.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，2加11等于几"
+   ]
+  },
+  {
+   "id": "w2081ab47",
+   "key": "没关系，再想一想。想一想，二加十二等于几",
+   "file": "assets/voice/whole/w2081ab47.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，2加12等于几"
+   ]
+  },
+  {
+   "id": "wbd291e8f",
+   "key": "没关系，再想一想。想一想，二加十等于几",
+   "file": "assets/voice/whole/wbd291e8f.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，2加10等于几"
+   ]
+  },
+  {
+   "id": "w639d1fec",
+   "key": "没关系，再想一想。想一想，二十减二等于几",
+   "file": "assets/voice/whole/w639d1fec.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，20减2等于几"
+   ]
+  },
+  {
+   "id": "w9ce155ba",
+   "key": "没关系，再想一想。想一想，五加一等于几",
+   "file": "assets/voice/whole/w9ce155ba.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，5加1等于几"
+   ]
+  },
+  {
+   "id": "w65433eb9",
+   "key": "没关系，再想一想。想一想，五加七等于几",
+   "file": "assets/voice/whole/w65433eb9.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，5加7等于几"
+   ]
+  },
+  {
+   "id": "w7c22974f",
+   "key": "没关系，再想一想。想一想，五加三等于几",
+   "file": "assets/voice/whole/w7c22974f.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，5加3等于几"
+   ]
+  },
+  {
+   "id": "w408066f6",
+   "key": "没关系，再想一想。想一想，五加二等于几",
+   "file": "assets/voice/whole/w408066f6.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，5加2等于几"
+   ]
+  },
+  {
+   "id": "w4a9c1761",
+   "key": "没关系，再想一想。想一想，五加八等于几",
+   "file": "assets/voice/whole/w4a9c1761.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，5加8等于几"
+   ]
+  },
+  {
+   "id": "wc0c1b3e7",
+   "key": "没关系，再想一想。想一想，五加十五等于几",
+   "file": "assets/voice/whole/wc0c1b3e7.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，5加15等于几"
+   ]
+  },
+  {
+   "id": "wf4aa6d51",
+   "key": "没关系，再想一想。想一想，五加四等于几",
+   "file": "assets/voice/whole/wf4aa6d51.mp3",
+   "chars": 19,
+   "sources": [
+    "frog",
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，5加4等于几"
+   ]
+  },
+  {
+   "id": "wed981cf0",
+   "key": "没关系，再想一想。想一想，交通工具和动物",
+   "file": "assets/voice/whole/wed981cf0.mp3",
+   "chars": 20,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，交通工具和动物"
+   ]
+  },
+  {
+   "id": "wc019d293",
+   "key": "没关系，再想一想。想一想，会游的和会飞的",
+   "file": "assets/voice/whole/wc019d293.mp3",
+   "chars": 20,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，会游的和会飞的"
+   ]
+  },
+  {
+   "id": "wa64692d3",
+   "key": "没关系，再想一想。想一想，会飞的和会游的",
+   "file": "assets/voice/whole/wa64692d3.mp3",
+   "chars": 20,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，会飞的和会游的"
+   ]
+  },
+  {
+   "id": "wafcdf634",
+   "key": "没关系，再想一想。想一想，八减一等于几",
+   "file": "assets/voice/whole/wafcdf634.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，8减1等于几"
+   ]
+  },
+  {
+   "id": "wf50cb34d",
+   "key": "没关系，再想一想。想一想，八减六等于几",
+   "file": "assets/voice/whole/wf50cb34d.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，8减6等于几"
+   ]
+  },
+  {
+   "id": "w98dc893d",
+   "key": "没关系，再想一想。想一想，八加一等于几",
+   "file": "assets/voice/whole/w98dc893d.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，8加1等于几"
+   ]
+  },
+  {
+   "id": "w3cc30798",
+   "key": "没关系，再想一想。想一想，八加三等于几",
+   "file": "assets/voice/whole/w3cc30798.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，8加3等于几"
+   ]
+  },
+  {
+   "id": "w795f2991",
+   "key": "没关系，再想一想。想一想，八加二等于几",
+   "file": "assets/voice/whole/w795f2991.mp3",
+   "chars": 19,
+   "sources": [
+    "frog",
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，8加2等于几"
+   ]
+  },
+  {
+   "id": "w7692cbb6",
+   "key": "没关系，再想一想。想一想，八加四等于几",
+   "file": "assets/voice/whole/w7692cbb6.mp3",
+   "chars": 19,
+   "sources": [
+    "frog",
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，8加4等于几"
+   ]
+  },
+  {
+   "id": "w3efa4b26",
+   "key": "没关系，再想一想。想一想，六减二等于几",
+   "file": "assets/voice/whole/w3efa4b26.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，6减2等于几"
+   ]
+  },
+  {
+   "id": "w3dec4dc7",
+   "key": "没关系，再想一想。想一想，六加一等于几",
+   "file": "assets/voice/whole/w3dec4dc7.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，6加1等于几"
+   ]
+  },
+  {
+   "id": "w5c12648c",
+   "key": "没关系，再想一想。想一想，六加七等于几",
+   "file": "assets/voice/whole/w5c12648c.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，6加7等于几"
+   ]
+  },
+  {
+   "id": "w84116542",
+   "key": "没关系，再想一想。想一想，六加三等于几",
+   "file": "assets/voice/whole/w84116542.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，6加3等于几"
+   ]
+  },
+  {
+   "id": "w92815e53",
+   "key": "没关系，再想一想。想一想，六加二等于几",
+   "file": "assets/voice/whole/w92815e53.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，6加2等于几"
+   ]
+  },
+  {
+   "id": "wd0d93a3b",
+   "key": "没关系，再想一想。想一想，六加五等于几",
+   "file": "assets/voice/whole/wd0d93a3b.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，6加5等于几"
+   ]
+  },
+  {
+   "id": "w859c7d56",
+   "key": "没关系，再想一想。想一想，六加六等于几",
+   "file": "assets/voice/whole/w859c7d56.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，6加6等于几"
+   ]
+  },
+  {
+   "id": "w9bbca152",
+   "key": "没关系，再想一想。想一想，动物和交通工具",
+   "file": "assets/voice/whole/w9bbca152.mp3",
+   "chars": 20,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，动物和交通工具"
+   ]
+  },
+  {
+   "id": "w9e8fc3c4",
+   "key": "没关系，再想一想。想一想，动物和水果",
+   "file": "assets/voice/whole/w9e8fc3c4.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，动物和水果"
+   ]
+  },
+  {
+   "id": "w11adba56",
+   "key": "没关系，再想一想。想一想，十一减五等于几",
+   "file": "assets/voice/whole/w11adba56.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，11减5等于几"
+   ]
+  },
+  {
+   "id": "w793c413b",
+   "key": "没关系，再想一想。想一想，十一减六等于几",
+   "file": "assets/voice/whole/w793c413b.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，11减6等于几"
+   ]
+  },
+  {
+   "id": "we317459b",
+   "key": "没关系，再想一想。想一想，十一加二等于几",
+   "file": "assets/voice/whole/we317459b.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，11加2等于几"
+   ]
+  },
+  {
+   "id": "w53369433",
+   "key": "没关系，再想一想。想一想，十一加五等于几",
+   "file": "assets/voice/whole/w53369433.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，11加5等于几"
+   ]
+  },
+  {
+   "id": "w3aeaf9de",
+   "key": "没关系，再想一想。想一想，十一加六等于几",
+   "file": "assets/voice/whole/w3aeaf9de.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，11加6等于几"
+   ]
+  },
+  {
+   "id": "wddf0c72c",
+   "key": "没关系，再想一想。想一想，十一加四等于几",
+   "file": "assets/voice/whole/wddf0c72c.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，11加4等于几"
+   ]
+  },
+  {
+   "id": "wb51f5fb6",
+   "key": "没关系，再想一想。想一想，十七减七等于几",
+   "file": "assets/voice/whole/wb51f5fb6.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，17减7等于几"
+   ]
+  },
+  {
+   "id": "w86354084",
+   "key": "没关系，再想一想。想一想，十三减七等于几",
+   "file": "assets/voice/whole/w86354084.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，13减7等于几"
+   ]
+  },
+  {
+   "id": "wf5503f4a",
+   "key": "没关系，再想一想。想一想，十三减三等于几",
+   "file": "assets/voice/whole/wf5503f4a.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，13减3等于几"
+   ]
+  },
+  {
+   "id": "w96c9b80e",
+   "key": "没关系，再想一想。想一想，十三减九等于几",
+   "file": "assets/voice/whole/w96c9b80e.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，13减9等于几"
+   ]
+  },
+  {
+   "id": "w2e0345d3",
+   "key": "没关系，再想一想。想一想，十三减五等于几",
+   "file": "assets/voice/whole/w2e0345d3.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，13减5等于几"
+   ]
+  },
+  {
+   "id": "w2973e8bc",
+   "key": "没关系，再想一想。想一想，十三减八等于几",
+   "file": "assets/voice/whole/w2973e8bc.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，13减8等于几"
+   ]
+  },
+  {
+   "id": "w47179a3e",
+   "key": "没关系，再想一想。想一想，十三减六等于几",
+   "file": "assets/voice/whole/w47179a3e.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，13减6等于几"
+   ]
+  },
+  {
+   "id": "w4c6ab397",
+   "key": "没关系，再想一想。想一想，十三加三等于几",
+   "file": "assets/voice/whole/w4c6ab397.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，13加3等于几"
+   ]
+  },
+  {
+   "id": "w7ba7859e",
+   "key": "没关系，再想一想。想一想，十三加二等于几",
+   "file": "assets/voice/whole/w7ba7859e.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，13加2等于几"
+   ]
+  },
+  {
+   "id": "wa817a7b9",
+   "key": "没关系，再想一想。想一想，十三加四等于几",
+   "file": "assets/voice/whole/wa817a7b9.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，13加4等于几"
+   ]
+  },
+  {
+   "id": "wa43d25b5",
+   "key": "没关系，再想一想。想一想，十二减七等于几",
+   "file": "assets/voice/whole/wa43d25b5.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，12减7等于几"
+   ]
+  },
+  {
+   "id": "w8f4bee8b",
+   "key": "没关系，再想一想。想一想，十二减三等于几",
+   "file": "assets/voice/whole/w8f4bee8b.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，12减3等于几"
+   ]
+  },
+  {
+   "id": "w0fff0cda",
+   "key": "没关系，再想一想。想一想，十二减二等于几",
+   "file": "assets/voice/whole/w0fff0cda.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，12减2等于几"
+   ]
+  },
+  {
+   "id": "w46314d30",
+   "key": "没关系，再想一想。想一想，十二加七等于几",
+   "file": "assets/voice/whole/w46314d30.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，12加7等于几"
+   ]
+  },
+  {
+   "id": "w3f890ac7",
+   "key": "没关系，再想一想。想一想，十二加五等于几",
+   "file": "assets/voice/whole/w3f890ac7.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，12加5等于几"
+   ]
+  },
+  {
+   "id": "wf0155778",
+   "key": "没关系，再想一想。想一想，十二加八等于几",
+   "file": "assets/voice/whole/wf0155778.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，12加8等于几"
+   ]
+  },
+  {
+   "id": "w6fbb16a3",
+   "key": "没关系，再想一想。想一想，十五减三等于几",
+   "file": "assets/voice/whole/w6fbb16a3.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，15减3等于几"
+   ]
+  },
+  {
+   "id": "wc56d1c8f",
+   "key": "没关系，再想一想。想一想，十五减九等于几",
+   "file": "assets/voice/whole/wc56d1c8f.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，15减9等于几"
+   ]
+  },
+  {
+   "id": "w01f1ced5",
+   "key": "没关系，再想一想。想一想，十五减四等于几",
+   "file": "assets/voice/whole/w01f1ced5.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，15减4等于几"
+   ]
+  },
+  {
+   "id": "we5b4fb90",
+   "key": "没关系，再想一想。想一想，十五加四等于几",
+   "file": "assets/voice/whole/we5b4fb90.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，15加4等于几"
+   ]
+  },
+  {
+   "id": "w3b17c73e",
+   "key": "没关系，再想一想。想一想，十八减七等于几",
+   "file": "assets/voice/whole/w3b17c73e.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，18减7等于几"
+   ]
+  },
+  {
+   "id": "w32180678",
+   "key": "没关系，再想一想。想一想，十八减三等于几",
+   "file": "assets/voice/whole/w32180678.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，18减3等于几"
+   ]
+  },
+  {
+   "id": "w5a333906",
+   "key": "没关系，再想一想。想一想，十八减八等于几",
+   "file": "assets/voice/whole/w5a333906.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，18减8等于几"
+   ]
+  },
+  {
+   "id": "w78f890d0",
+   "key": "没关系，再想一想。想一想，十八减十等于几",
+   "file": "assets/voice/whole/w78f890d0.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，18减10等于几"
+   ]
+  },
+  {
+   "id": "wb454958f",
+   "key": "没关系，再想一想。想一想，十六减二等于几",
+   "file": "assets/voice/whole/wb454958f.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，16减2等于几"
+   ]
+  },
+  {
+   "id": "wb43f487e",
+   "key": "没关系，再想一想。想一想，十减一等于几",
+   "file": "assets/voice/whole/wb43f487e.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10减1等于几"
+   ]
+  },
+  {
+   "id": "w5a692bdd",
+   "key": "没关系，再想一想。想一想，十减七等于几",
+   "file": "assets/voice/whole/w5a692bdd.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10减7等于几"
+   ]
+  },
+  {
+   "id": "wea1e4375",
+   "key": "没关系，再想一想。想一想，十减四等于几",
+   "file": "assets/voice/whole/wea1e4375.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10减4等于几"
+   ]
+  },
+  {
+   "id": "web87a553",
+   "key": "没关系，再想一想。想一想，十加一等于几",
+   "file": "assets/voice/whole/web87a553.mp3",
+   "chars": 19,
+   "sources": [
+    "couten",
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10加1等于几"
+   ]
+  },
+  {
+   "id": "we5959808",
+   "key": "没关系，再想一想。想一想，十加七等于几",
+   "file": "assets/voice/whole/we5959808.mp3",
+   "chars": 19,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10加7等于几"
+   ]
+  },
+  {
+   "id": "w98157ece",
+   "key": "没关系，再想一想。想一想，十加三等于几",
+   "file": "assets/voice/whole/w98157ece.mp3",
+   "chars": 19,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10加3等于几"
+   ]
+  },
+  {
+   "id": "w711b14c7",
+   "key": "没关系，再想一想。想一想，十加二等于几",
+   "file": "assets/voice/whole/w711b14c7.mp3",
+   "chars": 19,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10加2等于几"
+   ]
+  },
+  {
+   "id": "wcc3b455f",
+   "key": "没关系，再想一想。想一想，十加五等于几",
+   "file": "assets/voice/whole/wcc3b455f.mp3",
+   "chars": 19,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10加5等于几"
+   ]
+  },
+  {
+   "id": "w1c847a40",
+   "key": "没关系，再想一想。想一想，十加八等于几",
+   "file": "assets/voice/whole/w1c847a40.mp3",
+   "chars": 19,
+   "sources": [
+    "couten"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10加8等于几"
+   ]
+  },
+  {
+   "id": "w8801eb1a",
+   "key": "没关系，再想一想。想一想，十加六等于几",
+   "file": "assets/voice/whole/w8801eb1a.mp3",
+   "chars": 19,
+   "sources": [
+    "couten",
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10加6等于几"
+   ]
+  },
+  {
+   "id": "wb53a6a36",
+   "key": "没关系，再想一想。想一想，十加十等于几",
+   "file": "assets/voice/whole/wb53a6a36.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10加10等于几"
+   ]
+  },
+  {
+   "id": "w47b9cef0",
+   "key": "没关系，再想一想。想一想，十加四等于几",
+   "file": "assets/voice/whole/w47b9cef0.mp3",
+   "chars": 19,
+   "sources": [
+    "couten",
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，10加4等于几"
+   ]
+  },
+  {
+   "id": "wc8b75da4",
+   "key": "没关系，再想一想。想一想，十四减九等于几",
+   "file": "assets/voice/whole/wc8b75da4.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，14减9等于几"
+   ]
+  },
+  {
+   "id": "w427903f6",
+   "key": "没关系，再想一想。想一想，十四减八等于几",
+   "file": "assets/voice/whole/w427903f6.mp3",
+   "chars": 20,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，14减8等于几"
+   ]
+  },
+  {
+   "id": "wa7a29374",
+   "key": "没关系，再想一想。想一想，十四减六等于几",
+   "file": "assets/voice/whole/wa7a29374.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，14减6等于几"
+   ]
+  },
+  {
+   "id": "wb27cb07e",
+   "key": "没关系，再想一想。想一想，十四减十一等于几",
+   "file": "assets/voice/whole/wb27cb07e.mp3",
+   "chars": 21,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，14减11等于几"
+   ]
+  },
+  {
+   "id": "w720d7ec4",
+   "key": "没关系，再想一想。想一想，十四加一等于几",
+   "file": "assets/voice/whole/w720d7ec4.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，14加1等于几"
+   ]
+  },
+  {
+   "id": "w9f894f49",
+   "key": "没关系，再想一想。想一想，十四加三等于几",
+   "file": "assets/voice/whole/w9f894f49.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，14加3等于几"
+   ]
+  },
+  {
+   "id": "w71f6785d",
+   "key": "没关系，再想一想。想一想，十四加六等于几",
+   "file": "assets/voice/whole/w71f6785d.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，14加6等于几"
+   ]
+  },
+  {
+   "id": "w04e8a5c7",
+   "key": "没关系，再想一想。想一想，十四加四等于几",
+   "file": "assets/voice/whole/w04e8a5c7.mp3",
+   "chars": 20,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，14加4等于几"
+   ]
+  },
+  {
+   "id": "wd22e300d",
+   "key": "没关系，再想一想。想一想，四加一等于几",
+   "file": "assets/voice/whole/wd22e300d.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，4加1等于几"
+   ]
+  },
+  {
+   "id": "w3b2b5d68",
+   "key": "没关系，再想一想。想一想，四加三等于几",
+   "file": "assets/voice/whole/w3b2b5d68.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，4加3等于几"
+   ]
+  },
+  {
+   "id": "w7fb7e4e9",
+   "key": "没关系，再想一想。想一想，四加五等于几",
+   "file": "assets/voice/whole/w7fb7e4e9.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，4加5等于几"
+   ]
+  },
+  {
+   "id": "we3066674",
+   "key": "没关系，再想一想。想一想，四加六等于几",
+   "file": "assets/voice/whole/we3066674.mp3",
+   "chars": 19,
+   "sources": [
+    "split"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，4加6等于几"
+   ]
+  },
+  {
+   "id": "wd50db1b6",
+   "key": "没关系，再想一想。想一想，圆形和方形",
+   "file": "assets/voice/whole/wd50db1b6.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，圆形和方形"
+   ]
+  },
+  {
+   "id": "wf8ceaeca",
+   "key": "没关系，再想一想。想一想，学习用品和玩具",
+   "file": "assets/voice/whole/wf8ceaeca.mp3",
+   "chars": 20,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，学习用品和玩具"
+   ]
+  },
+  {
+   "id": "w141c846a",
+   "key": "没关系，再想一想。想一想，小兔比小熊高，小熊比小狗高",
+   "file": "assets/voice/whole/w141c846a.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小兔比小熊高，小熊比小狗高"
+   ]
+  },
+  {
+   "id": "wcc31fd96",
+   "key": "没关系，再想一想。想一想，小兔比小熊高，小熊比小猫高",
+   "file": "assets/voice/whole/wcc31fd96.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小兔比小熊高，小熊比小猫高"
+   ]
+  },
+  {
+   "id": "w3cee1a7a",
+   "key": "没关系，再想一想。想一想，小兔比小熊高，小狗比小兔高",
+   "file": "assets/voice/whole/w3cee1a7a.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小兔比小熊高，小狗比小兔高"
+   ]
+  },
+  {
+   "id": "w395245c7",
+   "key": "没关系，再想一想。想一想，小兔比小狗高，小狗比小熊高",
+   "file": "assets/voice/whole/w395245c7.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小兔比小狗高，小狗比小熊高"
+   ]
+  },
+  {
+   "id": "w478a403a",
+   "key": "没关系，再想一想。想一想，小兔比小猫高，小猫比小狗高",
+   "file": "assets/voice/whole/w478a403a.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小兔比小猫高，小猫比小狗高"
+   ]
+  },
+  {
+   "id": "wfc14091c",
+   "key": "没关系，再想一想。想一想，小熊比小兔高，小狗比小熊高",
+   "file": "assets/voice/whole/wfc14091c.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小熊比小兔高，小狗比小熊高"
+   ]
+  },
+  {
+   "id": "w4043882b",
+   "key": "没关系，再想一想。想一想，小熊比小猫高，小猫比小兔高",
+   "file": "assets/voice/whole/w4043882b.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小熊比小猫高，小猫比小兔高"
+   ]
+  },
+  {
+   "id": "we99ebfc0",
+   "key": "没关系，再想一想。想一想，小熊比小猫高，小猫比小狗高",
+   "file": "assets/voice/whole/we99ebfc0.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小熊比小猫高，小猫比小狗高"
+   ]
+  },
+  {
+   "id": "w116fd498",
+   "key": "没关系，再想一想。想一想，小狗比小兔高，小猫比小狗高",
+   "file": "assets/voice/whole/w116fd498.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小狗比小兔高，小猫比小狗高"
+   ]
+  },
+  {
+   "id": "wa7566440",
+   "key": "没关系，再想一想。想一想，小猫比小兔高，小兔比小熊高",
+   "file": "assets/voice/whole/wa7566440.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小猫比小兔高，小兔比小熊高"
+   ]
+  },
+  {
+   "id": "wa76f4023",
+   "key": "没关系，再想一想。想一想，小猫比小兔高，小熊比小猫高",
+   "file": "assets/voice/whole/wa76f4023.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小猫比小兔高，小熊比小猫高"
+   ]
+  },
+  {
+   "id": "w79cc11c2",
+   "key": "没关系，再想一想。想一想，小猫比小狗高，小狗比小兔高",
+   "file": "assets/voice/whole/w79cc11c2.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小猫比小狗高，小狗比小兔高"
+   ]
+  },
+  {
+   "id": "w8719c97c",
+   "key": "没关系，再想一想。想一想，小猫比小狗高，小狗比小熊高",
+   "file": "assets/voice/whole/w8719c97c.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，小猫比小狗高，小狗比小熊高"
+   ]
+  },
+  {
+   "id": "w486a0670",
+   "key": "没关系，再想一想。想一想，方形和圆形",
+   "file": "assets/voice/whole/w486a0670.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，方形和圆形"
+   ]
+  },
+  {
+   "id": "wc8a65ce2",
+   "key": "没关系，再想一想。想一想，水果和动物",
+   "file": "assets/voice/whole/wc8a65ce2.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，水果和动物"
+   ]
+  },
+  {
+   "id": "wad4ecbfd",
+   "key": "没关系，再想一想。想一想，水果和蔬菜",
+   "file": "assets/voice/whole/wad4ecbfd.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，水果和蔬菜"
+   ]
+  },
+  {
+   "id": "w5bfbf9f0",
+   "key": "没关系，再想一想。想一想，玩具和学习用品",
+   "file": "assets/voice/whole/w5bfbf9f0.mp3",
+   "chars": 20,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，玩具和学习用品"
+   ]
+  },
+  {
+   "id": "w0926364e",
+   "key": "没关系，再想一想。想一想，红色和蓝色",
+   "file": "assets/voice/whole/w0926364e.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，红色和蓝色"
+   ]
+  },
+  {
+   "id": "w39cfbdb3",
+   "key": "没关系，再想一想。想一想，红色和黄色",
+   "file": "assets/voice/whole/w39cfbdb3.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，红色和黄色"
+   ]
+  },
+  {
+   "id": "w4c2995d2",
+   "key": "没关系，再想一想。想一想，红色比绿色大，绿色比蓝色大",
+   "file": "assets/voice/whole/w4c2995d2.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，红色比绿色大，绿色比蓝色大"
+   ]
+  },
+  {
+   "id": "wd0f78fb9",
+   "key": "没关系，再想一想。想一想，红色比绿色大，绿色比黄色大",
+   "file": "assets/voice/whole/wd0f78fb9.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，红色比绿色大，绿色比黄色大"
+   ]
+  },
+  {
+   "id": "w9262a6b1",
+   "key": "没关系，再想一想。想一想，红色比蓝色大，蓝色比黄色大",
+   "file": "assets/voice/whole/w9262a6b1.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，红色比蓝色大，蓝色比黄色大"
+   ]
+  },
+  {
+   "id": "w4e780fa0",
+   "key": "没关系，再想一想。想一想，绿色和黄色",
+   "file": "assets/voice/whole/w4e780fa0.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，绿色和黄色"
+   ]
+  },
+  {
+   "id": "w4e7bfa76",
+   "key": "没关系，再想一想。想一想，绿色比红色大，红色比黄色大",
+   "file": "assets/voice/whole/w4e7bfa76.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，绿色比红色大，红色比黄色大"
+   ]
+  },
+  {
+   "id": "wbeff0a0a",
+   "key": "没关系，再想一想。想一想，绿色比蓝色大，蓝色比黄色大",
+   "file": "assets/voice/whole/wbeff0a0a.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，绿色比蓝色大，蓝色比黄色大"
+   ]
+  },
+  {
+   "id": "w79abfc2a",
+   "key": "没关系，再想一想。想一想，绿色比黄色大，蓝色比绿色大",
+   "file": "assets/voice/whole/w79abfc2a.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，绿色比黄色大，蓝色比绿色大"
+   ]
+  },
+  {
+   "id": "wa6be3eec",
+   "key": "没关系，再想一想。想一想，绿色比黄色大，黄色比红色大",
+   "file": "assets/voice/whole/wa6be3eec.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，绿色比黄色大，黄色比红色大"
+   ]
+  },
+  {
+   "id": "w7eb40d60",
+   "key": "没关系，再想一想。想一想，蓝色和红色",
+   "file": "assets/voice/whole/w7eb40d60.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，蓝色和红色"
+   ]
+  },
+  {
+   "id": "w7ffa9ba9",
+   "key": "没关系，再想一想。想一想，蓝色和绿色",
+   "file": "assets/voice/whole/w7ffa9ba9.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，蓝色和绿色"
+   ]
+  },
+  {
+   "id": "w8fe93cb9",
+   "key": "没关系，再想一想。想一想，蓝色比红色大，红色比绿色大",
+   "file": "assets/voice/whole/w8fe93cb9.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，蓝色比红色大，红色比绿色大"
+   ]
+  },
+  {
+   "id": "w560824de",
+   "key": "没关系，再想一想。想一想，蓝色比红色大，绿色比蓝色大",
+   "file": "assets/voice/whole/w560824de.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，蓝色比红色大，绿色比蓝色大"
+   ]
+  },
+  {
+   "id": "w071b0f1a",
+   "key": "没关系，再想一想。想一想，蓝色比绿色大，绿色比红色大",
+   "file": "assets/voice/whole/w071b0f1a.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，蓝色比绿色大，绿色比红色大"
+   ]
+  },
+  {
+   "id": "wbbddcb08",
+   "key": "没关系，再想一想。想一想，蓝色比绿色大，绿色比黄色大",
+   "file": "assets/voice/whole/wbbddcb08.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，蓝色比绿色大，绿色比黄色大"
+   ]
+  },
+  {
+   "id": "w5fd0c22d",
+   "key": "没关系，再想一想。想一想，蔬菜和水果",
+   "file": "assets/voice/whole/w5fd0c22d.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，蔬菜和水果"
+   ]
+  },
+  {
+   "id": "w37aedb39",
+   "key": "没关系，再想一想。想一想，转一转",
+   "file": "assets/voice/whole/w37aedb39.mp3",
+   "chars": 16,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，转一转"
+   ]
+  },
+  {
+   "id": "w30612a20",
+   "key": "没关系，再想一想。想一想，零加五等于几",
+   "file": "assets/voice/whole/w30612a20.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，0加5等于几"
+   ]
+  },
+  {
+   "id": "w09449e4f",
+   "key": "没关系，再想一想。想一想，零加四等于几",
+   "file": "assets/voice/whole/w09449e4f.mp3",
+   "chars": 19,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，0加4等于几"
+   ]
+  },
+  {
+   "id": "wa085d983",
+   "key": "没关系，再想一想。想一想，黄色和红色",
+   "file": "assets/voice/whole/wa085d983.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，黄色和红色"
+   ]
+  },
+  {
+   "id": "wa8ab7ac2",
+   "key": "没关系，再想一想。想一想，黄色和绿色",
+   "file": "assets/voice/whole/wa8ab7ac2.mp3",
+   "chars": 18,
+   "sources": [
+    "classify"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，黄色和绿色"
+   ]
+  },
+  {
+   "id": "wa0b9ac1d",
+   "key": "没关系，再想一想。想一想，黄色比蓝色大，蓝色比红色大",
+   "file": "assets/voice/whole/wa0b9ac1d.mp3",
+   "chars": 26,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "没关系，再想一想。想一想，黄色比蓝色大，蓝色比红色大"
+   ]
+  },
+  {
+   "id": "w46df3a96",
+   "key": "没关系，再想一想。找规律，想一想",
+   "file": "assets/voice/whole/w46df3a96.mp3",
+   "chars": 16,
+   "sources": [
+    "pattern"
+   ],
+   "raws": [
+    "没关系，再想一想。找规律，想一想"
+   ]
+  },
+  {
+   "id": "w6540a559",
+   "key": "没关系，再想一想。数一数，想一想",
+   "file": "assets/voice/whole/w6540a559.mp3",
+   "chars": 16,
+   "sources": [
+    "balance",
+    "cubes",
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。数一数，想一想"
+   ]
+  },
+  {
+   "id": "w93e6f378",
+   "key": "没关系，再想一想。星星、太阳轮流出现",
+   "file": "assets/voice/whole/w93e6f378.mp3",
+   "chars": 18,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。星星、太阳轮流出现"
+   ]
+  },
+  {
+   "id": "wb23ba174",
+   "key": "没关系，再想一想。星星、星星、太阳这样重复",
+   "file": "assets/voice/whole/wb23ba174.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。星星、星星、太阳这样重复"
+   ]
+  },
+  {
+   "id": "w279996c9",
+   "key": "没关系，再想一想。星星、星星、月亮这样重复",
+   "file": "assets/voice/whole/w279996c9.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。星星、星星、月亮这样重复"
+   ]
+  },
+  {
+   "id": "wc7d015a8",
+   "key": "没关系，再想一想。星星、月亮、太阳这样重复",
+   "file": "assets/voice/whole/wc7d015a8.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。星星、月亮、太阳这样重复"
+   ]
+  },
+  {
+   "id": "w0b743be5",
+   "key": "没关系，再想一想。星星、月亮、月亮这样重复",
+   "file": "assets/voice/whole/w0b743be5.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。星星、月亮、月亮这样重复"
+   ]
+  },
+  {
+   "id": "w9efdd72f",
+   "key": "没关系，再想一想。月亮、太阳、太阳这样重复",
+   "file": "assets/voice/whole/w9efdd72f.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。月亮、太阳、太阳这样重复"
+   ]
+  },
+  {
+   "id": "w4cbaaef1",
+   "key": "没关系，再想一想。月亮、月亮、星星这样重复",
+   "file": "assets/voice/whole/w4cbaaef1.mp3",
+   "chars": 21,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。月亮、月亮、星星这样重复"
+   ]
+  },
+  {
+   "id": "w8a189ceb",
+   "key": "没关系，再想一想。粉爱心、粉爱心、蓝方这样重复",
+   "file": "assets/voice/whole/w8a189ceb.mp3",
+   "chars": 23,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。粉爱心、粉爱心、蓝方这样重复"
+   ]
+  },
+  {
+   "id": "w3fe5a0a6",
+   "key": "没关系，再想一想。粉爱心、蓝方、黄星星这样重复",
+   "file": "assets/voice/whole/w3fe5a0a6.mp3",
+   "chars": 23,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。粉爱心、蓝方、黄星星这样重复"
+   ]
+  },
+  {
+   "id": "w3c87a540",
+   "key": "没关系，再想一想。粉爱心、黄星星、黄星星这样重复",
+   "file": "assets/voice/whole/w3c87a540.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。粉爱心、黄星星、黄星星这样重复"
+   ]
+  },
+  {
+   "id": "we7224f5e",
+   "key": "没关系，再想一想。粉爱心、黄星星轮流出现",
+   "file": "assets/voice/whole/we7224f5e.mp3",
+   "chars": 20,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。粉爱心、黄星星轮流出现"
+   ]
+  },
+  {
+   "id": "w36c69303",
+   "key": "没关系，再想一想。红圆、红圆、绿三角这样重复",
+   "file": "assets/voice/whole/w36c69303.mp3",
+   "chars": 22,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。红圆、红圆、绿三角这样重复"
+   ]
+  },
+  {
+   "id": "web936527",
+   "key": "没关系，再想一想。红圆、红圆、黄星星这样重复",
+   "file": "assets/voice/whole/web936527.mp3",
+   "chars": 22,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。红圆、红圆、黄星星这样重复"
+   ]
+  },
+  {
+   "id": "w5095054b",
+   "key": "没关系，再想一想。红圆、绿三角、蓝方这样重复",
+   "file": "assets/voice/whole/w5095054b.mp3",
+   "chars": 22,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。红圆、绿三角、蓝方这样重复"
+   ]
+  },
+  {
+   "id": "wf34ab415",
+   "key": "没关系，再想一想。绿三角、粉爱心、粉爱心这样重复",
+   "file": "assets/voice/whole/wf34ab415.mp3",
+   "chars": 24,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。绿三角、粉爱心、粉爱心这样重复"
+   ]
+  },
+  {
+   "id": "wa43d2449",
+   "key": "没关系，再想一想。蓝方、绿三角轮流出现",
+   "file": "assets/voice/whole/wa43d2449.mp3",
+   "chars": 19,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。蓝方、绿三角轮流出现"
+   ]
+  },
+  {
+   "id": "w9339cd26",
+   "key": "没关系，再想一想。蓝方、蓝方、粉爱心这样重复",
+   "file": "assets/voice/whole/w9339cd26.mp3",
+   "chars": 22,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。蓝方、蓝方、粉爱心这样重复"
+   ]
+  },
+  {
+   "id": "w9e479a5a",
+   "key": "没关系，再想一想。黄星星、粉爱心、红圆这样重复",
+   "file": "assets/voice/whole/w9e479a5a.mp3",
+   "chars": 23,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "没关系，再想一想。黄星星、粉爱心、红圆这样重复"
+   ]
+  },
+  {
+   "id": "w77768b4f",
+   "key": "球能滚动。",
+   "file": "assets/voice/whole/w77768b4f.mp3",
+   "chars": 5,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "球能滚动。"
+   ]
+  },
+  {
+   "id": "wd1d180ef",
+   "key": "真棒！",
+   "file": "assets/voice/whole/wd1d180ef.mp3",
+   "chars": 3,
+   "sources": [
+    "praise"
+   ],
+   "raws": [
+    "真棒！"
+   ]
+  },
+  {
+   "id": "w3e943d39",
+   "key": "穿上新衣服，我漂亮吗？",
+   "file": "assets/voice/whole/w3e943d39.mp3",
+   "chars": 11,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "穿上新衣服，我漂亮吗？"
+   ]
+  },
+  {
+   "id": "w96d48be9",
+   "key": "站在一，向右跳三格，会落到哪个数",
+   "file": "assets/voice/whole/w96d48be9.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在1，向右跳3格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wa6a981d3",
+   "key": "站在一，向右跳四格，会落到哪个数",
+   "file": "assets/voice/whole/wa6a981d3.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在1，向右跳4格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wc48ded55",
+   "key": "站在七，向右跳一格，会落到哪个数",
+   "file": "assets/voice/whole/wc48ded55.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在7，向右跳1格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w336ce962",
+   "key": "站在三，向右跳八格，会落到哪个数",
+   "file": "assets/voice/whole/w336ce962.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在3，向右跳8格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wf09f2230",
+   "key": "站在三，向右跳六格，会落到哪个数",
+   "file": "assets/voice/whole/wf09f2230.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在3，向右跳6格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wd5b9cf4a",
+   "key": "站在二，向右跳一格，会落到哪个数",
+   "file": "assets/voice/whole/wd5b9cf4a.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在2，向右跳1格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w6033ee8d",
+   "key": "站在二，向右跳三格，会落到哪个数",
+   "file": "assets/voice/whole/w6033ee8d.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在2，向右跳3格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w7dbd7a86",
+   "key": "站在二，向右跳五格，会落到哪个数",
+   "file": "assets/voice/whole/w7dbd7a86.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在2，向右跳5格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wad9cd442",
+   "key": "站在五，向右跳一格，会落到哪个数",
+   "file": "assets/voice/whole/wad9cd442.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在5，向右跳1格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "weff46bef",
+   "key": "站在五，向右跳四格，会落到哪个数",
+   "file": "assets/voice/whole/weff46bef.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在5，向右跳4格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w349f3c4d",
+   "key": "站在八，向右跳一格，会落到哪个数",
+   "file": "assets/voice/whole/w349f3c4d.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在8，向右跳1格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w04d8e90a",
+   "key": "站在八，向右跳三格，会落到哪个数",
+   "file": "assets/voice/whole/w04d8e90a.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在8，向右跳3格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wc625de91",
+   "key": "站在八，向右跳二格，会落到哪个数",
+   "file": "assets/voice/whole/wc625de91.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在8，向右跳2格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wbbcfe0cc",
+   "key": "站在八，向右跳四格，会落到哪个数",
+   "file": "assets/voice/whole/wbbcfe0cc.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在8，向右跳4格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w924049ab",
+   "key": "站在六，向右跳一格，会落到哪个数",
+   "file": "assets/voice/whole/w924049ab.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在6，向右跳1格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w116d70df",
+   "key": "站在六，向右跳五格，会落到哪个数",
+   "file": "assets/voice/whole/w116d70df.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在6，向右跳5格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w2b255fe4",
+   "key": "站在六，向右跳六格，会落到哪个数",
+   "file": "assets/voice/whole/w2b255fe4.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在6，向右跳6格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w5ba6ece1",
+   "key": "站在十一，向右跳二格，会落到哪个数",
+   "file": "assets/voice/whole/w5ba6ece1.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在11，向右跳2格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w885deef9",
+   "key": "站在十一，向右跳五格，会落到哪个数",
+   "file": "assets/voice/whole/w885deef9.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在11，向右跳5格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wb9376e06",
+   "key": "站在十一，向右跳六格，会落到哪个数",
+   "file": "assets/voice/whole/wb9376e06.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在11，向右跳6格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wb45adb7c",
+   "key": "站在十一，向右跳四格，会落到哪个数",
+   "file": "assets/voice/whole/wb45adb7c.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在11，向右跳4格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w7eeb2687",
+   "key": "站在十三，向右跳三格，会落到哪个数",
+   "file": "assets/voice/whole/w7eeb2687.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在13，向右跳3格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w8cb04d90",
+   "key": "站在十三，向右跳二格，会落到哪个数",
+   "file": "assets/voice/whole/w8cb04d90.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在13，向右跳2格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wf10f2c2d",
+   "key": "站在十三，向右跳四格，会落到哪个数",
+   "file": "assets/voice/whole/wf10f2c2d.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在13，向右跳4格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wbab75a88",
+   "key": "站在十二，向右跳七格，会落到哪个数",
+   "file": "assets/voice/whole/wbab75a88.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在12，向右跳7格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w5ce2e125",
+   "key": "站在十二，向右跳五格，会落到哪个数",
+   "file": "assets/voice/whole/w5ce2e125.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在12，向右跳5格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wa9f37630",
+   "key": "站在十二，向右跳八格，会落到哪个数",
+   "file": "assets/voice/whole/wa9f37630.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在12，向右跳8格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wf6ae7f38",
+   "key": "站在十五，向右跳四格，会落到哪个数",
+   "file": "assets/voice/whole/wf6ae7f38.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在15，向右跳4格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w62fe5d26",
+   "key": "站在十四，向右跳一格，会落到哪个数",
+   "file": "assets/voice/whole/w62fe5d26.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在14，向右跳1格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "we77b9d29",
+   "key": "站在十四，向右跳三格，会落到哪个数",
+   "file": "assets/voice/whole/we77b9d29.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在14，向右跳3格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wa794b63d",
+   "key": "站在十四，向右跳六格，会落到哪个数",
+   "file": "assets/voice/whole/wa794b63d.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在14，向右跳6格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w4cd03693",
+   "key": "站在十四，向右跳四格，会落到哪个数",
+   "file": "assets/voice/whole/w4cd03693.mp3",
+   "chars": 17,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在14，向右跳4格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w9675fb27",
+   "key": "站在十，向右跳一格，会落到哪个数",
+   "file": "assets/voice/whole/w9675fb27.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在10，向右跳1格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wdb9b8488",
+   "key": "站在十，向右跳六格，会落到哪个数",
+   "file": "assets/voice/whole/wdb9b8488.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在10，向右跳6格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w8c995a0a",
+   "key": "站在十，向右跳四格，会落到哪个数",
+   "file": "assets/voice/whole/w8c995a0a.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在10，向右跳4格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wc569021d",
+   "key": "站在四，向右跳一格，会落到哪个数",
+   "file": "assets/voice/whole/wc569021d.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在4，向右跳1格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wde645839",
+   "key": "站在四，向右跳五格，会落到哪个数",
+   "file": "assets/voice/whole/wde645839.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在4，向右跳5格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wa84e4fac",
+   "key": "站在零，向右跳五格，会落到哪个数",
+   "file": "assets/voice/whole/wa84e4fac.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在0，向右跳5格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "w5127b429",
+   "key": "站在零，向右跳四格，会落到哪个数",
+   "file": "assets/voice/whole/w5127b429.mp3",
+   "chars": 16,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "站在0，向右跳4格，会落到哪个数"
+   ]
+  },
+  {
+   "id": "wd2e9af4a",
+   "key": "等于一个本子。",
+   "file": "assets/voice/whole/wd2e9af4a.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于1个本子。"
+   ]
+  },
+  {
+   "id": "w8ff9ac1b",
+   "key": "等于一个桃子。",
+   "file": "assets/voice/whole/w8ff9ac1b.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于1个桃子。"
+   ]
+  },
+  {
+   "id": "wa6c503be",
+   "key": "等于一个梨。",
+   "file": "assets/voice/whole/wa6c503be.mp3",
+   "chars": 6,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于1个梨。"
+   ]
+  },
+  {
+   "id": "w9e0c870e",
+   "key": "等于一个橘子。",
+   "file": "assets/voice/whole/w9e0c870e.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于1个橘子。"
+   ]
+  },
+  {
+   "id": "w7eaeb650",
+   "key": "等于一只小猫。",
+   "file": "assets/voice/whole/w7eaeb650.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于1只小猫。"
+   ]
+  },
+  {
+   "id": "w107dced2",
+   "key": "等于七个桃子。",
+   "file": "assets/voice/whole/w107dced2.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于7个桃子。"
+   ]
+  },
+  {
+   "id": "w1d5d695d",
+   "key": "等于七个梨。",
+   "file": "assets/voice/whole/w1d5d695d.mp3",
+   "chars": 6,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于7个梨。"
+   ]
+  },
+  {
+   "id": "wc7dd64c2",
+   "key": "等于七只小兔。",
+   "file": "assets/voice/whole/wc7dd64c2.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于7只小兔。"
+   ]
+  },
+  {
+   "id": "w2f97dba6",
+   "key": "等于三个苹果。",
+   "file": "assets/voice/whole/w2f97dba6.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于3个苹果。"
+   ]
+  },
+  {
+   "id": "wbacb7a8f",
+   "key": "等于两个桃子。",
+   "file": "assets/voice/whole/wbacb7a8f.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于2个桃子。"
+   ]
+  },
+  {
+   "id": "w5cdcb8ca",
+   "key": "等于两个梨。",
+   "file": "assets/voice/whole/w5cdcb8ca.mp3",
+   "chars": 6,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于2个梨。"
+   ]
+  },
+  {
+   "id": "w9e4ab92f",
+   "key": "等于两只小兔。",
+   "file": "assets/voice/whole/w9e4ab92f.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于2只小兔。"
+   ]
+  },
+  {
+   "id": "wf324cbe0",
+   "key": "等于两支铅笔。",
+   "file": "assets/voice/whole/wf324cbe0.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于2支铅笔。"
+   ]
+  },
+  {
+   "id": "wcd926d0d",
+   "key": "等于九个本子。",
+   "file": "assets/voice/whole/wcd926d0d.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于9个本子。"
+   ]
+  },
+  {
+   "id": "web966cd8",
+   "key": "等于九个桃子。",
+   "file": "assets/voice/whole/web966cd8.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于9个桃子。"
+   ]
+  },
+  {
+   "id": "wbf3a7751",
+   "key": "等于九个橘子。",
+   "file": "assets/voice/whole/wbf3a7751.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于9个橘子。"
+   ]
+  },
+  {
+   "id": "w15e34332",
+   "key": "等于九个苹果。",
+   "file": "assets/voice/whole/w15e34332.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于9个苹果。"
+   ]
+  },
+  {
+   "id": "wa666c850",
+   "key": "等于九只小兔。",
+   "file": "assets/voice/whole/wa666c850.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于9只小兔。"
+   ]
+  },
+  {
+   "id": "w6f2b777b",
+   "key": "等于九只小猫。",
+   "file": "assets/voice/whole/w6f2b777b.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于9只小猫。"
+   ]
+  },
+  {
+   "id": "w9eaf5306",
+   "key": "等于五个本子。",
+   "file": "assets/voice/whole/w9eaf5306.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于5个本子。"
+   ]
+  },
+  {
+   "id": "wbef7635a",
+   "key": "等于五个梨。",
+   "file": "assets/voice/whole/wbef7635a.mp3",
+   "chars": 6,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于5个梨。"
+   ]
+  },
+  {
+   "id": "w396e97f0",
+   "key": "等于五支铅笔。",
+   "file": "assets/voice/whole/w396e97f0.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于5支铅笔。"
+   ]
+  },
+  {
+   "id": "wb477069b",
+   "key": "等于八个本子。",
+   "file": "assets/voice/whole/wb477069b.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于8个本子。"
+   ]
+  },
+  {
+   "id": "wd2572f77",
+   "key": "等于八个橘子。",
+   "file": "assets/voice/whole/wd2572f77.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于8个橘子。"
+   ]
+  },
+  {
+   "id": "we1cf1cf9",
+   "key": "等于八只小猫。",
+   "file": "assets/voice/whole/we1cf1cf9.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于8只小猫。"
+   ]
+  },
+  {
+   "id": "w0633d569",
+   "key": "等于八支铅笔。",
+   "file": "assets/voice/whole/w0633d569.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于8支铅笔。"
+   ]
+  },
+  {
+   "id": "w17d524a1",
+   "key": "等于六个橘子。",
+   "file": "assets/voice/whole/w17d524a1.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于6个橘子。"
+   ]
+  },
+  {
+   "id": "wb171ff82",
+   "key": "等于六个苹果。",
+   "file": "assets/voice/whole/wb171ff82.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于6个苹果。"
+   ]
+  },
+  {
+   "id": "w01b92240",
+   "key": "等于六只小兔。",
+   "file": "assets/voice/whole/w01b92240.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于6只小兔。"
+   ]
+  },
+  {
+   "id": "w8f68ec23",
+   "key": "等于六支铅笔。",
+   "file": "assets/voice/whole/w8f68ec23.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于6支铅笔。"
+   ]
+  },
+  {
+   "id": "w94fd2a43",
+   "key": "等于十一个本子。",
+   "file": "assets/voice/whole/w94fd2a43.mp3",
+   "chars": 8,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于11个本子。"
+   ]
+  },
+  {
+   "id": "wd50b5771",
+   "key": "等于十一只小猫。",
+   "file": "assets/voice/whole/wd50b5771.mp3",
+   "chars": 8,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于11只小猫。"
+   ]
+  },
+  {
+   "id": "wd9316719",
+   "key": "等于十个本子。",
+   "file": "assets/voice/whole/wd9316719.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于10个本子。"
+   ]
+  },
+  {
+   "id": "wbb970374",
+   "key": "等于十只小兔。",
+   "file": "assets/voice/whole/wbb970374.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于10只小兔。"
+   ]
+  },
+  {
+   "id": "wd4bdb56b",
+   "key": "等于四个本子。",
+   "file": "assets/voice/whole/wd4bdb56b.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于4个本子。"
+   ]
+  },
+  {
+   "id": "wbf9a519a",
+   "key": "等于四个桃子。",
+   "file": "assets/voice/whole/wbf9a519a.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于4个桃子。"
+   ]
+  },
+  {
+   "id": "w50acdf85",
+   "key": "等于四个梨。",
+   "file": "assets/voice/whole/w50acdf85.mp3",
+   "chars": 6,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于4个梨。"
+   ]
+  },
+  {
+   "id": "w966af9e7",
+   "key": "等于四个橘子。",
+   "file": "assets/voice/whole/w966af9e7.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于4个橘子。"
+   ]
+  },
+  {
+   "id": "wc9618c88",
+   "key": "等于四个苹果。",
+   "file": "assets/voice/whole/wc9618c88.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于4个苹果。"
+   ]
+  },
+  {
+   "id": "w93f6083a",
+   "key": "等于四只小兔。",
+   "file": "assets/voice/whole/w93f6083a.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于4只小兔。"
+   ]
+  },
+  {
+   "id": "w06c4ffb9",
+   "key": "等于四支铅笔。",
+   "file": "assets/voice/whole/w06c4ffb9.mp3",
+   "chars": 7,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "等于4支铅笔。"
+   ]
+  },
+  {
+   "id": "wb15a6cd4",
+   "key": "答对啦，你真聪明！",
+   "file": "assets/voice/whole/wb15a6cd4.mp3",
+   "chars": 9,
+   "sources": [
+    "praise"
+   ],
+   "raws": [
+    "答对啦，你真聪明！"
+   ]
+  },
+  {
+   "id": "wdee40da8",
+   "key": "粉爱心、粉爱心、蓝方、粉爱心、粉爱心、蓝方，下一个是什么",
+   "file": "assets/voice/whole/wdee40da8.mp3",
+   "chars": 28,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "粉爱心、粉爱心、蓝方、粉爱心、粉爱心、蓝方，下一个是什么"
+   ]
+  },
+  {
+   "id": "wf7dfb526",
+   "key": "粉爱心、蓝方、黄星星、粉爱心、蓝方、黄星星，下一个是什么",
+   "file": "assets/voice/whole/wf7dfb526.mp3",
+   "chars": 28,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "粉爱心、蓝方、黄星星、粉爱心、蓝方、黄星星，下一个是什么"
+   ]
+  },
+  {
+   "id": "w6190ad30",
+   "key": "粉爱心、黄星星、粉爱心、黄星星、粉爱心，下一个是什么",
+   "file": "assets/voice/whole/w6190ad30.mp3",
+   "chars": 26,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "粉爱心、黄星星、粉爱心、黄星星、粉爱心，下一个是什么"
+   ]
+  },
+  {
+   "id": "we09cb326",
+   "key": "粉爱心、黄星星、黄星星、粉爱心、黄星星、黄星星，下一个是什么",
+   "file": "assets/voice/whole/we09cb326.mp3",
+   "chars": 30,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "粉爱心、黄星星、黄星星、粉爱心、黄星星、黄星星，下一个是什么"
+   ]
+  },
+  {
+   "id": "w9a9c69f6",
+   "key": "红圆、红圆、绿三角、红圆、红圆、绿三角，下一个是什么",
+   "file": "assets/voice/whole/w9a9c69f6.mp3",
+   "chars": 26,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "红圆、红圆、绿三角、红圆、红圆、绿三角，下一个是什么"
+   ]
+  },
+  {
+   "id": "w1808bd82",
+   "key": "红圆、红圆、黄星星、红圆、红圆、黄星星，下一个是什么",
+   "file": "assets/voice/whole/w1808bd82.mp3",
+   "chars": 26,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "红圆、红圆、黄星星、红圆、红圆、黄星星，下一个是什么"
+   ]
+  },
+  {
+   "id": "w9639ec72",
+   "key": "红圆、绿三角、蓝方、红圆、绿三角、蓝方，下一个是什么",
+   "file": "assets/voice/whole/w9639ec72.mp3",
+   "chars": 26,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "红圆、绿三角、蓝方、红圆、绿三角、蓝方，下一个是什么"
+   ]
+  },
+  {
+   "id": "w94d71494",
+   "key": "红盒子最大。",
+   "file": "assets/voice/whole/w94d71494.mp3",
+   "chars": 6,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "红盒子最大。"
+   ]
+  },
+  {
+   "id": "w9d04b92c",
+   "key": "红盒子最小。",
+   "file": "assets/voice/whole/w9d04b92c.mp3",
+   "chars": 6,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "红盒子最小。"
+   ]
+  },
+  {
+   "id": "w554a2217",
+   "key": "红色比绿色大，绿色比蓝色大，哪个盒子最大",
+   "file": "assets/voice/whole/w554a2217.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "红色比绿色大，绿色比蓝色大，哪个盒子最大"
+   ]
+  },
+  {
+   "id": "wec4e91a6",
+   "key": "红色比绿色大，绿色比黄色大，哪个盒子最小",
+   "file": "assets/voice/whole/wec4e91a6.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "红色比绿色大，绿色比黄色大，哪个盒子最小"
+   ]
+  },
+  {
+   "id": "w907b08c6",
+   "key": "红色比蓝色大，蓝色比黄色大，哪个盒子最大",
+   "file": "assets/voice/whole/w907b08c6.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "红色比蓝色大，蓝色比黄色大，哪个盒子最大"
+   ]
+  },
+  {
+   "id": "we1349a56",
+   "key": "绿三角、粉爱心、粉爱心、绿三角、粉爱心、粉爱心，下一个是什么",
+   "file": "assets/voice/whole/we1349a56.mp3",
+   "chars": 30,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "绿三角、粉爱心、粉爱心、绿三角、粉爱心、粉爱心，下一个是什么"
+   ]
+  },
+  {
+   "id": "wdc0fb8a1",
+   "key": "绿盒子最大。",
+   "file": "assets/voice/whole/wdc0fb8a1.mp3",
+   "chars": 6,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "绿盒子最大。"
+   ]
+  },
+  {
+   "id": "wc59abe09",
+   "key": "绿盒子最小。",
+   "file": "assets/voice/whole/wc59abe09.mp3",
+   "chars": 6,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "绿盒子最小。"
+   ]
+  },
+  {
+   "id": "w656dae8b",
+   "key": "绿色比红色大，红色比黄色大，哪个盒子最大",
+   "file": "assets/voice/whole/w656dae8b.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "绿色比红色大，红色比黄色大，哪个盒子最大"
+   ]
+  },
+  {
+   "id": "web9284c7",
+   "key": "绿色比蓝色大，蓝色比黄色大，哪个盒子最大",
+   "file": "assets/voice/whole/web9284c7.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "绿色比蓝色大，蓝色比黄色大，哪个盒子最大"
+   ]
+  },
+  {
+   "id": "wf04af263",
+   "key": "绿色比黄色大，蓝色比绿色大，哪个盒子最小",
+   "file": "assets/voice/whole/wf04af263.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "绿色比黄色大，蓝色比绿色大，哪个盒子最小"
+   ]
+  },
+  {
+   "id": "w9afdddc9",
+   "key": "绿色比黄色大，黄色比红色大，哪个盒子最小",
+   "file": "assets/voice/whole/w9afdddc9.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "绿色比黄色大，黄色比红色大，哪个盒子最小"
+   ]
+  },
+  {
+   "id": "wd24dcce1",
+   "key": "蓝方、绿三角、蓝方、绿三角、蓝方，下一个是什么",
+   "file": "assets/voice/whole/wd24dcce1.mp3",
+   "chars": 23,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "蓝方、绿三角、蓝方、绿三角、蓝方，下一个是什么"
+   ]
+  },
+  {
+   "id": "w2213b79e",
+   "key": "蓝方、蓝方、粉爱心、蓝方、蓝方、粉爱心，下一个是什么",
+   "file": "assets/voice/whole/w2213b79e.mp3",
+   "chars": 26,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "蓝方、蓝方、粉爱心、蓝方、蓝方、粉爱心，下一个是什么"
+   ]
+  },
+  {
+   "id": "w88ad434b",
+   "key": "蓝盒子最大。",
+   "file": "assets/voice/whole/w88ad434b.mp3",
+   "chars": 6,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "蓝盒子最大。"
+   ]
+  },
+  {
+   "id": "w4f0137be",
+   "key": "蓝色比红色大，红色比绿色大，哪个盒子最大",
+   "file": "assets/voice/whole/w4f0137be.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "蓝色比红色大，红色比绿色大，哪个盒子最大"
+   ]
+  },
+  {
+   "id": "w67093c86",
+   "key": "蓝色比红色大，红色比绿色大，哪个盒子最小",
+   "file": "assets/voice/whole/w67093c86.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "蓝色比红色大，红色比绿色大，哪个盒子最小"
+   ]
+  },
+  {
+   "id": "w3ca7d35f",
+   "key": "蓝色比红色大，绿色比蓝色大，哪个盒子最小",
+   "file": "assets/voice/whole/w3ca7d35f.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "蓝色比红色大，绿色比蓝色大，哪个盒子最小"
+   ]
+  },
+  {
+   "id": "w07e654ef",
+   "key": "蓝色比绿色大，绿色比红色大，哪个盒子最大",
+   "file": "assets/voice/whole/w07e654ef.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "蓝色比绿色大，绿色比红色大，哪个盒子最大"
+   ]
+  },
+  {
+   "id": "wb2937045",
+   "key": "蓝色比绿色大，绿色比黄色大，哪个盒子最小",
+   "file": "assets/voice/whole/wb2937045.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "蓝色比绿色大，绿色比黄色大，哪个盒子最小"
+   ]
+  },
+  {
+   "id": "w374a58b9",
+   "key": "这件衣服还没解锁，升级就能穿啦！",
+   "file": "assets/voice/whole/w374a58b9.mp3",
+   "chars": 16,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "这件衣服还没解锁，升级就能穿啦！"
+   ]
+  },
+  {
+   "id": "w1ce23604",
+   "key": "这是三棱柱。",
+   "file": "assets/voice/whole/w1ce23604.mp3",
+   "chars": 6,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "这是三棱柱。"
+   ]
+  },
+  {
+   "id": "wda383c88",
+   "key": "这是六棱柱。",
+   "file": "assets/voice/whole/wda383c88.mp3",
+   "chars": 6,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "这是六棱柱。"
+   ]
+  },
+  {
+   "id": "w980530ee",
+   "key": "这是四棱锥。",
+   "file": "assets/voice/whole/w980530ee.mp3",
+   "chars": 6,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "这是四棱锥。"
+   ]
+  },
+  {
+   "id": "we28ff4b7",
+   "key": "这是圆台。",
+   "file": "assets/voice/whole/we28ff4b7.mp3",
+   "chars": 5,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "这是圆台。"
+   ]
+  },
+  {
+   "id": "wa335549a",
+   "key": "这是圆柱。",
+   "file": "assets/voice/whole/wa335549a.mp3",
+   "chars": 5,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "这是圆柱。"
+   ]
+  },
+  {
+   "id": "wecbbfca6",
+   "key": "这是圆锥。",
+   "file": "assets/voice/whole/wecbbfca6.mp3",
+   "chars": 5,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "这是圆锥。"
+   ]
+  },
+  {
+   "id": "w7b51f0a8",
+   "key": "这是正方体。",
+   "file": "assets/voice/whole/w7b51f0a8.mp3",
+   "chars": 6,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "这是正方体。"
+   ]
+  },
+  {
+   "id": "w4448d98c",
+   "key": "这是球。",
+   "file": "assets/voice/whole/w4448d98c.mp3",
+   "chars": 4,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "这是球。"
+   ]
+  },
+  {
+   "id": "w418e75d4",
+   "key": "这是长方体。",
+   "file": "assets/voice/whole/w418e75d4.mp3",
+   "chars": 6,
+   "sources": [
+    "shapes"
+   ],
+   "raws": [
+    "这是长方体。"
+   ]
+  },
+  {
+   "id": "wa4050b57",
+   "key": "连续打卡，你太厉害啦！",
+   "file": "assets/voice/whole/wa4050b57.mp3",
+   "chars": 11,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "连续打卡，你太厉害啦！"
+   ]
+  },
+  {
+   "id": "wb1c9f2cb",
+   "key": "闯关成功！小九真棒！",
+   "file": "assets/voice/whole/wb1c9f2cb.mp3",
+   "chars": 10,
+   "sources": [
+    "fixed"
+   ],
+   "raws": [
+    "闯关成功！小九真棒！"
+   ]
+  },
+  {
+   "id": "wc7cc73dc",
+   "key": "零加五等于五。",
+   "file": "assets/voice/whole/wc7cc73dc.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "0加5等于5。"
+   ]
+  },
+  {
+   "id": "w0b8118ba",
+   "key": "零加四等于四。",
+   "file": "assets/voice/whole/w0b8118ba.mp3",
+   "chars": 7,
+   "sources": [
+    "frog"
+   ],
+   "raws": [
+    "0加4等于4。"
+   ]
+  },
+  {
+   "id": "w89acbac5",
+   "key": "香蕉和三个桃子一样重，香蕉加香蕉加三个桃子，等于几个桃子",
+   "file": "assets/voice/whole/w89acbac5.mp3",
+   "chars": 28,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "香蕉和3个桃子一样重，香蕉加香蕉加3个桃子，等于几个桃子"
+   ]
+  },
+  {
+   "id": "w9d0e19f1",
+   "key": "香蕉和三个梨一样重，香蕉加两个梨，等于几个梨",
+   "file": "assets/voice/whole/w9d0e19f1.mp3",
+   "chars": 22,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "香蕉和3个梨一样重，香蕉加2个梨，等于几个梨"
+   ]
+  },
+  {
+   "id": "wc2b79c14",
+   "key": "香蕉和两个桃子一样重，半个香蕉等于几个桃子",
+   "file": "assets/voice/whole/wc2b79c14.mp3",
+   "chars": 21,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "香蕉和2个桃子一样重，半个香蕉等于几个桃子"
+   ]
+  },
+  {
+   "id": "w9073d0ee",
+   "key": "香蕉和两个桃子一样重，香蕉加香蕉等于几个桃子",
+   "file": "assets/voice/whole/w9073d0ee.mp3",
+   "chars": 22,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "香蕉和2个桃子一样重，香蕉加香蕉等于几个桃子"
+   ]
+  },
+  {
+   "id": "w27af8a3a",
+   "key": "香蕉和两个梨一样重，半个香蕉等于几个梨",
+   "file": "assets/voice/whole/w27af8a3a.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "香蕉和2个梨一样重，半个香蕉等于几个梨"
+   ]
+  },
+  {
+   "id": "w065c3ea2",
+   "key": "香蕉和两个梨一样重，香蕉加香蕉等于几个梨",
+   "file": "assets/voice/whole/w065c3ea2.mp3",
+   "chars": 20,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "香蕉和2个梨一样重，香蕉加香蕉等于几个梨"
+   ]
+  },
+  {
+   "id": "we329df77",
+   "key": "香蕉和四个桃子一样重，半个香蕉等于几个桃子",
+   "file": "assets/voice/whole/we329df77.mp3",
+   "chars": 21,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "香蕉和4个桃子一样重，半个香蕉等于几个桃子"
+   ]
+  },
+  {
+   "id": "wcf05cf27",
+   "key": "香蕉和四个桃子一样重，香蕉加三个桃子，等于几个桃子",
+   "file": "assets/voice/whole/wcf05cf27.mp3",
+   "chars": 25,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "香蕉和4个桃子一样重，香蕉加3个桃子，等于几个桃子"
+   ]
+  },
+  {
+   "id": "wa96f178d",
+   "key": "香蕉和四个梨一样重，半个香蕉等于几个梨",
+   "file": "assets/voice/whole/wa96f178d.mp3",
+   "chars": 19,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "香蕉和4个梨一样重，半个香蕉等于几个梨"
+   ]
+  },
+  {
+   "id": "w8e8d76b8",
+   "key": "香蕉和四个梨一样重，香蕉加三个梨，等于几个梨",
+   "file": "assets/voice/whole/w8e8d76b8.mp3",
+   "chars": 22,
+   "sources": [
+    "balance"
+   ],
+   "raws": [
+    "香蕉和4个梨一样重，香蕉加3个梨，等于几个梨"
+   ]
+  },
+  {
+   "id": "w3aa0da76",
+   "key": "黄星星、粉爱心、红圆、黄星星、粉爱心、红圆，下一个是什么",
+   "file": "assets/voice/whole/w3aa0da76.mp3",
+   "chars": 28,
+   "sources": [
+    "logicPattern"
+   ],
+   "raws": [
+    "黄星星、粉爱心、红圆、黄星星、粉爱心、红圆，下一个是什么"
+   ]
+  },
+  {
+   "id": "w262140a2",
+   "key": "黄盒子最大。",
+   "file": "assets/voice/whole/w262140a2.mp3",
+   "chars": 6,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "黄盒子最大。"
+   ]
+  },
+  {
+   "id": "wc2c0c77a",
+   "key": "黄盒子最小。",
+   "file": "assets/voice/whole/wc2c0c77a.mp3",
+   "chars": 6,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "黄盒子最小。"
+   ]
+  },
+  {
+   "id": "w757e39fa",
+   "key": "黄色比蓝色大，蓝色比红色大，哪个盒子最大",
+   "file": "assets/voice/whole/w757e39fa.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "黄色比蓝色大，蓝色比红色大，哪个盒子最大"
+   ]
+  },
+  {
+   "id": "w8d863ec2",
+   "key": "黄色比蓝色大，蓝色比红色大，哪个盒子最小",
+   "file": "assets/voice/whole/w8d863ec2.mp3",
+   "chars": 20,
+   "sources": [
+    "queue"
+   ],
+   "raws": [
+    "黄色比蓝色大，蓝色比红色大，哪个盒子最小"
+   ]
+  }
+ ]
+}

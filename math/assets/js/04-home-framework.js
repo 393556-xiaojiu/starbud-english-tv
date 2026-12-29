@@ -111,7 +111,8 @@ function openGame(id){
   if(id==="couten"){ startCouten(); }
   else{
     $("stagePills").innerHTML="";
-    session.questions = buildQuestions(id);
+    /* v3.12.0：从固定题库按题位抽题（每局 6 或 8 题，题量与难度顺序同以前），整句语音 100% 命中 */
+    session.questions = bankDraw(id);
     renderQuestion();
   }
 }

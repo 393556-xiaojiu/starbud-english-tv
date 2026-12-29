@@ -1,0 +1,142 @@
+{
+ "ok": true,
+ "generatedAt": "2026-12-29T08:26:52.703Z",
+ "coverage": "100%",
+ "coverageDetail": {
+  "distinctTexts": 783,
+  "mapped": 783,
+  "missed": 0,
+  "rawTotal": 1715,
+  "leftoverDigits": 0
+ },
+ "whole": {
+  "entries": 783,
+  "chars": 11715,
+  "totalBytes": 19049184,
+  "totalMB": 18.17,
+  "bytesPerChar": 1626.1,
+  "estTotalSeconds": 3175,
+  "estTotalMinutes": 52.9,
+  "bitratesKbps": {
+   "48": 783
+  },
+  "sampleRates": {
+   "24000": 783
+  },
+  "mapJsBytes": 70275,
+  "manifestBytes": 201037,
+  "extraInMap": 0
+ },
+ "games": [
+  {
+   "id": "couten",
+   "keys": 50,
+   "questions": 50,
+   "texts": 83,
+   "slots": "8/8/8/7/11/8",
+   "files": 83,
+   "bytes": 1567440,
+   "KB": 1531
+  },
+  {
+   "id": "split",
+   "keys": 50,
+   "questions": 50,
+   "texts": 150,
+   "slots": "6/6/7/6/6/7/7/5",
+   "files": 150,
+   "bytes": 3125808,
+   "KB": 3053
+  },
+  {
+   "id": "shapes",
+   "keys": 55,
+   "questions": 55,
+   "texts": 18,
+   "slots": "7/6/7/7/7/7/7/7",
+   "files": 18,
+   "bytes": 233424,
+   "KB": 228
+  },
+  {
+   "id": "cubes",
+   "keys": 54,
+   "questions": 54,
+   "texts": 11,
+   "slots": "7/7/7/6/6/7/7/7",
+   "files": 11,
+   "bytes": 145008,
+   "KB": 142
+  },
+  {
+   "id": "frog",
+   "keys": 53,
+   "questions": 53,
+   "texts": 159,
+   "slots": "7/5/7/7/6/7/7/7",
+   "files": 159,
+   "bytes": 3681792,
+   "KB": 3596
+  },
+  {
+   "id": "pattern",
+   "keys": 56,
+   "questions": 56,
+   "texts": 22,
+   "slots": "7/7/7/7/7/7/7/7",
+   "files": 22,
+   "bytes": 292320,
+   "KB": 285
+  },
+  {
+   "id": "classify",
+   "keys": 54,
+   "questions": 54,
+   "texts": 39,
+   "slots": "9/9/9/9/9/9",
+   "files": 39,
+   "bytes": 1234224,
+   "KB": 1205
+  },
+  {
+   "id": "queue",
+   "keys": 51,
+   "questions": 51,
+   "texts": 107,
+   "slots": "8/3/14/8/4/14",
+   "files": 107,
+   "bytes": 2980080,
+   "KB": 2910
+  },
+  {
+   "id": "balance",
+   "keys": 53,
+   "questions": 53,
+   "texts": 121,
+   "slots": "10/8/11/7/9/8",
+   "files": 121,
+   "bytes": 3331296,
+   "KB": 3253
+  },
+  {
+   "id": "logicPattern",
+   "keys": 54,
+   "questions": 54,
+   "texts": 79,
+   "slots": "10/12/4/12/12/4",
+   "files": 79,
+   "bytes": 2629728,
+   "KB": 2568
+  }
+ ],
+ "sizes": {
+  "mathDirBytes": 29825648,
+  "mathDirFiles": 1305,
+  "mathDirMB": 28.4,
+  "repoBytes": 71241020,
+  "repoFiles": 2742,
+  "repoMB": 67.9
+ },
+ "missing": [],
+ "problems": []
+}

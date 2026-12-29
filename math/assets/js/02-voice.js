@@ -2,6 +2,8 @@
    02-voice.js —— 语音：489 条本地 mp3 映射（整句 300 + 片段 189）、分词拼接朗读（带停顿）、提示音
    v3.11.6：童声录音每条自带约 0.16s 首静音 + 0.85s 尾静音，解码后先裁掉首尾静音再拼接，
    所有段一次排到 WebAudio 时间线（段长 + gap），停顿才由 gap 精确控制、不再一顿一顿。
+   v3.12.0：固定题库的整句录音（VOICE_WHOLE，见 02b-voice-whole.js，zh-CN-XiaoxiaoNeural 老师音色、语速 -5%）
+   优先整句直出；查不到整句才回退下面的分词拼接 / 系统合成音。查表前先用 normalizeMathText 把数字转中文读法。
    普通 script、全局作用域，按 index.html 里顺序加载，勿调序。
    Chromium 66 红线见 README-WORKBUDDY.md。
    ============================================================ */
@@ -281,6 +283,20 @@ function tokenizeVoice(text){
   }
   return items.length?items:null;
 }
+/* ---------- v3.12.0：整句预生成语音优先 ----------
+   VOICE_WHOLE（02b-voice-whole.js，构建脚本 scripts/math-voice/enumerate.mjs 生成）以「规范化读法文本」为键：
+     原句 "18大于0。" → 查表键 "十八大于零。" → ./assets/voice/whole/wXXXXXXXX.mp3
+   命中整句 → 一条录音直出（不再逐词拼接）；未命中 → 回退旧的分词拼接 tokenizeVoice（再不行才系统合成音）。 */
+function wholeVoiceSrc(text){
+  if(typeof VOICE_WHOLE === "undefined" || !VOICE_WHOLE) return "";
+  var key = (typeof normalizeMathText === "function") ? normalizeMathText(text) : String(text);
+  return VOICE_WHOLE[key] || "";
+}
+function voiceUnitsFor(text){
+  var w = wholeVoiceSrc(text);
+  if(w) return [{ src: w, gap: 0 }];
+  return tokenizeVoice(text);
+}
 /* 立即播放：新的一句立刻打断旧队列，不等待、不延时 */
 function speak(text){
   lastSpeak = text;
@@ -289,11 +305,11 @@ function speak(text){
   if(!soundOn) return;
   ensureVoiceCtx();   /* 同步在用户手势调用栈里解锁 AudioContext */
   preloadVoices();
-  var parts = tokenizeVoice(text);
+  var parts = voiceUnitsFor(text);
   if(parts){ voiceQueue = parts.slice(); playVoiceQueue(voiceGen); }
   else speakFallback(text);
 }
-/* 按顺序连播多段已有录音（parts 里写台词原文即可） */
+/* 按顺序连播多段（parts 里写台词原文即可：每段先查整句表，查不到再分词拼接） */
 function speakParts(parts, displayText){
   lastSpeak = displayText || "";
   lastSpeakParts = parts.slice();
@@ -301,7 +317,21 @@ function speakParts(parts, displayText){
   if(!soundOn) return;
   ensureVoiceCtx();
   preloadVoices();
-  voiceQueue = parts.map(function(t){ return { src: voiceSrcFor(t) || t, gap: VOICE_GAP_BASE }; });
+  var q = [];
+  for(var i = 0; i < parts.length; i++){
+    var units = voiceUnitsFor(parts[i]);
+    if(units && units.length){
+      for(var j = 0; j < units.length; j++){
+        var gap = units[j].gap || 0;
+        if(j === units.length - 1 && gap < VOICE_GAP_BASE) gap = VOICE_GAP_BASE;
+        q.push({ src: units[j].src, gap: gap });
+      }
+    } else {
+      /* 整句表与分词都查不到：沿用旧逻辑（按原文当 src，取不到音频就跳过这一段） */
+      q.push({ src: voiceSrcFor(parts[i]) || parts[i], gap: VOICE_GAP_BASE });
+    }
+  }
+  voiceQueue = q;
   playVoiceQueue(voiceGen);
 }
 function replaySpeak(){

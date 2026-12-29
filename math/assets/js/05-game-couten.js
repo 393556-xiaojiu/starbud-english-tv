@@ -40,7 +40,8 @@ function disableOpts(scope){
 }
 /* 凑十法：一题一场景，拖圆凑满十格 → 同屏出现分解式 → 选答案，共 4 题 */
 function startCouten(){
-  session.rounds = buildCoutenRounds();
+  /* v3.12.0：从凑十法固定题库（≥50 道）按题位抽 6 道；整句语音 100% 命中 */
+  session.rounds = bankDraw("couten");
   session.round = 0;
   session.firstTry = 0;
   coutenRound();

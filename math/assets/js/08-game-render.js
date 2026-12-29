@@ -857,7 +857,8 @@ function markCorrect(q){
   showFeedback(fb,"good");
   var spRes = q.resultSpeak !== undefined ? q.resultSpeak
     : (q.explainSpeak!==undefined ? q.explainSpeak : q.explain);
-  speak(p + spRes);
+  /* v3.12.0：夸奖句（5 选 1）与结果句各是一条整句录音，两段连续播；整句表没命中时 speakParts 内部自动回退旧分词拼接 */
+  speakParts([p, spRes]);
   soundGood(); starRain(10);
   if(q.kind === "frog"){
     var frog = $("frog");
