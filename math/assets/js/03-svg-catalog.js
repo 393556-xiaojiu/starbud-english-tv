@@ -1,5 +1,5 @@
 /* ============================================================
-   03-svg-catalog.js —— SVG 图形 + 12 个游戏目录（加关卡先在这里登记）
+   03-svg-catalog.js —— SVG 图形 + 10 个游戏目录（加关卡先在这里登记；v3.11.14 移除 点数小星星 / 比大小擂台）
    普通 script、全局作用域，按 index.html 里顺序加载，勿调序。
    Chromium 66 红线见 README-WORKBUDDY.md。
    ============================================================ */
@@ -88,12 +88,6 @@ var GAMES = [
   { id:"couten", name:"凑十法闯关", unit:"20 以内进位加法", desc:"把圆拖进十格框凑成十，学会进位加法", color:"#25a24b", bg:"#dcf5e4",
     icon:'<svg viewBox="0 0 60 60"><rect x="5" y="12" width="50" height="36" rx="8" fill="#fff" stroke="#25a24b" stroke-width="3"/><circle cx="16" cy="24" r="6" fill="#3d8bfd"/><circle cx="30" cy="24" r="6" fill="#3d8bfd"/><circle cx="44" cy="24" r="6" fill="#ff6b9d"/><circle cx="16" cy="38" r="6" fill="#3d8bfd"/><circle cx="30" cy="38" r="6" fill="#3d8bfd"/><circle cx="44" cy="38" r="6" fill="none" stroke="#ffb703" stroke-width="3" stroke-dasharray="4 3"/></svg>',
     sticker:"凑十小工匠", stickerShape:"star", stickerColor:"#25a24b", total:50 },
-  { id:"count", name:"点数小星星", unit:"认识数 · 4~20", desc:"用手指一颗一颗点，数清有几颗星星", color:"#3d6fb8", bg:"#e0efff",
-    icon:'<svg viewBox="0 0 60 60"><rect x="4" y="6" width="52" height="48" rx="12" fill="#274b8f"/><path fill="#ffd166" d="M22 14l2.4 5.2 5.7.7-4.2 3.9 1.1 5.6-5-2.8-5 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/><path fill="#ffe9a8" d="M42 30l1.9 4.1 4.5.5-3.3 3.1.9 4.4-4-2.2-4 2.2.9-4.4-3.3-3.1 4.5-.5z"/></svg>',
-    sticker:"数星星高手", stickerShape:"star", stickerColor:"#3d6fb8", total:50 },
-  { id:"compare", name:"比大小擂台", unit:"比大小 · 延伸到 100", desc:"左边大、右边大，还是一样大？", color:"#e76f51", bg:"#ffe7de",
-    icon:'<svg viewBox="0 0 60 60"><circle cx="18" cy="34" r="13" fill="#e76f51"/><circle cx="44" cy="28" r="9" fill="#f4a259"/><text x="18" y="40" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">8</text><text x="44" y="33" font-size="12" font-weight="900" fill="#fff" text-anchor="middle">5</text></svg>',
-    sticker:"大小裁判员", stickerShape:"circle", stickerColor:"#e76f51", total:50 },
   { id:"split", name:"分与合", unit:"数的组成 · 5~20", desc:"把圆片拖进篮子，分一分、合一合", color:"#9b5de5", bg:"#f0e6ff",
     icon:'<svg viewBox="0 0 60 60"><circle cx="30" cy="14" r="11" fill="#9b5de5"/><path d="M24 23 L15 38 M36 23 L45 38" stroke="#9b5de5" stroke-width="3.5" stroke-linecap="round"/><circle cx="14" cy="46" r="10" fill="#c39bf5"/><circle cx="46" cy="46" r="10" fill="#c39bf5"/></svg>',
     sticker:"分合小能手", stickerShape:"heart", stickerColor:"#9b5de5", total:50 },

@@ -55,6 +55,8 @@ button{min-height:96px;font-size:30px}
 .tv-home-main .section-title h2{font-size:26px}
 .tv-home-main .section-title span{font-size:17px}
 .tv-home-main .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:12px}
+/* v3.11.14：游戏地图剩 6 个游戏（移除点数小星星 / 比大小擂台）→ 3 列 × 2 行铺满；逻辑大冒险仍 4 列 1 行 */
+#gameGrid{grid-template-columns:repeat(3,1fr)}
 .card{min-height:0;padding:8px 12px 7px;border-radius:22px;display:grid;grid-template-columns:50px 1fr;grid-column-gap:10px;align-content:start}
 .card .icon{grid-column:1;grid-row:1 / span 2;width:50px;height:50px;border-radius:14px;margin:0}
 .card .icon svg{width:34px;height:34px}
@@ -63,7 +65,7 @@ button{min-height:96px;font-size:30px}
 .card .desc{grid-column:1 / span 2;grid-row:3;font-size:17px;line-height:1.28;margin-top:3px}
 .card .progress-row{grid-column:1 / span 2;grid-row:4;font-size:15px;line-height:1.2;margin-top:3px}
 .card .bar{grid-column:1 / span 2;grid-row:5;height:6px;margin-top:2px}
-.stickers{display:grid;grid-template-columns:repeat(12,1fr);grid-gap:8px}
+.stickers{display:grid;grid-template-columns:repeat(10,1fr);grid-gap:8px}
 .sticker{padding:4px 2px 3px;border-radius:16px}
 .sticker svg{display:block;width:30px;height:30px;margin:0 auto}
 .sticker .sname{font-size:14.5px;margin-top:2px;line-height:1.2}
@@ -370,7 +372,7 @@ button{min-height:96px;font-size:30px}
   .card .desc{font-size:12.5px;margin-top:3px;line-height:1.26}
   .card .progress-row{font-size:12px;margin-top:3px}
   .card .bar{height:5px;margin-top:2px}
-  .stickers{grid-template-columns:repeat(12,1fr);grid-gap:6px}
+  .stickers{grid-template-columns:repeat(10,1fr);grid-gap:6px}
   .sticker{padding:3px 1px;border-radius:11px}
   .sticker svg{width:24px;height:24px}
   .sticker .sname{font-size:10.5px;margin-top:1px;line-height:1.2}

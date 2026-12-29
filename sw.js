@@ -129,10 +129,17 @@
  *     1366×768 / 1920×1000 / 1920×1080 / 1440×900 同样一屏、无重叠、无文字截断；
  *   - 仅改 math/index.html、math/assets/css/tv-layout.css 与 sw.js / package.json / scripts/e2e-tv.mjs / README.md，
  *     无新增 / 删除文件，预缓存仍 1919 项。缓存名随版本升级。
+ * v3.11.14 数学乐园移除「点数小星星」「比大小擂台」两个板块（用户反馈用不上了）：
+ *   - 03-svg-catalog.js 的 GAMES 删除 count / compare 两项：首页游戏地图 8 → 6 张卡 + 逻辑大冒险 4 张卡 = 10 个游戏，
+ *     贴纸图鉴 12 → 10 张（tv-layout.css 贴纸网格 12 列改 10 列），app.js 首页数学卡片副标题「10 个游戏」，
+ *     math/index.html 陪玩小提示同步「10 个游戏」；07-question-bank.js / 08-game-render.js 的旧出题与渲染分支保留不用；
+ *   - 已有本地进度里 count / compare 的累计答对与贴纸记录保留在 localStorage 不再展示，不影响其他游戏；
+ *   - 仅改 math/assets/js/03-svg-catalog.js、math/assets/css/tv-layout.css、math/index.html、app.src.js / app.js
+ *     与 sw.js / package.json / scripts/e2e-tv.mjs / README.md / math/README-WORKBUDDY.md，无增删文件，预缓存仍 1919 项。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.13-2026-12-29';
+const SW_VERSION = 'v3.11.14-2026-12-29';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

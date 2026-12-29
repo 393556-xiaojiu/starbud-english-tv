@@ -1114,7 +1114,7 @@
         anim: "float",
         kicker: "第 4 站 · 动脑筋",
         name: "数学乐园",
-        sub: "12 个游戏 · 一年级数学",
+        sub: "10 个游戏 · 一年级数学",
         desc: "凑十法、数一数、立体图形、找规律，600+ 道题随机出",
         value: Math.min(100, pct(mathInfo.correct, 600)),
         count: `累计答对 ${mathInfo.correct} 题 · ⭐ ${mathInfo.stars}`,
