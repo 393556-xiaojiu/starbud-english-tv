@@ -2916,6 +2916,23 @@
         </div>`;
     }
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      try {
+        const sw = navigator.serviceWorker;
+        const hadCtrl = !!sw.controller;
+        let swReloading = false;
+        sw.addEventListener("controllerchange", () => {
+          if (!hadCtrl || swReloading) return;
+          swReloading = true;
+          try {
+            const last = Number(sessionStorage.getItem("swReloadAt") || 0);
+            if (Date.now() - last < 8e3) return;
+            sessionStorage.setItem("swReloadAt", String(Date.now()));
+          } catch (e) {
+          }
+          location.reload();
+        });
+      } catch (e) {
+      }
       navigator.serviceWorker.register("./sw.js").catch(() => {
       });
     }

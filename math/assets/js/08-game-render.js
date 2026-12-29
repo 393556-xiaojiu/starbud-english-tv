@@ -470,7 +470,9 @@ function renderQuestion(){
     if(q.kind === "split"){
       for(i=0;i<q.total;i++) chips += '<button class="chip purple" data-chip aria-label="一个圆片，按住拖进篮子"></button>';
       body = diagram
-        + '<div class="drag-hint" id="splitHint" aria-hidden="true">把 '+q.total+' 个圆片拖进两个篮子：左边篮子放 '+q.known+' 个，剩下的放右边</div>'
+        /* v3.11.17：提示语不再以「把」开头——旧文案以「把」开头、后面紧跟篮子方位，系统朗读 / 读屏
+           容易听出「把…左」两个音；改成数字开头后，整个数学乐园界面文字里不再出现「把」紧跟「左」的组合 */
+        + '<div class="drag-hint" id="splitHint" aria-hidden="true">'+q.total+' 个圆片拖进两个篮子：左边篮子放 '+q.known+' 个，剩下的放右边</div>'
         + '<div class="chip-pile" id="chipPile">'+chips+'</div>'
         + '<div class="baskets">'
         + '<div class="basket" role="button" aria-label="左边篮子" data-basket="left" data-cap="'+q.known+'"><div class="basket-label">'+q.known+'</div><div class="basket-chips"></div></div>'

@@ -2964,6 +2964,23 @@
     }
 
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      /* v3.11.17：新版本 Service Worker 接管后自动刷新一次，避免电视常驻页面一直跑旧缓存；
+         只在「本来已有旧 SW 在管、随后被新 SW 接管」时刷新，首次安装不刷新，8 秒内只刷新一次防循环 */
+      try {
+        const sw = navigator.serviceWorker;
+        const hadCtrl = !!sw.controller;
+        let swReloading = false;
+        sw.addEventListener('controllerchange', () => {
+          if (!hadCtrl || swReloading) return;
+          swReloading = true;
+          try {
+            const last = Number(sessionStorage.getItem('swReloadAt') || 0);
+            if (Date.now() - last < 8000) return;
+            sessionStorage.setItem('swReloadAt', String(Date.now()));
+          } catch (e) { /* ignore */ }
+          location.reload();
+        });
+      } catch (e) { /* ignore */ }
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   }

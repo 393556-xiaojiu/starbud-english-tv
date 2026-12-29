@@ -4,6 +4,27 @@
    v3.9.0：新增「英语乐园」按钮，一键回到小九英语启蒙首页（../index.html）。
    ============================================================ */
 (function(){
+  /* v3.11.17：新版本 Service Worker 接管后自动刷新一次——电视常驻页面不重新加载时，
+     旧缓存会一直跑旧版页面 / 脚本 / 文案；这里只在「本来已有旧 SW 在管、随后被新 SW 接管」时刷新，
+     首次安装不刷新，8 秒内只刷新一次防循环 */
+  (function(){
+    try{
+      if(!("serviceWorker" in navigator)) return;
+      var sw = navigator.serviceWorker, hadCtrl = !!sw.controller, done = false;
+      sw.addEventListener("controllerchange", function(){
+        if(!hadCtrl || done) return;
+        done = true;
+        try{
+          var last = Number(sessionStorage.getItem("swReloadAt") || 0);
+          if(Date.now() - last < 8000) return;
+          sessionStorage.setItem("swReloadAt", String(Date.now()));
+        }catch(e){}
+        location.reload();
+      });
+      /* 直接进数学乐园时也触发一次更新检查（同源同注册，已注册则无副作用） */
+      try{ var p = sw.register("../sw.js"); if(p && p.catch) p.catch(function(){}); }catch(e2){}
+    }catch(e){}
+  })();
   var nav=document.createElement('div');nav.id='tvNav';
   nav.innerHTML='<button type="button" id="tvBack">\u2190 \u8fd4\u56de</button><button type="button" id="tvHome">\u2302 \u4e3b\u9875</button><button type="button" id="tvExit">\u82f1\u8bed\u4e50\u56ed \u2192</button>';
   document.body.appendChild(nav);
