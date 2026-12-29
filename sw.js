@@ -144,10 +144,16 @@
  *     （可见文字与遥控焦点行为不变）；
  *   - 仅改 math/assets/js/08-game-render.js 与 sw.js / package.json / scripts/e2e-tv.mjs，无增删文件，预缓存仍 1919 项。
  *     缓存名随版本升级。
+ * v3.11.16 英语单词小测「听一听 · 选图片」题目顺序打乱（用户反馈：截图里题目按 one→six 顺序出，
+ *   「这个题目顺序要打乱，不要从one到six顺序出题。不然每题都是按顺序往下选就可以了」）：
+ *   - app.src.js makeWQuiz()：原来已听词 ≤ 10 个时直接 `[...seenWords]` 按词表顺序出题（只有超过 10 个才
+ *     shuffleList 后抽 10 题），现在无论听了几词都先 shuffleList(seenWords) 打乱再取前 QUIZ_SIZE（10）题；
+ *     题目仍只来自已听过的词、每题 3 个选项仍从已听词里随机挑并打乱、题量/成绩/存档规则不变；
+ *   - app.js 由 scripts/build-compat.mjs 重建（target chrome66，无 ?. / ??）；无新增 / 删除文件，预缓存仍 1919 项。
  * 不请求任何第三方域名，不做任何遥测或上报。
  */
 const CACHE_PREFIX = 'starbud-en-tv-';
-const SW_VERSION = 'v3.11.15-2026-12-29';
+const SW_VERSION = 'v3.11.16-2026-12-29';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 const PRECACHE_URLS = './precache.json';
 

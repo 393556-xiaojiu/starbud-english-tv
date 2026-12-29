@@ -1647,8 +1647,10 @@
     if (!cat) return null;
     const seenWords = wQuizSeenWords(catId);
     if (seenWords.length < WQUIZ_MIN_SEEN) return null;
-    /* 听过的词超过 10 个时每轮随机抽 10 题，避免一次测 50 题太久；干扰项只从已听词里挑 */
-    const pool = seenWords.length <= QUIZ_SIZE ? [...seenWords] : shuffleList(seenWords).slice(0, QUIZ_SIZE);
+    /* v3.11.16：题目顺序每轮都打乱——原来已听词 ≤ 10 个时题目按词表顺序出（one→two→…→six），
+       孩子按顺序往下点就能全对；现在不论听了几词都先 shuffleList 打乱，超过 10 个再取前 10 题，
+       避免一次测 50 题太久；干扰项只从已听词里挑 */
+    const pool = shuffleList(seenWords).slice(0, QUIZ_SIZE);
     const questions = pool.map(word => {
       const distractors = shuffleList(seenWords.filter(item => item.id !== word.id)).slice(0, 2);
       return { word, options: shuffleList([word, ...distractors]) };

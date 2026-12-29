@@ -1595,7 +1595,7 @@
     if (!cat) return null;
     const seenWords = wQuizSeenWords(catId);
     if (seenWords.length < WQUIZ_MIN_SEEN) return null;
-    const pool = seenWords.length <= QUIZ_SIZE ? [...seenWords] : shuffleList(seenWords).slice(0, QUIZ_SIZE);
+    const pool = shuffleList(seenWords).slice(0, QUIZ_SIZE);
     const questions = pool.map((word) => {
       const distractors = shuffleList(seenWords.filter((item) => item.id !== word.id)).slice(0, 2);
       return { word, options: shuffleList([word, ...distractors]) };
